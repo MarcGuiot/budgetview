@@ -22,7 +22,8 @@ public class Amounts {
     return value1 + value2;
   }
 
-  public static boolean sameSign(double value1, double value2) {
+  /** Vrai si les signes concordent, zéro (ou presque, voir isNearZero) concordant avec tout. */
+  public static boolean sameSignOrZero(double value1, double value2) {
     return Math.signum(value1) == Math.signum(value2) || Amounts.isNearZero(value1) || Amounts.isNearZero(value2);
   }
 
@@ -137,7 +138,8 @@ public class Amounts {
     return Math.pow(10, power + 1);
   }
 
-  public static boolean isSameSign(double first, double second) {
+  /** Vrai si les deux valeurs sont non nulles et de même signe ; un presque zéro compte selon son signe. */
+  public static boolean strictlySameSign(double first, double second) {
     return Math.signum(first) * Math.signum(second) > 0;
   }
 

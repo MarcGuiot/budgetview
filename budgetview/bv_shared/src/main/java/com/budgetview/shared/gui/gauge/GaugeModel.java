@@ -45,7 +45,7 @@ public class GaugeModel {
     this.actualValue = actualValue * (invertAll ? -1.0 : 1.0);
     this.targetValue = targetValue * (invertAll ? -1.0 : 1.0);
 
-    boolean sameSign = Amounts.sameSign(this.actualValue, this.targetValue);
+    boolean sameSign = Amounts.sameSignOrZero(this.actualValue, this.targetValue);
     double absActual = Math.abs(this.actualValue);
     double absTarget = Math.abs(this.targetValue);
     remainder = this.targetValue - this.actualValue;
@@ -130,7 +130,7 @@ public class GaugeModel {
     this.targetValue = targetValue;
     this.overrunPart = partialOverrun;
     this.remainder = remaining;
-    boolean sameSign = Amounts.sameSign(this.actualValue, this.targetValue);
+    boolean sameSign = Amounts.sameSignOrZero(this.actualValue, this.targetValue);
 
     this.detailsTooltip = detailsTooltipText;
     if (targetValueUnset) {

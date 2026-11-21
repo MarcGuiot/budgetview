@@ -146,7 +146,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
              || Amounts.isNullOrZero(previousStat.get(SeriesStat.ACTUAL_AMOUNT))
              || (Amounts.isNotZero(actualAmount)
                  && Amounts.isNotZero(previousStat.get(SeriesStat.ACTUAL_AMOUNT))
-                 && !Amounts.sameSign(previousStat.get(SeriesStat.ACTUAL_AMOUNT), actualAmount))
+                 && !Amounts.sameSignOrZero(previousStat.get(SeriesStat.ACTUAL_AMOUNT), actualAmount))
              || Math.abs(Utils.zeroIfNull(actualAmount)) > Math.abs(previousStat.get(SeriesStat.ACTUAL_AMOUNT)))) {
           futureAmount = actualAmount;
         }
@@ -214,7 +214,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
         if (budget.get(SeriesBudget.MONTH).equals(currentMonthId)) {
           if (Amounts.isNullOrZero(actualAmount)
               || (Amounts.isNotZero(currentSeriesStat.get(SeriesStat.ACTUAL_AMOUNT))
-                  && !Amounts.sameSign(currentSeriesStat.get(SeriesStat.ACTUAL_AMOUNT), actualAmount))
+                  && !Amounts.sameSignOrZero(currentSeriesStat.get(SeriesStat.ACTUAL_AMOUNT), actualAmount))
               || Math.abs(Utils.zeroIfNull(currentSeriesStat.get(SeriesStat.ACTUAL_AMOUNT))) > Math.abs(actualAmount)) {
             futureAmount = currentSeriesStat.get(SeriesStat.ACTUAL_AMOUNT);
           }

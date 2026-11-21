@@ -96,7 +96,7 @@ public class AutoCategorizationFunctor implements GlobFunctor {
   }
 
   private boolean isSameSign(Glob findTransaction, Glob transaction) {
-    return Amounts.sameSign(findTransaction.get(Transaction.AMOUNT), transaction.get(Transaction.AMOUNT));
+    return Amounts.sameSignOrZero(findTransaction.get(Transaction.AMOUNT), transaction.get(Transaction.AMOUNT));
   }
 
   public int getImportedTransactionCount() {

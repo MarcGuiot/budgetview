@@ -394,7 +394,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     for (int i = 0; i < accountIds.length; i++) {
       double actual = actualAmounts.get(accountIds[i], 0.00);
       double planned = plannedAmounts[i];
-      if (Amounts.sameSign(actual, planned) && Math.abs(actual) > Math.abs(planned)) {
+      if (Amounts.sameSignOrZero(actual, planned) && Math.abs(actual) > Math.abs(planned)) {
         toRedistribute += actual - planned;
         plannedAmounts[i] = actual;
       }
@@ -405,10 +405,10 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       if (Amounts.equal(actual, planned)) {
         continue;
       }
-      if (Amounts.sameSign(actual, planned)) {
+      if (Amounts.sameSignOrZero(actual, planned)) {
         if (Math.abs(planned) > Math.abs(actual)) {
           double diff = planned - actual;
-          if (Amounts.sameSign(toRedistribute, diff)) {
+          if (Amounts.sameSignOrZero(toRedistribute, diff)) {
             if (Math.abs(toRedistribute) <= Math.abs(diff)) {
               plannedAmounts[i] -= toRedistribute;
               toRedistribute = 0;
@@ -442,7 +442,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     for (DayAmount dayAmount : dayAmounts) {
       Double plannedAmount = dayAmount.amount;
       double remainder = plannedAmount - actualForAccount;
-      if (!Amounts.isNearZero(remainder) && Amounts.isSameSign(plannedAmount, remainder)) {
+      if (!Amounts.isNearZero(remainder) && Amounts.strictlySameSign(plannedAmount, remainder)) {
         dayAmount.amount = remainder;
         break;
       }
