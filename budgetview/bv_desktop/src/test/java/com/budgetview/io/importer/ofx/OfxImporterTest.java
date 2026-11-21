@@ -183,14 +183,14 @@ public class OfxImporterTest extends TestCase {
     }
   }
 
-  // Défaut : une date d'opération de moins de 8 caractères (hors norme) fait planter l'import au lieu de le refuser.
-  public void testShortBankDate() throws Exception {
+  // Date d'opération de moins de 8 caractères (hors norme) : fichier refusé, et non plus plantage de l'import.
+  public void testShortBankDateIsRefused() throws Exception {
     try {
       load(ofx(bank("1", trn("DEBIT", "202401", "-1", "F1", "A", null), "10", "20240131")));
       fail();
     }
-    catch (StringIndexOutOfBoundsException e) {
-      // attendu
+    catch (InvalidFileFormat e) {
+      assertEquals("Invalid date: 202401", e.getDetails());
     }
   }
 

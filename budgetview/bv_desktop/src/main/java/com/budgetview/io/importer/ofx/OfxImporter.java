@@ -180,11 +180,11 @@ public class OfxImporter implements AccountFileImporter {
         bankEntityLabel = content;
       }
       if (tag.equalsIgnoreCase("DTPOSTED")) {
-        repository.update(currentTransactionKey, ImportedTransaction.BANK_DATE, content.subSequence(0, 8));
+        repository.update(currentTransactionKey, ImportedTransaction.BANK_DATE, datePart(content));
         return;
       }
       if (tag.equalsIgnoreCase("DTUSER")) {
-        repository.update(currentTransactionKey, ImportedTransaction.DATE, content.subSequence(0, 8));
+        repository.update(currentTransactionKey, ImportedTransaction.DATE, datePart(content));
         return;
       }
       if (tag.equalsIgnoreCase("TRNAMT")) {
@@ -232,6 +232,14 @@ public class OfxImporter implements AccountFileImporter {
         updateParent(content);
         return;
       }
+    }
+
+    /** Les 8 premiers chiffres (aaaammjj) d'une date OFX, suivis ou non de l'heure et du fuseau. */
+    private String datePart(String content) {
+      if (content.length() < 8) {
+        throw new InvalidFileFormat("Invalid date: " + content);
+      }
+      return content.substring(0, 8);
     }
 
     private void updateParent(String content) {
