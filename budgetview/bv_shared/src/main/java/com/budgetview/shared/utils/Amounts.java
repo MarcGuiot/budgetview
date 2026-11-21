@@ -4,6 +4,9 @@ import org.globsframework.core.utils.Strings;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Amounts {
 
   public static Double add(Double value1, Double value2) {
@@ -47,18 +50,33 @@ public class Amounts {
     return isNearZero(value) ? 0 : value;
   }
 
+  /** Signes avant et après la partie chiffrée, une fois retirés le texte, la devise et les parenthèses. */
+  private static final Pattern SIGNED_NUMBER = Pattern.compile("([-+]*)([0-9.,]*)([-+]*)");
+
+  /**
+   * Lit un montant écrit par une banque ou un logiciel : séparateurs de milliers et décimal quelconques, devise
+   * et espaces ignorés. Négatif quand un "-" précède ou suit le nombre ("-12,50", "12,50-") ou qu'il est entre
+   * parenthèses, notation comptable ("(12,50)"). Sans chiffre ("", "-"), vaut 0.
+   * Un "-" au milieu des chiffres ("12-34") lève une NumberFormatException.
+   */
   public static double extractAmount(String amount) {
-    amount = amount.trim();
-    amount = amount.replaceAll("[^0-9-+,.]", "");
-    amount = amount.replaceAll("--+", "-");
+    String text = amount.replaceAll("[^0-9-+,.()]", "");
+    boolean negative = text.contains("(") && text.contains(")");
+    text = text.replaceAll("[()]", "");
 
-    double coef = getCoef(amount);
+    Matcher matcher = SIGNED_NUMBER.matcher(text);
+    if (!matcher.matches()) {
+      throw new NumberFormatException("For input string: \"" + amount + "\"");
+    }
+    negative |= matcher.group(1).contains("-") || matcher.group(3).contains("-");
+    String number = matcher.group(2);
 
-    String tmp = amount.replaceAll("[^0-9-]", "");
-    if (Strings.isNullOrEmpty(tmp)) {
+    String digits = number.replaceAll("[^0-9]", "");
+    if (Strings.isNullOrEmpty(digits)) {
       return 0.0;
     }
-    return Double.parseDouble(tmp) / coef;
+    double value = Double.parseDouble(digits) / getCoef(number);
+    return negative ? -value : value;
   }
 
   private static double getCoef(String amount) {
