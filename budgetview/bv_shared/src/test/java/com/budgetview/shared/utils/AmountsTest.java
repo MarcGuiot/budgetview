@@ -97,16 +97,16 @@ public class AmountsTest extends TestCase {
   }
 
   public void testSigns() throws Exception {
-    assertTrue(Amounts.sameSign(1, 2));
-    assertTrue(Amounts.sameSign(-1, -2));
-    assertFalse(Amounts.sameSign(-1, 1));
-    assertTrue(Amounts.sameSign(0, 1));      // zéro est du signe de tout le monde
-    assertTrue(Amounts.sameSign(1e-7, -5));  // y compris presque zéro
-    assertTrue(Amounts.isSameSign(1, 2));
-    assertTrue(Amounts.isSameSign(-1, -2));
-    assertFalse(Amounts.isSameSign(-1, 1));
-    assertFalse(Amounts.isSameSign(0, 1));   // zéro n'est du signe de personne
-    assertTrue(Amounts.isSameSign(1e-7, 5)); // mais presque zéro compte selon son signe
+    assertTrue(Amounts.sameSignOrZero(1, 2));
+    assertTrue(Amounts.sameSignOrZero(-1, -2));
+    assertFalse(Amounts.sameSignOrZero(-1, 1));
+    assertTrue(Amounts.sameSignOrZero(0, 1));      // zéro est du signe de tout le monde
+    assertTrue(Amounts.sameSignOrZero(1e-7, -5));  // y compris presque zéro
+    assertTrue(Amounts.strictlySameSign(1, 2));
+    assertTrue(Amounts.strictlySameSign(-1, -2));
+    assertFalse(Amounts.strictlySameSign(-1, 1));
+    assertFalse(Amounts.strictlySameSign(0, 1));   // zéro n'est du signe de personne
+    assertTrue(Amounts.strictlySameSign(1e-7, 5)); // mais presque zéro compte selon son signe
   }
 
   public void testZeroAndNull() throws Exception {
