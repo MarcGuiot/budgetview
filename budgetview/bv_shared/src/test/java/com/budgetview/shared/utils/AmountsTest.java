@@ -55,18 +55,22 @@ public class AmountsTest extends TestCase {
     checkExtract(13.0, "1e3"); // les lettres sont retirées, l'exposant n'est pas lu
   }
 
-  // Comportement figé avant correction (docs/tests-unitaires.md, lot C) : défauts compris.
+  // Signe en fin et notation comptable acceptés comme négatifs (décision du 2026-11-21, docs/tests-unitaires.md, lot C).
   public void testExtractAmountWithSignAfterOrParentheses() throws Exception {
-    checkExtractFails("-");        // Défaut : CsvReader.getTextType classe "-" comme nombre
-    checkExtractFails("12,50-");   // Défaut : signe en fin refusé
-    checkExtractFails("12.50 -");
-    checkExtractFails("12,50- €");
-    checkExtract(1.25, "12,50+");  // Défaut : le "+" final est compté comme une décimale
-    checkExtract(12.5, "(12,50)"); // Défaut : la notation comptable du négatif perd son signe
-    checkExtract(1234.5, "(1 234,50)");
-    checkExtract(-12.5, "(-12,50)");
+    checkExtract(0.0, "-");          // CsvReader.getTextType classe "-" comme nombre : cellule vide
+    checkExtract(-12.5, "12,50-");
+    checkExtract(-12.5, "12.50 -");
+    checkExtract(-12.5, "12,50- €");
+    checkExtract(-1234.5, "1 234,50-");
+    checkExtract(12.5, "12,50+");    // le "+" final n'est plus compté comme une décimale
+    checkExtract(-12.5, "(12,50)");
+    checkExtract(-1234.5, "(1 234,50)");
+    checkExtract(-12.5, "( 12,50 € )");
+    checkExtract(-12.5, "(-12,50)"); // un seul signe moins, quelle que soit la façon de l'écrire
     checkExtract(-12.5, "-(12,50)");
+    checkExtract(12.5, "(12,50");    // parenthèse seule : ignorée
     checkExtractFails("12-34");
+    checkExtractFails("1-2-");
   }
 
   public void testExtractAmountOfNull() throws Exception {
