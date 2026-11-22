@@ -176,15 +176,39 @@ public class CsvReaderTest extends TestCase {
     checkIsANumber("1.2.3");
   }
 
-  // Défaut soupçonné : un montant avec sa devise, en notation comptable ou avec l'apostrophe suisse des milliers n'est
-  // pas un nombre, et la colonne n'offre pas le choix « Montant », alors que Amounts.extractAmount le lit
-  // (12,50 € donne 12,5 ; (12,50) donne -12,5 depuis le lot C ; 13'745.40 donne 13745,4).
-  public void testAmountsWithCurrencyOrParenthesesAreNotNumbers() throws Exception {
-    checkType(CsvReader.TextType.TEXT, "12,50 €");
-    checkType(CsvReader.TextType.TEXT, "-12,50 EUR");
-    checkType(CsvReader.TextType.TEXT, "€12.50");
-    checkType(CsvReader.TextType.TEXT, "(12,50)");
-    checkType(CsvReader.TextType.TEXT, "13'745.40");
+  // Corrigé (lot D, décision de Matthieu) : un montant avec sa devise (€, EUR, CHF, USD, en tête ou en fin), en
+  // notation comptable ou avec l'apostrophe suisse des milliers est un nombre, comme le lit Amounts.extractAmount.
+  // Avant, la colonne n'offrait pas le choix « Montant ».
+  public void testAmountsWithCurrencyParenthesesOrApostrophe() throws Exception {
+    checkAmount("12,50 €", 12.5);
+    checkAmount("12,50€", 12.5);
+    checkAmount("€12.50", 12.5);
+    checkAmount("-12,50 EUR", -12.5);
+    checkAmount("EUR -12,50", -12.5);
+    checkAmount("12.50 eur", 12.5);
+    checkAmount("CHF 13'745.40", 13745.4);
+    checkAmount("-1,234.50 USD", -1234.5);
+    checkAmount("(12,50)", -12.5);
+    checkAmount("(12,50) €", -12.5);
+    checkAmount("13'745.40", 13745.4);
+  }
+
+  // Reste strict : Amounts.extractAmount lirait 12 dans « CB 12 », seul ce contrôle l'en empêche.
+  public void testTextIsNotTakenForAnAmount() throws Exception {
+    checkIsNotANumber("CB 12");
+    checkIsNotANumber("12 CB");
+    checkIsNotANumber("EUR");
+    checkIsNotANumber("€");
+    checkIsNotANumber("'");
+    checkIsNotANumber("()");
+    checkIsNotANumber("EUROPE 12");
+    checkIsNotANumber("12 GBP");
+    checkIsNotANumber("L'AN 2024");
+  }
+
+  private void checkAmount(String value, double expected) {
+    checkIsANumber(value);
+    assertEquals(value, expected, com.budgetview.shared.utils.Amounts.extractAmount(value), 0.0001);
   }
 
   private void check(final String line, CsvSeparator separator, String ...expected) {
