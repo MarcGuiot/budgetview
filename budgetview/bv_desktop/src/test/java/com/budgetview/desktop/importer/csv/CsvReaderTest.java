@@ -55,9 +55,16 @@ public class CsvReaderTest extends TestCase {
     checkSeparator(CsvSeparator.COLON, "a:b:c;d;e");
   }
 
-  // Défaut soupçonné : les séparateurs entre guillemets, ou dans le texte d'un titre, sont comptés.
-  public void testSeparatorsInsideQuotesOrTitlesAreCounted() throws Exception {
-    checkSeparator(CsvSeparator.COMMA, "\"Date, opération\";\"Libellé, détaillé\";\"Montant, €\"");
+  // Corrigé (lot D, décision de Matthieu) : les séparateurs écrits entre guillemets ne sont pas comptés. Avant, la
+  // virgule était choisie ici et les colonnes affichées mêlaient plusieurs titres.
+  public void testSeparatorsInsideQuotesAreNotCounted() throws Exception {
+    checkSeparator(CsvSeparator.SEMICOLON, "\"Date, opération\";\"Libellé, détaillé\";\"Montant, €\"");
+    checkSeparator(CsvSeparator.SEMICOLON, "\"Date\";\"Libellé \"\"court\"\", net\";\"Montant\"");
+    checkSeparator(CsvSeparator.SEMICOLON, "\"Numéro de compte\";\"Nom du compte\";\"Date valeur\""); // en-tête ING
+  }
+
+  // Limite figée : une virgule dans un titre sans guillemets compte encore, et l'emporte ici (3 contre 2).
+  public void testSeparatorsInsideUnquotedTitlesAreCounted() throws Exception {
     checkSeparator(CsvSeparator.COMMA, "Date valeur;Libellé;Montant (en €, net, TTC)");
   }
 

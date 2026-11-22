@@ -24,8 +24,16 @@ public class CsvReader {
       counters.add(new CsvSeparatorCounter(separator));
     }
 
+    boolean inQuotes = false;
     for (int i = 0; i < firstLine.length(); i++) {
       char c = firstLine.charAt(i);
+      if (c == '\"') {
+        inQuotes = !inQuotes; // un guillemet doublé bascule deux fois
+        continue;
+      }
+      if (inQuotes) {
+        continue; // séparateurs écrits dans un titre entre guillemets
+      }
       for (CsvSeparatorCounter counter : counters) {
         if (c == counter.separator.getSeparator()) {
           counter.increment();
