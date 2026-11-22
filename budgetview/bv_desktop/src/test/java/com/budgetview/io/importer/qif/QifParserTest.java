@@ -325,12 +325,18 @@ public class QifParserTest extends TestCase {
     assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\n^\nT-7\nPSANS DATE\n^\n").size());
   }
 
-  // DÉFAUT soupçonné : une ligne S avant T (ventilation annoncée avant le montant) fait perdre la date bancaire.
-  public void testSplitLineBeforeAmountLosesBankDate() throws Exception {
-    GlobList transactions = read("D02/01/2008\nSA\nT-100\nPX\n^\n");
-    assertEquals(1, transactions.size());
-    assertNull(transactions.get(0).get(ImportedTransaction.BANK_DATE));
-    assertEquals(-100.0, transactions.get(0).get(ImportedTransaction.AMOUNT));
+  // Ligne S avant T (ventilation annoncée avant le montant) : la ventilation est ignorée, l'opération garde sa date
+  // (décision de Matthieu). Elle était créée sans date bancaire avant le lot B.
+  public void testSplitLineBeforeAmountIsIgnored() throws Exception {
+    GlobList transactions = read("D02/01/2008\nSA\nEnote\n$-30\nT-100\nPX\nLCat\n^\nD03/01/2008\nT-5\n^\n");
+    assertEquals(2, transactions.size());
+    Glob transaction = transactions.get(0);
+    assertEquals("02/01/2008", transaction.get(ImportedTransaction.BANK_DATE));
+    assertEquals(-100.0, transaction.get(ImportedTransaction.AMOUNT));
+    assertEquals("X", transaction.get(ImportedTransaction.QIF_P));
+    assertEquals("Cat", seriesName(transaction));
+    assertNull(transaction.get(ImportedTransaction.NOTE));
+    assertFalse(transaction.isTrue(ImportedTransaction.SPLIT));
   }
 
   private GlobList read(String content) throws Exception {
