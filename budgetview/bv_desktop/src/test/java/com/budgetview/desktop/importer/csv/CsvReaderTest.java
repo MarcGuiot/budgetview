@@ -1,10 +1,17 @@
 package com.budgetview.desktop.importer.csv;
 
-import com.budgetview.desktop.importer.csv.CsvSeparator;
 import com.budgetview.io.importer.csv.CsvReader;
+import com.budgetview.io.importer.csv.CsvType;
+import com.budgetview.io.importer.csv.utils.InvalidCsvFileFormat;
 import junit.framework.TestCase;
 import org.globsframework.utils.TestUtils;
 
+/**
+ * Lecteur CSV : choix du séparateur, découpage des lignes, type de chaque colonne (docs/tests-unitaires.md, lot D).
+ * Le type d'une colonne (date, nombre, texte), déduit de ses deux premières valeurs par le dialogue d'import,
+ * filtre les choix proposés dans sa liste déroulante (CsvType.getMappers) : une date lue comme du texte ne peut
+ * pas être déclarée « Date banque ».
+ */
 public class CsvReaderTest extends TestCase {
 
   public void testName() throws Exception {
@@ -19,9 +26,84 @@ public class CsvReaderTest extends TestCase {
     check("aa\"k\";\"\";F", CsvSeparator.SEMICOLON, "aa\"k\"", "","F");
   }
 
-  private void check(final String line, CsvSeparator separator, String ...expected) {
-    TestUtils.assertEquals(CsvReader.parseLine(line, separator), expected);
+  // --- Séparateur, choisi sur la première ligne (en-tête, ou ligne de préambule que le dialogue saute si elle échoue)
+
+  public void testSeparatorIsTheMostFrequentOne() throws Exception {
+    checkSeparator(CsvSeparator.SEMICOLON, "Date;Libellé;Montant");
+    checkSeparator(CsvSeparator.COMMA, "Date,Libellé,Montant");
+    checkSeparator(CsvSeparator.TAB, "Date\tLibellé\tMontant");
+    checkSeparator(CsvSeparator.COLON, "Date:Libellé:Montant");
+    checkSeparator(CsvSeparator.SEMICOLON, "Date:Bank;Label;Amount;Envelope,with:others"); // CsvImportTest.testSeparatorSelection
+    checkSeparator(CsvSeparator.SEMICOLON, "Extrait de compte jusqu'au: 04.04.2012 ;;;"); // préambule de CsvImportTest.testOther1
   }
+
+  // Voulu : il faut au moins deux séparateurs, donc trois colonnes, le minimum de l'aide (date, libellé, montant,
+  // faq/import/import_csv.html). Une ligne de préambule à un seul séparateur est ainsi sautée
+  // (CsvImportTest.testWithNotFoundSeparator : « more,infos »).
+  public void testAtLeastTwoSeparatorsAreRequired() throws Exception {
+    checkNoSeparator("date;amount");
+    checkNoSeparator("more,infos");
+    checkNoSeparator("Blah;,:\tblah");
+    checkNoSeparator("");
+  }
+
+  // À égalité, l'ordre de CsvSeparator l'emporte : virgule, tabulation, deux-points, point-virgule.
+  public void testTieIsWonByTheFirstSeparatorInDeclarationOrder() throws Exception {
+    checkSeparator(CsvSeparator.COMMA, "a,b,c;d;e");
+    checkSeparator(CsvSeparator.COMMA, "a;b;c,d,e");
+    checkSeparator(CsvSeparator.TAB, "a\tb\tc;d;e");
+    checkSeparator(CsvSeparator.COLON, "a:b:c;d;e");
+  }
+
+  // Défaut soupçonné : les séparateurs entre guillemets, ou dans le texte d'un titre, sont comptés.
+  public void testSeparatorsInsideQuotesOrTitlesAreCounted() throws Exception {
+    checkSeparator(CsvSeparator.COMMA, "\"Date, opération\";\"Libellé, détaillé\";\"Montant, €\"");
+    checkSeparator(CsvSeparator.COMMA, "Date valeur;Libellé;Montant (en €, net, TTC)");
+  }
+
+  // --- Découpage d'une ligne
+
+  public void testQuotedFields() throws Exception {
+    check("a;\"\";b", CsvSeparator.SEMICOLON, "a", "", "b");
+    check("a;;b", CsvSeparator.SEMICOLON, "a", "", "b");
+    check(";", CsvSeparator.SEMICOLON, "", "");
+    check("", CsvSeparator.SEMICOLON, "");
+    check("2024/01/02,\"IKEA, Paris\",\"-1,234.50\"", CsvSeparator.COMMA, "2024/01/02", "IKEA, Paris", "-1,234.50");
+    check("a\t\"b\tc\"\td", CsvSeparator.TAB, "a", "b\tc", "d");
+    check("a;\"k;F\" ;b", CsvSeparator.SEMICOLON, "a", "k;F ", "b");
+    check("a;\"k\"x;b", CsvSeparator.SEMICOLON, "a", "kx", "b");
+    assertNull(CsvReader.parseLine(null, CsvSeparator.SEMICOLON));
+  }
+
+  // Un guillemet jamais refermé protège tout le reste de la ligne.
+  public void testUnclosedQuoteKeepsTheRestOfTheLine() throws Exception {
+    check("a;\"non fermé;b", CsvSeparator.SEMICOLON, "a", "non fermé;b");
+  }
+
+  // Défaut soupçonné : le CSV standard (Excel, LibreOffice) écrit un guillemet dans un champ entre guillemets en le
+  // doublant. Seul le premier guillemet de la paire est retiré, et un séparateur placé après coupe le champ.
+  public void testDoubledQuotesAreNotUnescaped() throws Exception {
+    check("2024/01/02;\"Paiement \"\"CB\"\" IKEA\";-10,00", CsvSeparator.SEMICOLON,
+          "2024/01/02", "Paiement \"CB\"\" IKEA\"", "-10,00");
+    check("a;\"dit \"\"bonjour\"\" ici\";b", CsvSeparator.SEMICOLON, "a", "dit \"bonjour\"\" ici\"", "b");
+    check("a;\"\"\"cité\"\"\";b", CsvSeparator.SEMICOLON, "a", "cité\"\"", "b");
+    check("\"a\"\"b\"", CsvSeparator.SEMICOLON, "a\"b\"");
+    check("a;\"x \"\";\"\" y\";b", CsvSeparator.SEMICOLON, "a", "x \"", " y\"", "b");
+  }
+
+  // Défaut soupçonné : un espace avant le guillemet ouvrant le rend ordinaire, et le séparateur coupe le champ.
+  public void testSpaceBeforeOpeningQuoteDisablesProtection() throws Exception {
+    check("a; \"k;F\";b", CsvSeparator.SEMICOLON, "a", " \"k", "F\"", "b");
+  }
+
+  // Défaut soupçonné : l'aide (derniers_changements.html, version 2.34) annonce les valeurs « encadrées de
+  // guillemets ("...") ou de quotes ('...') ». Les apostrophes ne sont ni retirées ni protectrices.
+  public void testSingleQuotesAreNotHandled() throws Exception {
+    check("a;'k;F';b", CsvSeparator.SEMICOLON, "a", "'k", "F'", "b");
+    check("'k';'F'", CsvSeparator.SEMICOLON, "'k'", "'F'");
+  }
+
+  // --- Type d'une colonne
 
   public void testDate() throws Exception {
     checkIsADate("30.24.1993");
@@ -29,10 +111,35 @@ public class CsvReaderTest extends TestCase {
     checkIsADate("30/24/1993");
     checkIsADate("30/24/93");
     checkIsADate("1000/12/01");
+    checkIsADate("01/02/2024");
+    checkIsADate("2024/01/02 ");
+    checkIsADate("99/99/9999"); // seule la forme est vérifiée
     checkIsNotADate("1/1/1");
     checkIsNotADate("1/1");
     checkIsNotADate("DFG");
     checkIsNotADate("345");
+  }
+
+  // Défaut soupçonné : un jour ou un mois sans zéro initial n'est pas reconnu comme une date, alors que le choix du
+  // format et la lecture de la date l'acceptent ensuite (DateFormatAnalyzer, SimpleDateFormat). La colonne n'offre
+  // alors aucun choix de date ; avec des tirets ou des points, elle passe même pour un montant.
+  public void testDatesWithoutLeadingZeroAreNotDates() throws Exception {
+    checkType(CsvReader.TextType.TEXT, "1/2/2024");
+    checkType(CsvReader.TextType.TEXT, "01/2/2024");
+    checkType(CsvReader.TextType.TEXT, "1/02/2024");
+    checkType(CsvReader.TextType.TEXT, "2024/1/2");
+    checkType(CsvReader.TextType.NUMBER, "2024-1-2");
+    checkType(CsvReader.TextType.NUMBER, "1.2.24");
+    assertFalse(offersDateChoice("1/2/2024"));
+    assertFalse(offersDateChoice("1.2.24"));
+    assertTrue(offersDateChoice("01/02/2024"));
+  }
+
+  // Limites, hors des formats de l'aide (AAAA/MM/JJ, MM/JJ/AAAA, JJ/MM/AAAA) : date collée, date avec heure.
+  public void testCompactDatesAndDatesWithTime() throws Exception {
+    checkType(CsvReader.TextType.NUMBER, "20240102");
+    checkType(CsvReader.TextType.TEXT, "01.02.24 10:30");
+    checkType(CsvReader.TextType.TEXT, "2024-01-02T10:30");
   }
 
   public void testNumber() throws Exception {
@@ -41,24 +148,79 @@ public class CsvReaderTest extends TestCase {
     checkIsANumber("4.3");
     checkIsANumber("+ 4,3");
     checkIsANumber("3 4345");
+    checkIsANumber("1 234,56");
+    checkIsANumber("12,50-");
+    checkIsANumber("+12");
     checkIsNotANumber("3sT r");
     checkIsNotANumber("sT 34r");
     checkIsNotANumber("sT34");
+    checkIsNotANumber("CB 12");
+    assertNull(CsvReader.getTextType(""));
+    assertNull(CsvReader.getTextType(null));
+  }
+
+  // Seuls des chiffres et . , - + font un nombre : « - », « , » ou « 1.2.3 » en sont.
+  public void testPunctuationAloneIsANumber() throws Exception {
+    checkIsANumber("-");
+    checkIsANumber(",");
+    checkIsANumber("1.2.3");
+  }
+
+  // Défaut soupçonné : un montant avec sa devise, en notation comptable ou avec l'apostrophe suisse des milliers n'est
+  // pas un nombre, et la colonne n'offre pas le choix « Montant », alors que Amounts.extractAmount le lit
+  // (12,50 € donne 12,5 ; (12,50) donne -12,5 depuis le lot C ; 13'745.40 donne 13745,4).
+  public void testAmountsWithCurrencyOrParenthesesAreNotNumbers() throws Exception {
+    checkType(CsvReader.TextType.TEXT, "12,50 €");
+    checkType(CsvReader.TextType.TEXT, "-12,50 EUR");
+    checkType(CsvReader.TextType.TEXT, "€12.50");
+    checkType(CsvReader.TextType.TEXT, "(12,50)");
+    checkType(CsvReader.TextType.TEXT, "13'745.40");
+  }
+
+  private void check(final String line, CsvSeparator separator, String ...expected) {
+    TestUtils.assertEquals(CsvReader.parseLine(line, separator), expected);
+  }
+
+  private void checkSeparator(CsvSeparator expected, String firstLine) throws Exception {
+    assertEquals(firstLine, expected, CsvReader.findSeparator(firstLine));
+  }
+
+  private void checkNoSeparator(String firstLine) {
+    try {
+      CsvReader.findSeparator(firstLine);
+      fail(firstLine);
+    }
+    catch (InvalidCsvFileFormat e) {
+      // attendu
+    }
+  }
+
+  private boolean offersDateChoice(String value) {
+    for (CsvType.Mapper mapper : CsvType.getMappers(CsvReader.getTextType(value))) {
+      if (mapper.field == CsvType.BANK_DATE) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private void checkType(CsvReader.TextType expected, String value) {
+    assertEquals(value, expected, CsvReader.getTextType(value));
   }
 
   private void checkIsADate(final String fgd) {
-    assertTrue(CsvReader.getTextType(fgd) == CsvReader.TextType.DATE);
+    assertTrue(fgd, CsvReader.getTextType(fgd) == CsvReader.TextType.DATE);
   }
 
   private void checkIsNotADate(final String fgd) {
-    assertTrue(CsvReader.getTextType(fgd) != CsvReader.TextType.DATE);
+    assertTrue(fgd, CsvReader.getTextType(fgd) != CsvReader.TextType.DATE);
   }
 
   private void checkIsANumber(final String fgd) {
-    assertTrue(CsvReader.getTextType(fgd) == CsvReader.TextType.NUMBER);
+    assertTrue(fgd, CsvReader.getTextType(fgd) == CsvReader.TextType.NUMBER);
   }
 
   private void checkIsNotANumber(final String fgd) {
-    assertTrue(CsvReader.getTextType(fgd) != CsvReader.TextType.NUMBER);
+    assertTrue(fgd, CsvReader.getTextType(fgd) != CsvReader.TextType.NUMBER);
   }
 }
