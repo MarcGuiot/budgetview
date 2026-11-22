@@ -10,7 +10,12 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class CsvReader {
-  private static final Pattern DATE_PATTERN = Pattern.compile("[0-9]{2,4}[\\.\\-/][0-9]{2,4}[\\.\\-/][0-9]{2,4}");
+  // Année sur 2 ou 4 chiffres, en tête ou en fin ; jour et mois sur 1 ou 2 chiffres (5/1/2024, 2024/1/5).
+  private static final String YEAR = "([0-9]{2}|[0-9]{4})";
+  private static final String DAY_OR_MONTH = "[0-9]{1,2}";
+  private static final String SEP = "[\\.\\-/]";
+  private static final Pattern DATE_PATTERN =
+    Pattern.compile(YEAR + SEP + DAY_OR_MONTH + SEP + DAY_OR_MONTH + "|" + DAY_OR_MONTH + SEP + DAY_OR_MONTH + SEP + YEAR);
   private static final Pattern PATTERN_NORMALIZE = Pattern.compile("^\"(.*)\"$");
 
   public static CsvSeparator findSeparator(String firstLine) throws InvalidCsvFileFormat {
