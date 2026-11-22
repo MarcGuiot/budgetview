@@ -16,6 +16,7 @@ public class CsvReader {
   private static final String SEP = "[\\.\\-/]";
   private static final Pattern DATE_PATTERN =
     Pattern.compile(YEAR + SEP + DAY_OR_MONTH + SEP + DAY_OR_MONTH + "|" + DAY_OR_MONTH + SEP + DAY_OR_MONTH + SEP + YEAR);
+  private static final Pattern CURRENCY_PATTERN = Pattern.compile("^(\u20AC|EUR|CHF|USD)|(\u20AC|EUR|CHF|USD)$", Pattern.CASE_INSENSITIVE);
 
   public static CsvSeparator findSeparator(String firstLine) throws InvalidCsvFileFormat {
     List<CsvSeparatorCounter> counters = new ArrayList<CsvSeparatorCounter>();
@@ -100,17 +101,28 @@ public class CsvReader {
     if (DATE_PATTERN.matcher(str).matches()) {
       return TextType.DATE;
     }
-    int count = 0;
-    for (int i = 0; i < str.length(); i++) {
-      char c = str.charAt(i);
-      if (c >= '0' && c <= '9' || c == '.' || c == ',' || c == '-' || c == '+') {
-        count++;
+    return isNumber(str) ? TextType.NUMBER : TextType.TEXT;
+  }
+
+  // Chiffres et . , - + ; avec au moins un chiffre, aussi la notation comptable (12,50), l'apostrophe suisse des
+  // milliers (13'745.40) et une devise en tête ou en fin (12,50€, EUR-12,50), comme les lit Amounts.extractAmount.
+  private static boolean isNumber(String str) {
+    String core = CURRENCY_PATTERN.matcher(str).replaceAll("");
+    boolean extended = core.length() != str.length();
+    boolean digit = false;
+    for (int i = 0; i < core.length(); i++) {
+      char c = core.charAt(i);
+      if (c >= '0' && c <= '9') {
+        digit = true;
+      }
+      else if (c == '(' || c == ')' || c == '\'') {
+        extended = true;
+      }
+      else if (c != '.' && c != ',' && c != '-' && c != '+') {
+        return false;
       }
     }
-    if (count == str.length()) {
-      return TextType.NUMBER;
-    }
-    return TextType.TEXT;
+    return digit || (!extended && core.length() > 0);
   }
 
   private static class CsvSeparatorCounter implements Comparable<CsvSeparatorCounter> {
