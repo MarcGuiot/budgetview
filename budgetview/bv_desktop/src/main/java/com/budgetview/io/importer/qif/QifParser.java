@@ -108,10 +108,10 @@ public class QifParser {
                 result.add(transaction);
                 return new SplitedNextTransactionReader(transaction.get(ImportedTransaction.ID), this);
               }
-              else {
-                reader.readLine();
-              }
-              return this;
+              // Ventilation avant le montant ou la date : ignorée, l'opération continue (ses lignes E et $ aussi
+              // sont ignorées). Repartir d'une opération vide faisait perdre la date déjà lue.
+              reader.readLine();
+              break;
             }
             case '^':
               if (updated && date != null) {
