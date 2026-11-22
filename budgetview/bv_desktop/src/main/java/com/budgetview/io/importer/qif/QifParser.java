@@ -197,6 +197,7 @@ public class QifParser {
                   public NextTransactionReader readNext() {
                     try {
                       while (true) {
+                        reader.mark(1);
                         int i = reader.read();
                         switch (i) {
                           case -1:
@@ -209,11 +210,25 @@ public class QifParser {
                           case '%': // pourcentage de la ventilation, sans usage ici
                             reader.readLine();
                             break;
+                          case 'E': { // mémo écrit après le montant : rattaché à cette ventilation
+                            String note = reader.readLine();
+                            Key key = transaction.getKey();
+                            if (Strings.isNullOrEmpty(globRepository.get(key).get(ImportedTransaction.NOTE))) {
+                              globRepository.update(key, ImportedTransaction.NOTE, note);
+                            }
+                            break;
+                          }
+                          case 'D':
+                          case 'T': // ^ oublié : la ligne commence l'opération suivante
+                            reader.reset();
+                            seriesId = null;
+                            date = null;
+                            return normal;
                           case '\n':
                           case '\r':
                             break;
                           default:
-                            return null;
+                            reader.readLine();
                         }
                       }
                     }
