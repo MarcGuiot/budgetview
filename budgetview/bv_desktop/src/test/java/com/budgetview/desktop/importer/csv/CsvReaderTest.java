@@ -120,19 +120,21 @@ public class CsvReaderTest extends TestCase {
     checkIsNotADate("345");
   }
 
-  // Défaut soupçonné : un jour ou un mois sans zéro initial n'est pas reconnu comme une date, alors que le choix du
-  // format et la lecture de la date l'acceptent ensuite (DateFormatAnalyzer, SimpleDateFormat). La colonne n'offre
-  // alors aucun choix de date ; avec des tirets ou des points, elle passe même pour un montant.
-  public void testDatesWithoutLeadingZeroAreNotDates() throws Exception {
-    checkType(CsvReader.TextType.TEXT, "1/2/2024");
-    checkType(CsvReader.TextType.TEXT, "01/2/2024");
-    checkType(CsvReader.TextType.TEXT, "1/02/2024");
-    checkType(CsvReader.TextType.TEXT, "2024/1/2");
-    checkType(CsvReader.TextType.NUMBER, "2024-1-2");
-    checkType(CsvReader.TextType.NUMBER, "1.2.24");
-    assertFalse(offersDateChoice("1/2/2024"));
-    assertFalse(offersDateChoice("1.2.24"));
+  // Corrigé (lot D, décision de Matthieu) : un jour ou un mois sans zéro initial est une date, comme pour le choix du
+  // format et la lecture de la date ensuite (DateFormatAnalyzer, SimpleDateFormat). Avant, la colonne n'offrait aucun
+  // choix de date, et passait même pour un montant avec des tirets ou des points.
+  public void testDatesWithoutLeadingZero() throws Exception {
+    checkIsADate("1/2/2024");
+    checkIsADate("01/2/2024");
+    checkIsADate("1/02/2024");
+    checkIsADate("2024/1/2");
+    checkIsADate("2024-1-2");
+    checkIsADate("1.2.24");
+    assertTrue(offersDateChoice("1/2/2024"));
+    assertTrue(offersDateChoice("1.2.24"));
     assertTrue(offersDateChoice("01/02/2024"));
+    checkIsANumber("1.234.567"); // milliers à points : partie centrale sur 3 chiffres, pas une date
+    checkIsANumber("2024"); // l'année seule non plus
   }
 
   // Limites, hors des formats de l'aide (AAAA/MM/JJ, MM/JJ/AAAA, JJ/MM/AAAA) : date collée, date avec heure.
