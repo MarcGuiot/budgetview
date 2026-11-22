@@ -305,18 +305,24 @@ public class QifParserTest extends TestCase {
     assertEquals(singleAccount().get(RealAccount.ID), transactions.get(0).get(ImportedTransaction.ACCOUNT));
   }
 
-  // DÉFAUT soupçonné : après une ventilation, M et N de l'opération ventilée ne sont pas effacés (seul ^ hors
-  // ventilation les efface) : l'opération suivante, sans M ni N, les reprend.
-  public void testLabelsOfSplitTransactionLeakToNextTransaction() throws Exception {
-    GlobList transactions = read("D02/01/2008\nT-100\nPSPLIT\nMCourses\nNCB\n" +
-                                 "SA\n$-30\n" +
-                                 "^\n" +
-                                 "D03/01/2008\nT-5\nPPAIN\n^\n");
-    assertEquals(3, transactions.size());
-    Glob next = transactions.get(2);
-    assertEquals("PAIN", next.get(ImportedTransaction.QIF_P));
-    assertEquals("Courses", next.get(ImportedTransaction.QIF_M));
-    assertEquals("CB", next.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+  // Après une ventilation, rien de l'opération ventilée ne passe à la suivante (décision de Matthieu). Avant le lot B,
+  // l'opération suivante sans M ni N reprenait ceux de l'opération ventilée (libellé « PAIN COURSES »), et une
+  // opération sans D reprenait sa date au lieu d'être ignorée.
+  public void testNothingLeaksFromSplitTransactionToNextTransaction() throws Exception {
+    String[] ends = {"SA\n$-30\n^\n", "SA\n$-30\nSB\n^\n", "SA\n$-30\n"};
+    for (String end : ends) {
+      setUp();
+      GlobList transactions = read("D02/01/2008\nT-100\nPSPLIT\nMCourses\nNCB\n" + end +
+                                   "D03/01/2008\nT-5\nPPAIN\n^\n" +
+                                   "T-7\nPSANS DATE\n^\n");
+      assertEquals(end, 3, transactions.size());
+      Glob next = transactions.get(2);
+      assertEquals("PAIN", next.get(ImportedTransaction.QIF_P));
+      assertNull(next.get(ImportedTransaction.QIF_M));
+      assertNull(next.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+    }
+    setUp();
+    assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\n^\nT-7\nPSANS DATE\n^\n").size());
   }
 
   // DÉFAUT soupçonné : une ligne S avant T (ventilation annoncée avant le montant) fait perdre la date bancaire.
