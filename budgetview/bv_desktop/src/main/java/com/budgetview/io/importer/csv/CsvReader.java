@@ -71,6 +71,7 @@ public class CsvReader {
         }
       }
       else if (c == '\"' && first) {
+        name.setLength(0); // espaces avant le guillemet ouvrant ignorés
         inQuotes = true;
         first = false;
       }
@@ -78,6 +79,9 @@ public class CsvReader {
         elements.add(name.toString());
         name.setLength(0);
         first = true;
+      }
+      else if (c == ' ' && first) {
+        name.append(c); // gardés si aucun guillemet ne suit
       }
       else {
         name.append(c);

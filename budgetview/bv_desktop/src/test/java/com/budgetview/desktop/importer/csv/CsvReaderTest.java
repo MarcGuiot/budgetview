@@ -94,9 +94,14 @@ public class CsvReaderTest extends TestCase {
           "2024/01/08", "Magasin \"Bio; Vrac\"", "-100", "b");
   }
 
-  // Défaut soupçonné : un espace avant le guillemet ouvrant le rend ordinaire, et le séparateur coupe le champ.
-  public void testSpaceBeforeOpeningQuoteDisablesProtection() throws Exception {
-    check("a; \"k;F\";b", CsvSeparator.SEMICOLON, "a", " \"k", "F\"", "b");
+  // Corrigé (lot D, décision de Matthieu) : les espaces avant le guillemet ouvrant sont ignorés. Avant, le guillemet
+  // devenait ordinaire et le séparateur coupait le champ, décalant les colonnes suivantes.
+  public void testSpacesBeforeOpeningQuoteAreIgnored() throws Exception {
+    check("a; \"k;F\";b", CsvSeparator.SEMICOLON, "a", "k;F", "b");
+    check("a;  \"k;F\";b", CsvSeparator.SEMICOLON, "a", "k;F", "b");
+    check("a; k;b", CsvSeparator.SEMICOLON, "a", " k", "b"); // sans guillemet, les espaces restent
+    check("a;  ;b", CsvSeparator.SEMICOLON, "a", "  ", "b");
+    check("a; k \"x\";b", CsvSeparator.SEMICOLON, "a", " k \"x\"", "b");
   }
 
   // Défaut soupçonné : l'aide (derniers_changements.html, version 2.34) annonce les valeurs « encadrées de
