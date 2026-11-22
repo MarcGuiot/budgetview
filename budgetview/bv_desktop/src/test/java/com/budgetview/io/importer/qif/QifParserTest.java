@@ -215,6 +215,26 @@ public class QifParserTest extends TestCase {
     assertTrue(current(transactions.get(0)).isTrue(ImportedTransaction.SPLIT));
   }
 
+  // Part sans montant : ignorée, la part suivante garde sa catégorie et son mémo (décision de Matthieu). Avant le
+  // lot B, elle se fondait dans la suivante, qui prenait sa catégorie et son mémo.
+  public void testSplitPartWithoutAmountIsIgnored() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100\n" +
+                                 "SA\nEsans montant\n" +
+                                 "SB\n$-20\n" +
+                                 "SC\nEnote C\n" +
+                                 "S\nEsans catégorie\n$-30\n" +
+                                 "^\n");
+    assertEquals(3, transactions.size());
+    Glob b = transactions.get(1);
+    assertEquals("B", seriesName(b));
+    assertNull(b.get(ImportedTransaction.NOTE));
+    assertEquals(-20.0, b.get(ImportedTransaction.AMOUNT));
+    Glob last = transactions.get(2);
+    assertNull(seriesName(last));
+    assertEquals("sans catégorie", last.get(ImportedTransaction.NOTE));
+    assertEquals(-50.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
+  }
+
   // Ventilation sans aucune part (tronquée, ou parts sans montant) : l'opération n'est pas marquée ventilée
   // (décision de Matthieu). Elle l'était avant le lot B, sans aucune part.
   public void testSplitWithoutAnyPartIsNotMarkedAsSplit() throws Exception {
