@@ -19,7 +19,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 /**
  * Lecture d'un fichier QIF jusqu'aux ImportedTransaction (docs/tests-unitaires.md, lot B).
@@ -203,16 +202,17 @@ public class QifParserTest extends TestCase {
     assertEquals(0.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
   }
 
-  // DÉFAUT : ventilation tronquée (ligne S puis fin de fichier) : la lecture ne se termine jamais.
-  // SplitedNextTransactionReader.readNext renvoie this sur fin de fichier.
-  public void testTruncatedSplitNeverEnds() throws Exception {
-    try {
-      read("D02/01/2008\nT-50.00\nSA\n");
-      fail();
-    }
-    catch (TimeoutException e) {
-      // boucle infinie
-    }
+  // Ventilation tronquée (ligne S puis fin de fichier) : la lecture s'arrête, l'opération mère est gardée.
+  // Elle bouclait sans fin avant le lot B.
+  public void testTruncatedSplitEndsTheFile() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-50.00\nSA\n");
+    assertEquals(1, transactions.size());
+    assertEquals(-50.0, transactions.get(0).get(ImportedTransaction.AMOUNT));
+    assertTrue(transactions.get(0).isTrue(ImportedTransaction.SPLIT));
+
+    transactions = read("D02/01/2008\nT-50.00\nSA\n$-20\nSB\nEnote\n");
+    assertEquals(2, transactions.size());
+    assertEquals(-30.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
   }
 
   // DÉFAUT : une ligne % (pourcentage de la ventilation, champ QIF standard) après $ fait abandonner

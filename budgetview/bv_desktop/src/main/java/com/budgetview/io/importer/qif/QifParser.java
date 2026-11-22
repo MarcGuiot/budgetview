@@ -167,7 +167,6 @@ public class QifParser {
           FieldValuesBuilder values =
             FieldValuesBuilder.init()
               .set(ImportedTransaction.ID, globIdGenerator.getNextId(ImportedTransaction.ID, 1));
-          boolean updated = false;
 
           String enveloppe = reader.readLine();
           if (Strings.isNotEmpty(enveloppe)) {
@@ -178,13 +177,8 @@ public class QifParser {
           while (true) {
             int start = reader.read();
             switch (start) {
-              case -1: {
-                if (updated) {
-                  Glob transaction = createTransaction(values);
-                  result.add(transaction);
-                }
-                return this;
-              }
+              case -1: // ventilation tronquée : fin de la lecture (renvoyer this bouclait sans fin)
+                return null;
               case 'E':
                 values.set(ImportedTransaction.NOTE, reader.readLine());
                 break;
