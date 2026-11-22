@@ -80,15 +80,18 @@ public class CsvReaderTest extends TestCase {
     check("a;\"non fermé;b", CsvSeparator.SEMICOLON, "a", "non fermé;b");
   }
 
-  // Défaut soupçonné : le CSV standard (Excel, LibreOffice) écrit un guillemet dans un champ entre guillemets en le
-  // doublant. Seul le premier guillemet de la paire est retiré, et un séparateur placé après coupe le champ.
-  public void testDoubledQuotesAreNotUnescaped() throws Exception {
+  // Corrigé (lot D, décision de Matthieu) : le CSV standard (Excel, LibreOffice) écrit un guillemet dans un champ entre
+  // guillemets en le doublant. Avant, seul le premier de la paire était retiré, et un séparateur placé après coupait le
+  // champ : libellé tronqué, montant lu dans la mauvaise colonne (0,00), sans message.
+  public void testDoubledQuotes() throws Exception {
     check("2024/01/02;\"Paiement \"\"CB\"\" IKEA\";-10,00", CsvSeparator.SEMICOLON,
-          "2024/01/02", "Paiement \"CB\"\" IKEA\"", "-10,00");
-    check("a;\"dit \"\"bonjour\"\" ici\";b", CsvSeparator.SEMICOLON, "a", "dit \"bonjour\"\" ici\"", "b");
-    check("a;\"\"\"cité\"\"\";b", CsvSeparator.SEMICOLON, "a", "cité\"\"", "b");
-    check("\"a\"\"b\"", CsvSeparator.SEMICOLON, "a\"b\"");
-    check("a;\"x \"\";\"\" y\";b", CsvSeparator.SEMICOLON, "a", "x \"", " y\"", "b");
+          "2024/01/02", "Paiement \"CB\" IKEA", "-10,00");
+    check("a;\"dit \"\"bonjour\"\" ici\";b", CsvSeparator.SEMICOLON, "a", "dit \"bonjour\" ici", "b");
+    check("a;\"\"\"cité\"\"\";b", CsvSeparator.SEMICOLON, "a", "\"cité\"", "b");
+    check("\"a\"\"b\"", CsvSeparator.SEMICOLON, "a\"b");
+    check("a;\"x \"\";\"\" y\";b", CsvSeparator.SEMICOLON, "a", "x \";\" y", "b");
+    check("2024/01/08;\"Magasin \"\"Bio; Vrac\"\"\";-100;b", CsvSeparator.SEMICOLON,
+          "2024/01/08", "Magasin \"Bio; Vrac\"", "-100", "b");
   }
 
   // Défaut soupçonné : un espace avant le guillemet ouvrant le rend ordinaire, et le séparateur coupe le champ.
