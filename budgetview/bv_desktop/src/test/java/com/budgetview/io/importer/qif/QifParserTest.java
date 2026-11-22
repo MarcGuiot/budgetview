@@ -1,0 +1,312 @@
+package com.budgetview.io.importer.qif;
+
+import com.budgetview.io.importer.utils.TypedInputStream;
+import com.budgetview.model.ImportType;
+import com.budgetview.model.ImportedSeries;
+import com.budgetview.model.ImportedTransaction;
+import com.budgetview.model.RealAccount;
+import junit.framework.TestCase;
+import org.globsframework.model.Glob;
+import org.globsframework.model.GlobList;
+import org.globsframework.model.GlobRepository;
+import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.model.Key;
+
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+/**
+ * Lecture d'un fichier QIF jusqu'aux ImportedTransaction (docs/tests-unitaires.md, lot B).
+ * Chaque lecture tourne dans un thread démon avec un délai : un fichier mal formé ne doit jamais bloquer la suite.
+ */
+public class QifParserTest extends TestCase {
+
+  private static final int TIMEOUT_SECONDS = 5;
+
+  private GlobRepository repository;
+
+  protected void setUp() throws Exception {
+    super.setUp();
+    repository = GlobRepositoryBuilder.createEmpty();
+  }
+
+  public void testTransactionWithAllFields() throws Exception {
+    GlobList transactions = read("!Type:Bank\n" +
+                                 "D20/04/2006\n" +
+                                 "T-17.65\n" +
+                                 "PCARTE 06348905\n" +
+                                 "MSTATION BP PARIS\n" +
+                                 "N CB \n" +
+                                 "LTransport:Carburant\n" +
+                                 "^\n");
+    assertEquals(1, transactions.size());
+    Glob transaction = transactions.get(0);
+    assertEquals("20/04/2006", transaction.get(ImportedTransaction.BANK_DATE));
+    assertNull(transaction.get(ImportedTransaction.DATE));
+    assertEquals(-17.65, transaction.get(ImportedTransaction.AMOUNT));
+    assertEquals("CARTE 06348905", transaction.get(ImportedTransaction.QIF_P));
+    assertEquals("STATION BP PARIS", transaction.get(ImportedTransaction.QIF_M));
+    assertEquals("CB", transaction.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+    assertEquals((Integer)ImportType.QIF.getId(), transaction.get(ImportedTransaction.IMPORT_TYPE));
+    assertFalse(transaction.isTrue(ImportedTransaction.SPLIT));
+    assertEquals(singleAccount().get(RealAccount.ID), transaction.get(ImportedTransaction.ACCOUNT));
+    assertEquals("Transport:Carburant", seriesName(transaction));
+  }
+
+  public void testSeveralTransactionsShareOneAccountAndDoNotLeakValues() throws Exception {
+    GlobList transactions = read("!Type:Bank\n" +
+                                 "D01/02/2024\n" +
+                                 "T-10.00\n" +
+                                 "PBOULANGERIE\n" +
+                                 "MPAIEMENT CB\n" +
+                                 "NCB\n" +
+                                 "LAlimentation\n" +
+                                 "^\n" +
+                                 "D02/02/2024\n" +
+                                 "T1500.00\n" +
+                                 "PVIR SALAIRE\n" +
+                                 "^\n" +
+                                 "D03/02/2024\n" +
+                                 "T-5.00\n" +
+                                 "PBOULANGERIE\n" +
+                                 "LAlimentation\n" +
+                                 "^\n");
+    assertEquals(3, transactions.size());
+    Integer accountId = singleAccount().get(RealAccount.ID);
+    for (Glob transaction : transactions) {
+      assertEquals(accountId, transaction.get(ImportedTransaction.ACCOUNT));
+    }
+    Glob salary = transactions.get(1);
+    assertEquals("VIR SALAIRE", salary.get(ImportedTransaction.QIF_P));
+    assertNull(salary.get(ImportedTransaction.QIF_M));
+    assertNull(salary.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+    assertNull(salary.get(ImportedTransaction.SERIES));
+    // Même enveloppe importée une seule fois
+    assertEquals(1, repository.getAll(ImportedSeries.TYPE).size());
+    assertEquals(transactions.get(0).get(ImportedTransaction.SERIES), transactions.get(2).get(ImportedTransaction.SERIES));
+  }
+
+  public void testDateSeparatorsAreNormalized() throws Exception {
+    GlobList transactions = read("D 4/ 5'2006 \nT-1\n^\n" +
+                                 "D2006-05-04\nT-1\n^\n");
+    assertEquals("4/5/2006", transactions.get(0).get(ImportedTransaction.BANK_DATE));
+    assertEquals("2006/05/04", transactions.get(1).get(ImportedTransaction.BANK_DATE));
+  }
+
+  public void testAmounts() throws Exception {
+    GlobList transactions = read("D01/02/2024\nT-1,234.56\n^\n" +
+                                 "D01/02/2024\nT12,50\n^\n" +
+                                 "D01/02/2024\nT12,50-\n^\n");
+    assertEquals(-1234.56, transactions.get(0).get(ImportedTransaction.AMOUNT));
+    assertEquals(12.5, transactions.get(1).get(ImportedTransaction.AMOUNT));
+    assertEquals(-12.5, transactions.get(2).get(ImportedTransaction.AMOUNT)); // signe en fin, depuis le lot C
+  }
+
+  public void testHeadersUnknownTagsAndBlankLinesAreIgnored() throws Exception {
+    GlobList transactions = read("!Account\n" +
+                                 "NCompte courant\n" +
+                                 "^\n" +
+                                 "!Type:Bank\n" +
+                                 "\n" +
+                                 "D20/04/2006\n" +
+                                 "ZTransfert\n" +
+                                 "C*\n" +
+                                 "T-17.65\n" +
+                                 "^\n" +
+                                 "\n" +
+                                 "^\n");
+    assertEquals(1, transactions.size());
+    assertEquals(-17.65, transactions.get(0).get(ImportedTransaction.AMOUNT));
+  }
+
+  public void testCrLfLineEndings() throws Exception {
+    GlobList transactions = read("!Type:Bank\r\nD20/04/2006\r\nT-17.65\r\nPA\r\n^\r\n\r\nD21/04/2006\r\nT-1\r\n^\r\n");
+    assertEquals(2, transactions.size());
+    assertEquals("A", transactions.get(0).get(ImportedTransaction.QIF_P));
+    assertEquals("21/04/2006", transactions.get(1).get(ImportedTransaction.BANK_DATE));
+  }
+
+  // Comme QifImportTest.testPartialInvalidFormat : une opération sans montant ou sans date est ignorée sans message.
+  public void testTransactionWithoutAmountOrDateIsIgnored() throws Exception {
+    GlobList transactions = read("D20/04/2006\n^\n" +
+                                 "T-17.65\n^\n" +
+                                 "D21/04/2006\nT-3\n^\n");
+    assertEquals(1, transactions.size());
+    assertEquals("21/04/2006", transactions.get(0).get(ImportedTransaction.BANK_DATE));
+  }
+
+  public void testEmptyFile() throws Exception {
+    assertEquals(0, read("").size());
+    assertEquals(0, read("!Type:Bank\n").size());
+    assertEquals(0, repository.getAll(RealAccount.TYPE).size());
+  }
+
+  public void testSplitTransaction() throws Exception {
+    GlobList transactions = read("!Type:Bank\n" +
+                                 "D02/01/2008\n" +
+                                 "T-100.00\n" +
+                                 "PSPLIT\n" +
+                                 "MCourses\n" +
+                                 "LAlimentation:Epicerie\n" +
+                                 "SAlimentation:Epicerie\n" +
+                                 "ECourses quelconques\n" +
+                                 "$-30.00\n" +
+                                 "SLoisirs:Journaux\n" +
+                                 "EMotomag\n" +
+                                 "$-20.00\n" +
+                                 "^\n" +
+                                 "D03/01/2008\n" +
+                                 "T-5.00\n" +
+                                 "PPAIN\n" +
+                                 "^\n");
+    assertEquals(4, transactions.size());
+    Glob parent = current(transactions.get(0));
+    assertTrue(parent.isTrue(ImportedTransaction.SPLIT));
+    assertEquals(-50.0, parent.get(ImportedTransaction.AMOUNT)); // diminué de chaque ventilation
+    assertEquals("Alimentation:Epicerie", seriesName(parent));
+
+    Glob first = transactions.get(1);
+    assertEquals(parent.get(ImportedTransaction.ID), first.get(ImportedTransaction.SPLIT_SOURCE));
+    assertEquals(-30.0, first.get(ImportedTransaction.AMOUNT));
+    assertEquals("Courses quelconques", first.get(ImportedTransaction.NOTE));
+    assertEquals("02/01/2008", first.get(ImportedTransaction.BANK_DATE));
+    assertEquals("Alimentation:Epicerie", seriesName(first));
+    assertEquals("SPLIT", first.get(ImportedTransaction.QIF_P)); // libellés de l'opération mère repris
+    assertEquals("Courses", first.get(ImportedTransaction.QIF_M));
+    assertEquals(parent.get(ImportedTransaction.ACCOUNT), first.get(ImportedTransaction.ACCOUNT));
+
+    Glob second = transactions.get(2);
+    assertEquals(parent.get(ImportedTransaction.ID), second.get(ImportedTransaction.SPLIT_SOURCE));
+    assertEquals(-20.0, second.get(ImportedTransaction.AMOUNT));
+    assertEquals("Motomag", second.get(ImportedTransaction.NOTE));
+    assertEquals("Loisirs:Journaux", seriesName(second));
+
+    Glob next = transactions.get(3);
+    assertEquals("03/01/2008", next.get(ImportedTransaction.BANK_DATE));
+    assertEquals(-5.0, next.get(ImportedTransaction.AMOUNT));
+    assertNull(next.get(ImportedTransaction.SPLIT_SOURCE));
+    assertNull(next.get(ImportedTransaction.SERIES));
+  }
+
+  public void testSplitsCoveringTheWholeAmountLeaveZeroOnParent() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-50.00\nPSPLIT\n" +
+                                 "SA\n$-30.00\n" +
+                                 "SB\n$-20.00\n" +
+                                 "^\n");
+    assertEquals(3, transactions.size());
+    assertEquals(0.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
+  }
+
+  // DÉFAUT : ventilation tronquée (ligne S puis fin de fichier) : la lecture ne se termine jamais.
+  // SplitedNextTransactionReader.readNext renvoie this sur fin de fichier.
+  public void testTruncatedSplitNeverEnds() throws Exception {
+    try {
+      read("D02/01/2008\nT-50.00\nSA\n");
+      fail();
+    }
+    catch (TimeoutException e) {
+      // boucle infinie
+    }
+  }
+
+  // DÉFAUT : une ligne % (pourcentage de la ventilation, champ QIF standard) après $ fait abandonner
+  // le reste du fichier sans message : seules les deux premières opérations sont lues.
+  public void testPercentLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100.00\nPSPLIT\n" +
+                                 "SA\n$-30.00\n%30%\n" +
+                                 "SB\n$-70.00\n%70%\n" +
+                                 "^\n" +
+                                 "D03/01/2008\nT-5.00\nPPAIN\n^\n");
+    assertEquals(2, transactions.size());
+  }
+
+  // DÉFAUT : de même pour une ligne vide après $.
+  public void testBlankLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100.00\nPSPLIT\n" +
+                                 "SA\n$-30.00\n\n" +
+                                 "SB\n$-70.00\n" +
+                                 "^\n" +
+                                 "D03/01/2008\nT-5.00\nPPAIN\n^\n");
+    assertEquals(2, transactions.size());
+  }
+
+  // DÉFAUT : la dernière opération sans ^ final est créée sans libellé, sans compte, sans type d'import.
+  public void testLastTransactionWithoutEndMarkerIsIncomplete() throws Exception {
+    GlobList transactions = read("D20/04/2006\nT-17.65\nPCARTE\nMSTATION BP\nNCB\n");
+    assertEquals(1, transactions.size());
+    Glob transaction = transactions.get(0);
+    assertEquals(-17.65, transaction.get(ImportedTransaction.AMOUNT));
+    assertEquals("20/04/2006", transaction.get(ImportedTransaction.BANK_DATE));
+    assertNull(transaction.get(ImportedTransaction.QIF_P));
+    assertNull(transaction.get(ImportedTransaction.QIF_M));
+    assertNull(transaction.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+    assertNull(transaction.get(ImportedTransaction.IMPORT_TYPE));
+    assertNull(transaction.get(ImportedTransaction.ACCOUNT));
+    assertEquals(0, repository.getAll(RealAccount.TYPE).size());
+  }
+
+  // DÉFAUT soupçonné : après une ventilation, M et N de l'opération ventilée ne sont pas effacés (seul ^ hors
+  // ventilation les efface) : l'opération suivante, sans M ni N, les reprend.
+  public void testLabelsOfSplitTransactionLeakToNextTransaction() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100\nPSPLIT\nMCourses\nNCB\n" +
+                                 "SA\n$-30\n" +
+                                 "^\n" +
+                                 "D03/01/2008\nT-5\nPPAIN\n^\n");
+    assertEquals(3, transactions.size());
+    Glob next = transactions.get(2);
+    assertEquals("PAIN", next.get(ImportedTransaction.QIF_P));
+    assertEquals("Courses", next.get(ImportedTransaction.QIF_M));
+    assertEquals("CB", next.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+  }
+
+  // DÉFAUT soupçonné : une ligne S avant T (ventilation annoncée avant le montant) fait perdre la date bancaire.
+  public void testSplitLineBeforeAmountLosesBankDate() throws Exception {
+    GlobList transactions = read("D02/01/2008\nSA\nT-100\nPX\n^\n");
+    assertEquals(1, transactions.size());
+    assertNull(transactions.get(0).get(ImportedTransaction.BANK_DATE));
+    assertEquals(-100.0, transactions.get(0).get(ImportedTransaction.AMOUNT));
+  }
+
+  private GlobList read(String content) throws Exception {
+    final TypedInputStream stream =
+      new TypedInputStream(new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8)), "a.qif");
+    ExecutorService executor = Executors.newSingleThreadExecutor(runnable -> {
+      Thread thread = new Thread(runnable, "QifParserTest");
+      thread.setDaemon(true);
+      return thread;
+    });
+    try {
+      Future<GlobList> future = executor.submit(() -> QifParser.read(stream, repository, repository));
+      try {
+        return future.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+      }
+      catch (ExecutionException e) {
+        throw (Exception)e.getCause();
+      }
+    }
+    finally {
+      executor.shutdownNow(); // le thread d'une boucle infinie ne s'interrompt pas, mais il est démon
+    }
+  }
+
+  private Glob singleAccount() {
+    GlobList accounts = repository.getAll(RealAccount.TYPE);
+    assertEquals(1, accounts.size());
+    return accounts.get(0);
+  }
+
+  private Glob current(Glob transaction) {
+    return repository.get(transaction.getKey());
+  }
+
+  private String seriesName(Glob transaction) {
+    Integer seriesId = transaction.get(ImportedTransaction.SERIES);
+    return seriesId == null ? null : repository.get(Key.create(ImportedSeries.TYPE, seriesId)).get(ImportedSeries.NAME);
+  }
+}
