@@ -207,12 +207,29 @@ public class QifParserTest extends TestCase {
   public void testTruncatedSplitEndsTheFile() throws Exception {
     GlobList transactions = read("D02/01/2008\nT-50.00\nSA\n");
     assertEquals(1, transactions.size());
-    assertEquals(-50.0, transactions.get(0).get(ImportedTransaction.AMOUNT));
-    assertTrue(transactions.get(0).isTrue(ImportedTransaction.SPLIT));
+    assertEquals(-50.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
 
     transactions = read("D02/01/2008\nT-50.00\nSA\n$-20\nSB\nEnote\n");
     assertEquals(2, transactions.size());
     assertEquals(-30.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
+    assertTrue(current(transactions.get(0)).isTrue(ImportedTransaction.SPLIT));
+  }
+
+  // Ventilation sans aucune part (tronquée, ou parts sans montant) : l'opération n'est pas marquée ventilée
+  // (décision de Matthieu). Elle l'était avant le lot B, sans aucune part.
+  public void testSplitWithoutAnyPartIsNotMarkedAsSplit() throws Exception {
+    String[] files = {"D02/01/2008\nT-50.00\nSA\n",
+                      "D02/01/2008\nT-50.00\nSA\n^\n",
+                      "D02/01/2008\nT-50.00\nSA\nEnote\nSB\n^\n"};
+    for (String file : files) {
+      setUp();
+      GlobList transactions = read(file);
+      assertEquals(file, 1, transactions.size());
+      Glob transaction = current(transactions.get(0));
+      assertFalse(file, transaction.isTrue(ImportedTransaction.SPLIT));
+      assertEquals(file, -50.0, transaction.get(ImportedTransaction.AMOUNT));
+      assertEquals(file, singleAccount().get(RealAccount.ID), transaction.get(ImportedTransaction.ACCOUNT));
+    }
   }
 
   // Ligne % (pourcentage de la ventilation, champ QIF standard) ou ligne vide après $ : ignorée. Elles faisaient
