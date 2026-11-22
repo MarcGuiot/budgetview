@@ -215,25 +215,44 @@ public class QifParserTest extends TestCase {
     assertEquals(-30.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
   }
 
-  // DÉFAUT : une ligne % (pourcentage de la ventilation, champ QIF standard) après $ fait abandonner
-  // le reste du fichier sans message : seules les deux premières opérations sont lues.
-  public void testPercentLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
-    GlobList transactions = read("D02/01/2008\nT-100.00\nPSPLIT\n" +
-                                 "SA\n$-30.00\n%30%\n" +
-                                 "SB\n$-70.00\n%70%\n" +
-                                 "^\n" +
-                                 "D03/01/2008\nT-5.00\nPPAIN\n^\n");
-    assertEquals(2, transactions.size());
+  // Ligne % (pourcentage de la ventilation, champ QIF standard) ou ligne vide après $ : ignorée. Elles faisaient
+  // abandonner le reste du fichier sans message avant le lot B (2 opérations lues sur 4).
+  public void testPercentLineAfterSplitAmountIsIgnored() throws Exception {
+    checkFourTransactions(read("D02/01/2008\nT-100.00\nPSPLIT\n" +
+                               "SA\n$-30.00\n%30%\n" +
+                               "SB\n$-70.00\n%70%\n" +
+                               "^\n" +
+                               "D03/01/2008\nT-5.00\nPPAIN\n^\n"));
   }
 
-  // DÉFAUT : de même pour une ligne vide après $.
-  public void testBlankLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
-    GlobList transactions = read("D02/01/2008\nT-100.00\nPSPLIT\n" +
-                                 "SA\n$-30.00\n\n" +
-                                 "SB\n$-70.00\n" +
-                                 "^\n" +
-                                 "D03/01/2008\nT-5.00\nPPAIN\n^\n");
-    assertEquals(2, transactions.size());
+  public void testBlankLinesAfterSplitAmountAreIgnored() throws Exception {
+    checkFourTransactions(read("D02/01/2008\nT-100.00\nPSPLIT\n" +
+                               "SA\n$-30.00\n\n" +
+                               "SB\n$-70.00\n\n" +
+                               "^\n" +
+                               "D03/01/2008\nT-5.00\nPPAIN\n^\n"));
+    setUp();
+    checkFourTransactions(read("D02/01/2008\r\nT-100.00\r\nPSPLIT\r\n" +
+                               "SA\r\n$-30.00\r\n\r\n" +
+                               "SB\r\n$-70.00\r\n\r\n" +
+                               "^\r\n" +
+                               "D03/01/2008\r\nT-5.00\r\nPPAIN\r\n^\r\n"));
+  }
+
+  private void checkFourTransactions(GlobList transactions) {
+    assertEquals(4, transactions.size());
+    assertEquals(0.0, current(transactions.get(0)).get(ImportedTransaction.AMOUNT));
+    assertEquals("B", seriesName(transactions.get(2)));
+    assertEquals(-70.0, transactions.get(2).get(ImportedTransaction.AMOUNT));
+    assertEquals("PAIN", transactions.get(3).get(ImportedTransaction.QIF_P));
+    assertEquals("03/01/2008", transactions.get(3).get(ImportedTransaction.BANK_DATE));
+  }
+
+  // DÉFAUT soupçonné, en attente de décision : toute autre ligne après $ (E placé après le montant, ou ^ oublié
+  // avant l'opération suivante) fait toujours abandonner le reste du fichier sans message.
+  public void testOtherLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
+    assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\nEnote\n^\nD03/01/2008\nT-5\n^\n").size());
+    assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\nD03/01/2008\nT-5\n^\n").size());
   }
 
   // Dernière opération sans ^ final : lue comme les autres. Elle était créée sans libellé, sans compte

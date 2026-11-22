@@ -196,21 +196,30 @@ public class QifParser {
                 return new NextTransactionReader() {
                   public NextTransactionReader readNext() {
                     try {
-                      int i = reader.read();
-                      switch (i) {
-                        case -1:
-                          return null;
-                        case '^':
-                          reader.readLine();
-                          return normal;
-                        case 'S':
-                          return SplitedNextTransactionReader.this;
+                      while (true) {
+                        int i = reader.read();
+                        switch (i) {
+                          case -1:
+                            return null;
+                          case '^':
+                            reader.readLine();
+                            return normal;
+                          case 'S':
+                            return SplitedNextTransactionReader.this;
+                          case '%': // pourcentage de la ventilation, sans usage ici
+                            reader.readLine();
+                            break;
+                          case '\n':
+                          case '\r':
+                            break;
+                          default:
+                            return null;
+                        }
                       }
                     }
                     catch (IOException e) {
                       return null;
                     }
-                    return null;
                   }
                 };
               case '^':
