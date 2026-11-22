@@ -164,6 +164,7 @@ public class QifParser {
             FieldValuesBuilder.init()
               .set(ImportedTransaction.ID, globIdGenerator.getNextId(ImportedTransaction.ID, 1));
 
+          seriesId = null;
           String enveloppe = reader.readLine();
           if (Strings.isNotEmpty(enveloppe)) {
             addEnveloppe(enveloppe);
@@ -178,6 +179,8 @@ public class QifParser {
               case 'E':
                 values.set(ImportedTransaction.NOTE, reader.readLine());
                 break;
+              case 'S': // part précédente sans montant : ignorée, une nouvelle part commence
+                return this;
               case '$':
                 double amount = Amounts.extractAmount(reader.readLine());
                 values.set(ImportedTransaction.AMOUNT, amount);
