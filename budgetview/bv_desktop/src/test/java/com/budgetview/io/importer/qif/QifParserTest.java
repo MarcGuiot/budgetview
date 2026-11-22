@@ -91,6 +91,17 @@ public class QifParserTest extends TestCase {
     assertEquals(transactions.get(0).get(ImportedTransaction.SERIES), transactions.get(2).get(ImportedTransaction.SERIES));
   }
 
+  // Voulu par l'auteur : une catégorie de virement [Compte] (Money y range le solde initial, L[nom du compte]) devient
+  // une enveloppe importée comme les autres. L'écran des catégories importées la propose ; l'utilisateur en fait une
+  // enveloppe ou la laisse non créée, l'opération restant alors à catégoriser (MoneyExportTest.testDefaultQifFile,
+  // SignpostSequenceTest.testImportMoneyWithAllCategorised et testImportMoneyWithOneUncategorized). Gardé au lot B.
+  public void testTransferCategoryBecomesImportedSeries() throws Exception {
+    GlobList transactions = read("D04/08/2008\nT1000\nPSolde initial\nL[Test]\n^\n" +
+                                 "D05/08/2008\nT-100\nL[Livret A]\n^\n");
+    assertEquals("[Test]", seriesName(transactions.get(0)));
+    assertEquals("[Livret A]", seriesName(transactions.get(1)));
+  }
+
   public void testDateSeparatorsAreNormalized() throws Exception {
     GlobList transactions = read("D 4/ 5'2006 \nT-1\n^\n" +
                                  "D2006-05-04\nT-1\n^\n");
