@@ -68,7 +68,8 @@ public class QifParser {
           int start = reader.read();
           switch (start) {
             case -1: {
-              if (updated && date != null) {
+              if (updated && date != null) { // dernière opération sans ^ final : complétée comme les autres
+                completeDefault(values);
                 Glob transaction = createTransaction(values);
                 result.add(transaction);
               }

@@ -236,19 +236,25 @@ public class QifParserTest extends TestCase {
     assertEquals(2, transactions.size());
   }
 
-  // DÉFAUT : la dernière opération sans ^ final est créée sans libellé, sans compte, sans type d'import.
-  public void testLastTransactionWithoutEndMarkerIsIncomplete() throws Exception {
-    GlobList transactions = read("D20/04/2006\nT-17.65\nPCARTE\nMSTATION BP\nNCB\n");
-    assertEquals(1, transactions.size());
-    Glob transaction = transactions.get(0);
+  // Dernière opération sans ^ final : lue comme les autres. Elle était créée sans libellé, sans compte
+  // ni type d'import avant le lot B.
+  public void testLastTransactionWithoutEndMarker() throws Exception {
+    GlobList transactions = read("D19/04/2006\nT-3\n^\n" +
+                                 "D20/04/2006\nT-17.65\nPCARTE\nMSTATION BP\nNCB\nLTransport");
+    assertEquals(2, transactions.size());
+    Glob transaction = transactions.get(1);
     assertEquals(-17.65, transaction.get(ImportedTransaction.AMOUNT));
     assertEquals("20/04/2006", transaction.get(ImportedTransaction.BANK_DATE));
-    assertNull(transaction.get(ImportedTransaction.QIF_P));
-    assertNull(transaction.get(ImportedTransaction.QIF_M));
-    assertNull(transaction.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
-    assertNull(transaction.get(ImportedTransaction.IMPORT_TYPE));
-    assertNull(transaction.get(ImportedTransaction.ACCOUNT));
-    assertEquals(0, repository.getAll(RealAccount.TYPE).size());
+    assertEquals("CARTE", transaction.get(ImportedTransaction.QIF_P));
+    assertEquals("STATION BP", transaction.get(ImportedTransaction.QIF_M));
+    assertEquals("CB", transaction.get(ImportedTransaction.BANK_TRANSACTION_TYPE));
+    assertEquals((Integer)ImportType.QIF.getId(), transaction.get(ImportedTransaction.IMPORT_TYPE));
+    assertEquals(singleAccount().get(RealAccount.ID), transaction.get(ImportedTransaction.ACCOUNT));
+    assertEquals("Transport", seriesName(transaction));
+
+    setUp();
+    transactions = read("D20/04/2006\nT-17.65\n");
+    assertEquals(singleAccount().get(RealAccount.ID), transactions.get(0).get(ImportedTransaction.ACCOUNT));
   }
 
   // DÉFAUT soupçonné : après une ventilation, M et N de l'opération ventilée ne sont pas effacés (seul ^ hors
