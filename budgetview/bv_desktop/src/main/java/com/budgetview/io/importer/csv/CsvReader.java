@@ -16,7 +16,6 @@ public class CsvReader {
   private static final String SEP = "[\\.\\-/]";
   private static final Pattern DATE_PATTERN =
     Pattern.compile(YEAR + SEP + DAY_OR_MONTH + SEP + DAY_OR_MONTH + "|" + DAY_OR_MONTH + SEP + DAY_OR_MONTH + SEP + YEAR);
-  private static final Pattern PATTERN_NORMALIZE = Pattern.compile("^\"(.*)\"$");
 
   public static CsvSeparator findSeparator(String firstLine) throws InvalidCsvFileFormat {
     List<CsvSeparatorCounter> counters = new ArrayList<CsvSeparatorCounter>();
@@ -54,42 +53,39 @@ public class CsvReader {
       return null;
     }
     List<String> elements = new ArrayList<String>();
-    String name = "";
-    boolean startQuote = false;
+    StringBuilder name = new StringBuilder();
+    boolean inQuotes = false;
     boolean first = true;
     for (int i = 0; i < line.length(); ++i) {
       char c = line.charAt(i);
-      if (c == '\"' && (first || startQuote)) {
-        if (first) {
-          startQuote = true;
+      if (inQuotes) {
+        if (c != '\"') {
+          name.append(c);
+        }
+        else if (i + 1 < line.length() && line.charAt(i + 1) == '\"') {
+          name.append('\"'); // guillemet doublé du CSV standard
+          i++;
         }
         else {
-          startQuote = false;
+          inQuotes = false;
         }
+      }
+      else if (c == '\"' && first) {
+        inQuotes = true;
         first = false;
       }
-      else if (c == separator.getSeparator() && !startQuote) {
-        if (Strings.isNotEmpty(name)) {
-          elements.add(normalizeItem(name));
-        }
-        else {
-          elements.add("");
-        }
-        name = "";
-        startQuote = false;
+      else if (c == separator.getSeparator()) {
+        elements.add(name.toString());
+        name.setLength(0);
         first = true;
       }
       else {
-        name += c;
+        name.append(c);
         first = false;
       }
     }
-    elements.add(normalizeItem(name));
+    elements.add(name.toString());
     return elements;
-  }
-
-  private static String normalizeItem(String name) {
-    return PATTERN_NORMALIZE.matcher(name).replaceAll("$1");
   }
 
   public static TextType getTextType(String str) {
