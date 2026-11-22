@@ -248,11 +248,40 @@ public class QifParserTest extends TestCase {
     assertEquals("03/01/2008", transactions.get(3).get(ImportedTransaction.BANK_DATE));
   }
 
-  // DÉFAUT soupçonné, en attente de décision : toute autre ligne après $ (E placé après le montant, ou ^ oublié
-  // avant l'opération suivante) fait toujours abandonner le reste du fichier sans message.
-  public void testOtherLineAfterSplitAmountDropsTheRestOfTheFile() throws Exception {
-    assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\nEnote\n^\nD03/01/2008\nT-5\n^\n").size());
-    assertEquals(2, read("D02/01/2008\nT-100\nSA\n$-30\nD03/01/2008\nT-5\n^\n").size());
+  // Ligne inattendue après le montant d'une ventilation : lue au mieux, décision de Matthieu. Le reste du fichier
+  // était abandonné sans message avant le lot B. Un mémo E est rattaché à la ventilation qu'il suit (sauf si elle
+  // en a déjà un), une ligne D ou T vaut un ^ oublié, toute autre ligne est ignorée.
+  public void testMemoAfterSplitAmountIsAttachedToThatSplit() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100\n" +
+                                 "SA\n$-30\nEBaguette\n" +
+                                 "SB\nEJournal\n$-70\nEIgnoré\n" +
+                                 "^\nD03/01/2008\nT-5\nPPAIN\n^\n");
+    assertEquals(4, transactions.size());
+    assertEquals("Baguette", current(transactions.get(1)).get(ImportedTransaction.NOTE));
+    assertEquals("Journal", current(transactions.get(2)).get(ImportedTransaction.NOTE));
+    assertEquals("PAIN", transactions.get(3).get(ImportedTransaction.QIF_P));
+  }
+
+  public void testDateOrAmountAfterSplitAmountStartsNextTransaction() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100\nPSPLIT\nSA\n$-30\n" +
+                                 "D03/01/2008\nT-5\nPPAIN\n^\n");
+    assertEquals(3, transactions.size());
+    Glob next = transactions.get(2);
+    assertEquals("03/01/2008", next.get(ImportedTransaction.BANK_DATE));
+    assertEquals(-5.0, next.get(ImportedTransaction.AMOUNT));
+    assertNull(next.get(ImportedTransaction.SPLIT_SOURCE));
+    assertNull(next.get(ImportedTransaction.SERIES));
+
+    setUp();
+    transactions = read("D02/01/2008\nT-100\nSA\n$-30\nT-5\nD03/01/2008\nPPAIN\n^\n");
+    assertEquals(3, transactions.size());
+    assertEquals(-5.0, transactions.get(2).get(ImportedTransaction.AMOUNT));
+    assertEquals("03/01/2008", transactions.get(2).get(ImportedTransaction.BANK_DATE));
+  }
+
+  public void testOtherLineAfterSplitAmountIsIgnored() throws Exception {
+    GlobList transactions = read("D02/01/2008\nT-100\nSA\n$-30\nXinconnu\nSB\n$-70\n^\nD03/01/2008\nT-5\n^\n");
+    assertEquals(4, transactions.size());
   }
 
   // Dernière opération sans ^ final : lue comme les autres. Elle était créée sans libellé, sans compte
