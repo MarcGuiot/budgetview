@@ -17,6 +17,10 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 public class DefaultSerializationInput implements SerializedInput {
@@ -267,7 +271,25 @@ public class DefaultSerializationInput implements SerializedInput {
     if (bytes == null) {
       return null;
     }
-    return new String(bytes);
+    return decodeJavaString(bytes);
+  }
+
+  private static final Charset CP1252 = Charset.forName("windows-1252");
+
+  /**
+   * writeJavaString écrivait avec le charset par défaut de la plateforme : cp1252 sous Windows
+   * jusqu'à Java 17, UTF-8 partout depuis Java 18 (JEP 400). On décode en UTF-8 strict et,
+   * si les octets ne sont pas de l'UTF-8 valide, on retombe sur cp1252 (anciennes données Windows).
+   */
+  static String decodeJavaString(byte[] bytes) {
+    try {
+      return StandardCharsets.UTF_8.newDecoder()
+        .decode(ByteBuffer.wrap(bytes))
+        .toString();
+    }
+    catch (CharacterCodingException e) {
+      return new String(bytes, CP1252);
+    }
   }
 
   public String readUtf8String() {
