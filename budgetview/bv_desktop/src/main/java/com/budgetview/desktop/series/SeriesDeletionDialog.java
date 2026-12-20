@@ -208,7 +208,7 @@ public class SeriesDeletionDialog {
       this.referenceIsMain = Account.isMain(referenceAccount, repository);
     }
 
-    public boolean matches(Glob otherSeries, GlobRepository repository) {
+    public boolean test(Glob otherSeries) {
       if (otherSeries == null ||
           otherSeries.getKey().equals(currentSeries.getKey()) ||
           BudgetArea.TRANSFER.getId().equals(otherSeries.get(Series.BUDGET_AREA)) ||

@@ -99,7 +99,7 @@ public class SortedGlobListTest extends TestCase {
 
   private GlobMatcher createMatcher(final Glob expected) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.equals(expected);
       }
 

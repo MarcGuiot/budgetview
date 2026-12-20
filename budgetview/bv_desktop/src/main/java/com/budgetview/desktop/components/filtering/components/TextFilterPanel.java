@@ -29,8 +29,11 @@ public abstract class TextFilterPanel {
 
   public static final String SEARCH_FILTER = "textSearch";
 
+  protected final GlobRepository repository;
+
   public TextFilterPanel(FilterManager filterManager, GlobRepository repository, Directory directory) {
     this.filterManager = filterManager;
+    this.repository = repository;
 
     createPanel(repository, directory);
 

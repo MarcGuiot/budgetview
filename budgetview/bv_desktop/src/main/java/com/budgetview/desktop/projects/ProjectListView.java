@@ -42,12 +42,12 @@ public class ProjectListView extends View {
     builder.add("createProject", new CreateProjectAction(repository, directory));
     ProjectComponentFactory componentFactory = new ProjectComponentFactory();
     builder.addRepeat("currentProjects", ProjectStat.TYPE,
-                      new CurrentProjectsMatcher(),
+                      new CurrentProjectsMatcher(repository),
                       new GlobFieldsComparator(ProjectStat.FIRST_MONTH, true,
                                                ProjectStat.PLANNED_AMOUNT, true),
                       componentFactory);
     builder.addRepeat("pastProjects", ProjectStat.TYPE,
-                      new PastProjectsMatcher(),
+                      new PastProjectsMatcher(repository),
                       new GlobFieldsComparator(ProjectStat.LAST_MONTH, false,
                                                ProjectStat.PLANNED_AMOUNT, true),
                       componentFactory);

@@ -59,7 +59,7 @@ public class DeferredCardCategorizationPanel implements SpecialCategorizationPan
     panelBuilder.add("message", message);
 
     repeatHandler = filteredRepeats.addRepeat(BudgetArea.OTHER, panelBuilder,
-                                              CategorizationMatchers.deferredCardCategorizationFilter());
+                                              CategorizationMatchers.deferredCardCategorizationFilter(repository));
     repeatHandler.addListener(new Functor() {
       public void run() throws Exception {
         updateDisplay();

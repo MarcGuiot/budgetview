@@ -201,7 +201,7 @@ public class PositionTrigger implements ChangeSetListener {
           Glob[] positions = extractAccountTransaction(allTransactions, id);
           int pivot;
           for (pivot = positions.length - 1; pivot >= 0; pivot--) {
-            if (!futureMatcher.matches(positions[pivot], repository)) {
+            if (!futureMatcher.test(positions[pivot])) {
               break;
             }
           }
@@ -292,7 +292,7 @@ public class PositionTrigger implements ChangeSetListener {
         else {
           for (int i = transactions.length - 1; i >= 0; i--) {
             Glob transaction = transactions[i];
-            if (realMatcher.matches(transaction, repository) && !deferredAccountIds.contains(transaction.get(Transaction.ORIGINAL_ACCOUNT))) {
+            if (realMatcher.test(transaction) && !deferredAccountIds.contains(transaction.get(Transaction.ORIGINAL_ACCOUNT))) {
               repository.update(transaction.getKey(), Transaction.ACCOUNT_POSITION, account.get(Account.LAST_IMPORT_POSITION));
               updateFirstTransactionFromPivotPosition(transactions, i, repository, account, deferredAccountIds);
               break;
@@ -324,7 +324,7 @@ public class PositionTrigger implements ChangeSetListener {
         // Si la premier operation est une nouvelle operation on part de la fin, sinon on part toujours du debut.
         boolean startFromLast = false;
         for (Glob transaction : transactions) {
-          if (realMatcher.matches(transaction, repository) && !deferredAccountIds.contains(transaction.get(Transaction.ORIGINAL_ACCOUNT))) {
+          if (realMatcher.test(transaction) && !deferredAccountIds.contains(transaction.get(Transaction.ORIGINAL_ACCOUNT))) {
             if (operations.contains(transaction.get(Transaction.ID))) {
               startFromLast = true;
             }
@@ -334,7 +334,7 @@ public class PositionTrigger implements ChangeSetListener {
         if (startFromLast) {
           for (int i = transactions.length - 1; i > 0; i--) {
             Glob transaction = transactions[i];
-            if (realMatcher.matches(transaction, repository) &&
+            if (realMatcher.test(transaction) &&
                 !deferredAccountIds.contains(transaction.get(Transaction.ORIGINAL_ACCOUNT))) {
               if (!operations.contains(transaction.get(Transaction.ID))) {
                 updateFirstTransactionFromPivotPosition(transactions, i, repository, account, deferredAccountIds);
@@ -457,10 +457,10 @@ public class PositionTrigger implements ChangeSetListener {
       if (openTransaction == null) {
         openTransaction = transaction;
       }
-      if (!futureMatcher.matches(transaction, repository)) {
+      if (!futureMatcher.test(transaction)) {
         lastTransaction = transaction;
       }
-      if (realMatcher.matches(transaction, repository)) {
+      if (realMatcher.test(transaction)) {
         lastRealTransaction = transaction;
       }
 
@@ -635,7 +635,7 @@ public class PositionTrigger implements ChangeSetListener {
       }
       position += transaction.get(Transaction.AMOUNT, 0.);
       repository.update(transaction.getKey(), Transaction.SUMMARY_POSITION, position);
-      boolean isFutureOp = futureMatcher.matches(transaction, repository);
+      boolean isFutureOp = futureMatcher.test(transaction);
       // !deferredAccounts.contains(accountId) &&
       if (!isFutureOp && canUpdate) {
         realPosition = transaction;
@@ -665,7 +665,7 @@ public class PositionTrigger implements ChangeSetListener {
 //                              Month.toDate(realPosition.get(Transaction.BANK_MONTH),
 //                                           realPosition.get(Transaction.BANK_DAY))));
       GlobList accounts = repository.getAll(Account.TYPE).filter(new GlobMatcher() {
-        public boolean matches(Glob item, GlobRepository repository) {
+        public boolean test(Glob item) {
           return sameCheckerAccount.isSame(item.get(Account.ID)) && Account.isUserCreatedAccount(item) &&
                  Account.isNotDeferred(item);
         }

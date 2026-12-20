@@ -181,7 +181,7 @@ public class DailyAccountPositionComputer {
     }
 
     public void run(Glob glob, GlobRepository repository) throws Exception {
-      if (accountMatcher.matches(glob, repository)) {
+      if (accountMatcher.test(glob)) {
         if (transaction == null) {
           transaction = glob;
         }
@@ -201,7 +201,7 @@ public class DailyAccountPositionComputer {
     }
 
     public void run(Glob glob, GlobRepository repository) throws Exception {
-      if (accountMatcher.matches(glob, repository)) {
+      if (accountMatcher.test(glob)) {
         if (transaction == null) {
           transaction = glob;
         }

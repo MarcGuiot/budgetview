@@ -55,9 +55,9 @@ public class TransactionMatchers {
     return GlobMatchers.contained(Transaction.BUDGET_MONTH, months);
   }
 
-  public static GlobMatcher transactionsForBudgetAreas(final Set<Integer> budgetAreaIds) {
+  public static GlobMatcher transactionsForBudgetAreas(final Set<Integer> budgetAreaIds, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         Glob series = repository.findLinkTarget(transaction, Transaction.SERIES);
         return (series != null) && budgetAreaIds.contains(series.get(Series.BUDGET_AREA));
       }
@@ -70,7 +70,7 @@ public class TransactionMatchers {
 
   public static GlobMatcher transactionsForSeries(final Integer targetSeriesId) {
     return new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         Integer seriesId = transaction.get(Transaction.SERIES);
         return Utils.equal(targetSeriesId, seriesId);
       }
@@ -83,7 +83,7 @@ public class TransactionMatchers {
 
   public static GlobMatcher transactionsForSeries(final Set<Integer> targetSeries) {
     return new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         Integer seriesId = transaction.get(Transaction.SERIES);
         return targetSeries.contains(seriesId);
       }
@@ -117,15 +117,15 @@ public class TransactionMatchers {
 
   public static GlobMatcher transactionsToReconcile() {
     return new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         return transaction != null && transaction.isTrue(Transaction.TO_RECONCILE);
       }
     };
   }
 
-  public static GlobMatcher missingReconciliationAnnotation(final Set<Key> reconciledTransactions) {
+  public static GlobMatcher missingReconciliationAnnotation(final Set<Key> reconciledTransactions, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         if (transaction == null) {
           return false;
         }
@@ -189,7 +189,7 @@ public class TransactionMatchers {
       this.months = months;
     }
 
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       Date startDate = item.get(Account.OPEN_DATE);
       Date endDate = item.get(Account.CLOSED_DATE);
       if (startDate == null && endDate == null) {

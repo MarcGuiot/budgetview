@@ -37,7 +37,7 @@ public class SeriesTable {
       List<SeriesRow> rows = new ArrayList<SeriesRow>();
       GlobList seriesStatList =
         repository.getAll(SeriesStat.TYPE,
-                          and(isSummaryForBudgetArea(budgetArea),
+                          and(isSummaryForBudgetArea(budgetArea, repository),
                               fieldIn(SeriesStat.MONTH, months),
                               isTrue(SeriesStat.ACTIVE),
                               isNotNull(SeriesStat.SUMMARY_AMOUNT),

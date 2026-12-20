@@ -14,7 +14,13 @@ public class SeriesWrapperMatchers {
   }
 
   public static abstract class ActiveSeries implements GlobMatcher {
-    public boolean matches(Glob wrapper, GlobRepository repository) {
+    private final GlobRepository repository;
+
+    protected ActiveSeries(GlobRepository repository) {
+      this.repository = repository;
+    }
+
+    public boolean test(Glob wrapper) {
       if (!SeriesWrapperType.SERIES.isOfType(wrapper)) {
         return false;
       }

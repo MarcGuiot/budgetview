@@ -465,7 +465,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     }
 
     for (Glob transaction : transactions) {
-      if (!currentTableFilter.matches(transaction, repository)) {
+      if (!currentTableFilter.test(transaction)) {
         setFilteringMode(CategorizationFilteringMode.SELECTED_MONTHS);
         return;
       }
@@ -528,7 +528,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
   }
 
   private class ToReconcileMatcher implements GlobMatcher {
-    public boolean matches(Glob transaction, GlobRepository repository) {
+    public boolean test(Glob transaction) {
       return Transaction.isToReconcile(transaction) && !categorizedTransactions.contains(transaction.getKey());
     }
   }

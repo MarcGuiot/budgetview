@@ -70,7 +70,7 @@ public class BudgetGaugePages {
       addBlockToCurrentPage(new BudgetAreaGaugeBlock(budgetArea, selectedMonths, budgetGaugeContext, repository, directory));
 
       int currentSectionIndex = 0;
-      BudgetAreaStatFilter filter = new BudgetAreaStatFilter(budgetArea);
+      BudgetAreaStatFilter filter = new BudgetAreaStatFilter(budgetArea, repository);
       filter.setSelectedMonthIds(selectedMonths);
       GlobList list = new GlobList(map.get(budgetArea.getId()));
       list.filterSelf(filter, repository);

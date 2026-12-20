@@ -156,7 +156,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
     GlobList result = new GlobList();
     for (Glob glob : globs.values(type)) {
-      if (matcher.matches(glob, this)) {
+      if (matcher.test(glob)) {
         result.add(glob);
       }
     }
@@ -171,7 +171,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
     else {
       for (Glob glob : globs.values(type)) {
-        if (matcher.matches(glob, this)) {
+        if (matcher.test(glob)) {
           callback.run(glob, this);
         }
       }
@@ -197,7 +197,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
       return false;
     }
     for (Glob glob : globs.values(type)) {
-      if (matcher.matches(glob, this)) {
+      if (matcher.test(glob)) {
         return true;
       }
     }
@@ -207,7 +207,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
   public Glob findUnique(GlobType type, GlobMatcher matcher) throws ItemAmbiguity {
     Glob result = null;
     for (Glob glob : globs.values(type)) {
-      if (matcher.matches(glob, this)) {
+      if (matcher.test(glob)) {
         if (result != null) {
           throw new ItemAmbiguity("There are several objects of type " + type.getName() +
                                   " matching: " + matcher);
@@ -223,7 +223,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
   public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, GlobMatcher matcher) {
     int i = 0;
     for (Glob glob : globs.values(type)) {
-      if (matcher.matches(glob, this)) {
+      if (matcher.test(glob)) {
         if (i >= tmp.length) {
           Glob[] temporary = new Glob[tmp.length * 2];
           System.arraycopy(tmp, 0, temporary, 0, tmp.length);

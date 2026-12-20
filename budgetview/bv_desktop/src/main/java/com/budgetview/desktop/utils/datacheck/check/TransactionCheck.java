@@ -50,7 +50,7 @@ public class TransactionCheck {
 
   public static void allTransactionAreLinkedToSeries(GlobRepository repository, DataCheckReport report) {
     Set<Integer> series = repository.getAll(Series.TYPE).getValueSet(Series.ID);
-    for (Glob transaction : repository.getAll(Transaction.TYPE, GlobMatchers.linkTargetIsNull(Transaction.SERIES))) {
+    for (Glob transaction : repository.getAll(Transaction.TYPE, GlobMatchers.linkTargetIsNull(Transaction.SERIES, repository))) {
       if (!series.contains(transaction.get(Transaction.SERIES))) {
         if (transaction.isTrue(Transaction.PLANNED)) {
           repository.delete(transaction);

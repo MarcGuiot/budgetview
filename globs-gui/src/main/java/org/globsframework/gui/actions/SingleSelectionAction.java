@@ -58,7 +58,7 @@ public abstract class SingleSelectionAction extends AbstractAction implements Gl
 
   private void update() {
     Glob currentGlob = getCurrentGlob();
-    setEnabled((currentGlob != null) && matcher.matches(currentGlob, repository));
+    setEnabled((currentGlob != null) && matcher.test(currentGlob));
     processSelection(currentGlob);
   }
 

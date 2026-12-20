@@ -40,7 +40,7 @@ public class DeferredCardEditionPanel implements Disposable {
 
   public static GlobMatcher notInSelection(final GlobType type, final SelectionService selectionService){
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         GlobList currentSelection = selectionService.getSelection(type);
         return !currentSelection.getKeySet().contains(item.getKey());
       }

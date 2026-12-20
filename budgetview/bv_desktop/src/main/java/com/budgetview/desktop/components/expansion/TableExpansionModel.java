@@ -45,7 +45,7 @@ public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListe
 
   private GlobMatcher getMasterMatcher() {
     return new GlobMatcher() {
-      public boolean matches(Glob wrapper, GlobRepository repository) {
+      public boolean test(Glob wrapper) {
         return isParent(wrapper);
       }
     };
@@ -116,8 +116,8 @@ public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListe
     return getState(glob.getKey()).expandable;
   }
 
-  public boolean matches(Glob glob, GlobRepository repository) {
-    if (!baseMatcher.matches(glob, repository)) {
+  public boolean test(Glob glob) {
+    if (!baseMatcher.test(glob)) {
       return false;
     }
     if (isRoot(glob)) {
@@ -125,7 +125,7 @@ public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListe
     }
     Key parentKey = getParentKey(glob);
     Glob parent = repository.get(parentKey);
-    return matches(parent, repository) && getState(parentKey).expanded;
+    return test(parent) && getState(parentKey).expanded;
   }
 
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

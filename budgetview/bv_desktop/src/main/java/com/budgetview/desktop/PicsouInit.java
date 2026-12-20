@@ -287,7 +287,7 @@ public class PicsouInit {
       additionalGlobToInsert.add(glob);
     }
     for (Glob glob : globRepository.getAll(BankEntity.TYPE,
-                                           GlobMatchers.linkTargetFieldEquals(BankEntity.BANK, Bank.USER_CREATED, Boolean.FALSE))) {
+                                           GlobMatchers.linkTargetFieldEquals(BankEntity.BANK, Bank.USER_CREATED, Boolean.FALSE, globRepository))) {
       additionalGlobToInsert.add(glob);
     }
     return additionalGlobToInsert;

@@ -171,9 +171,9 @@ public class PeriodSeriesStat {
   }
 
 
-  public static GlobMatcher statsForAccounts(final Set<Integer> accountIds) {
+  public static GlobMatcher statsForAccounts(final Set<Integer> accountIds, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob periodStat, GlobRepository repository) {
+      public boolean test(Glob periodStat) {
         Glob target = findTarget(periodStat, repository);
         if (target == null) {
           return false;

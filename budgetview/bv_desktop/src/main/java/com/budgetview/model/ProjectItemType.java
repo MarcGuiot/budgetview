@@ -58,7 +58,7 @@ public enum ProjectItemType implements GlobConstantContainer {
 
   public static GlobMatcher isExpenses() {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item != null && Utils.equal(EXPENSE.id, item.get(ProjectItem.ITEM_TYPE));
       }
     };
@@ -66,7 +66,7 @@ public enum ProjectItemType implements GlobConstantContainer {
 
   public static GlobMatcher isTransfer() {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item != null && Utils.equal(TRANSFER.id, item.get(ProjectItem.ITEM_TYPE));
       }
     };

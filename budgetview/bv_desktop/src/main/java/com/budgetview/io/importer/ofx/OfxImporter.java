@@ -363,7 +363,7 @@ public class OfxImporter implements AccountFileImporter {
         this.bankId = bankId;
       }
 
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         if (!Utils.equal(bankId, account.get(RealAccount.BANK))) {
           return false;
         }

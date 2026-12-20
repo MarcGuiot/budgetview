@@ -103,7 +103,7 @@ public class GlobListStringifiers {
 
         double total = 0;
         for (Glob glob : list) {
-          if (matcher.matches(glob, repository)) {
+          if (matcher.test(glob)) {
             for (DoubleField field : fields) {
               final Double value = glob.get(field);
               if (value != null) {

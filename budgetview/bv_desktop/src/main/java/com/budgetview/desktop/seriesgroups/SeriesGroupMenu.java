@@ -41,7 +41,7 @@ public class SeriesGroupMenu {
     GlobList groups = repository.getAll(SeriesGroup.TYPE,
                                         and(fieldEquals(SeriesGroup.BUDGET_AREA, series.get(Series.BUDGET_AREA)),
                                             new GlobMatcher() {
-                                              public boolean matches(Glob group, GlobRepository repository) {
+                                              public boolean test(Glob group) {
                                                 return !SeriesGroup.isForProject(group, repository);
                                               }
                                             }))

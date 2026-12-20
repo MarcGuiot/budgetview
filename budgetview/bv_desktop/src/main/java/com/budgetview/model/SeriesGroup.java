@@ -52,9 +52,9 @@ public class SeriesGroup {
     return group != null && repository.contains(Project.TYPE, fieldEquals(Project.SERIES_GROUP, group.get(SeriesGroup.ID)));
   }
 
-  public static GlobMatcher userCreatedGroups() {
+  public static GlobMatcher userCreatedGroups(final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob group, GlobRepository repository) {
+      public boolean test(Glob group) {
         return !isForProject(group, repository);
       }
     };

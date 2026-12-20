@@ -190,7 +190,7 @@ public class GlobTableViewTest extends GuiComponentTestCase {
                     "<dummyObject id='2' name='name2' value='2.2'/>");
     Table table = createTableWithNameAndValueColumns(repository);
     view.setFilter(new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(DummyObject.NAME).endsWith("3");
       }
     });

@@ -13,7 +13,7 @@ public class GlobFieldMatcher implements GlobMatcher {
     this.value = value;
   }
 
-  public boolean matches(Glob item, GlobRepository repository) {
+  public boolean test(Glob item) {
     if (item == null) {
       return false;
     }

@@ -143,7 +143,7 @@ public class ImportCloudBankSelectionPanel extends AbstractImportStepPanel imple
   }
 
   private class NotConnectedBankMatcher implements GlobMatcher {
-    public boolean matches(Glob bank, GlobRepository repository) {
+    public boolean test(Glob bank) {
       return !repository.contains(CloudProviderConnection.TYPE, linkedTo(bank, CloudProviderConnection.BANK));
     }
   }

@@ -42,7 +42,7 @@ public class SeriesRepeatPanel implements Disposable {
     builder = new GlobsPanelBuilder(getClass(), "/layout/categorization/seriesRepeatPanel.splits",
                                     this.repository, directory);
 
-    CategorizationFilter innerFilter = CategorizationMatchers.seriesCategorizationFilter(budgetArea);
+    CategorizationFilter innerFilter = CategorizationMatchers.seriesCategorizationFilter(budgetArea, repository);
     innerFilter.filterForTransactions(transactions);
     GroupMatcher groupMatcher = new GroupMatcher(group, innerFilter);
 
@@ -99,8 +99,8 @@ public class SeriesRepeatPanel implements Disposable {
       innerFilter.filterForTransactions(transactions);
     }
 
-    public boolean matches(Glob series, GlobRepository repository) {
-      return Utils.equal(groupId, series.get(Series.GROUP)) && innerFilter.matches(series, repository);
+    public boolean test(Glob series) {
+      return Utils.equal(groupId, series.get(Series.GROUP)) && innerFilter.test(series);
     }
 
     public String toString() {
