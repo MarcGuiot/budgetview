@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.GlobModels;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -38,5 +39,6 @@ public class ProjectStat {
         PROJECT_LINK = Links.first(PROJECT_LINK, linkModel.getDirectLinkBuilder(null, "project", false).add(PROJECT, Project.ID).publish());
     });
     TYPE = builder.build();
+    GlobModels.publishLinks(TYPE);
   }
 }

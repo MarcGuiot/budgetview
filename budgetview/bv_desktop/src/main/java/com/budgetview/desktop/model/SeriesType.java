@@ -4,6 +4,7 @@ import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
+import org.globsframework.support.GlobConstants;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import org.globsframework.core.metamodel.GlobType;
@@ -30,6 +31,7 @@ public enum   SeriesType implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesType");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   SeriesType(int id, GlobType targetType) {

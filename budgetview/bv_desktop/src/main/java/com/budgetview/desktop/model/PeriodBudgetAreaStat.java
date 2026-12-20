@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.GlobModels;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
@@ -51,5 +52,6 @@ public class PeriodBudgetAreaStat {
         BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish());
     });
     TYPE = builder.build();
+    GlobModels.publishLinks(TYPE);
   }
 }
