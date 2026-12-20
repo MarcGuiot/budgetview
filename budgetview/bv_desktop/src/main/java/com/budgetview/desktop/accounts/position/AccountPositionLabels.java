@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.position;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.desktop.utils.AmountColors;
 import com.budgetview.model.Account;
@@ -100,7 +101,7 @@ public abstract class AccountPositionLabels {
   }
 
   public static String getAccountPositionDate(Glob account) {
-    return Formatting.toString(account.get(Account.POSITION_DATE));
+    return Formatting.toString(Dates.toDate(account.get(Account.POSITION_DATE)));
   }
 
   private class EstimatedPositionStringifier implements GlobListStringifier {

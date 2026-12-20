@@ -2,23 +2,23 @@ package org.globsframework.streams.accessors.utils;
 
 import org.globsframework.streams.accessors.DateAccessor;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class ValueDateAccessor implements DateAccessor {
-  private Date value;
+  private LocalDate value;
 
   public ValueDateAccessor() {
   }
 
-  public ValueDateAccessor(Date value) {
+  public ValueDateAccessor(LocalDate value) {
     this.value = value;
   }
 
-  public void setValue(Date value) {
+  public void setValue(LocalDate value) {
     this.value = value;
   }
 
-  public Date getDate() {
+  public LocalDate getDate() {
     return value;
   }
 

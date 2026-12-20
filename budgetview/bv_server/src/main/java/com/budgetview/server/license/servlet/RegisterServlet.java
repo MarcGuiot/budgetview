@@ -1,5 +1,6 @@
 package com.budgetview.server.license.servlet;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.license.generator.LicenseGenerator;
 import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.server.license.model.License;
@@ -100,7 +101,7 @@ public class RegisterServlet extends HttpServlet {
             .set(License.REPO_ID, repoId)
             .set(License.TIME_STAMP, System.currentTimeMillis())
             .set(License.KILLED_REPO_ID, license.get(License.REPO_ID))
-            .set(License.DATE_KILLED_1, new Date())
+            .set(License.DATE_KILLED_1, Dates.toLocalDate(new Date()))
             .set(License.DATE_KILLED_2, license.get(License.DATE_KILLED_1))
             .set(License.DATE_KILLED_3, license.get(License.DATE_KILLED_2))
             .set(License.DATE_KILLED_4, license.get(License.DATE_KILLED_3))

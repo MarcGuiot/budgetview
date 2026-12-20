@@ -1,5 +1,6 @@
 package com.budgetview.io.exporter.ofx;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.io.exporter.Exporter;
 import com.budgetview.io.importer.ofx.OfxImporter;
@@ -72,7 +73,7 @@ public class OfxExporter implements Exporter {
         }
         writer.writeBankMsgHeader(bankEntity, account.get(Account.BRANCH_ID), number);
         Date date = writeTransactions(account);
-        Date balanceDate = account.get(Account.POSITION_DATE);
+        Date balanceDate = Dates.toDate(account.get(Account.POSITION_DATE));
         if (balanceDate == null) {
           balanceDate = date;
         }
@@ -87,7 +88,7 @@ public class OfxExporter implements Exporter {
       if (!account.get(Account.CARD_TYPE).equals(AccountCardType.NOT_A_CARD.getId())) {
         writer.writeCardMsgHeader(account.get(Account.NUMBER));
         Date date = writeTransactions(account);
-        Date balanceDate = account.get(Account.POSITION_DATE);
+        Date balanceDate = Dates.toDate(account.get(Account.POSITION_DATE));
         if (balanceDate == null) {
           balanceDate = date;
         }

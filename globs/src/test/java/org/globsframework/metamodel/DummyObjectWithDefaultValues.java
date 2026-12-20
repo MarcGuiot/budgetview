@@ -28,7 +28,7 @@ public class DummyObjectWithDefaultValues {
   public static DateField DATE;
 
   @DefaultDate()
-  public static TimeStampField TIMESTAMP;
+  public static DateTimeField TIMESTAMP;
 
   @Target(DummyObject.class)
   @DefaultInteger(1)

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.accounts.utils.DeleteAccountHandler;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.components.DatePicker;
@@ -173,7 +174,7 @@ public class AccountEditionDialog extends AbstractAccountPanel<LocalGlobReposito
       try {
         localRepository.getCurrentChanges().safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
           public void visitCreation(Key key, FieldValues values) throws Exception {
-            localRepository.update(key, value(Account.POSITION_DATE, TimeService.getToday()),
+            localRepository.update(key, value(Account.POSITION_DATE, Dates.toLocalDate(TimeService.getToday())),
                                    value(Account.SHOW_CHART, Account.isMain(localRepository.get(key))));
           }
         });

@@ -1,5 +1,6 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -31,12 +32,12 @@ public class LogPeriod {
   public static Date getFirstDate(GlobRepository repository) {
     Glob item = repository.find(KEY);
     if (item == null) return new Date();
-    return item.get(LogPeriod.FIRST_DATE);
+    return Dates.toDate(item.get(LogPeriod.FIRST_DATE));
   }
 
   public static Date getLastDate(GlobRepository repository) {
     Glob item = repository.find(KEY);
     if (item == null) return new Date();
-    return item.get(LogPeriod.LAST_DATE);
+    return Dates.toDate(item.get(LogPeriod.LAST_DATE));
   }
 }

@@ -1,5 +1,7 @@
 package com.budgetview.model;
 
+import org.globsframework.utils.Dates;
+import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -294,19 +296,19 @@ public class Account {
     if (series.get(Series.BUDGET_AREA).equals(BudgetArea.TRANSFER.getId())) {
       Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
       Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
-      Date fromOpenDate = fromAccount != null ? fromAccount.get(OPEN_DATE) : null;
+      Date fromOpenDate = fromAccount != null ? Dates.toDate(fromAccount.get(OPEN_DATE)) : null;
       if (fromOpenDate != null) {
         startMonth = Month.getMonthId(fromOpenDate);
       }
-      Date toOpenDate = toAccount != null ? toAccount.get(OPEN_DATE) : null;
+      Date toOpenDate = toAccount != null ? Dates.toDate(toAccount.get(OPEN_DATE)) : null;
       if (toOpenDate != null) {
         startMonth = Math.max(startMonth, Month.getMonthId(toOpenDate));
       }
-      Date fromCloseDate = fromAccount != null ? fromAccount.get(CLOSED_DATE) : null;
+      Date fromCloseDate = fromAccount != null ? Dates.toDate(fromAccount.get(CLOSED_DATE)) : null;
       if (fromCloseDate != null) {
         endMonth = Month.getMonthId(fromCloseDate);
       }
-      Date toCloseDate = toAccount != null ? toAccount.get(CLOSED_DATE) : null;
+      Date toCloseDate = toAccount != null ? Dates.toDate(toAccount.get(CLOSED_DATE)) : null;
       if (toCloseDate != null) {
         endMonth = Math.min(endMonth, Month.getMonthId(toCloseDate));
       }
@@ -393,12 +395,12 @@ public class Account {
       outputStream.writeUtf8String(values.get(NAME));
       outputStream.writeDouble(values.get(POSITION_WITH_PENDING));
       outputStream.writeInteger(values.get(LAST_TRANSACTION));
-      outputStream.writeDate(values.get(POSITION_DATE));
+      SerializedDates.writeDate(outputStream, values.get(POSITION_DATE));
       outputStream.writeInteger(values.get(ACCOUNT_TYPE));
       outputStream.writeInteger(values.get(UPDATE_MODE));
       outputStream.writeBoolean(values.get(IS_IMPORTED_ACCOUNT));
-      outputStream.writeDate(values.get(CLOSED_DATE));
-      outputStream.writeDate(values.get(OPEN_DATE));
+      SerializedDates.writeDate(outputStream, values.get(CLOSED_DATE));
+      SerializedDates.writeDate(outputStream, values.get(OPEN_DATE));
       outputStream.writeDouble(values.get(FIRST_POSITION));
       outputStream.writeInteger(values.get(BANK));
       outputStream.writeUtf8String(values.get(BANK_ENTITY_LABEL));
@@ -465,12 +467,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -497,12 +499,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -528,12 +530,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -557,12 +559,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -578,12 +580,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -598,13 +600,13 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
       fieldSetter.set(FIRST_POSITION, input.readDouble());
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -626,14 +628,14 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
-      fieldSetter.set(OPEN_DATE, input.readDate());
-      fieldSetter.set(CLOSED_DATE, input.readDate()); // bug in previous serialize version : CLOSED_DATE twice
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(OPEN_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input)); // bug in previous serialize version : CLOSED_DATE twice
       fieldSetter.set(FIRST_POSITION, input.readDouble());
     }
 
@@ -645,12 +647,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, input.readInteger());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
     }
 
     private void deserializeDataV4(FieldSetter fieldSetter, byte[] data) {
@@ -661,12 +663,12 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, AccountUpdateMode.AUTOMATIC.getId());
       fieldSetter.set(IS_IMPORTED_ACCOUNT, input.readBoolean());
-      fieldSetter.set(CLOSED_DATE, input.readDate());
+      fieldSetter.set(CLOSED_DATE, SerializedDates.readDate(input));
     }
 
     private void deserializeDataV3(FieldSetter fieldSetter, byte[] data) {
@@ -677,7 +679,7 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       fieldSetter.set(UPDATE_MODE, AccountUpdateMode.AUTOMATIC.getId());
@@ -692,7 +694,7 @@ public class Account {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, AccountType.MAIN.getId());
       fieldSetter.set(UPDATE_MODE, AccountUpdateMode.AUTOMATIC.getId());
@@ -707,7 +709,7 @@ public class Account {
       fieldSetter.set(NAME, JavaStrings.read(input));
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       readAndUpdateCardType(fieldSetter, input);
       fieldSetter.set(ACCOUNT_TYPE, AccountType.MAIN.getId());
       fieldSetter.set(UPDATE_MODE, AccountUpdateMode.AUTOMATIC.getId());

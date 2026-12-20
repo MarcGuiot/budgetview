@@ -1,11 +1,13 @@
 package org.globsframework.model.format;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.DateField;
 import org.globsframework.metamodel.fields.LinkField;
 import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.fields.TimeStampField;
+import org.globsframework.metamodel.fields.DateTimeField;
 import org.globsframework.metamodel.utils.GlobTypeComparator;
 import org.globsframework.metamodel.utils.GlobTypeUtils;
 import org.globsframework.model.FieldValues;
@@ -182,10 +184,10 @@ public class GlobPrinter {
       return "";
     }
     if ((field instanceof DateField)) {
-      return Dates.toString((Date) value);
+      return Dates.toString(Dates.toDate((LocalDate) value));
     }
-    if ((field instanceof TimeStampField)) {
-      return Dates.toTimestampString((Date) value);
+    if ((field instanceof DateTimeField)) {
+      return Dates.toTimestampString(Dates.toDate((ZonedDateTime) value));
     }
     if (field instanceof LinkField) {
       LinkField link = (LinkField) field;

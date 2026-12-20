@@ -16,7 +16,7 @@ public class RepoInfo {
 
   public static StringField REPO_ID;
 
-  public static TimeStampField LAST_ACCESS_DATE;
+  public static DateTimeField LAST_ACCESS_DATE;
 
   public static LongField COUNT;
 

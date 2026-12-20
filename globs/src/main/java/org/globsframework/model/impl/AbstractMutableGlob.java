@@ -1,5 +1,6 @@
 package org.globsframework.model.impl;
 
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -30,7 +31,7 @@ public abstract class AbstractMutableGlob extends AbstractGlob implements Mutabl
     setObject(field, value);
   }
 
-  public void set(DateField field, Date value) {
+  public void set(DateField field, LocalDate value) {
     setObject(field, value);
   }
 

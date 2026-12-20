@@ -22,9 +22,9 @@ public class CloudEmailValidation {
   @Target(CloudUser.class)
   public static LinkField USER;
 
-  public static TimeStampField CREATION_DATE;
+  public static DateTimeField CREATION_DATE;
 
-  public static TimeStampField EXPIRATION_DATE;
+  public static DateTimeField EXPIRATION_DATE;
 
   @DefaultBoolean(false)
   public static BooleanField VALIDATED;

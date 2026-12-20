@@ -1,5 +1,6 @@
 package com.budgetview.analytics;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.checker.AnalyticsChecker;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.OnboardingInfoEntry;
@@ -29,9 +30,9 @@ public class AnalyticsTest extends TestCase {
     analytics.load("log1.txt");
 
     analytics.checkUser("bernard@wanadoo.fr",
-                        value(User.FIRST_DATE, parseDate("20110923")),
-                        value(User.LAST_DATE, parseDate("20111007")),
-                        value(User.PURCHASE_DATE, parseDate("20110925")),
+                        value(User.FIRST_DATE, Dates.toLocalDate(parseDate("20110923"))),
+                        value(User.LAST_DATE, Dates.toLocalDate(parseDate("20111007"))),
+                        value(User.PURCHASE_DATE, Dates.toLocalDate(parseDate("20110925"))),
                         value(User.PING_COUNT, 8),
                         value(User.PREVIOUS_USER, false));
   }
@@ -46,9 +47,9 @@ public class AnalyticsTest extends TestCase {
       .load();
 
     analytics.checkUser("marc1@free.fr",
-                        value(User.FIRST_DATE, parseDate("20111222")),
-                        value(User.LAST_DATE, parseDate("20120109")),
-                        value(User.PURCHASE_DATE, parseDate("20111229")),
+                        value(User.FIRST_DATE, Dates.toLocalDate(parseDate("20111222"))),
+                        value(User.LAST_DATE, Dates.toLocalDate(parseDate("20120109"))),
+                        value(User.PURCHASE_DATE, Dates.toLocalDate(parseDate("20111229"))),
                         value(User.PING_COUNT, 4),
                         value(User.PREVIOUS_USER, false));
   }
@@ -62,9 +63,9 @@ public class AnalyticsTest extends TestCase {
       .load();
 
     analytics.checkUser("marc@free.fr",
-                        value(User.FIRST_DATE, parseDate("20120101")),
-                        value(User.LAST_DATE, parseDate("20120101")),
-                        value(User.PURCHASE_DATE, parseDate("20120101")),
+                        value(User.FIRST_DATE, Dates.toLocalDate(parseDate("20120101"))),
+                        value(User.LAST_DATE, Dates.toLocalDate(parseDate("20120101"))),
+                        value(User.PURCHASE_DATE, Dates.toLocalDate(parseDate("20120101"))),
                         value(User.PING_COUNT, 3),
                         value(User.PREVIOUS_USER, false));
   }

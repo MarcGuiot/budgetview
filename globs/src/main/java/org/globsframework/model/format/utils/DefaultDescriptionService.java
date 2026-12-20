@@ -1,5 +1,8 @@
 package org.globsframework.model.format.utils;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
@@ -122,9 +125,9 @@ public class DefaultDescriptionService implements DescriptionService {
       }
 
       public void visitDate(final DateField field) throws Exception {
-        result.set(new AbstractGlobFieldStringifier<DateField, Date>(field) {
-          protected String valueToString(Date value) {
-            return formats.getDateFormat().format(value);
+        result.set(new AbstractGlobFieldStringifier<DateField, LocalDate>(field) {
+          protected String valueToString(LocalDate value) {
+            return formats.getDateFormat().format(Dates.toDate(value));
           }
         });
       }
@@ -137,10 +140,10 @@ public class DefaultDescriptionService implements DescriptionService {
         });
       }
 
-      public void visitTimeStamp(TimeStampField field) throws Exception {
-        result.set(new AbstractGlobFieldStringifier<TimeStampField, Date>(field) {
-          protected String valueToString(Date value) {
-            return formats.getTimestampFormat().format(value);
+      public void visitDateTime(DateTimeField field) throws Exception {
+        result.set(new AbstractGlobFieldStringifier<DateTimeField, ZonedDateTime>(field) {
+          protected String valueToString(ZonedDateTime value) {
+            return formats.getTimestampFormat().format(Dates.toDate(value));
           }
         });
       }

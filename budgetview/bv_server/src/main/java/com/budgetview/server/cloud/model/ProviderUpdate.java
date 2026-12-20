@@ -18,7 +18,7 @@ public class ProviderUpdate {
   @Target(CloudUser.class)
   public static LinkField USER;
 
-  public static TimeStampField DATE;
+  public static DateTimeField DATE;
 
   @Target(Provider.class)
   public static LinkField PROVIDER;

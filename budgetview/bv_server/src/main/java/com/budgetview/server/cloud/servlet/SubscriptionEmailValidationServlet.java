@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.servlet;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.cloud.model.CloudUser;
 import com.budgetview.server.cloud.services.CloudSubscription;
 import com.budgetview.server.cloud.services.EmailValidationService;
@@ -95,7 +96,7 @@ public class SubscriptionEmailValidationServlet extends HttpServlet {
         .set(CloudUser.EMAIL_VERIFIED, true)
         .set(CloudUser.STRIPE_CUSTOMER_ID, subscription.customerId)
         .set(CloudUser.STRIPE_SUBSCRIPTION_ID, subscription.subscriptionId)
-        .set(CloudUser.SUBSCRIPTION_END_DATE, subscription.currentPeriodEndDate)
+        .set(CloudUser.SUBSCRIPTION_END_DATE, Dates.toLocalDate(subscription.currentPeriodEndDate))
         .run();
       emailValidationService.setCodeValidated(code, connection);
     }

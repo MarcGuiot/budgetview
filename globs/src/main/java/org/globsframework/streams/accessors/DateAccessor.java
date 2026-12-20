@@ -1,8 +1,8 @@
 package org.globsframework.streams.accessors;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public interface DateAccessor extends Accessor {
 
-  Date getDate();
+  LocalDate getDate();
 }

@@ -27,7 +27,7 @@ public interface SqlSelectBuilder {
 
   SqlSelectBuilder select(DoubleField field, Ref<DoubleAccessor> accessor);
 
-  SqlSelectBuilder select(TimeStampField field, Ref<TimestampAccessor> accessor);
+  SqlSelectBuilder select(DateTimeField field, Ref<DateTimeAccessor> accessor);
 
   SqlSelectBuilder select(BytesField field, Ref<BytesAccessor> accessor);
 
@@ -53,7 +53,7 @@ public interface SqlSelectBuilder {
 
   SqlSelectBuilder orderBy(DateField field);
 
-  SqlSelectBuilder orderBy(TimeStampField field);
+  SqlSelectBuilder orderBy(DateTimeField field);
 
   SqlSelect getQuery();
 

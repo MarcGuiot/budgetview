@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
@@ -314,7 +315,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -356,7 +357,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -398,7 +399,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -440,7 +441,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -482,7 +483,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -523,7 +524,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -562,7 +563,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -601,7 +602,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -637,7 +638,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -672,7 +673,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -706,7 +707,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -731,7 +732,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -755,7 +756,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -783,7 +784,7 @@ public class UserPreferences {
       input.readInteger(); // CURRENT_WIZARD_PAGE
       input.readBoolean(); // SHOW_CATEGORIZATION_HELP_MESSAGE
       input.readBoolean(); // SHOW_VARIABLE_EDITION_MESSAGE
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SERIES_ORDER_INCOME, input.readInteger());
       fieldSetter.set(SERIES_ORDER_RECURRING, input.readInteger());
       fieldSetter.set(SERIES_ORDER_VARIABLE, input.readInteger());
@@ -811,7 +812,7 @@ public class UserPreferences {
       input.readInteger(); // CURRENT_WIZARD_PAGE
       input.readBoolean(); // SHOW_CATEGORIZATION_HELP_MESSAGE
       input.readBoolean(); // SHOW_VARIABLE_EDITION_MESSAGE
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);
@@ -833,7 +834,7 @@ public class UserPreferences {
       input.readBoolean(); // SHOW_BUDGET_VIEW_WIZARD
       input.readBoolean(); // SHOW_CATEGORIZATION_HELP_MESSAGE
       input.readBoolean(); // SHOW_VARIABLE_EDITION_MESSAGE
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);
@@ -854,7 +855,7 @@ public class UserPreferences {
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
       input.readBoolean(); // SHOW_BUDGET_VIEW_WIZARD
       input.readBoolean(); // SHOW_CATEGORIZATION_HELP_MESSAGE
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);
@@ -874,7 +875,7 @@ public class UserPreferences {
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
       input.readBoolean(); // SHOW_BUDGET_VIEW_WIZARD
       input.readBoolean(); // SHOW_CATEGORIZATION_HELP_MESSAGE
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);
@@ -892,7 +893,7 @@ public class UserPreferences {
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);
@@ -909,7 +910,7 @@ public class UserPreferences {
       fieldSetter.set(LAST_IMPORT_DIRECTORY, JavaStrings.read(input));
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
-      input.readDate(); // LAST_VALID_DAY
+      SerializedDates.readUtilDate(input); // LAST_VALID_DAY
       fieldSetter.set(SHOW_BUDGET_AREA_DESCRIPTIONS, true);
       fieldSetter.set(PERIOD_COUNT_FOR_PLANNED, 6);
       fieldSetter.set(MONTH_FOR_PLANNED, 1);

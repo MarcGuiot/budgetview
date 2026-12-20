@@ -18,7 +18,7 @@ public class DummyBankPlugin implements BankPlugin {
   }
 
   public boolean apply(Glob importedAccount, Glob newAccount, GlobList transactions, ReadOnlyGlobRepository referenceRepository, GlobRepository localRepository, MutableChangeSet changeSet) {
-    GlobList list = localRepository.getAll(ImportedTransaction.TYPE);
+    GlobList list = GlobList.of(localRepository.getAll(ImportedTransaction.TYPE));
     for (Glob glob : list) {
       localRepository.update(glob.getKey(), ImportedTransaction.AMOUNT, -234.);
     }

@@ -5,7 +5,6 @@ import org.globsframework.model.ChangeSet;
 import org.globsframework.model.Glob;
 import org.globsframework.utils.exceptions.UnexpectedApplicationState;
 
-import java.util.Date;
 
 public class SerializationInputChecker implements SerializedInput {
   private SerializedInput serializedInput;
@@ -57,16 +56,6 @@ public class SerializationInputChecker implements SerializedInput {
 
   public void close() {
     serializedInput.close();
-  }
-
-  public Date readDate() {
-    String value = serializedInput.readUtf8String();
-    if ("Date".equals(value)) {
-      return serializedInput.readDate();
-    }
-    else {
-      throw new UnexpectedApplicationState("Date expected but got " + value);
-    }
   }
 
   public Integer readInteger() {

@@ -1,5 +1,7 @@
 package org.globsframework.model;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -11,9 +13,9 @@ public interface FieldValuesWithPrevious extends FieldValues {
 
   Double get(DoubleField field) throws ItemNotFound;
 
-  Date get(DateField field) throws ItemNotFound;
+  LocalDate get(DateField field) throws ItemNotFound;
 
-  Date get(TimeStampField field) throws ItemNotFound;
+  ZonedDateTime get(DateTimeField field) throws ItemNotFound;
 
   Integer get(IntegerField field) throws ItemNotFound;
 
@@ -35,9 +37,9 @@ public interface FieldValuesWithPrevious extends FieldValues {
 
   double getPrevious(DoubleField field, double defaultIfNull) throws ItemNotFound;
 
-  Date getPrevious(DateField field) throws ItemNotFound;
+  LocalDate getPrevious(DateField field) throws ItemNotFound;
 
-  Date getPrevious(TimeStampField field) throws ItemNotFound;
+  ZonedDateTime getPrevious(DateTimeField field) throws ItemNotFound;
 
   Integer getPrevious(IntegerField field) throws ItemNotFound;
 

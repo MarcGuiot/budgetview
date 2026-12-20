@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.model.SavingsBudgetStat;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
@@ -246,11 +247,11 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
           }
 
           Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
-          Date openDate = account.get(Account.OPEN_DATE);
+          Date openDate = Dates.toDate(account.get(Account.OPEN_DATE));
           if (openDate != null && Month.getMonthId(openDate) > monthId){
             continue;
           }
-          Date closeDate = account.get(Account.CLOSED_DATE);
+          Date closeDate = Dates.toDate(account.get(Account.CLOSED_DATE));
           if (closeDate != null && Month.getMonthId(closeDate) < monthId){
             continue;
           }

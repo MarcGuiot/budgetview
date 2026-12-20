@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
@@ -23,7 +24,7 @@ public class ActiveUsersCountFunctor implements GlobFunctor {
   public void run(Glob user, GlobRepository repository) throws Exception {
 
     int firstWeek = Math.max(firstLogWeek, user.get(User.COHORT_WEEK));
-    int lastWeek = Weeks.getWeekId(user.get(User.LAST_DATE));
+    int lastWeek = Weeks.getWeekId(Dates.toDate(user.get(User.LAST_DATE)));
     int purchaseWeek = getPurchaseWeek(user);
     for (int week = firstWeek; week <= lastWeek; week = Weeks.next(week)) {
       Glob weekStat =
@@ -45,7 +46,7 @@ public class ActiveUsersCountFunctor implements GlobFunctor {
     if (user.isTrue(User.PREVIOUS_USER)) {
       return Integer.MIN_VALUE;
     }
-    return Weeks.getWeekId(user.get(User.PURCHASE_DATE));
+    return Weeks.getWeekId(Dates.toDate(user.get(User.PURCHASE_DATE)));
   }
 
   public int increment(Glob weekStat, IntegerField field, boolean doIncrement) {

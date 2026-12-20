@@ -1,5 +1,8 @@
 package org.globsframework.sqlstreams.drivers.jdbc.builder;
 
+import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -14,7 +17,6 @@ import org.globsframework.streams.accessors.utils.*;
 import org.globsframework.utils.exceptions.InvalidState;
 
 import java.sql.Connection;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -61,15 +63,15 @@ public class SqlUpdateBuilder implements org.globsframework.sqlstreams.SqlUpdate
       }
 
       public void visitDate(DateField field) throws Exception {
-        set(field, (Date)value);
+        set(field, (LocalDate)value);
       }
 
       public void visitBoolean(BooleanField field) throws Exception {
         set(field, (Boolean)value);
       }
 
-      public void visitTimeStamp(TimeStampField field) throws Exception {
-        set(field, (Date)value);
+      public void visitDateTime(DateTimeField field) throws Exception {
+        set(field, (ZonedDateTime)value);
       }
 
       public void visitBytes(BytesField field) throws Exception {
@@ -120,15 +122,15 @@ public class SqlUpdateBuilder implements org.globsframework.sqlstreams.SqlUpdate
     return this;
   }
 
-  public org.globsframework.sqlstreams.SqlUpdateBuilder set(DateField field, Date value) {
+  public org.globsframework.sqlstreams.SqlUpdateBuilder set(DateField field, LocalDate value) {
     return set(field, new ValueDateAccessor(value));
   }
 
-  public org.globsframework.sqlstreams.SqlUpdateBuilder set(TimeStampField field, Date value) {
-    return set(field, new ValueDateAccessor(value));
+  public org.globsframework.sqlstreams.SqlUpdateBuilder set(DateTimeField field, ZonedDateTime value) {
+    return set(field, new ValueDateTimeAccessor(value));
   }
 
-  public org.globsframework.sqlstreams.SqlUpdateBuilder set(TimeStampField field, DateAccessor accessor) {
+  public org.globsframework.sqlstreams.SqlUpdateBuilder set(DateTimeField field, DateTimeAccessor accessor) {
     accessors.put(field, accessor);
     return this;
   }

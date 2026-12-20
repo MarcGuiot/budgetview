@@ -1,7 +1,7 @@
 package com.budgetview.desktop.cloud;
 
 import com.budgetview.desktop.Application;
-
+import org.globsframework.utils.Dates;
 import com.budgetview.budgea.model.*;
 import com.budgetview.desktop.cloud.accounts.CloudAccountUpdates;
 import com.budgetview.model.*;
@@ -623,7 +623,7 @@ public class CloudService {
 
           repository.startChangeSet();
           repository.update(CloudDesktopUser.KEY, value(CloudDesktopUser.SUBSCRIPTION_END_DATE,
-                                                        JsonGlobFormat.parseDate(connections.optString(CloudConstants.SUBSCRIPTION_END_DATE))));
+                                                        Dates.toLocalDate(JsonGlobFormat.parseDate(connections.optString(CloudConstants.SUBSCRIPTION_END_DATE)))));
           repository.deleteAll(CloudProviderConnection.TYPE);
           for (Object c : connections.getJSONArray("connections")) {
             JSONObject connection = (JSONObject) c;
@@ -810,7 +810,7 @@ public class CloudService {
                         value(RealAccount.NAME, name),
                         value(RealAccount.NUMBER, number),
                         value(RealAccount.POSITION, Double.toString(position)),
-                        value(RealAccount.POSITION_DATE, Month.toDate(positionMonth, positionDay)),
+                        value(RealAccount.POSITION_DATE, Dates.toLocalDate(Month.toDate(positionMonth, positionDay))),
                         value(RealAccount.ACCOUNT_TYPE, getAccountType(account).getId()),
                         value(RealAccount.FILE_NAME, null),
                         value(RealAccount.FILE_CONTENT, account.toString()),

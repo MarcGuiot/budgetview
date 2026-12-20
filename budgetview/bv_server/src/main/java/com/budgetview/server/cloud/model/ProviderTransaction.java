@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.model;
 
+import org.globsframework.support.SerializedDates;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -66,8 +67,8 @@ public class ProviderTransaction {
       output.writeUtf8String(fieldValues.get(LABEL));
       output.writeUtf8String(fieldValues.get(ORIGINAL_LABEL));
       output.writeDouble(fieldValues.get(AMOUNT));
-      output.writeDate(fieldValues.get(OPERATION_DATE));
-      output.writeDate(fieldValues.get(BANK_DATE));
+      SerializedDates.writeDate(output, fieldValues.get(OPERATION_DATE));
+      SerializedDates.writeDate(output, fieldValues.get(BANK_DATE));
       output.writeInteger(fieldValues.get(DEFAULT_SERIES_ID));
       output.writeUtf8String(fieldValues.get(PROVIDER_CATEGORY_NAME));
       output.writeBoolean(fieldValues.get(DELETED));
@@ -80,8 +81,8 @@ public class ProviderTransaction {
       fieldSetter.set(LABEL, input.readUtf8String());
       fieldSetter.set(ORIGINAL_LABEL, input.readUtf8String());
       fieldSetter.set(AMOUNT, input.readDouble());
-      fieldSetter.set(OPERATION_DATE, input.readDate());
-      fieldSetter.set(BANK_DATE, input.readDate());
+      fieldSetter.set(OPERATION_DATE, SerializedDates.readDate(input));
+      fieldSetter.set(BANK_DATE, SerializedDates.readDate(input));
       fieldSetter.set(DEFAULT_SERIES_ID, input.readInteger());
       fieldSetter.set(PROVIDER_CATEGORY_NAME, input.readUtf8String());
       fieldSetter.set(DELETED, input.readBoolean());

@@ -47,8 +47,8 @@ public class CloudSerializationService {
     ByteArrayOutputStream byteOutput = new ByteArrayOutputStream();
     SerializedOutput output = SerializedInputOutputFactory.init(byteOutput);
 
-    GlobList accounts = repository.getAll(ProviderAccount.TYPE);
-    GlobList transactions = repository.getAll(ProviderTransaction.TYPE);
+    GlobList accounts = GlobList.of(repository.getAll(ProviderAccount.TYPE));
+    GlobList transactions = GlobList.of(repository.getAll(ProviderTransaction.TYPE));
 
     output.writeInteger(accounts.size() + transactions.size());
     accountReader.serializeAll(accounts, repository, output);

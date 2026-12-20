@@ -1,5 +1,6 @@
 package com.budgetview.analytics;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.analytics.functors.*;
 import com.budgetview.analytics.model.*;
 import com.budgetview.analytics.parsing.LogParser;
@@ -19,9 +20,9 @@ public class Analytics {
 
     GlobRepository repository = load(args);
 
-    GlobPrinter.print(repository.getAll(WeekStats.TYPE).sort(WeekStats.ID));
+    GlobPrinter.print(GlobList.of(repository.getAll(WeekStats.TYPE)).sort(WeekStats.ID));
 //    GlobPrinter.print(repository.getAll(User.TYPE, GlobMatchers.isNotNull(User.PURCHASE_DATE)).sort(User.PURCHASE_DATE));
-    GlobPrinter.print(repository.getAll(OnboardingStats.TYPE).sort(OnboardingStats.LAST_DAY));
+    GlobPrinter.print(GlobList.of(repository.getAll(OnboardingStats.TYPE)).sort(OnboardingStats.LAST_DAY));
   }
 
   public static GlobRepository load(String[] args) throws InvalidParameter, IOException {
@@ -71,23 +72,23 @@ public class Analytics {
     }
     parser.complete();
 
-    repository.getAll(LogEntry.TYPE).sort(LogEntry.ID)
+    GlobList.of(repository.getAll(LogEntry.TYPE)).sort(LogEntry.ID)
       .safeApply(new UserCreationFunctor(), repository)
       .safeApply(new UserEntriesFunctor(), repository);
 
-    repository.getAll(User.TYPE)
+    GlobList.of(repository.getAll(User.TYPE))
       .safeApply(new UserStateFunctor(repository), repository)
       .safeApply(new CohortCountFunctor(repository), repository)
       .safeApply(new ActiveUsersCountFunctor(repository), repository)
       .safeApply(new PurchaseCountFunctor(), repository);
 
-    repository.getAll(OnboardingInfoEntry.TYPE)
+    GlobList.of(repository.getAll(OnboardingInfoEntry.TYPE))
       .safeApply(new OnboardingCountFunctor(), repository);
 
-    repository.getAll(WeekStats.TYPE)
+    GlobList.of(repository.getAll(WeekStats.TYPE))
       .safeApply(new WeekRatiosFunctor(), repository);
 
-    repository.getAll(OnboardingStats.TYPE)
+    GlobList.of(repository.getAll(OnboardingStats.TYPE))
       .safeApply(new OnboardingStatFunctor(), repository);
 
     repository.completeChangeSet();

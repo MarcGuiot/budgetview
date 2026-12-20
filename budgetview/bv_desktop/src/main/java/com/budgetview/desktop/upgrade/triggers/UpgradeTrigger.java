@@ -1,5 +1,6 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.Application;
 import com.budgetview.desktop.PicsouInit;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -280,7 +281,7 @@ public class UpgradeTrigger implements ChangeSetListener {
         }
         Glob[] transactions = repository.getSorted(Transaction.TYPE, TransactionComparator.ASCENDING_ACCOUNT,
                                                    fieldEquals(Transaction.ACCOUNT, account.get(Account.ID)));
-        Date openDate = account.get(Account.OPEN_DATE);
+        Date openDate = Dates.toDate(account.get(Account.OPEN_DATE));
         int open = Integer.MAX_VALUE;
 
         if (openDate != null) {
@@ -299,7 +300,7 @@ public class UpgradeTrigger implements ChangeSetListener {
         AccountInitialPositionTrigger.createOpenTransaction(Month.getMonthIdFromFullDate(open),
                                                             Month.getDayFromFullDate(open), openAmount, repository,
                                                             account.getKey());
-        Date closeDate = account.get(Account.CLOSED_DATE);
+        Date closeDate = Dates.toDate(account.get(Account.CLOSED_DATE));
         int close = Integer.MIN_VALUE;
         if (closeDate != null) {
           close = Month.toFullDate(closeDate);

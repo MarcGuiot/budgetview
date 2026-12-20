@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.functests.checkers;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.cloud.CloudServer;
 import com.budgetview.server.cloud.model.CloudDatabaseModel;
 import com.budgetview.server.cloud.model.CloudUser;
@@ -131,12 +132,12 @@ public class CloudChecker {
         if (users.isEmpty()) {
           connection.startCreate(CloudUser.TYPE)
             .set(CloudUser.EMAIL, email)
-            .set(CloudUser.SUBSCRIPTION_END_DATE, JsonGlobFormat.parseDate(date))
+            .set(CloudUser.SUBSCRIPTION_END_DATE, Dates.toLocalDate(JsonGlobFormat.parseDate(date)))
             .run();
         }
         else {
           connection.startUpdate(CloudUser.TYPE, Where.fieldEquals(CloudUser.EMAIL, email))
-            .set(CloudUser.SUBSCRIPTION_END_DATE, JsonGlobFormat.parseDate(date))
+            .set(CloudUser.SUBSCRIPTION_END_DATE, Dates.toLocalDate(JsonGlobFormat.parseDate(date)))
             .run();
         }
 

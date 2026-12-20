@@ -1,5 +1,6 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -151,15 +152,15 @@ public class JdbcCreateRequest implements SqlCreateRequest {
     }
 
     public void visitDate(DateField field) throws Exception {
-      convertValue = "'" + new SimpleDateFormat("yyyyMMdd").format(value) + "'";
+      convertValue = "'" + new SimpleDateFormat("yyyyMMdd").format(Dates.toDate((java.time.LocalDate)value)) + "'";
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       convertValue = value.toString();
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      convertValue = "'" + new SimpleDateFormat("yyyyMMdd HH:mm:ss").format(value) + "'";
+    public void visitDateTime(DateTimeField field) throws Exception {
+      convertValue = "'" + new SimpleDateFormat("yyyyMMdd HH:mm:ss").format(Dates.toDate((java.time.ZonedDateTime)value)) + "'";
     }
 
     public void visitBytes(BytesField field) throws Exception {

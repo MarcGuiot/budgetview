@@ -1,5 +1,6 @@
 package com.budgetview.analytics.utils;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.DateField;
 import org.globsframework.metamodel.fields.IntegerField;
@@ -26,7 +27,7 @@ public class AnalyticsUtils {
       Date lastDay = Days.getLastDayOfWeek(date);
       week = repository.create(type,
                                value(idField, weekId),
-                               value(lastDayField, lastDay));
+                               value(lastDayField, Dates.toLocalDate(lastDay)));
     }
     return week;
   }

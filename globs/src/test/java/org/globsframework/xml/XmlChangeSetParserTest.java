@@ -36,7 +36,7 @@ public class XmlChangeSetParserTest extends TestCase {
         assertEquals(2, values.size());
         assertEquals("newName", values.get(DummyObject.NAME));
         assertEquals("previousName", values.getPrevious(DummyObject.NAME));
-        assertEquals(Dates.parse("2007/07/11"), values.get(DummyObject.DATE));
+        assertEquals(Dates.toLocalDate(Dates.parse("2007/07/11")), values.get(DummyObject.DATE));
         assertNull(values.getPrevious(DummyObject.DATE));
         assertFalse(values.contains(DummyObject.VALUE));
       }

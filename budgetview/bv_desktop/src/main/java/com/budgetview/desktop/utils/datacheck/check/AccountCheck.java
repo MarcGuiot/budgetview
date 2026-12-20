@@ -21,10 +21,10 @@ public class AccountCheck {
   public static void accountTotalAlignedWithTransactions(GlobRepository repository, DataCheckReport report) {
     Glob mainSummaryAccount = GlobList.of(repository.getAll(Account.TYPE, fieldEquals(Account.ID, Account.MAIN_SUMMARY_ACCOUNT_ID))).getFirst();
 
-    Date mainPosDate = mainSummaryAccount.get(Account.POSITION_DATE);
+    Date mainPosDate = Dates.toDate(mainSummaryAccount.get(Account.POSITION_DATE));
     GlobList allMainAcounts = GlobList.of(repository.getAll(Account.TYPE, fieldEquals(Account.ACCOUNT_TYPE, AccountType.MAIN.getId())));
     for (Glob mainAccount : allMainAcounts) {
-      Date date = mainAccount.get(Account.POSITION_DATE);
+      Date date = Dates.toDate(mainAccount.get(Account.POSITION_DATE));
       if (date != null && mainPosDate.before(date)) {
         report.addError("Main summary date is " + Dates.toString(mainPosDate) +
                         " but is composed with date " + Dates.toString(date),

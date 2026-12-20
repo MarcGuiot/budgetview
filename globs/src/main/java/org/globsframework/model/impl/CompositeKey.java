@@ -1,5 +1,7 @@
 package org.globsframework.model.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -163,12 +165,12 @@ public class CompositeKey extends Key {
     return (Double)doGet(field);
   }
 
-  public Date get(DateField field) {
-    return (Date)doGet(field);
+  public LocalDate get(DateField field) {
+    return (LocalDate)doGet(field);
   }
 
-  public Date get(TimeStampField field) {
-    return (Date)doGet(field);
+  public ZonedDateTime get(DateTimeField field) {
+    return (ZonedDateTime)doGet(field);
   }
 
   public Integer get(IntegerField field) {

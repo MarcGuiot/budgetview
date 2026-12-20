@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.servlet;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.cloud.commands.Command;
 import com.budgetview.server.cloud.commands.DatabaseCommand;
 import com.budgetview.server.cloud.model.CloudInvoiceLog;
@@ -113,7 +114,7 @@ public class StripeWebhookServlet extends HttpServlet {
       try {
         connection.startUpdate(CloudUser.TYPE,
                                Where.fieldEquals(CloudUser.STRIPE_SUBSCRIPTION_ID, subscription.subscriptionId))
-          .set(CloudUser.SUBSCRIPTION_END_DATE, subscription.currentPeriodEndDate)
+          .set(CloudUser.SUBSCRIPTION_END_DATE, Dates.toLocalDate(subscription.currentPeriodEndDate))
           .run();
 
         users =
@@ -152,7 +153,7 @@ public class StripeWebhookServlet extends HttpServlet {
         connection.startCreate(CloudInvoiceLog.TYPE)
           .set(CloudInvoiceLog.USER, user.get(CloudUser.ID))
           .set(CloudInvoiceLog.EMAIL, email)
-          .set(CloudInvoiceLog.DATE, invoice.date)
+          .set(CloudInvoiceLog.DATE, Dates.toLocalDate(invoice.date))
           .set(CloudInvoiceLog.AMOUNT, invoice.total)
           .set(CloudInvoiceLog.RECEIPT_NUMBER, invoice.receiptNumber)
           .set(CloudInvoiceLog.EMAIL_SENT, emailSent)

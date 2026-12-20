@@ -1,5 +1,8 @@
 package org.globsframework.xml;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.utils.exceptions.InvalidParameter;
@@ -103,15 +106,15 @@ public class FieldConverter {
     }
 
     public void visitDate(DateField field) throws Exception {
-      value = toDate(stringValue);
+      value = Dates.toLocalDate(toDate(stringValue));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       value = stringValue.equalsIgnoreCase("true");
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      value = toTimestamp(stringValue);
+    public void visitDateTime(DateTimeField field) throws Exception {
+      value = Dates.toZonedDateTime(toTimestamp(stringValue));
     }
 
     public void visitBytes(BytesField field) throws Exception {
@@ -160,7 +163,7 @@ public class FieldConverter {
     }
 
     public void visitDate(DateField field) throws Exception {
-      stringValue = dateFormat.format(value);
+      stringValue = dateFormat.format(Dates.toDate((LocalDate)value));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
@@ -172,8 +175,8 @@ public class FieldConverter {
       }
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      stringValue = TIMESTAMP_FORMAT.format(value);
+    public void visitDateTime(DateTimeField field) throws Exception {
+      stringValue = TIMESTAMP_FORMAT.format(Dates.toDate((ZonedDateTime)value));
     }
 
     public void visitBytes(BytesField field) throws Exception {

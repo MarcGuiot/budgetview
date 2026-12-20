@@ -1,5 +1,6 @@
 package com.budgetview.desktop.notifications;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.fields.BooleanField;
 import org.globsframework.metamodel.fields.DateField;
 import org.globsframework.model.Glob;
@@ -23,7 +24,7 @@ public abstract class GlobNotification implements Notification {
   }
 
   public Date getDate() {
-    return glob.get(dateField);
+    return Dates.toDate(glob.get(dateField));
   }
 
   public String getMessage() {

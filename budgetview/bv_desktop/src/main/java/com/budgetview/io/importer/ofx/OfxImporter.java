@@ -1,5 +1,6 @@
 package com.budgetview.io.importer.ofx;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.desktop.importer.utils.InvalidFileFormat;
 import com.budgetview.desktop.time.TimeService;
@@ -340,7 +341,7 @@ public class OfxImporter implements AccountFileImporter {
       }
       if (updateDate != null) {
         repository.update(currentAccount.getKey(),
-                          value(RealAccount.POSITION_DATE, updateDate),
+                          value(RealAccount.POSITION_DATE, Dates.toLocalDate(updateDate)),
                           value(RealAccount.POSITION, position),
                           value(RealAccount.TRANSACTION_ID, lastTransactionId));
       }

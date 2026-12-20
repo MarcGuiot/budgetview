@@ -1,5 +1,7 @@
 package org.globsframework.model.utils;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.FieldValue;
@@ -89,12 +91,12 @@ public class DefaultFieldValues extends AbstractFieldValues implements MutableFi
     return this;
   }
 
-  public DefaultFieldValues set(DateField field, Date value) {
+  public DefaultFieldValues set(DateField field, LocalDate value) {
     setValue(field, value);
     return this;
   }
 
-  public DefaultFieldValues set(TimeStampField field, Date value) throws ItemNotFound {
+  public DefaultFieldValues set(DateTimeField field, ZonedDateTime value) throws ItemNotFound {
     setValue(field, value);
     return this;
   }

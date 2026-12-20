@@ -1,5 +1,6 @@
 package com.budgetview.desktop.components;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.description.Formatting;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
@@ -24,7 +25,7 @@ public class DatePicker {
       public void propertyChange(PropertyChangeEvent evt) {
         if ("date".equals(evt.getPropertyName())) {
           if (selectedKey != null) {
-            repository.update(selectedKey, dateField, datePicker.getDate());
+            repository.update(selectedKey, dateField, Dates.toLocalDate(datePicker.getDate()));
           }
         }
       }
@@ -37,7 +38,7 @@ public class DatePicker {
           Glob selected = GlobList.of(selection.getAll(dateField.getGlobType())).getFirst();
           if (selected != null) {
             selectedKey = selected.getKey();
-            datePicker.setDate(repository.get(selectedKey).get(dateField));
+            datePicker.setDate(Dates.toDate(repository.get(selectedKey).get(dateField)));
           }
         }
       }
@@ -51,7 +52,7 @@ public class DatePicker {
         else {
           if (selectedKey != null) {
             if (changeSet.containsChanges(selectedKey)) {
-              datePicker.setDate(repository.get(selectedKey).get(dateField));
+              datePicker.setDate(Dates.toDate(repository.get(selectedKey).get(dateField)));
             }
           }
         }

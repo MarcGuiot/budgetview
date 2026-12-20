@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.utils;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
@@ -50,13 +51,13 @@ public class AccountMatchers {
           return false;
         }
         if (account.get(Account.CLOSED_DATE) != null) {
-          Integer endMonth = Month.getMonthId(account.get(Account.CLOSED_DATE));
+          Integer endMonth = Month.getMonthId(Dates.toDate(account.get(Account.CLOSED_DATE)));
           if (endMonth < monthIds.first()) {
             return false;
           }
         }
         if (account.get(Account.OPEN_DATE) != null) {
-          Integer openMonth = Month.getMonthId(account.get(Account.OPEN_DATE));
+          Integer openMonth = Month.getMonthId(Dates.toDate(account.get(Account.OPEN_DATE)));
           if (openMonth > monthIds.last()) {
             return false;
           }
@@ -76,13 +77,13 @@ public class AccountMatchers {
           return false;
         }
         if (account.get(Account.CLOSED_DATE) != null) {
-          Integer endMonth = Month.getMonthId(account.get(Account.CLOSED_DATE));
+          Integer endMonth = Month.getMonthId(Dates.toDate(account.get(Account.CLOSED_DATE)));
           if (endMonth < monthId) {
             return false;
           }
         }
         if (account.get(Account.OPEN_DATE) != null) {
-          Integer openMonth = Month.getMonthId(account.get(Account.OPEN_DATE));
+          Integer openMonth = Month.getMonthId(Dates.toDate(account.get(Account.OPEN_DATE)));
           if (openMonth > monthId) {
             return false;
           }
@@ -102,13 +103,13 @@ public class AccountMatchers {
           return false;
         }
         if (account.get(Account.CLOSED_DATE) != null) {
-          Integer endMonth = Month.getMonthId(account.get(Account.CLOSED_DATE));
+          Integer endMonth = Month.getMonthId(Dates.toDate(account.get(Account.CLOSED_DATE)));
           if (endMonth < monthIds.first()) {
             return false;
           }
         }
         if (account.get(Account.OPEN_DATE) != null) {
-          Integer openMonth = Month.getMonthId(account.get(Account.OPEN_DATE));
+          Integer openMonth = Month.getMonthId(Dates.toDate(account.get(Account.OPEN_DATE)));
           if (openMonth > monthIds.last()) {
             return false;
           }
@@ -128,13 +129,13 @@ public class AccountMatchers {
           return false;
         }
         if (account.get(Account.CLOSED_DATE) != null) {
-          Integer endMonth = Month.getMonthId(account.get(Account.CLOSED_DATE));
+          Integer endMonth = Month.getMonthId(Dates.toDate(account.get(Account.CLOSED_DATE)));
           if (endMonth < monthIds.first()) {
             return false;
           }
         }
         if (account.get(Account.OPEN_DATE) != null) {
-          Integer openMonth = Month.getMonthId(account.get(Account.OPEN_DATE));
+          Integer openMonth = Month.getMonthId(Dates.toDate(account.get(Account.OPEN_DATE)));
           if (openMonth > monthIds.last()) {
             return false;
           }
@@ -147,7 +148,7 @@ public class AccountMatchers {
   public static Predicate<Glob> accountsNotClosedAsOf(final Date date) {
     return new Predicate<Glob>() {
       public boolean test(Glob account) {
-        Date endDate = account.get(Account.CLOSED_DATE);
+        Date endDate = Dates.toDate(account.get(Account.CLOSED_DATE));
         return endDate == null || endDate.after(date);
       }
     };

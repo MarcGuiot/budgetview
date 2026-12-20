@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
@@ -14,7 +15,7 @@ public class PurchaseCountFunctor implements GlobFunctor {
 
   public void run(Glob user, GlobRepository repository) throws Exception {
 
-    Date purchaseDate = user.get(User.PURCHASE_DATE);
+    Date purchaseDate = Dates.toDate(user.get(User.PURCHASE_DATE));
     if (purchaseDate == null) {
       return;
     }

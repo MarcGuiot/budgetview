@@ -45,7 +45,7 @@ public abstract class SqlFieldCreationVisitor implements FieldVisitor {
     add(field, "BOOLEAN");
   }
 
-  public void visitTimeStamp(TimeStampField field) throws Exception {
+  public void visitDateTime(DateTimeField field) throws Exception {
     add(field, "TIMESTAMP");
   }
 

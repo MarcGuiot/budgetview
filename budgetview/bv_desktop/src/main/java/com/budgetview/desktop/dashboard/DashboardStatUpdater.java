@@ -103,7 +103,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     GlobList imports = GlobList.of(repository.getAll(TransactionImport.TYPE)).reverseSort(TransactionImport.IMPORT_DATE);
     if (selectedAccounts.isEmpty()) {
       if (!imports.isEmpty()) {
-        return imports.getFirst().get(TransactionImport.IMPORT_DATE);
+        return Dates.toDate(imports.getFirst().get(TransactionImport.IMPORT_DATE));
       }
     }
     Date last = null;
@@ -114,7 +114,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
         if (lastTransaction != null) {
           Glob transactionImport = repository.findLinkTarget(lastTransaction, Transaction.IMPORT);
           if (transactionImport != null) {
-            Date date = transactionImport.get(TransactionImport.IMPORT_DATE);
+            Date date = Dates.toDate(transactionImport.get(TransactionImport.IMPORT_DATE));
             if (date != null) {
               if (last == null || date.compareTo(last) > 0) {
                 last = date;
@@ -178,20 +178,20 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     if (!repository.contains(Account.MAIN_SUMMARY_KEY) || !repository.contains(Account.SAVINGS_SUMMARY_KEY)) {
       repository.update(DashboardStat.KEY,
                         value(DashboardStat.TOTAL_MAIN_ACCOUNTS, 0.00),
-                        value(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE, TimeService.getToday()),
+                        value(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE, Dates.toLocalDate(TimeService.getToday())),
                         value(DashboardStat.SINGLE_MAIN_ACCOUNT, false),
                         value(DashboardStat.TOTAL_ALL_ACCOUNTS, 0.00),
-                        value(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE, TimeService.getToday()),
+                        value(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE, Dates.toLocalDate(TimeService.getToday())),
                         value(DashboardStat.SHOW_ALL_ACCOUNTS, false));
       return;
     }
 
     Glob mainSummary = repository.find(Account.MAIN_SUMMARY_KEY);
     double mainAmount = mainSummary.get(Account.POSITION_WITH_PENDING, 0.00);
-    Date mainAmountDate = mainSummary.get(Account.POSITION_DATE, TimeService.getToday());
+    Date mainAmountDate = Dates.toDate(mainSummary.get(Account.POSITION_DATE, Dates.toLocalDate(TimeService.getToday())));
     Glob savingsSummary = repository.find(Account.SAVINGS_SUMMARY_KEY);
     double savingsAmount = savingsSummary.get(Account.POSITION_WITH_PENDING, 0.00);
-    Date savingsAmountDate = savingsSummary.get(Account.POSITION_DATE, TimeService.getToday());
+    Date savingsAmountDate = Dates.toDate(savingsSummary.get(Account.POSITION_DATE, Dates.toLocalDate(TimeService.getToday())));
     SortedSet<Integer> months = getCurrentMonthAsASet();
     GlobList mainAccounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(months)));
     GlobList savingsAccounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedSavingsAccounts(months)));
@@ -209,7 +209,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
       for (Integer accountId : selectedAccountIds) {
         Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
         totalMainAccounts += account.get(Account.POSITION_WITH_PENDING, 0.00);
-        totalMainAccountsDate = Utils.min(totalMainAccountsDate, account.get(Account.POSITION_DATE));
+        totalMainAccountsDate = Utils.min(totalMainAccountsDate, Dates.toDate(account.get(Account.POSITION_DATE)));
       }
       singleMainAccount = selectedAccountIds.size() == 1;
       showAllAccounts = selectedAccountIds.size() < mainAccounts.size() + savingsAccounts.size();
@@ -217,10 +217,10 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
 
     repository.update(DashboardStat.KEY,
                       value(DashboardStat.TOTAL_MAIN_ACCOUNTS, totalMainAccounts),
-                      value(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE, totalMainAccountsDate),
+                      value(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE, Dates.toLocalDate(totalMainAccountsDate)),
                       value(DashboardStat.SINGLE_MAIN_ACCOUNT, singleMainAccount),
                       value(DashboardStat.TOTAL_ALL_ACCOUNTS, mainAmount + savingsAmount),
-                      value(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE, Utils.min(mainAmountDate, savingsAmountDate)),
+                      value(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE, Dates.toLocalDate(Utils.min(mainAmountDate, savingsAmountDate))),
                       value(DashboardStat.SHOW_ALL_ACCOUNTS, showAllAccounts));
   }
 

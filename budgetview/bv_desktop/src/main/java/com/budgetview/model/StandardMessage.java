@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedDates;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
@@ -48,7 +49,7 @@ public class StandardMessage {
       SerializedByteArrayOutput serializedByteArrayOutput = new SerializedByteArrayOutput();
       SerializedOutput outputStream = serializedByteArrayOutput.getOutput();
       outputStream.writeUtf8String(values.get(MESSAGE));
-      outputStream.writeDate(values.get(DATE));
+      SerializedDates.writeDate(outputStream, values.get(DATE));
       outputStream.writeBoolean(values.get(CLEARED));
       return serializedByteArrayOutput.toByteArray();
     }
@@ -62,7 +63,7 @@ public class StandardMessage {
     private void deserializeV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(MESSAGE, input.readUtf8String());
-      fieldSetter.set(DATE, input.readDate());
+      fieldSetter.set(DATE, SerializedDates.readDate(input));
       fieldSetter.set(CLEARED, input.readBoolean());
     }
   }

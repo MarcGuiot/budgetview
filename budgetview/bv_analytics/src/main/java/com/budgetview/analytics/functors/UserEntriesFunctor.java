@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.LogEntry;
 import com.budgetview.analytics.model.LogEntryType;
 import com.budgetview.analytics.model.User;
@@ -28,7 +29,7 @@ public class UserEntriesFunctor implements GlobFunctor {
       repository.update(user.getKey(), User.EMAIL, email);
     }
 
-    Date date = entry.get(LogEntry.DATE);
+    Date date = Dates.toDate(entry.get(LogEntry.DATE));
     LogEntryType entryType = LogEntryType.get(entry.get(LogEntry.ENTRY_TYPE));
     switch (entryType) {
       case NEW_USER:
@@ -38,11 +39,11 @@ public class UserEntriesFunctor implements GlobFunctor {
         updateDates(user, date, repository);
         break;
       case PURCHASE:
-        if (user.get(User.PURCHASE_DATE) != null && date.after(user.get(User.PURCHASE_DATE))) {
+        if (user.get(User.PURCHASE_DATE) != null && date.after(Dates.toDate(user.get(User.PURCHASE_DATE)))) {
           break;
         }
         repository.update(user.getKey(),
-                          value(User.PURCHASE_DATE, date),
+                          value(User.PURCHASE_DATE, Dates.toLocalDate(date)),
                           value(User.PING_COUNT_ON_PURCHASE, user.get(User.PING_COUNT)),
                           value(User.DAYS_BEFORE_PURCHASE, getDaysBeforePurchase(user, date)));
         updateDates(user, date, repository);
@@ -68,7 +69,7 @@ public class UserEntriesFunctor implements GlobFunctor {
   }
 
   private int getDaysBeforePurchase(Glob user, Date date) {
-    Date firstDate = user.get(User.FIRST_DATE);
+    Date firstDate = Dates.toDate(user.get(User.FIRST_DATE));
     if (firstDate == null) {
       return 0;
     }
@@ -76,14 +77,14 @@ public class UserEntriesFunctor implements GlobFunctor {
   }
 
   private void updateDates(Glob user, Date date, GlobRepository repository) {
-    Date firstDate = user.get(User.FIRST_DATE);
+    Date firstDate = Dates.toDate(user.get(User.FIRST_DATE));
     if ((firstDate == null) || firstDate.after(date)) {
-      repository.update(user.getKey(), User.FIRST_DATE, date);
+      repository.update(user.getKey(), User.FIRST_DATE, Dates.toLocalDate(date));
     }
 
-    Date lastDate = user.get(User.LAST_DATE);
+    Date lastDate = Dates.toDate(user.get(User.LAST_DATE));
     if ((lastDate == null) || lastDate.before(date)) {
-      repository.update(user.getKey(), User.LAST_DATE, date);
+      repository.update(user.getKey(), User.LAST_DATE, Dates.toLocalDate(date));
     }
   }
 }

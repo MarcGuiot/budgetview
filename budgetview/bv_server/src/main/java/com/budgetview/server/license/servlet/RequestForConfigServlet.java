@@ -1,5 +1,7 @@
 package com.budgetview.server.license.servlet;
 
+import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import org.globsframework.utils.Dates;
 import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.server.license.model.License;
 import com.budgetview.server.license.model.RepoInfo;
@@ -178,11 +180,11 @@ public class RequestForConfigServlet extends HttpServlet {
     private final ValueLongAccessor jarVersion;
     private SqlRequest createAnonymousRequest;
     private ValueStringAccessor repoId;
-    private ValueDateAccessor date;
+    private ValueDateTimeAccessor date;
 
     CreateAnonymousRequest(SqlConnection db) {
       repoId = new ValueStringAccessor();
-      date = new ValueDateAccessor();
+      date = new ValueDateTimeAccessor();
       jarVersion  = new ValueLongAccessor();
       createAnonymousRequest = db.startCreate(RepoInfo.TYPE)
         .set(RepoInfo.REPO_ID, repoId)
@@ -194,7 +196,7 @@ public class RequestForConfigServlet extends HttpServlet {
 
     public void execute(String repoId, Date date, VersionService.JarInfo version) {
       this.repoId.setValue(repoId);
-      this.date.setValue(date);
+      this.date.setValue(Dates.toZonedDateTime(date));
       if (version != null){
         this.jarVersion.setValue(version.getJarVersion());
       }
@@ -208,13 +210,13 @@ public class RequestForConfigServlet extends HttpServlet {
   static class UpdateAnonymousAccessCount {
     private final ValueLongAccessor jarVersion;
     private ValueStringAccessor repoId;
-    private ValueDateAccessor date;
+    private ValueDateTimeAccessor date;
     private ValueLongAccessor count;
     private SqlRequest request;
 
     UpdateAnonymousAccessCount(SqlConnection db) {
       repoId = new ValueStringAccessor();
-      date = new ValueDateAccessor();
+      date = new ValueDateTimeAccessor();
       count = new ValueLongAccessor();
       jarVersion = new ValueLongAccessor();
       request = db.startUpdate(RepoInfo.TYPE, Where.fieldEquals(RepoInfo.REPO_ID, repoId))
@@ -226,7 +228,7 @@ public class RequestForConfigServlet extends HttpServlet {
 
     public void execute(String repoId, Date date, long count, VersionService.JarInfo info) {
       this.repoId.setValue(repoId);
-      this.date.setValue(date);
+      this.date.setValue(Dates.toZonedDateTime(date));
       this.count.setValue(count);
       if (info != null){
         this.jarVersion.setValue(info.getJarVersion());
@@ -423,7 +425,7 @@ public class RequestForConfigServlet extends HttpServlet {
     public void execute(int id, long count, Date date, VersionService.JarInfo jarInfo) {
       this.id.setValue(id);
       this.count.setValue(count);
-      this.date.setValue(date);
+      this.date.setValue(Dates.toLocalDate(date));
       timestamp.setValue(System.currentTimeMillis());
       if (jarInfo != null){
         jarVersion.setValue(jarInfo.getJarVersion());

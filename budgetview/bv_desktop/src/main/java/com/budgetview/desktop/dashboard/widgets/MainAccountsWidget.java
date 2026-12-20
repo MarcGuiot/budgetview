@@ -1,5 +1,6 @@
 package com.budgetview.desktop.dashboard.widgets;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.card.utils.GotoCardAction;
 import com.budgetview.desktop.dashboard.DashboardWidget;
 import com.budgetview.desktop.description.Formatting;
@@ -22,6 +23,6 @@ public class MainAccountsWidget extends DashboardWidget {
     widgetButton.setText(Formatting.toStandardValueString(amount));
     String key =
       dashboardStat.isTrue(DashboardStat.SINGLE_MAIN_ACCOUNT) ? "mainAccountsWidget.legend.single" : "mainAccountsWidget.legend.multi";
-    legend.setText(Lang.get(key, Formatting.toString(dashboardStat.get(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE))));
+    legend.setText(Lang.get(key, Formatting.toString(Dates.toDate(dashboardStat.get(DashboardStat.TOTAL_MAIN_ACCOUNTS_DATE)))));
   }
 }

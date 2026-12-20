@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.*;
 import org.globsframework.model.*;
@@ -23,7 +24,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
         if (values.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           return;
         }
-        Date openDate = values.get(Account.OPEN_DATE);
+        Date openDate = Dates.toDate(values.get(Account.OPEN_DATE));
         FirstMonthGlobFunctor period = new FirstMonthGlobFunctor();
         repository.apply(Month.TYPE, GlobMatchers.ALL, period);
         int month;
@@ -41,7 +42,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
           amount = values.get(Account.LAST_IMPORT_POSITION, 0.);
         }
         createOpenTransaction(month, day, amount, repository, key);
-        Date closeDate = values.get(Account.CLOSED_DATE);
+        Date closeDate = Dates.toDate(values.get(Account.CLOSED_DATE));
         if (closeDate != null) {
           int closeMonthId = Month.getMonthId(closeDate);
           day = Month.getDay(closeDate);
@@ -133,11 +134,11 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
 
 
   private void updateAccountTransaction(GlobRepository repository, Glob account) throws Exception {
-    Date openDate = account.get(Account.OPEN_DATE);
+    Date openDate = Dates.toDate(account.get(Account.OPEN_DATE));
     FirstMonthGlobFunctor callback = new FirstMonthGlobFunctor();
     repository.apply(Month.TYPE, GlobMatchers.ALL, callback);
 
-    FirstAndLastDateGlobFunctor firstAndLastDateGlobFunctor = new FirstAndLastDateGlobFunctor(openDate, account.get(Account.CLOSED_DATE));
+    FirstAndLastDateGlobFunctor firstAndLastDateGlobFunctor = new FirstAndLastDateGlobFunctor(openDate, Dates.toDate(account.get(Account.CLOSED_DATE)));
     repository.apply(Transaction.TYPE,
                      GlobMatchers.and(GlobMatchers.fieldEquals(Transaction.ACCOUNT, account.get(Account.ID)),
                                       TransactionMatchers.realTransactions(account.get(Account.ID))), firstAndLastDateGlobFunctor);
@@ -159,7 +160,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
     else {
       createOpenTransaction(monthId, day, firstAndLastDateGlobFunctor.amount, repository, account.getKey());
     }
-    Date closeDate = account.get(Account.CLOSED_DATE);
+    Date closeDate = Dates.toDate(account.get(Account.CLOSED_DATE));
     if (closeDate != null) {
       int closeMonthId = Month.getMonthId(closeDate);
       if (closeMonthId > callback.lastMonth) {
@@ -303,7 +304,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
         }
         Integer lastDate = lastDates.get(accountAndFirstDate.getKey());
         if (account.get(Account.CLOSED_DATE) != null &&
-            Month.toFullDate(account.get(Account.CLOSED_DATE)) < lastDate) {
+            Month.toFullDate(Dates.toDate(account.get(Account.CLOSED_DATE))) < lastDate) {
           Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION);
           int monthId = Month.getMonthIdFromFullDate(lastDate);
           int day = Month.getDayFromFullDate(lastDate);
@@ -312,7 +313,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
                                day, closeTransaction.get(Transaction.AMOUNT),
                                0.);
           }
-          repository.update(account.getKey(), Account.CLOSED_DATE, Month.toDate(monthId, day));
+          repository.update(account.getKey(), Account.CLOSED_DATE, Dates.toLocalDate(Month.toDate(monthId, day)));
         }
       }
     }

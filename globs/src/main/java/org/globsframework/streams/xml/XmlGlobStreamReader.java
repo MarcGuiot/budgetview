@@ -1,5 +1,7 @@
 package org.globsframework.streams.xml;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobModel;
 import org.globsframework.metamodel.GlobType;
@@ -136,7 +138,7 @@ public class XmlGlobStreamReader {
         accessor = new XmlBooleanAccessor(stream, field);
       }
 
-      public void visitTimeStamp(TimeStampField field) throws Exception {
+      public void visitDateTime(DateTimeField field) throws Exception {
         accessor = new XmlTimestampAccessor(stream, field);
       }
 
@@ -177,7 +179,7 @@ public class XmlGlobStreamReader {
           this.field = field;
         }
 
-        public Date getDate() {
+        public LocalDate getDate() {
           return xmlMoStream.current.get(field);
         }
 
@@ -186,21 +188,21 @@ public class XmlGlobStreamReader {
         }
       }
 
-      private static class XmlTimestampAccessor implements DateAccessor {
+      private static class XmlTimestampAccessor implements DateTimeAccessor {
         private XmlGlobStream xmlMoStream;
-        private TimeStampField field;
+        private DateTimeField field;
 
-        public XmlTimestampAccessor(XmlGlobStream xmlMoStream, TimeStampField field) {
+        public XmlTimestampAccessor(XmlGlobStream xmlMoStream, DateTimeField field) {
           this.xmlMoStream = xmlMoStream;
           this.field = field;
         }
 
-        public Date getDate() {
+        public ZonedDateTime getDateTime() {
           return xmlMoStream.current.get(field);
         }
 
         public Object getObjectValue() {
-          return getDate();
+          return getDateTime();
         }
       }
 

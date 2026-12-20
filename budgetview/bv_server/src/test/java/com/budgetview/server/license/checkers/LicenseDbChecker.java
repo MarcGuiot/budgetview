@@ -82,7 +82,7 @@ public class LicenseDbChecker {
 
   public String checkRepoIdIsUpdated(long repoCount, Constraint constraint) throws InterruptedException {
     Glob repoInfo = getGlob(RepoInfo.COUNT, repoCount, constraint);
-    Date target = repoInfo.get(RepoInfo.LAST_ACCESS_DATE);
+    Date target = Dates.toDate(repoInfo.get(RepoInfo.LAST_ACCESS_DATE));
     assertTrue(Dates.isNear(new Date(), target, 10000));
     assertEquals(repoCount, repoInfo.get(RepoInfo.COUNT).longValue());
     return repoInfo.get(RepoInfo.REPO_ID);

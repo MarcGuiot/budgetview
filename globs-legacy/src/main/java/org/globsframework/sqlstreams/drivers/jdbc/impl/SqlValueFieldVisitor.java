@@ -1,5 +1,7 @@
 package org.globsframework.sqlstreams.drivers.jdbc.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.fields.*;
 
 import java.sql.PreparedStatement;
@@ -73,7 +75,7 @@ public class SqlValueFieldVisitor implements FieldVisitor {
       preparedStatement.setNull(index, Types.DATE);
     }
     else {
-      preparedStatement.setDate(index, new java.sql.Date(((Date)value).getTime()));
+      preparedStatement.setDate(index, java.sql.Date.valueOf((LocalDate)value));
     }
   }
 
@@ -86,12 +88,12 @@ public class SqlValueFieldVisitor implements FieldVisitor {
     }
   }
 
-  public void visitTimeStamp(TimeStampField field) throws Exception {
+  public void visitDateTime(DateTimeField field) throws Exception {
     if (value == null) {
       preparedStatement.setNull(index, Types.TIMESTAMP);
     }
     else {
-      preparedStatement.setTimestamp(index, new Timestamp(((Date)value).getTime()));
+      preparedStatement.setTimestamp(index, Timestamp.from(((ZonedDateTime)value).toInstant()));
     }
   }
 

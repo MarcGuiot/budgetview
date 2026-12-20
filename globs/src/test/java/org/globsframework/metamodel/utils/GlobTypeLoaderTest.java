@@ -1,5 +1,7 @@
 package org.globsframework.metamodel.utils;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import junit.framework.TestCase;
 import org.globsframework.metamodel.*;
 import org.globsframework.metamodel.annotations.*;
@@ -52,7 +54,7 @@ public class GlobTypeLoaderTest extends TestCase {
         .set(DOUBLE, 1.1)
         .set(BOOLEAN, false)
         .set(LONG, 15L)
-        .set(DATE, Dates.parse("2006/12/25"))
+        .set(DATE, Dates.toLocalDate(Dates.parse("2006/12/25")))
         .set(BLOB, TestUtils.SAMPLE_BYTE_ARRAY)
         .get();
   }
@@ -64,7 +66,7 @@ public class GlobTypeLoaderTest extends TestCase {
     assertEquals(1.1, AnObject.glob.get(AnObject.DOUBLE));
     assertEquals(Boolean.FALSE, AnObject.glob.get(AnObject.BOOLEAN));
     assertFalse(AnObject.glob.isTrue(AnObject.BOOLEAN));
-    assertEquals(Dates.parse("2006/12/25"), AnObject.glob.get(AnObject.DATE));
+    assertEquals(Dates.toLocalDate(Dates.parse("2006/12/25")), AnObject.glob.get(AnObject.DATE));
     assertEquals(new Long(15), AnObject.glob.get(AnObject.LONG));
     assertEquals(TestUtils.SAMPLE_BYTE_ARRAY, AnObject.glob.get(AnObject.BLOB));
 
@@ -440,8 +442,8 @@ public class GlobTypeLoaderTest extends TestCase {
     assertEquals(true, DummyObjectWithDefaultValues.BOOLEAN.getDefaultValue());
     assertEquals("Hello", DummyObjectWithDefaultValues.STRING.getDefaultValue());
     assertEquals(1, DummyObjectWithDefaultValues.LINK.getDefaultValue());
-    TestUtils.assertDatesEqual(new Date(), (Date)DummyObjectWithDefaultValues.DATE.getDefaultValue(), 360000);
-    TestUtils.assertDatesEqual(new Date(), (Date)DummyObjectWithDefaultValues.TIMESTAMP.getDefaultValue(), 360000);
+    assertEquals(LocalDate.now(), DummyObjectWithDefaultValues.DATE.getDefaultValue());
+    TestUtils.assertDatesEqual(new Date(), Dates.toDate((ZonedDateTime)DummyObjectWithDefaultValues.TIMESTAMP.getDefaultValue()), 360000);
   }
 
   public void testAnObjectWithNamedFields() throws Exception {

@@ -1,5 +1,7 @@
 package org.globsframework.model.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -86,9 +88,9 @@ public class SingleFieldKey extends Key {
     return Boolean.TRUE.equals(get(field));
   }
 
-  public Date get(DateField field) {
+  public LocalDate get(DateField field) {
     checkIsKeyField(field);
-    return (Date)value;
+    return (LocalDate)value;
   }
 
   public Double get(DoubleField field) {
@@ -120,9 +122,9 @@ public class SingleFieldKey extends Key {
     return (String)value;
   }
 
-  public Date get(TimeStampField field) {
+  public ZonedDateTime get(DateTimeField field) {
     checkIsKeyField(field);
-    return (Date)value;
+    return (ZonedDateTime)value;
   }
 
   // optimized - do not use generated code

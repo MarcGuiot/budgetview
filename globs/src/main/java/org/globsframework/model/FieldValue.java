@@ -1,5 +1,7 @@
 package org.globsframework.model;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 
@@ -13,11 +15,11 @@ public class FieldValue {
     return new FieldValue(field, value);
   }
 
-  public static FieldValue value(DateField field, Date value) {
+  public static FieldValue value(DateField field, LocalDate value) {
     return new FieldValue(field, value);
   }
 
-  public static FieldValue value(TimeStampField field, Date value) {
+  public static FieldValue value(DateTimeField field, ZonedDateTime value) {
     return new FieldValue(field, value);
   }
 

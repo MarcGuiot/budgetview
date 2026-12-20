@@ -1,5 +1,8 @@
 package org.globsframework.sqlstreams.drivers.jdbc.builder;
 
+import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -15,7 +18,6 @@ import org.globsframework.utils.collections.Pair;
 
 import java.sql.Connection;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreateBuilder {
@@ -59,15 +61,15 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
       }
 
       public void visitDate(DateField field) throws Exception {
-        setValue(field, new ValueDateAccessor((Date) value));
+        setValue(field, new ValueDateAccessor((LocalDate) value));
       }
 
       public void visitBoolean(BooleanField field) throws Exception {
         setValue(field, new ValueBooleanAccessor((Boolean) value));
       }
 
-      public void visitTimeStamp(TimeStampField field) throws Exception {
-        setValue(field, new ValueDateAccessor((Date) value));
+      public void visitDateTime(DateTimeField field) throws Exception {
+        setValue(field, new ValueDateTimeAccessor((ZonedDateTime) value));
       }
 
       public void visitBytes(BytesField field) throws Exception {
@@ -101,12 +103,12 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
     return setValue(field, accessor);
   }
 
-  public org.globsframework.sqlstreams.SqlCreateBuilder set(TimeStampField field, DateAccessor accessor) {
+  public org.globsframework.sqlstreams.SqlCreateBuilder set(DateTimeField field, DateTimeAccessor accessor) {
     return setValue(field, accessor);
   }
 
-  public org.globsframework.sqlstreams.SqlCreateBuilder set(TimeStampField field, Date date) {
-    return setValue(field, new ValueDateAccessor(date));
+  public org.globsframework.sqlstreams.SqlCreateBuilder set(DateTimeField field, ZonedDateTime date) {
+    return setValue(field, new ValueDateTimeAccessor(date));
   }
 
   public org.globsframework.sqlstreams.SqlCreateBuilder set(BytesField field, BytesAccessor accessor) {
@@ -137,7 +139,7 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
     return setValue(field, new ValueIntegerAccessor(value));
   }
 
-  public org.globsframework.sqlstreams.SqlCreateBuilder set(DateField field, Date date) {
+  public org.globsframework.sqlstreams.SqlCreateBuilder set(DateField field, LocalDate date) {
     return setValue(field, new ValueDateAccessor(date));
   }
 

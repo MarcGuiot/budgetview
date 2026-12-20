@@ -1,5 +1,8 @@
 package org.globsframework.utils.serialization;
 
+import org.globsframework.utils.Dates;
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.*;
@@ -228,16 +231,16 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeUtf8String(value);
     }
 
-    public void visitDate(DateField field, Date value) throws Exception {
-      writeDate(value);
+    public void visitDate(DateField field, LocalDate value) throws Exception {
+      writeDate(Dates.toDate(value));
     }
 
     public void visitBoolean(BooleanField field, Boolean value) throws Exception {
       writeBoolean(value);
     }
 
-    public void visitTimeStamp(TimeStampField field, Date value) throws Exception {
-      writeDate(value);
+    public void visitDateTime(DateTimeField field, ZonedDateTime value) throws Exception {
+      writeDate(Dates.toDate(value));
     }
 
     public void visitBytes(BytesField field, byte[] value) throws Exception {
@@ -278,16 +281,16 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeUtf8String(value);
     }
 
-    public void visitDate(DateField field, Date value) throws Exception {
-      writeDate(value);
+    public void visitDate(DateField field, LocalDate value) throws Exception {
+      writeDate(Dates.toDate(value));
     }
 
     public void visitBoolean(BooleanField field, Boolean value) throws Exception {
       writeBoolean(value);
     }
 
-    public void visitTimeStamp(TimeStampField field, Date value) throws Exception {
-      writeDate(value);
+    public void visitDateTime(DateTimeField field, ZonedDateTime value) throws Exception {
+      writeDate(Dates.toDate(value));
     }
 
     public void visitBytes(BytesField field, byte[] value) throws Exception {
@@ -324,15 +327,15 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
     }
 
     public void visitDate(DateField field) throws Exception {
-      writeDate(glob.get(field));
+      writeDate(Dates.toDate(glob.get(field)));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       writeBoolean(glob.get(field));
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      writeDate(glob.get(field));
+    public void visitDateTime(DateTimeField field) throws Exception {
+      writeDate(Dates.toDate(glob.get(field)));
     }
 
     public void visitBytes(BytesField field) throws Exception {

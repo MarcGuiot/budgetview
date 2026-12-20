@@ -4,6 +4,9 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 public class Dates {
   public static final SimpleDateFormat DEFAULT_DATE_FORMAT = new SimpleDateFormat("yyyy/MM/dd");
@@ -157,5 +160,30 @@ public class Dates {
       return date1;
     }
     return date1.after(date2) ? date1 : date2;
+  }
+
+  // Conversions java.util.Date <-> java.time (DateField = LocalDate, DateTimeField = ZonedDateTime, comme dans le
+  // Globs public), dans le fuseau du système : celui dans lequel les anciennes données ont été écrites et affichées.
+
+  public static LocalDate toLocalDate(Date date) {
+    if (date instanceof java.sql.Date) {
+      return ((java.sql.Date)date).toLocalDate(); // java.sql.Date.toInstant() n'est pas supporté
+    }
+    return date == null ? null : date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+  }
+
+  public static Date toDate(LocalDate date) {
+    return date == null ? null : Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant());
+  }
+
+  public static ZonedDateTime toZonedDateTime(Date date) {
+    if (date instanceof java.sql.Date) {
+      return ((java.sql.Date)date).toLocalDate().atStartOfDay(ZoneId.systemDefault());
+    }
+    return date == null ? null : date.toInstant().atZone(ZoneId.systemDefault());
+  }
+
+  public static Date toDate(ZonedDateTime date) {
+    return date == null ? null : Date.from(date.toInstant());
   }
 }

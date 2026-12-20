@@ -1,10 +1,12 @@
 package org.globsframework.model.format;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.DateField;
 import org.globsframework.metamodel.fields.DoubleField;
 import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.fields.TimeStampField;
+import org.globsframework.metamodel.fields.DateTimeField;
 import org.globsframework.model.FieldValues;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.Strings;
@@ -66,10 +68,10 @@ public class GlobTreePrinter {
       return "";
     }
     if ((field instanceof DateField)) {
-      return Dates.toString((Date) value);
+      return Dates.toString(Dates.toDate((LocalDate) value));
     }
-    if ((field instanceof TimeStampField)) {
-      return Dates.toTimestampString((Date) value);
+    if ((field instanceof DateTimeField)) {
+      return Dates.toTimestampString(Dates.toDate((ZonedDateTime) value));
     }
     if ((field instanceof DoubleField)) {
       return DECIMAL_FORMAT.format(value);

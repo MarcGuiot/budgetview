@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedDates;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
@@ -50,7 +51,7 @@ public class AccountPositionError {
     public byte[] serializeData(FieldValues values) {
       SerializedByteArrayOutput serializedByteArrayOutput = new SerializedByteArrayOutput();
       SerializedOutput outputStream = serializedByteArrayOutput.getOutput();
-      outputStream.writeDate(values.get(UPDATE_DATE));
+      SerializedDates.writeDate(outputStream, values.get(UPDATE_DATE));
       outputStream.writeBoolean(values.get(CLEARED));
       outputStream.writeDouble(values.get(IMPORTED_POSITION));
       outputStream.writeDouble(values.get(LAST_REAL_OPERATION_POSITION));
@@ -66,7 +67,7 @@ public class AccountPositionError {
 
     private void deserializeV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(UPDATE_DATE, input.readDate());
+      fieldSetter.set(UPDATE_DATE, SerializedDates.readDate(input));
       fieldSetter.set(CLEARED, input.readBoolean());
       fieldSetter.set(IMPORTED_POSITION, input.readDouble());
       fieldSetter.set(LAST_REAL_OPERATION_POSITION, input.readDouble());

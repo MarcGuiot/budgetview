@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.services;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.cloud.model.CloudUser;
 import com.budgetview.server.cloud.model.CloudUserDevice;
 import com.budgetview.server.cloud.utils.RandomStrings;
@@ -63,7 +64,7 @@ public class AuthenticationService {
       SqlCreateRequest request = connection.startCreate(CloudUser.TYPE)
         .set(CloudUser.EMAIL, lowerCaseEmail)
         .set(CloudUser.LANG, lang)
-        .set(CloudUser.CREATION_DATE, new Date())
+        .set(CloudUser.CREATION_DATE, Dates.toZonedDateTime(new Date()))
         .getRequest();
       request.execute();
 
@@ -89,7 +90,7 @@ public class AuthenticationService {
         SqlCreateBuilder builder = connection.startCreate(CloudUser.TYPE)
           .set(CloudUser.EMAIL, lowerCaseEmail)
           .set(CloudUser.LANG, lang)
-          .set(CloudUser.CREATION_DATE, new Date());
+          .set(CloudUser.CREATION_DATE, Dates.toZonedDateTime(new Date()));
         for (FieldValue value : values) {
           builder.setValue(value.getField(), value.getValue());
         }
@@ -139,7 +140,7 @@ public class AuthenticationService {
       SqlCreateRequest request = connection.startCreate(CloudUserDevice.TYPE)
         .set(CloudUserDevice.USER, userId)
         .set(CloudUserDevice.TOKEN, token)
-        .set(CloudUserDevice.LAST_SEEN, now())
+        .set(CloudUserDevice.LAST_SEEN, Dates.toLocalDate(now()))
         .getRequest();
       request.execute();
       id = request.getLastGeneratedIds().get(CloudUserDevice.ID);
@@ -217,7 +218,7 @@ public class AuthenticationService {
         return null;
       }
       connection.startUpdate(CloudUserDevice.TYPE, Where.globEquals(usersWithToken.getFirst()))
-        .set(CloudUserDevice.LAST_SEEN, new Date())
+        .set(CloudUserDevice.LAST_SEEN, Dates.toLocalDate(new Date()))
         .getRequest()
         .execute();
 
@@ -243,7 +244,7 @@ public class AuthenticationService {
   }
 
   public boolean isSubscriptionValid(Glob user) {
-    Date subscriptionEndDate = user.get(CloudUser.SUBSCRIPTION_END_DATE);
+    Date subscriptionEndDate = Dates.toDate(user.get(CloudUser.SUBSCRIPTION_END_DATE));
     return Strings.isNotEmpty(user.get(CloudUser.STRIPE_CUSTOMER_ID)) &&
            subscriptionEndDate != null &&
            now().after(subscriptionEndDate);
@@ -279,7 +280,7 @@ public class AuthenticationService {
     SqlConnection connection = database.connect();
     try {
       connection.startUpdate(CloudUser.TYPE, Where.fieldEquals(CloudUser.ID, user.get(CloudUser.ID)))
-        .set(CloudUser.SUBSCRIPTION_END_DATE, subscriptionEndDate)
+        .set(CloudUser.SUBSCRIPTION_END_DATE, Dates.toLocalDate(subscriptionEndDate))
         .run();
     }
     finally {
@@ -293,7 +294,7 @@ public class AuthenticationService {
   }
 
   private void checkSubscriptionEndDate(Glob user) throws SubscriptionCheckFailed {
-    Date endDate = user.get(CloudUser.SUBSCRIPTION_END_DATE);
+    Date endDate = Dates.toDate(user.get(CloudUser.SUBSCRIPTION_END_DATE));
     if (endDate == null) {
       throw new SubscriptionCheckFailed(CloudSubscriptionStatus.NO_SUBSCRIPTION);
     }

@@ -110,7 +110,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
     return createAccessor(field, ref, new DoubleSqlAccessor());
   }
 
-  public SqlSelectBuilder select(TimeStampField field, Ref<TimestampAccessor> ref) {
+  public SqlSelectBuilder select(DateTimeField field, Ref<DateTimeAccessor> ref) {
     return createAccessor(field, ref, new TimestampSqlAccessor());
   }
 
@@ -124,7 +124,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
     return accessor;
   }
 
-  public TimestampSqlAccessor retrieve(TimeStampField field) {
+  public TimestampSqlAccessor retrieve(DateTimeField field) {
     TimestampSqlAccessor accessor = new TimestampSqlAccessor();
     fieldToAccessor.put(field, accessor);
     return accessor;
@@ -191,7 +191,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
     return this;
   }
 
-  public SqlSelectBuilder orderBy(TimeStampField field) {
+  public SqlSelectBuilder orderBy(DateTimeField field) {
     this.orderByField = field;
     return this;
   }
@@ -250,7 +250,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
       accessor = retrieve(field);
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
+    public void visitDateTime(DateTimeField field) throws Exception {
       accessor = retrieve(field);
     }
 

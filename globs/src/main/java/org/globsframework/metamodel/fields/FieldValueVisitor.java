@@ -1,5 +1,7 @@
 package org.globsframework.metamodel.fields;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import java.util.Date;
 
 public interface FieldValueVisitor {
@@ -9,11 +11,11 @@ public interface FieldValueVisitor {
 
   void visitString(StringField field, String value) throws Exception;
 
-  void visitDate(DateField field, Date value) throws Exception;
+  void visitDate(DateField field, LocalDate value) throws Exception;
 
   void visitBoolean(BooleanField field, Boolean value) throws Exception;
 
-  void visitTimeStamp(TimeStampField field, Date value) throws Exception;
+  void visitDateTime(DateTimeField field, ZonedDateTime value) throws Exception;
 
   void visitBytes(BytesField field, byte[] value) throws Exception;
 

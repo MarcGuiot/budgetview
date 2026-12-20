@@ -44,7 +44,7 @@ public class GlobLabelCustomizerFactory {
         result.set(stringifier(stringifier, repository));
       }
 
-      public void visitTimeStamp(TimeStampField field) throws Exception {
+      public void visitDateTime(DateTimeField field) throws Exception {
         result.set(stringifier(stringifier, repository));
       }
 

@@ -1,5 +1,7 @@
 package org.globsframework.remote;
 
+import org.globsframework.support.SerializedDates;
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.sqlstreams.constraints.Constraint;
@@ -139,15 +141,15 @@ public class ConstraintSerializer {
     }
 
     public void visitDate(DateField field) throws Exception {
-      output.writeDate((Date)value);
+      SerializedDates.writeDate(output, Dates.toDate((java.time.LocalDate)value));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       output.write((Boolean)value);
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      output.writeDate((Date)value);
+    public void visitDateTime(DateTimeField field) throws Exception {
+      SerializedDates.writeDate(output, Dates.toDate((java.time.ZonedDateTime)value));
     }
 
     public void visitBytes(BytesField field) throws Exception {

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.notifications.standard;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.notifications.Notification;
 import com.budgetview.desktop.notifications.NotificationHandler;
 import com.budgetview.desktop.time.TimeService;
@@ -44,6 +45,6 @@ public class StandardMessageNotificationHandler implements NotificationHandler {
   public static void notify(String message, GlobRepository repository) {
     repository.create(StandardMessage.TYPE,
                       value(StandardMessage.MESSAGE, message),
-                      FieldValue.value(StandardMessage.DATE, TimeService.getCurrentDate()));
+                      FieldValue.value(StandardMessage.DATE, Dates.toLocalDate(TimeService.getCurrentDate())));
   }
 }

@@ -1,5 +1,6 @@
 package org.globsframework.model.impl;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import junit.framework.Assert;
 import org.globsframework.metamodel.*;
@@ -247,10 +248,8 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     assertEquals(5l, glob.get(DummyObjectWithDefaultValues.LONG).longValue());
     assertEquals(true, glob.get(DummyObjectWithDefaultValues.BOOLEAN).booleanValue());
     assertTrue(glob.isTrue(DummyObjectWithDefaultValues.BOOLEAN));
-    TestUtils.assertDatesEqual((Date)DummyObjectWithDefaultValues.DATE.getDefaultValue(),
-                               glob.get(DummyObjectWithDefaultValues.DATE), 500);
-    TestUtils.assertDatesEqual((Date)DummyObjectWithDefaultValues.DATE.getDefaultValue(),
-                               glob.get(DummyObjectWithDefaultValues.TIMESTAMP), 500);
+    assertEquals(DummyObjectWithDefaultValues.DATE.getDefaultValue(), glob.get(DummyObjectWithDefaultValues.DATE));
+    assertEquals(DummyObjectWithDefaultValues.TIMESTAMP.getDefaultValue(), glob.get(DummyObjectWithDefaultValues.TIMESTAMP));
   }
 
   public void testCreationEvent() throws Exception {

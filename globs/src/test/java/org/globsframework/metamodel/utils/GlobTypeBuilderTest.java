@@ -36,7 +36,7 @@ public class GlobTypeBuilderTest extends TestCase {
     checkField(type, "blob", BytesField.class);
     checkField(type, "boolean", BooleanField.class);
     checkField(type, "date", DateField.class);
-    checkField(type, "timestamp", TimeStampField.class);
+    checkField(type, "timestamp", DateTimeField.class);
   }
 
   private void checkField(GlobType type, String fieldName, Class<? extends Field> fieldClass) {

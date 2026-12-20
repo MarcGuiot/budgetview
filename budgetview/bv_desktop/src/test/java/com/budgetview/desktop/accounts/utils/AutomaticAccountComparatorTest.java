@@ -61,7 +61,7 @@ public class AutomaticAccountComparatorTest extends TestCase {
                                      FieldValue.value(NUMBER, id),
                                      FieldValue.value(NAME, id),
                                      FieldValue.value(CARD_TYPE, AccountCardType.NOT_A_CARD.getId()),
-                                     FieldValue.value(CLOSED_DATE, Dates.parse(closedyyyymmdd)));
+                                     FieldValue.value(CLOSED_DATE, Dates.toLocalDate(Dates.parse(closedyyyymmdd))));
     accounts.add(account);
     return account;
   }

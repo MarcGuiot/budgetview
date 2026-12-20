@@ -133,7 +133,7 @@ public class PicsouSampleGenerator {
                                   value(Account.BRANCH_ID, BRANCH_ID),
                                   value(Account.NUMBER, accountNumber),
                                   value(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()),
-                                  value(Account.POSITION_DATE, Dates.parse(updateDate)),
+                                  value(Account.POSITION_DATE, Dates.toLocalDate(Dates.parse(updateDate))),
                                   value(Account.POSITION_WITH_PENDING, -1050.12))
       .get(Account.ID);
   }

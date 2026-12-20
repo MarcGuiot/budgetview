@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.Account;
 import com.budgetview.model.Bank;
@@ -68,7 +69,7 @@ public class AccountEditionPanel extends AbstractAccountPanel<GlobRepository> {
     Double position = account.get(Account.POSITION_WITH_PENDING);
     if (position != null) {
       String positionLabel = Formatting.toString(position);
-      Date date = account.get(Account.POSITION_DATE);
+      Date date = Dates.toDate(account.get(Account.POSITION_DATE));
       if (date != null) {
         String dateLabel = Formatting.toString(date);
         html.appendParagraph(Lang.get("account.readOnly.positionAndDate", positionLabel, dateLabel));
