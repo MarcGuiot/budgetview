@@ -121,7 +121,7 @@ public class FilteredRepeats {
 
       categorizationFilter.filterForTransactions(new GlobList(transaction));
       repeat.setFilter(categorizationFilter);
-      noneMatch |= categorizationFilter.matches(series, repository);
+      noneMatch |= categorizationFilter.test(series);
     }
     return !noneMatch;
   }

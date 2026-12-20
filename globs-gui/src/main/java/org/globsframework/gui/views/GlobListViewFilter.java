@@ -158,13 +158,13 @@ public class GlobListViewFilter implements ComponentHolder {
 
   private class OnKeyActionListener implements GlobMatcher, DocumentListener {
 
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       if ((defaultSelectionKey != null) && (item != null)
           && defaultSelectionKey.equals(item.getKey())) {
         return true;
       }
 
-      return defaultMatcher.matches(item, repository) && textMatches(item);
+      return defaultMatcher.test(item) && textMatches(item);
     }
 
     public void insertUpdate(DocumentEvent e) {

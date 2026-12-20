@@ -22,10 +22,12 @@ public class BudgetAreaStatFilter implements GlobMatcher {
   private Set<Integer> selectedMonthIds = Collections.emptySet();
   private BudgetArea budgetArea;
   private GlobMatcher accountMatcher = GlobMatchers.ALL;
+  private final GlobRepository repository;
 
-  public BudgetAreaStatFilter(BudgetArea budgetArea) {
+  public BudgetAreaStatFilter(BudgetArea budgetArea, GlobRepository repository) {
     this.budgetArea = budgetArea;
-    this.seriesDateFilter = SeriesMatchers.seriesActiveInPeriod(budgetArea, true, false, false);
+    this.repository = repository;
+    this.seriesDateFilter = SeriesMatchers.seriesActiveInPeriod(budgetArea, true, false, false, repository);
   }
 
   public void toggleMonthFilteringEnabled() {
@@ -41,12 +43,12 @@ public class BudgetAreaStatFilter implements GlobMatcher {
     this.seriesDateFilter.filterMonths(selectedMonthIds);
   }
 
-  public boolean matches(Glob periodSeriesStat, GlobRepository repository) {
+  public boolean test(Glob periodSeriesStat) {
     if (!periodSeriesStat.isTrue(PeriodSeriesStat.VISIBLE)) {
       return false;
     }
 
-    if (!accountMatcher.matches(periodSeriesStat, repository)) {
+    if (!accountMatcher.test(periodSeriesStat)) {
       return false;
     }
 
@@ -84,7 +86,7 @@ public class BudgetAreaStatFilter implements GlobMatcher {
       }
     }
     boolean activeMonthsInPeriod = !(selectedMonthIds.size() == notActive);
-    return activeMonthsInPeriod && seriesDateFilter.matches(series, repository);
+    return activeMonthsInPeriod && seriesDateFilter.test(series);
   }
 
   public void setAccountMatcher(GlobMatcher matcher) {

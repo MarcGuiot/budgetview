@@ -17,7 +17,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userOrSummaryMainAccounts(final Integer userAccountId) {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         Integer accountId = account.get(Account.ID);
         return Utils.equal(accountId, userAccountId) || Utils.equal(accountId, Account.MAIN_SUMMARY_ACCOUNT_ID);
       }
@@ -26,7 +26,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userOrSummaryMainAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserOrSummaryMain(account) && !account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId());
       }
     };
@@ -34,7 +34,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userOrAllAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserCreatedAccountOrAll(account);
       }
     };
@@ -45,7 +45,7 @@ public class AccountMatchers {
       return GlobMatchers.NONE;
     }
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         if (!Account.isUserCreatedAccount(account)) {
           return false;
         }
@@ -68,7 +68,7 @@ public class AccountMatchers {
 
   public static GlobMatcher activeMainAccountsForPlannedTransactions(final Integer monthId) {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           return false;
         }
@@ -97,7 +97,7 @@ public class AccountMatchers {
       return GlobMatchers.NONE;
     }
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         if (!Account.isUserCreatedMainAccount(account)) {
           return false;
         }
@@ -123,7 +123,7 @@ public class AccountMatchers {
       return GlobMatchers.NONE;
     }
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         if (!Account.isUserCreatedSavingsAccount(account)) {
           return false;
         }
@@ -146,7 +146,7 @@ public class AccountMatchers {
 
   public static GlobMatcher accountsNotClosedAsOf(final Date date) {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         Date endDate = account.get(Account.CLOSED_DATE);
         return endDate == null || endDate.after(date);
       }
@@ -155,7 +155,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userCreatedAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserCreatedAccount(account);
       }
     };
@@ -163,7 +163,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userCreatedAccounts(final AccountType type) {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserCreatedAccount(account) && type.getId().equals(account.get(Account.ACCOUNT_TYPE));
       }
     };
@@ -171,7 +171,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userCreatedMainAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserCreatedMainAccount(account);
       }
     };
@@ -179,7 +179,7 @@ public class AccountMatchers {
 
   public static GlobMatcher userCreatedSavingsAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return Account.isUserCreatedSavingsAccount(account);
       }
     };
@@ -187,7 +187,7 @@ public class AccountMatchers {
 
   public static GlobMatcher nonSummaryAccounts() {
     return new GlobMatcher() {
-      public boolean matches(Glob account, GlobRepository repository) {
+      public boolean test(Glob account) {
         return account != null &&
                !Account.SUMMARY_ACCOUNT_IDS.contains(account.get(Account.ID));
       }

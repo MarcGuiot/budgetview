@@ -124,7 +124,7 @@ public class NavigationPopup {
 
   private void initBudgetAreasPopup(JPopupMenu popup, SortedSet<Integer> monthIds, Set<Key> objectKeys) {
     addShowTransactionActions(popup, monthIds,
-                              TransactionMatchers.transactionsForBudgetAreas(GlobUtils.getValues(objectKeys, BudgetArea.ID)));
+                              TransactionMatchers.transactionsForBudgetAreas(GlobUtils.getValues(objectKeys, BudgetArea.ID), repository));
   }
 
   private void initSeriesPopup(JPopupMenu popup, SortedSet<Integer> monthIds, Set<Key> objectKeys) {

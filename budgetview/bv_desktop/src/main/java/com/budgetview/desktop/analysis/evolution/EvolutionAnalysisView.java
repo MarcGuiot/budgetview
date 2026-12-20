@@ -63,7 +63,7 @@ public class EvolutionAnalysisView extends AnalysisViewPanel {
           repository, parentDirectory, directory, seriesChartsColors);
     this.selectionService = directory.get(SelectionService.class);
     this.comparator = new SeriesWrapperComparator(repository, repository, new SeriesWrapperStringifier(repository, directory));
-    final SeriesWrapperMatchers.ActiveSeries activeSeriesMatcher = new SeriesWrapperMatchers.ActiveSeries() {
+    final SeriesWrapperMatchers.ActiveSeries activeSeriesMatcher = new SeriesWrapperMatchers.ActiveSeries(repository) {
       public Iterable<Integer> getMonthRange() {
         return Month.range(Month.offset(referenceMonthId, -MONTHS_BACK),
                            Month.offset(referenceMonthId, MONTHS_FORWARD));
@@ -74,7 +74,7 @@ public class EvolutionAnalysisView extends AnalysisViewPanel {
       }
     };
     this.seriesMatcher = new GlobMatcher() {
-      public boolean matches(Glob wrapper, GlobRepository repository) {
+      public boolean test(Glob wrapper) {
         if (!SeriesWrapper.isSeries(wrapper)) {
           return false;
         }
@@ -82,7 +82,7 @@ public class EvolutionAnalysisView extends AnalysisViewPanel {
         if (!currentBudgetArea.equals(Series.getBudgetArea(series))) {
           return false;
         }
-        return activeSeriesMatcher.matches(wrapper, repository);
+        return activeSeriesMatcher.test(wrapper);
       }
     };
 

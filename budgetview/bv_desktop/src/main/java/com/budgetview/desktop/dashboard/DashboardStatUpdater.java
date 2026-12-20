@@ -240,7 +240,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
       this.accountIds = accountIds;
     }
 
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       if (accountIds.isEmpty()) {
         return true;
       }

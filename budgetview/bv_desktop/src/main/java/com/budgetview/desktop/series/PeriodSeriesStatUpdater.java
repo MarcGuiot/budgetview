@@ -66,12 +66,12 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
 
   public void filterAllAccounts() {
     selectedAccountId = null;
-    selectedAccountSeriesMatcher = SeriesMatchers.seriesForGlobalBudget();
+    selectedAccountSeriesMatcher = SeriesMatchers.seriesForGlobalBudget(repository);
   }
 
   public void filterSingleAccount(final Integer accountId) {
     selectedAccountId = accountId;
-    selectedAccountSeriesMatcher = SeriesMatchers.seriesForAccount(selectedAccountId);
+    selectedAccountSeriesMatcher = SeriesMatchers.seriesForAccount(selectedAccountId, repository);
   }
 
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {
@@ -233,7 +233,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
     public void run(Glob seriesStat, GlobRepository remote) throws Exception {
       Integer seriesId = seriesStat.get(SeriesStat.TARGET);
       Glob series = remote.get(KeyBuilder.create(Series.TYPE, seriesId));
-      if (!selectedAccountSeriesMatcher.matches(series, remote)) {
+      if (!selectedAccountSeriesMatcher.test(series)) {
         return;
       }
 

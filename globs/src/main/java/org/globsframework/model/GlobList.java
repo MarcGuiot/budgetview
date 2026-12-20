@@ -64,7 +64,7 @@ public class GlobList extends ArrayList<Glob> {
   public GlobList filterSelf(GlobMatcher matcher, GlobRepository repository) {
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
-      if (!matcher.matches(glob, repository)) {
+      if (!matcher.test(glob)) {
         iter.remove();
       }
     }
@@ -74,7 +74,7 @@ public class GlobList extends ArrayList<Glob> {
   public GlobList filter(GlobMatcher matcher, GlobRepository repository) {
     GlobList result = new GlobList();
     for (Glob glob : this) {
-      if (matcher.matches(glob, repository)) {
+      if (matcher.test(glob)) {
         result.add(glob);
       }
     }
@@ -115,7 +115,7 @@ public class GlobList extends ArrayList<Glob> {
   public void removeAll(GlobMatcher matcher, GlobRepository repository) {
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
-      if (matcher.matches(glob, repository)) {
+      if (matcher.test(glob)) {
         iter.remove();
       }
     }

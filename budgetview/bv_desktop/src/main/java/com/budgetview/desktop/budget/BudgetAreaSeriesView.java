@@ -185,7 +185,7 @@ public class BudgetAreaSeriesView extends View implements Filterable {
                                            actualAmountLabel, plannedAmountLabel,
                                            repository, directory);
 
-    statFilter = new BudgetAreaStatFilter(budgetArea);
+    statFilter = new BudgetAreaStatFilter(budgetArea, repository);
 
     seriesRepeat =
       builder.addRepeat("seriesRepeat", new GlobList(), new SeriesRepeatComponentFactory(builder));

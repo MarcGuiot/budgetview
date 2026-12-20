@@ -13,7 +13,8 @@ import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
-import static org.globsframework.model.utils.GlobMatchers.and;
+import org.globsframework.model.utils.GlobMatchers;
+
 import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
 
 public class SeriesExpansionModel extends TableExpansionModel {
@@ -41,7 +42,7 @@ public class SeriesExpansionModel extends TableExpansionModel {
 
   protected boolean hasChildren(Key key, GlobMatcher baseMatcher, GlobRepository repository) {
     return repository.contains(SeriesWrapper.TYPE,
-                               and(fieldEquals(SeriesWrapper.PARENT, key.get(SeriesWrapper.ID)),
+                               GlobMatchers.and(fieldEquals(SeriesWrapper.PARENT, key.get(SeriesWrapper.ID)),
                                    baseMatcher));
   }
 

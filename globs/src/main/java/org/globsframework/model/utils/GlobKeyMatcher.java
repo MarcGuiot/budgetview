@@ -11,7 +11,7 @@ public class GlobKeyMatcher implements GlobMatcher {
     this.key = key;
   }
 
-  public boolean matches(Glob item, GlobRepository repository) {
+  public boolean test(Glob item) {
     return (item != null) && item.getKey().equals(key);
   }
 }

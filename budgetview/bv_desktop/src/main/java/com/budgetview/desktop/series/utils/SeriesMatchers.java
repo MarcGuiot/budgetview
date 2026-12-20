@@ -23,7 +23,7 @@ public class SeriesMatchers {
 
   public static GlobMatcher activeInMonth(final int monthId) {
     return new GlobMatcher() {
-      public boolean matches(Glob series, GlobRepository repository) {
+      public boolean test(Glob series) {
         if (series == null) {
           return false;
         }
@@ -40,8 +40,8 @@ public class SeriesMatchers {
     };
   }
 
-  public static MonthMatcher seriesActiveInPeriod(final BudgetArea budgetArea, boolean showOnlyForActiveMonths, boolean showOnlyIfAvailableOnAllMonths, boolean showOnPreviousAndNextMonth) {
-    return new SeriesFirstEndDateFilter(showOnlyForActiveMonths, showOnlyIfAvailableOnAllMonths, showOnPreviousAndNextMonth) {
+  public static MonthMatcher seriesActiveInPeriod(final BudgetArea budgetArea, boolean showOnlyForActiveMonths, boolean showOnlyIfAvailableOnAllMonths, boolean showOnPreviousAndNextMonth, final GlobRepository repository) {
+    return new SeriesFirstEndDateFilter(showOnlyForActiveMonths, showOnlyIfAvailableOnAllMonths, showOnPreviousAndNextMonth, repository) {
       protected boolean isEligible(Glob series, GlobRepository repository) {
         return budgetArea.getId().equals(series.get(Series.BUDGET_AREA));
       }
@@ -53,24 +53,24 @@ public class SeriesMatchers {
                not(fieldEquals(Series.ID, Series.ACCOUNT_SERIES_ID)));
   }
 
-  public static GlobMatcher seriesForAccount(final Glob account) {
-    return seriesForAccount(account != null ? account.get(Account.ID) : null);
+  public static GlobMatcher seriesForAccount(final Glob account, final GlobRepository repository) {
+    return seriesForAccount(account != null ? account.get(Account.ID) : null, repository);
   }
 
-  public static GlobMatcher seriesForAccount(final Integer accountId) {
+  public static GlobMatcher seriesForAccount(final Integer accountId, final GlobRepository repository) {
     if (accountId == null) {
       return GlobMatchers.ALL;
     }
     return new GlobMatcher() {
-      public boolean matches(Glob series, GlobRepository repository) {
+      public boolean test(Glob series) {
         return Series.isSeriesForAccount(series, accountId, repository);
       }
     };
   }
 
-  public static GlobMatcher seriesForGlobalBudget() {
+  public static GlobMatcher seriesForGlobalBudget(final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob series, GlobRepository repository) {
+      public boolean test(Glob series) {
         Glob account = repository.findLinkTarget(series, Series.TARGET_ACCOUNT);
         if (account != null && !Account.isMain(account) && !Account.isSavings(account)) {
           return false;
@@ -99,8 +99,11 @@ public class SeriesMatchers {
     private boolean showOnPreviousAndNextMonth;
     private Set<Integer> selectedMonthIds = Collections.emptySet();
     private Set<Integer> expandedMonthIds = Collections.emptySet();
+    private final GlobRepository repository;
 
-    private SeriesFirstEndDateFilter(boolean showOnlyForActiveMonths, boolean showOnlyIfAvailableOnAllMonths, boolean showOnPreviousAndNextMonth) {
+    private SeriesFirstEndDateFilter(boolean showOnlyForActiveMonths, boolean showOnlyIfAvailableOnAllMonths, boolean showOnPreviousAndNextMonth,
+                                     GlobRepository repository) {
+      this.repository = repository;
       this.showOnlyForActiveMonths = showOnlyForActiveMonths;
       this.showOnlyIfAvailableOnAllMonths = showOnlyIfAvailableOnAllMonths;
       this.showOnPreviousAndNextMonth = showOnPreviousAndNextMonth;
@@ -117,7 +120,7 @@ public class SeriesMatchers {
       expandedMonthIds.removeAll(selectedMonthIds);
     }
 
-    public boolean matches(Glob series, GlobRepository repository) {
+    public boolean test(Glob series) {
       if (!isEligible(series, repository)) {
         return false;
       }

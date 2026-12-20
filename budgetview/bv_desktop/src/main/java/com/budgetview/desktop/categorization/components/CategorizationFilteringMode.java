@@ -75,7 +75,7 @@ public enum CategorizationFilteringMode {
       }
 
       case MISSING_RECONCILIATION_ANNOTATION: {
-        return TransactionMatchers.missingReconciliationAnnotation(reconciledTransactions);
+        return TransactionMatchers.missingReconciliationAnnotation(reconciledTransactions, repository);
       }
 
       case TO_RECONCILE: {

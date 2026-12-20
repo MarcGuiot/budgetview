@@ -43,7 +43,7 @@ public class TransactionFilterPanel extends TextFilterPanel {
       amountStringifier = descriptionService.getStringifier(Transaction.AMOUNT);
     }
 
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       String text = amountStringifier.toString(item, repository);
       return text != null && text.contains(searchFilter);
     }
@@ -62,7 +62,7 @@ public class TransactionFilterPanel extends TextFilterPanel {
       seriesNameStringifier = new TransactionSeriesStringifier();
     }
 
-    public boolean matches(Glob transaction, GlobRepository repository) {
+    public boolean test(Glob transaction) {
       Integer subSeriesId = transaction.get(Transaction.SUB_SERIES);
       String text =
         subSeriesId != null ?

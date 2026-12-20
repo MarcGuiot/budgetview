@@ -15,7 +15,7 @@ import java.util.*;
 public class GlobMatchers {
 
   public static GlobMatcher ALL = new GlobMatcher() {
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       return true;
     }
 
@@ -25,7 +25,7 @@ public class GlobMatchers {
   };
 
   public static GlobMatcher NONE = new GlobMatcher() {
-    public boolean matches(Glob item, GlobRepository repository) {
+    public boolean test(Glob item) {
       return false;
     }
 
@@ -43,7 +43,7 @@ public class GlobMatchers {
       return GlobMatchers.NONE;
     }
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         Integer fieldValue = item.get(field);
         for (Integer value : values) {
           if (Utils.equal(fieldValue, value)) {
@@ -69,7 +69,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldEqualsIgnoreCase(final StringField field, final String value) {
     return new GlobMatcher() {
-      public boolean matches(Glob glob, GlobRepository repository) {
+      public boolean test(Glob glob) {
         return Utils.equalIgnoreCase(glob.get(field), value);
       }
 
@@ -97,7 +97,7 @@ public class GlobMatchers {
 
   public static GlobMatcher isNotTrue(final BooleanField field) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         Boolean value = item.get(field);
         return value == null || value == false;
       }
@@ -126,7 +126,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldBefore(final DateField field, final Date date) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field).before(date);
       }
     };
@@ -134,7 +134,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldAfter(final DateField field, final Date date) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field).after(date);
       }
     };
@@ -146,7 +146,7 @@ public class GlobMatchers {
     }
     final String rawValue = normalize(value);
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         String actual = item.get(field);
         return actual != null && normalize(actual).contains(rawValue);
       }
@@ -198,7 +198,7 @@ public class GlobMatchers {
     }
     final Field sourceFielsArray[] = sourceFields.toArray(new Field[sourceFields.size()]);
     return new GlobMatcher() {
-      public boolean matches(final Glob item, GlobRepository repository) {
+      public boolean test(final Glob item) {
         for (int j = 0; j < sourceFielsArray.length; j++) {
           Field field = sourceFielsArray[j];
           if (!Utils.equal(targetValue[j], item.getValue(field))) {
@@ -238,9 +238,9 @@ public class GlobMatchers {
   }
 
   public static GlobMatcher linkTargetFieldEquals(final Link link, final Field targetField,
-                                                  final Object targetFieldValue) {
+                                                  final Object targetFieldValue, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         final Glob target = repository.findLinkTarget(item, link);
         if (target == null) {
           return false;
@@ -255,11 +255,11 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher linkedTo(final Link link, final GlobMatcher linkedObjectMatcher) {
+  public static GlobMatcher linkedTo(final Link link, final GlobMatcher linkedObjectMatcher, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         Glob target = repository.findLinkTarget(item, link);
-        return (target != null) && linkedObjectMatcher.matches(target, repository);
+        return (target != null) && linkedObjectMatcher.test(target);
       }
 
       public String toString() {
@@ -268,9 +268,9 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher linkTargetIsNull(final Link link) {
+  public static GlobMatcher linkTargetIsNull(final Link link, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return repository.findLinkTarget(item, link) == null;
       }
     };
@@ -278,7 +278,7 @@ public class GlobMatchers {
 
   public static GlobMatcher isNull(final Field field) {
     return new GlobMatcher() {
-      public boolean matches(Glob glob, GlobRepository repository) {
+      public boolean test(Glob glob) {
         return glob.getValue(field) == null;
       }
 
@@ -290,7 +290,7 @@ public class GlobMatchers {
 
   public static GlobMatcher isNotNull(final Field field) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.getValue(field) != null;
       }
 
@@ -302,7 +302,7 @@ public class GlobMatchers {
 
   public static GlobMatcher isNullOrEmpty(final StringField field) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return Strings.isNullOrEmpty(item.get(field));
       }
 
@@ -314,7 +314,7 @@ public class GlobMatchers {
 
   public static GlobMatcher isNotEmpty(final StringField field) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return Strings.isNotEmpty(item.get(field));
       }
 
@@ -348,9 +348,9 @@ public class GlobMatchers {
       return significantMatchers.get(0);
     }
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         for (GlobMatcher matcher : matchers) {
-          if (matcher != null && !matcher.matches(item, repository)) {
+          if (matcher != null && !matcher.test(item)) {
             return false;
           }
         }
@@ -386,9 +386,9 @@ public class GlobMatchers {
       return significantMatchers.get(0);
     }
     return new GlobMatcher() {
-      public boolean matches(Glob glob, GlobRepository repository) {
+      public boolean test(Glob glob) {
         for (GlobMatcher matcher : matchers) {
-          if (matcher.matches(glob, repository)) {
+          if (matcher.test(glob)) {
             return true;
           }
         }
@@ -409,8 +409,8 @@ public class GlobMatchers {
 
   public static GlobMatcher not(final GlobMatcher matcher) {
     return new GlobMatcher() {
-      public boolean matches(Glob glob, GlobRepository repository) {
-        return !matcher.matches(glob, repository);
+      public boolean test(Glob glob) {
+        return !matcher.test(glob);
       }
 
       public String toString() {
@@ -421,7 +421,7 @@ public class GlobMatchers {
 
   public static GlobMatcher keyEquals(final Key key) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return key.equals(item.getKey());
       }
 
@@ -433,7 +433,7 @@ public class GlobMatchers {
 
   public static GlobMatcher keyIn(final Collection<Key> keys) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return keys.contains(item.getKey());
       }
 
@@ -446,7 +446,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldIn(final IntegerField field, final Collection<Integer> values) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         Integer value = item.get(field);
         return value != null && values.contains(value);
       }
@@ -459,7 +459,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldGreaterOrEqual(final IntegerField field, final int value) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field) >= value;
       }
 
@@ -471,7 +471,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldStrictlyGreaterThan(final IntegerField field, final int value) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field) > value;
       }
 
@@ -483,7 +483,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldStrictlyLessThan(final IntegerField field, final int value) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field) < value;
       }
 
@@ -495,7 +495,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldLessOrEqual(final IntegerField field, final int value) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return item.get(field) <= value;
       }
 
@@ -507,7 +507,7 @@ public class GlobMatchers {
 
   public static GlobMatcher fieldContained(final Field field, final Collection values) {
     return new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return values.contains(item.getValue(field));
       }
 
@@ -528,7 +528,7 @@ public class GlobMatchers {
       this.value = value;
     }
 
-    public boolean matches(Glob glob, GlobRepository repository) {
+    public boolean test(Glob glob) {
       return Utils.equal(value, glob.getValue(field));
     }
 
@@ -546,7 +546,7 @@ public class GlobMatchers {
       this.values = values;
     }
 
-    public boolean matches(Glob glob, GlobRepository repository) {
+    public boolean test(Glob glob) {
       return values.contains(glob.getValue(field));
     }
 

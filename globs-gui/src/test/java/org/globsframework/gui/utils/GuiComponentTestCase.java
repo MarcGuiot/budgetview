@@ -35,7 +35,7 @@ public abstract class GuiComponentTestCase extends GuiTestCase {
 
   protected GlobMatcher createNameMatcher(final String substring) {
     return new GlobMatcher() {
-      public boolean matches(Glob dummyObject, GlobRepository repository) {
+      public boolean test(Glob dummyObject) {
         return dummyObject.get(DummyObject.NAME).contains(substring);
       }
     };

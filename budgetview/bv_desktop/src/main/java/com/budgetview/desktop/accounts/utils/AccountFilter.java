@@ -48,7 +48,7 @@ public class AccountFilter {
                                                   Directory directory) {
     return new AccountFilter(filterManager, repository, directory, new AccountsToMatcherConverter() {
       public GlobMatcher convert(GlobList selectedAccounts) {
-        return PeriodSeriesStat.statsForAccounts(selectedAccounts.getValueSet(Account.ID));
+        return PeriodSeriesStat.statsForAccounts(selectedAccounts.getValueSet(Account.ID), repository);
       }
     });
   }

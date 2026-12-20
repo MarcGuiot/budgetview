@@ -536,7 +536,7 @@ public class ImportSession {
 
   private void addProviderTransactionToDelete(final Integer provider, final Integer providerConnectionId, final Integer providerAccountId, final Integer providerTransactionId) {
     providerTransactionsToDeleteMatchers.add(new GlobMatcher() {
-      public boolean matches(Glob transaction, GlobRepository repository) {
+      public boolean test(Glob transaction) {
         return Utils.equal(provider, transaction.get(Transaction.PROVIDER)) &&
                Utils.equal(providerConnectionId, transaction.get(Transaction.PROVIDER_CONNECTION_ID)) &&
                Utils.equal(providerAccountId, transaction.get(Transaction.PROVIDER_ACCOUNT_ID)) &&

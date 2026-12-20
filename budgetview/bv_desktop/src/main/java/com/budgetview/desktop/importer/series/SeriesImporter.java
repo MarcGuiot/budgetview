@@ -97,7 +97,7 @@ public class SeriesImporter {
 
       if (splitted.length == 1) {
         GlobList seriesList = localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
-                                                                      SeriesMatchers.seriesForAccount(targetAccount)));
+                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository)));
         for (Glob series : seriesList) {
           if (seriesId != null) {
             duplicate = true;
@@ -109,7 +109,7 @@ public class SeriesImporter {
       }
       else if (splitted.length == 2) {
         GlobList seriesList = localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
-                                                                      SeriesMatchers.seriesForAccount(targetAccount)));
+                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository)));
         for (Glob series : seriesList) {
           GlobList subSeriesList = localRepository.findLinkedTo(series, SubSeries.SERIES);
           for (Glob subSeries : subSeriesList) {

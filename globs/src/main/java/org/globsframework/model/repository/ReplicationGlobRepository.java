@@ -282,13 +282,13 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
 
   public void delete(GlobList list) throws OperationDenied {
     GlobList localDelete = list.filter(new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return managedTypes.contains(item.getType());
       }
     }, this);
     super.delete(localDelete);
     GlobList remoteDelete = list.filter(new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return !managedTypes.contains(item.getType());
       }
     }, originalRepository);
@@ -415,8 +415,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
       this.matcher = matcher;
     }
 
-    public boolean matches(Glob item, GlobRepository repository) {
-      return matcher.matches(item, ReplicationGlobRepository.this);
+    public boolean test(Glob item) {
+      return matcher.test(item);
     }
   }
 

@@ -86,7 +86,7 @@ public class SeriesEvolutionTableView extends View {
     // attention CategoryExpansionModel doit etre enregistré comme listener de changetSet avant la table.
     expansionModel = new SeriesExpansionModel(repository, tableAdapter, directory);
     expansionModel.setBaseMatcher(or(not(fieldEquals(SeriesWrapper.ITEM_TYPE, SeriesWrapperType.SERIES.getId())),
-                                     new SeriesWrapperMatchers.ActiveSeries() {
+                                     new SeriesWrapperMatchers.ActiveSeries(repository) {
                                        public Iterable<Integer> getMonthRange() {
                                          if (monthColumns.isEmpty()) {
                                            return Collections.emptyList();
@@ -266,7 +266,7 @@ public class SeriesEvolutionTableView extends View {
   }
 
   private class SeriesWrapperMatcher implements GlobMatcher {
-    public boolean matches(Glob wrapper, GlobRepository repository) {
+    public boolean test(Glob wrapper) {
       return !SeriesWrapper.isAll(wrapper);
     }
   }

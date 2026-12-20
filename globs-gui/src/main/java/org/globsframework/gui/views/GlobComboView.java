@@ -189,10 +189,10 @@ public class GlobComboView extends AbstractGlobComponentHolder<GlobComboView> im
     else {
       Glob glob = (Glob)jComboBox.getSelectedItem();
       model.model.setFilter(matcher, true);
-      if (glob != null && matcher.matches(glob, repository)) {
+      if (glob != null && matcher.test(glob)) {
         jComboBox.setSelectedItem(glob);
       }
-      if ((glob == null || !matcher.matches(glob, repository)) && model.model.size() != 0) {
+      if ((glob == null || !matcher.test(glob)) && model.model.size() != 0) {
         jComboBox.setSelectedIndex(0);
       }
     }

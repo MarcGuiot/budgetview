@@ -156,7 +156,7 @@ public class SeriesStat {
 
   public static GlobMatcher isSummary() {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat);
       }
     };
@@ -164,7 +164,7 @@ public class SeriesStat {
 
   public static GlobMatcher isForAccount(final int accountId) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return seriesStat != null && equal(accountId, seriesStat.get(SeriesStat.ACCOUNT));
       }
     };
@@ -172,7 +172,7 @@ public class SeriesStat {
 
   public static GlobMatcher isSeriesForAccount(final int accountId) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return seriesStat != null && equal(accountId, seriesStat.get(SeriesStat.ACCOUNT)) && isForSeries(seriesStat);
       }
     };
@@ -180,7 +180,7 @@ public class SeriesStat {
 
   public static GlobMatcher isSummaryForSeries() {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat) && isForSeries(seriesStat);
       }
     };
@@ -188,15 +188,15 @@ public class SeriesStat {
 
   public static GlobMatcher isSummaryForGroup() {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat) && isForGroup(seriesStat);
       }
     };
   }
 
-  public static GlobMatcher isSeriesInGroup(final Integer groupId) {
+  public static GlobMatcher isSeriesInGroup(final Integer groupId, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         if ((seriesStat == null) || !isForSeries(seriesStat)) {
           return false;
         }
@@ -206,9 +206,9 @@ public class SeriesStat {
     };
   }
 
-  public static GlobMatcher isRoot() {
+  public static GlobMatcher isRoot(final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         if (seriesStat == null || !isSummary(seriesStat)) {
           return false;
         }
@@ -234,7 +234,7 @@ public class SeriesStat {
 
   public static GlobMatcher linkedToSeries(final org.globsframework.model.Key seriesKey) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&
                equal(seriesStat.get(SeriesStat.TARGET_TYPE), SeriesType.SERIES.getId()) &&
                equal(seriesStat.get(SeriesStat.TARGET), seriesKey.get(Series.ID));
@@ -244,7 +244,7 @@ public class SeriesStat {
 
   public static GlobMatcher summariesLinkedToSeries(final org.globsframework.model.Key seriesKey) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&
                isSummary(seriesStat) &&
                equal(seriesStat.get(SeriesStat.TARGET_TYPE), SeriesType.SERIES.getId()) &&
@@ -272,9 +272,9 @@ public class SeriesStat {
                   repository);
   }
 
-  public static GlobMatcher isSummaryForBudgetArea(final BudgetArea budgetArea) {
+  public static GlobMatcher isSummaryForBudgetArea(final BudgetArea budgetArea, final GlobRepository repository) {
     return new GlobMatcher() {
-      public boolean matches(Glob seriesStat, GlobRepository repository) {
+      public boolean test(Glob seriesStat) {
         if (seriesStat == null || !isSummary(seriesStat)) {
           return false;
         }

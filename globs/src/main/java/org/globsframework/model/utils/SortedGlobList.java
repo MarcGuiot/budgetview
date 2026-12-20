@@ -62,7 +62,7 @@ public class SortedGlobList implements Iterable<Glob> {
   public int firstIndexOf(GlobMatcher matcher, GlobRepository repository) {
     int index = 0;
     for (Glob item : list) {
-      if (matcher.matches(item, repository)) {
+      if (matcher.test(item)) {
         return index;
       }
       index++;
@@ -72,7 +72,7 @@ public class SortedGlobList implements Iterable<Glob> {
 
   public Glob getFirst(GlobMatcher matcher, GlobRepository repository) {
     for (Glob item : list) {
-      if (matcher.matches(item, repository)) {
+      if (matcher.test(item)) {
         return item;
       }
     }

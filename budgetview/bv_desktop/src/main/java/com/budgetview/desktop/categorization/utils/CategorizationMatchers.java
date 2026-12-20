@@ -16,12 +16,12 @@ import java.util.Set;
 
 public class CategorizationMatchers {
 
-  public static CategorizationFilter seriesCategorizationFilter(final BudgetArea budgetArea) {
-    return new DefaultCategorizationFilter(budgetArea);
+  public static CategorizationFilter seriesCategorizationFilter(final BudgetArea budgetArea, GlobRepository repository) {
+    return new DefaultCategorizationFilter(budgetArea, repository);
   }
 
-  public static CategorizationFilter deferredCardCategorizationFilter() {
-    DefaultCategorizationFilter filter = new DefaultCategorizationFilter(BudgetArea.OTHER);
+  public static CategorizationFilter deferredCardCategorizationFilter(GlobRepository repository) {
+    DefaultCategorizationFilter filter = new DefaultCategorizationFilter(BudgetArea.OTHER, repository);
     filter.excludeCardAccounts = true;
     return filter;
   }
@@ -31,8 +31,11 @@ public class CategorizationMatchers {
     private MonthMatcher monthFilter;
     private boolean excludeCardAccounts = false;
 
-    public DefaultCategorizationFilter(final BudgetArea budgetArea) {
-      monthFilter = SeriesMatchers.seriesActiveInPeriod(budgetArea, false, true, true);
+    private final GlobRepository repository;
+
+    public DefaultCategorizationFilter(final BudgetArea budgetArea, GlobRepository repository) {
+      this.repository = repository;
+      monthFilter = SeriesMatchers.seriesActiveInPeriod(budgetArea, false, true, true, repository);
     }
 
     public void filterForTransactions(GlobList transactions) {
@@ -41,14 +44,14 @@ public class CategorizationMatchers {
       this.transactions = transactions;
     }
 
-    public boolean matches(Glob series, GlobRepository repository) {
+    public boolean test(Glob series) {
       if (transactions.isEmpty()) {
         return false;
       }
       if (series.get(Series.ID).equals(Series.ACCOUNT_SERIES_ID)) {
         return false;
       }
-      if (!monthFilter.matches(series, repository)) {
+      if (!monthFilter.test(series)) {
         return false;
       }
 

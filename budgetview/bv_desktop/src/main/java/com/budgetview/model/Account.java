@@ -715,19 +715,19 @@ public class Account {
   }
 
   public static class UserSavingAccountMatcher implements GlobMatcher {
-    public boolean matches(Glob account, GlobRepository repository) {
+    public boolean test(Glob account) {
       return isUserCreatedSavingsAccount(account);
     }
   }
 
   public static class UserOrSummaryMainMatcher implements GlobMatcher {
-    public boolean matches(Glob account, GlobRepository repository) {
+    public boolean test(Glob account) {
       return isUserOrSummaryMain(account);
     }
   }
 
   public static class UserAccountMatcher implements GlobMatcher {
-    public boolean matches(Glob account, GlobRepository repository) {
+    public boolean test(Glob account) {
       return isUserCreatedAccount(account)
              && account.get(Account.ACCOUNT_TYPE).equals(AccountType.MAIN.getId());
     }

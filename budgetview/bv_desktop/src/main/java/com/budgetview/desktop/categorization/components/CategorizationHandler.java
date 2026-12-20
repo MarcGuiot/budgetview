@@ -238,7 +238,7 @@ public class CategorizationHandler implements GlobSelectionListener, ChangeSetLi
 
     if (selectedTransactions.size() == 1) {
       reconciliationPanel.update(first);
-      if (toReconcileMatcher.matches(first, repository) && Transaction.isCategorized(first)) {
+      if (toReconcileMatcher.test(first) && Transaction.isCategorized(first)) {
         categorizationCard.showReconciliation();
         return;
       }

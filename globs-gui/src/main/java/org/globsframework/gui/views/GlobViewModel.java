@@ -98,7 +98,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
       return -1;
     }
     return globs.firstIndexOf(new GlobMatcher() {
-      public boolean matches(Glob item, GlobRepository repository) {
+      public boolean test(Glob item) {
         return glob == item;
       }
     }, repository);
@@ -203,7 +203,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
 
     public void visitCreation(Key key, FieldValues values) throws Exception {
       Glob glob = repository.get(key);
-      if (matcher.matches(glob, repository)) {
+      if (matcher.test(glob)) {
         int index = globs.add(glob);
         listener.globInserted(index);
       }
@@ -211,7 +211,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
 
     public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
       Glob glob = repository.get(key);
-      boolean matches = matcher.matches(glob, repository);
+      boolean matches = matcher.test(glob);
       int previousIndex = globs.firstIndexOf(new GlobKeyMatcher(key), repository);
       boolean wasPresent = previousIndex >= 0;
       if (wasPresent && !matches) {
@@ -255,7 +255,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
       Set<Key> created = set.getCreated(type);
       for (Key key : created) {
         Glob glob = repository.find(key);
-        if ((glob != null) && matcher.matches(glob, repository)) {
+        if ((glob != null) && matcher.test(glob)) {
           toAdd.add(glob);
         }
       }
@@ -291,7 +291,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
       }
 
       for (Glob glob : toAdd) {
-        if (matcher.matches(glob, repository)) {
+        if (matcher.test(glob)) {
           newList.add(glob);
         }
       }

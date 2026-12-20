@@ -92,7 +92,7 @@ public abstract class ReconciliationNavigationPanel implements GlobSelectionList
       return false;
     }
     for (Glob transaction : transactions) {
-      if (toReconcileMatcher.matches(transaction, repository)) {
+      if (toReconcileMatcher.test(transaction)) {
         return true;
       }
     }

@@ -366,7 +366,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
 
     GlobList stats = repository.getAll(SeriesStat.TYPE,
                                        and(fieldIn(SeriesStat.MONTH, selectedMonthIds),
-                                           isRoot(),
+                                           isRoot(repository),
                                            not(fieldEquals(SeriesStat.TARGET, Series.UNCATEGORIZED_SERIES_ID))));
     for (SeriesOrGroup seriesOrGroup : SeriesOrGroup.getAllFromSeriesStat(stats)) {
       Double amount = getTotalAmountForSelectedPeriod(seriesOrGroup);
@@ -385,7 +385,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
     StackChartDataset incomeDataset = new StackChartDataset();
     StackChartDataset expensesDataset = new StackChartDataset();
 
-    GlobList stats = repository.getAll(SeriesStat.TYPE, and(isSeriesInGroup(groupId), fieldIn(SeriesStat.MONTH, selectedMonthIds)));
+    GlobList stats = repository.getAll(SeriesStat.TYPE, and(isSeriesInGroup(groupId, repository), fieldIn(SeriesStat.MONTH, selectedMonthIds)));
     for (SeriesOrGroup seriesOrGroup : SeriesOrGroup.getAllFromSeriesStat(stats)) {
       if (seriesOrGroup.shouldCreateWrapper(repository)) {
         double amount = getTotalAmountForSelectedPeriod(seriesOrGroup);
@@ -411,7 +411,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
     StackChartDataset incomeDataset = new StackChartDataset();
     StackChartDataset expensesDataset = new StackChartDataset();
 
-    GlobList stats = repository.getAll(SeriesStat.TYPE, and(isRoot(), fieldIn(SeriesStat.MONTH, selectedMonthIds)));
+    GlobList stats = repository.getAll(SeriesStat.TYPE, and(isRoot(repository), fieldIn(SeriesStat.MONTH, selectedMonthIds)));
     for (SeriesOrGroup seriesOrGroup : SeriesOrGroup.getAllFromSeriesStat(stats)) {
       if (budgetAreas.contains(seriesOrGroup.getBudgetArea(repository)) &&
           seriesOrGroup.shouldCreateWrapper(repository)) {

@@ -20,7 +20,7 @@ public class ReferenceTransactionFilter implements GlobMatcher {
     accountId = current.get(Transaction.ACCOUNT); 
   }
 
-  public boolean matches(Glob transaction, GlobRepository repository) {
+  public boolean test(Glob transaction) {
     return !transaction.isTrue(Transaction.PLANNED) && 
            !transaction.isTrue(Transaction.MIRROR) && 
            !Transaction.isToReconcile(transaction) &&

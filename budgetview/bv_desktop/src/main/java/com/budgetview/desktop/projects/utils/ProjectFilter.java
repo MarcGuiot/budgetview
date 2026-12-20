@@ -13,15 +13,17 @@ public class ProjectFilter implements GlobMatcher {
 
   private Integer firstMonth;
   private Integer currentMonth;
+  private final GlobRepository repository;
 
-  public ProjectFilter(SortedSet<Integer> selectedMonths, Integer currentMonth) {
+  public ProjectFilter(SortedSet<Integer> selectedMonths, Integer currentMonth, GlobRepository repository) {
+    this.repository = repository;
     this.currentMonth = currentMonth;
     if (!selectedMonths.isEmpty()) {
       firstMonth = selectedMonths.first();
     }
   }
 
-  public boolean matches(Glob project, GlobRepository repository) {
+  public boolean test(Glob project) {
     if ((project == null) || (firstMonth == null) || (currentMonth == null)) {
       return false;
     }
