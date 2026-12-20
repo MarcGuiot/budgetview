@@ -1,12 +1,12 @@
 """Renomme les packages du cœur interne vers ceux du Globs public, comme le fera la bascule.
 
-    python3 rename_packages.py <répertoire des sources copiées> <kept-classes.txt> <sources gardées...>
+    python3 rename_packages.py <sources copiées> <kept-classes.txt> <public-classes.txt> <sources gardées...>
 
 org.globsframework.{model,metamodel,streams,utils} devient org.globsframework.core.…, et
 utils.directory devient core.directory. Les classes gardées (kept-classes.txt : classes du cœur interne
 sans équivalent public que BudgetView conserve) gardent leur nom complet : elles ne sont pas renommées,
 et un import « .* » de leur package est conservé à côté de sa version renommée. Les sources des classes
-gardées gardent leur package et importent celui du cœur public qui lui correspond.
+gardées gardent leur package et importent celui du cœur public qui lui correspond, s'il existe.
 """
 import pathlib
 import re
@@ -28,7 +28,8 @@ def main():
     work = pathlib.Path(sys.argv[1])
     kept = [line.split('#')[0].strip() for line in open(sys.argv[2], encoding='utf-8')]
     kept = sorted((k for k in kept if k), key=len, reverse=True)
-    kept_sources = {pathlib.Path(p).resolve() for p in sys.argv[3:]}
+    public_packages = {line.strip().rsplit('.', 1)[0] for line in open(sys.argv[3], encoding='utf-8') if line.strip()}
+    kept_sources = {pathlib.Path(p).resolve() for p in sys.argv[4:]}
     kept_packages = {k.rsplit('.', 1)[0] for k in kept}
 
     for path in work.rglob('*.java'):
@@ -57,7 +58,8 @@ def main():
         extra = ['import %s.*;' % p for p in wildcards]
         if is_kept_source:
             text = text.replace('package @@OWN@@;', 'package %s;' % own_package, 1)
-            extra.append('import %s.*;' % renamed(own_package))
+            if renamed(own_package) in public_packages:
+                extra.append('import %s.*;' % renamed(own_package))
         extra = [line for line in extra if line not in text]
         if extra:
             first_import = re.search(r'^import ', text, re.M)

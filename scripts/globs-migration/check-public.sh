@@ -116,7 +116,10 @@ done < "$KEPT_LIST"
 
 # Renommage des packages du cœur, comme à la bascule. Les packages conservés (gui, sqlstreams, xml…)
 # et les classes gardées gardent leur nom.
-python3 -I "$ROOT/scripts/globs-migration/rename_packages.py" "$WORK/src" "$KEPT_LIST" "${KEPT_SOURCES[@]}"
+unzip -Z1 "$WORK"/lib/globs-*.jar | grep -E '\.class$' | grep -v '\$' | sed 's/\.class$//; s|/|.|g' \
+  | sort > "$WORK/public-classes.txt"
+python3 -I "$ROOT/scripts/globs-migration/rename_packages.py" "$WORK/src" "$KEPT_LIST" "$WORK/public-classes.txt" \
+  "${KEPT_SOURCES[@]}"
 
 # Classes du cœur interne, sous leur nom après renommage des packages, comparées au jar public :
 #  - même nom complet                 -> rien à faire ;
@@ -124,8 +127,6 @@ python3 -I "$ROOT/scripts/globs-migration/rename_packages.py" "$WORK/src" "$KEPT
 #  - absente sans homonyme unique     -> écart d'API réel (missing-classes.txt).
 # Les annotations sont exclues des déménagements : leurs homonymes publics ne sont pas des annotations
 # Java (ex. annotations.Key -> model.Key).
-unzip -Z1 "$WORK"/lib/globs-*.jar | grep -E '\.class$' | grep -v '\$' | sed 's/\.class$//; s|/|.|g' \
-  | sort > "$WORK/public-classes.txt"
 (cd "$ROOT/globs/src/main/java" && find org/globsframework/{model,metamodel,streams,utils} -name '*.java') \
   | sed 's/\.java$//; s|/|.|g' \
   | sed -E 's/^org\.globsframework\.utils\.directory/org.globsframework.core.directory/; t; s/^org\.globsframework\./org.globsframework.core./' \

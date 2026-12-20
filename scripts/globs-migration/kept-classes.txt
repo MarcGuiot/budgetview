@@ -4,3 +4,30 @@
 # contre le Globs public, sans renommer leur package.
 org.globsframework.model.GlobList
 org.globsframework.model.utils.EmptyGlobList
+
+# Mise en forme et description des Globs (stringifiers, DescriptionService), utilisées par l'IHM
+org.globsframework.model.format.ChangeSetPrinter
+org.globsframework.model.format.DescriptionService
+org.globsframework.model.format.Formats
+org.globsframework.model.format.GlobDump
+org.globsframework.model.format.GlobLinkStringifier
+org.globsframework.model.format.GlobListStringifier
+org.globsframework.model.format.GlobListStringifiers
+org.globsframework.model.format.GlobStringifier
+org.globsframework.model.format.GlobStringifiers
+org.globsframework.model.format.GlobTreePrinter
+org.globsframework.model.format.utils.AbstractGlobFieldStringifier
+org.globsframework.model.format.utils.AbstractGlobStringifier
+org.globsframework.model.format.utils.CompositeGlobListStringifier
+org.globsframework.model.format.utils.DefaultDescriptionService
+org.globsframework.model.format.utils.EmptyGlobStringifier
+org.globsframework.model.format.utils.GlobListFieldStringifier
+org.globsframework.model.format.utils.GlobListStringFieldStringifier
+
+# Utilitaires
+org.globsframework.model.utils.GlobListFunctor
+org.globsframework.utils.collections.Range
+org.globsframework.utils.Dates
+org.globsframework.utils.Files
+org.globsframework.utils.Functor
+org.globsframework.utils.Log
