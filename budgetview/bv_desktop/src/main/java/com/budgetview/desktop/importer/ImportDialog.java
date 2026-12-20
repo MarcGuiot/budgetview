@@ -21,6 +21,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.utils.directory.DefaultDirectory;
 import org.globsframework.utils.directory.Directory;
@@ -322,7 +323,7 @@ public class ImportDialog implements RealAccountImporter, Disposable, ImportDisp
       value.value += glob.get(Transaction.AMOUNT);
     }
     for (Map.Entry<Integer, DoubleRef> accountAndTotal : accounts.entrySet()) {
-      Glob account = localRepository.get(Key.create(Account.TYPE, accountAndTotal.getKey()));
+      Glob account = localRepository.get(KeyBuilder.create(Account.TYPE, accountAndTotal.getKey()));
       if (account.get(Account.LAST_IMPORT_POSITION) == null
           && account.get(Account.PAST_POSITION) == null // position deja saisie a la main : l'import la fait evoluer
           && !AccountCardType.DEFERRED.getId().equals(account.get(Account.CARD_TYPE))) {

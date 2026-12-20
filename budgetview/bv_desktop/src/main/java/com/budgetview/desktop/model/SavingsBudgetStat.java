@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
 import com.budgetview.model.util.TypeLoader;
@@ -98,12 +99,12 @@ public class SavingsBudgetStat {
   }
 
   public static Glob findSummary(int monthId, GlobRepository repository) {
-    return repository.find(org.globsframework.model.Key.create(MONTH, monthId,
+    return repository.find(KeyBuilder.create(MONTH, monthId,
                                                                ACCOUNT, Account.SAVINGS_SUMMARY_ACCOUNT_ID));
   }
 
   public static Glob find(int monthId, int savingsAccountId, GlobRepository repository) {
-    return repository.find(org.globsframework.model.Key.create(MONTH, monthId,
+    return repository.find(KeyBuilder.create(MONTH, monthId,
                                                                ACCOUNT, savingsAccountId));
   }
 }

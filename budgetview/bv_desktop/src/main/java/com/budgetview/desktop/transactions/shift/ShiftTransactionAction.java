@@ -189,7 +189,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
         break;
     }
 
-    Key monthKey = Key.create(Month.TYPE, newMonth);
+    Key monthKey = KeyBuilder.create(Month.TYPE, newMonth);
     Glob glob = repository.find(monthKey);
     if (glob == null) {
       repository.create(monthKey);

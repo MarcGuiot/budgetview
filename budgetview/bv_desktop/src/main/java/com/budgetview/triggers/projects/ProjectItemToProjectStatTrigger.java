@@ -31,7 +31,7 @@ public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
       }
     });
     for (Integer projectId : projectIds) {
-      Glob project = repository.find(Key.create(Project.TYPE, projectId));
+      Glob project = repository.find(KeyBuilder.create(Project.TYPE, projectId));
       if (project != null) {
         updateProject(project, repository);
       }
@@ -47,7 +47,7 @@ public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
   }
 
   private void updateProject(Glob project, GlobRepository repository) {
-    Key projectStatKey = Key.create(ProjectStat.TYPE, project.get(Project.ID));
+    Key projectStatKey = KeyBuilder.create(ProjectStat.TYPE, project.get(Project.ID));
     updatePlannedAmount(project, projectStatKey, repository);
     updateFirstAndLastMonth(project, projectStatKey, repository);
   }

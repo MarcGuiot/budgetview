@@ -16,6 +16,28 @@ public class KeyBuilder {
   private FieldValuesBuilder fieldValuesBuilder = new FieldValuesBuilder();
   private GlobType globType;
 
+  // Fabriques de clés : mêmes noms que dans le KeyBuilder du Globs public (newKey pour trois champs).
+  public static Key create(GlobType type, Object singleFieldValue) {
+    return newKey(type, singleFieldValue);
+  }
+
+  public static Key create(Field field1, Object value1, Field field2, Object value2) {
+    return new TwoFieldKey(field1, value1, field2, value2);
+  }
+
+  public static Key newKey(Field field1, Object value1, Field field2, Object value2, Field field3, Object value3) {
+    return new ThreeFieldKey(field1, value1, field2, value2, field3, value3);
+  }
+
+  public static Key create(Field field1, Object value1, Field field2, Object value2,
+                           Field field3, Object value3, Field field4, Object value4) {
+    return new FourFieldKey(field1, value1, field2, value2, field3, value3, field4, value4);
+  }
+
+  public static KeyBuilder create(GlobType type) {
+    return init(type);
+  }
+
   public static KeyBuilder init(GlobType type) {
     return new KeyBuilder(type);
   }

@@ -5,6 +5,7 @@ import com.budgetview.analytics.utils.AnalyticsUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFunctor;
 
 import static org.globsframework.model.FieldValue.value;
@@ -12,7 +13,7 @@ import static org.globsframework.model.FieldValue.value;
 public class OnboardingStatFunctor implements GlobFunctor {
   public void run(Glob usageCount, GlobRepository repository) throws Exception {
 
-    Glob onboardingStats = repository.findOrCreate(Key.create(OnboardingStats.TYPE, usageCount.get(OnboardingStats.ID)));
+    Glob onboardingStats = repository.findOrCreate(KeyBuilder.create(OnboardingStats.TYPE, usageCount.get(OnboardingStats.ID)));
 
     int firstTry = usageCount.get(OnboardingStats.FIRST_TRY_COUNT);
     int completedOnFirstTry = usageCount.get(OnboardingStats.ONBOARDING_COMPLETED_ON_FIRST_TRY);

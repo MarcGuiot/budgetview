@@ -157,7 +157,7 @@ public class TimeViewPanel extends JPanel implements MouseListener, MouseMotionL
   }
 
   public Double getMinPosition(int monthId) {
-    Glob balance = repository.find(Key.create(AccountStat.MONTH, monthId,
+    Glob balance = repository.find(KeyBuilder.create(AccountStat.MONTH, monthId,
                                               AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID));
     if (balance == null) {
       return 0.0;

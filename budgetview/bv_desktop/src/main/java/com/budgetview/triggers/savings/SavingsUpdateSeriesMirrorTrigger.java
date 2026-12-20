@@ -17,7 +17,7 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
     changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer seriesId = values.get(SeriesBudget.SERIES);
-        Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+        Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
         if (!series.get(Series.BUDGET_AREA).equals(BudgetArea.TRANSFER.getId())) {
           return;
         }
@@ -44,7 +44,7 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
                                   sign * Math.abs(values.get(SeriesBudget.PLANNED_AMOUNT)));
             }
           }
-          repository.create(Key.create(SeriesBudget.TYPE, repository.getIdGenerator()
+          repository.create(KeyBuilder.create(SeriesBudget.TYPE, repository.getIdGenerator()
             .getNextId(SeriesBudget.ID, 1)), fieldValues);
         }
       }
@@ -52,7 +52,7 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
       public void visitUpdate(Key key, final FieldValuesWithPrevious values) throws Exception {
         Glob budget = repository.get(key);
         Integer seriesId = budget.get(SeriesBudget.SERIES);
-        Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+        Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
         if (!series.get(Series.BUDGET_AREA).equals(BudgetArea.TRANSFER.getId())) {
           return;
         }
@@ -75,7 +75,7 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
         Integer seriesId = previousValues.get(SeriesBudget.SERIES);
-        Glob series = repository.find(Key.create(Series.TYPE, seriesId));
+        Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesId));
         if (series == null) {
           return;
         }

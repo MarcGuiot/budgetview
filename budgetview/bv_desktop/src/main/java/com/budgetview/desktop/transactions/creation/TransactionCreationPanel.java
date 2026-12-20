@@ -36,7 +36,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class TransactionCreationPanel extends View implements GlobSelectionListener, ChangeSetListener {
 
-  private static final Key PROTOTYPE_TRANSACTION_KEY = Key.create(Transaction.TYPE, 0);
+  private static final Key PROTOTYPE_TRANSACTION_KEY = KeyBuilder.create(Transaction.TYPE, 0);
 
   private GlobRepository parentRepository;
   private SelectionService parentSelectionService;
@@ -319,7 +319,7 @@ public class TransactionCreationPanel extends View implements GlobSelectionListe
         for (int monthId = month;
              monthId < CurrentMonth.getCurrentMonth(parentRepository);
              monthId = Month.next(monthId)) {
-          Key monthKey = Key.create(Month.TYPE, monthId);
+          Key monthKey = KeyBuilder.create(Month.TYPE, monthId);
           if (parentRepository.contains(monthKey)) {
             break;
           }
@@ -361,7 +361,7 @@ public class TransactionCreationPanel extends View implements GlobSelectionListe
 
       dayField.requestFocus();
 
-      Glob monthToSelect = repository.get(Key.create(Month.TYPE, month));
+      Glob monthToSelect = repository.get(KeyBuilder.create(Month.TYPE, month));
       if (!parentSelectionService.getSelection(Month.TYPE).contains(monthToSelect)) {
         parentSelectionService.select(monthToSelect);
       }

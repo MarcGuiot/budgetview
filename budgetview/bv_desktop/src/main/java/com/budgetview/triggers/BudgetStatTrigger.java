@@ -88,7 +88,7 @@ public class BudgetStatTrigger implements ChangeSetListener {
     for (Integer accountId : accountIds) {
       Glob last = null;
       for (Integer month : months) {
-        Glob current = repository.find(Key.create(AccountStat.ACCOUNT, accountId, AccountStat.MONTH, month));
+        Glob current = repository.find(KeyBuilder.create(AccountStat.ACCOUNT, accountId, AccountStat.MONTH, month));
         if ((current == null) && (last != null)) {
           Double lastEnd = last.get(AccountStat.END_POSITION);
           repository.create(AccountStat.TYPE,

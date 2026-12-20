@@ -65,7 +65,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
         }
       });
       for (Map.Entry<Integer, GlobBuilder> entry : balanceSummaries.entrySet()) {
-        repository.create(Key.create(SavingsBudgetStat.MONTH, entry.getKey(),
+        repository.create(KeyBuilder.create(SavingsBudgetStat.MONTH, entry.getKey(),
                                      SavingsBudgetStat.ACCOUNT, Account.SAVINGS_SUMMARY_ACCOUNT_ID),
                           entry.getValue().toArray());
       }
@@ -216,7 +216,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
               beginOfMonthTransaction = absoluteFirstTransactionForMonth.get(accountId);
               endOfMonthTransaction = beginOfMonthTransaction;
               if (beginOfMonthTransaction == null) {
-                beginOfMonthPosition = repository.get(Key.create(Account.TYPE, accountId)).get(Account.FIRST_POSITION);
+                beginOfMonthPosition = repository.get(KeyBuilder.create(Account.TYPE, accountId)).get(Account.FIRST_POSITION);
                 endOfMonthPosition = beginOfMonthPosition;
               }
             }
@@ -245,7 +245,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
             balance = endOfMonthPosition - beginOfMonthPosition;
           }
 
-          Glob account = repository.find(Key.create(Account.TYPE, accountId));
+          Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
           Date openDate = account.get(Account.OPEN_DATE);
           if (openDate != null && Month.getMonthId(openDate) > monthId){
             continue;
@@ -254,7 +254,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
           if (closeDate != null && Month.getMonthId(closeDate) < monthId){
             continue;
           }
-          Key key = Key.create(SavingsBudgetStat.MONTH, monthId, SavingsBudgetStat.ACCOUNT, accountId);
+          Key key = KeyBuilder.create(SavingsBudgetStat.MONTH, monthId, SavingsBudgetStat.ACCOUNT, accountId);
           repository.create(key,
                             FieldValue.value(SavingsBudgetStat.BALANCE, balance),
                             FieldValue.value(SavingsBudgetStat.SAVINGS_OUT, entry.getValue().out),

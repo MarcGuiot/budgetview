@@ -80,7 +80,7 @@ public class CarryOverAction
   private void update() {
     if ((currentMonth == null) ||
         (repository == null) ||
-        !repository.contains(Key.create(Month.TYPE, Month.next(currentMonth)))) {
+        !repository.contains(KeyBuilder.create(Month.TYPE, Month.next(currentMonth)))) {
       setDisabled();
       return;
     }
@@ -167,7 +167,7 @@ public class CarryOverAction
 
     CarryOverComputer computer = new CarryOverComputer(currentMonth, actual, planned);
     int month = Month.next(currentMonth);
-    while (computer.hasNext() && repository.contains(Key.create(Month.TYPE, month))) {
+    while (computer.hasNext() && repository.contains(KeyBuilder.create(Month.TYPE, month))) {
       Glob nextSeriesBudget = SeriesBudget.find(seriesId, month, repository);
       double nextPlanned = nextSeriesBudget == null ? 0.00 : nextSeriesBudget.get(SeriesBudget.PLANNED_AMOUNT, 0.00);
       double nextActual = nextSeriesBudget == null ? 0.00 : nextSeriesBudget.get(SeriesBudget.ACTUAL_AMOUNT, 0.00);

@@ -33,6 +33,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.model.utils.GlobListFunctor;
@@ -156,7 +157,7 @@ public abstract class ProjectItemPanel implements Disposable {
     builder.add("monthSlider", monthSlider);
     disposables.add(monthSlider);
 
-    Key itemStatKey = Key.create(ProjectItemStat.TYPE, itemKey.get(ProjectItem.ID));
+    Key itemStatKey = KeyBuilder.create(ProjectItemStat.TYPE, itemKey.get(ProjectItem.ID));
 
     GlobButtonView actualAmount = GlobButtonView.init(ProjectItemStat.TYPE, parentRepository, directory,
                                                       AmountStringifier.getForList(ProjectItemStat.ACTUAL_AMOUNT, BudgetArea.EXTRAS),

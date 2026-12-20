@@ -8,6 +8,7 @@ import org.globsframework.model.ChangeSet;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.DefaultChangeSetListener;
 
 import java.util.HashSet;
@@ -69,7 +70,7 @@ public class AccountDeletionTrigger extends DefaultChangeSetListener {
 
     for (Integer projectId : projectIds) {
       if (!repository.contains(ProjectItem.TYPE, fieldEquals(ProjectItem.PROJECT, projectId))) {
-        Project.deleteAll(Key.create(Project.TYPE, projectId), repository);
+        Project.deleteAll(KeyBuilder.create(Project.TYPE, projectId), repository);
       }
     }
   }

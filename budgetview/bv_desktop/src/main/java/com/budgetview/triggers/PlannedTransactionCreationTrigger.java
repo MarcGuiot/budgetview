@@ -82,13 +82,13 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
           newSeriesId = transaction.get(Transaction.SERIES);
           previousSeriesId = newSeriesId;
         }
-        Glob newSeries = repository.find(Key.create(Series.TYPE, newSeriesId));
+        Glob newSeries = repository.find(KeyBuilder.create(Series.TYPE, newSeriesId));
         if (!Series.UNCATEGORIZED_SERIES_ID.equals(newSeriesId) && newSeries != null && Utils.equal(newSeries.get(Series.TARGET_ACCOUNT), Account.MAIN_SUMMARY_ACCOUNT_ID)) {
           for (Glob month : repository.getAll(Month.TYPE)) {
             seriesAndMonths.add(newSeriesId, month.get(Month.ID));
           }
         }
-        Glob previousSeries = repository.find(Key.create(Series.TYPE, previousSeriesId));
+        Glob previousSeries = repository.find(KeyBuilder.create(Series.TYPE, previousSeriesId));
         if (!Series.UNCATEGORIZED_SERIES_ID.equals(previousSeriesId) && previousSeries != null && Utils.equal(previousSeries.get(Series.TARGET_ACCOUNT), Account.MAIN_SUMMARY_ACCOUNT_ID)) {
           for (Glob month : repository.getAll(Month.TYPE)) {
             seriesAndMonths.add(previousSeriesId, month.get(Month.ID));
@@ -461,7 +461,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     AmountMap actualAmounts = new AmountMap();
     int past = 0;
     for (int monthId = currentMonth.get(CurrentMonth.LAST_TRANSACTION_MONTH);
-         repository.contains(Key.create(Month.TYPE, monthId)) && (past < 3);
+         repository.contains(KeyBuilder.create(Month.TYPE, monthId)) && (past < 3);
          monthId = Month.previous(monthId)) {
       GlobList transactions =
         Transaction.getAllForSeriesAndMonth(seriesId, monthId, repository)
@@ -492,12 +492,12 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     Integer seriesId = series.get(Series.ID);
 
     Integer period = repository.get(UserPreferences.KEY).get(UserPreferences.PERIOD_COUNT_FOR_PLANNED);
-    Key key = Key.create(SeriesShape.TYPE, seriesId);
+    Key key = KeyBuilder.create(SeriesShape.TYPE, seriesId);
     Glob seriesShape = repository.find(key);
     if (seriesShape == null) {
       Integer mirrorId = series.get(Series.MIRROR_SERIES);
       if (mirrorId != null) {
-        seriesShape = repository.find(Key.create(SeriesShape.TYPE, mirrorId));
+        seriesShape = repository.find(KeyBuilder.create(SeriesShape.TYPE, mirrorId));
       }
     }
 

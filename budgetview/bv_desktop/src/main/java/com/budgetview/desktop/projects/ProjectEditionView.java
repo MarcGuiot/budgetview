@@ -93,7 +93,7 @@ public class ProjectEditionView extends View implements GlobSelectionListener {
     projectEditor.setCurrentProject(currentProjectKey);
     repeat.setFilter(linkedTo(currentProjectKey, ProjectItem.PROJECT));
 
-    Key projectStatKey = currentProjectKey != null ? Key.create(ProjectStat.TYPE, currentProjectKey.get(Project.ID)) : null;
+    Key projectStatKey = currentProjectKey != null ? KeyBuilder.create(ProjectStat.TYPE, currentProjectKey.get(Project.ID)) : null;
     totalActual.forceSelection(projectStatKey);
     totalPlanned.forceSelection(projectStatKey);
     gauge.setKey(projectStatKey);

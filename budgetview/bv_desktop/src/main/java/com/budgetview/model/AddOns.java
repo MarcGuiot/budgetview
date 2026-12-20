@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.Field;
@@ -39,7 +40,7 @@ public class AddOns {
 
   static {
     TypeLoader.init(AddOns.class, "addOns");
-    KEY = org.globsframework.model.Key.create(TYPE, SINGLETON_ID);
+    KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 
   public static Glob get(GlobRepository repository) {

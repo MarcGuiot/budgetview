@@ -6,6 +6,7 @@ import com.budgetview.model.Transaction;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 
 public class TransactionSeriesStringifier extends AbstractGlobStringifier {
@@ -22,7 +23,7 @@ public class TransactionSeriesStringifier extends AbstractGlobStringifier {
       return "";
     }
     
-    Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
     String seriesName = seriesStringifier.toString(series, repository);
     Glob subSeries = repository.findLinkTarget(transaction, Transaction.SUB_SERIES);
     if (subSeries != null) {

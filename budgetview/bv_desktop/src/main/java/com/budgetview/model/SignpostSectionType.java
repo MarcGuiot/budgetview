@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -38,7 +39,7 @@ public enum SignpostSectionType implements GlobConstantContainer {
   }
 
   public org.globsframework.model.Key getKey() {
-    return org.globsframework.model.Key.create(SignpostSectionType.TYPE, id);
+    return KeyBuilder.create(SignpostSectionType.TYPE, id);
   }
 
   public SignpostSectionType getNextSection() {

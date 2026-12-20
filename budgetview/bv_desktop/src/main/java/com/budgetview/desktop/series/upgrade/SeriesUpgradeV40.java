@@ -291,7 +291,7 @@ public class SeriesUpgradeV40 {
     }
 
     public String getSeriesName(GlobRepository repository) {
-      Glob account = repository.get(Key.create(Account.TYPE, accountId));
+      Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
       return baseName + " (" + account.get(Account.NAME) + ")";
     }
 

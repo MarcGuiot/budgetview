@@ -8,6 +8,7 @@ import com.budgetview.model.Day;
 import com.budgetview.shared.utils.Amounts;
 import junit.framework.Assert;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Utils;
 import org.uispec4j.Mouse;
 import org.uispec4j.Panel;
@@ -70,7 +71,7 @@ public class HistoDailyChecker extends AbstractHistoChecker<HistoDailyChecker> {
     int monthIndex = dataset.getIndex(monthId);
     HistoChart chart = getChart();
     HistoSelectionManager selectionManager = chart.getSelectionManager();
-    selectionManager.updateRollover(monthIndex, Collections.singleton(Key.create(Day.MONTH, monthId, Day.DAY, day - 1)), false, false, new Point(0, 0));
+    selectionManager.updateRollover(monthIndex, Collections.singleton(KeyBuilder.create(Day.MONTH, monthId, Day.DAY, day - 1)), false, false, new Point(0, 0));
     selectionManager.startClick(false, new Point(0, 0));
   }
 
@@ -146,7 +147,7 @@ public class HistoDailyChecker extends AbstractHistoChecker<HistoDailyChecker> {
       Assert.fail("Month " + monthId + " not found");
     }
     return dataset.getTooltip(monthIndex,
-                              Collections.singleton(Key.create(Day.MONTH, monthId, Day.DAY, dayId - 1)));
+                              Collections.singleton(KeyBuilder.create(Day.MONTH, monthId, Day.DAY, dayId - 1)));
   }
 
   public HistoDailyDataset getDataset() {

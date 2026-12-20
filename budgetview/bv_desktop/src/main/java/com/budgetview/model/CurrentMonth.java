@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -43,7 +44,7 @@ public class CurrentMonth {
 
   static {
     TypeLoader.init(CurrentMonth.class, "currentMonth");
-    KEY = org.globsframework.model.Key.create(TYPE, 0);
+    KEY = KeyBuilder.create(TYPE, 0);
   }
 
   public static Integer getLastTransactionMonth(GlobRepository repository) {
@@ -52,9 +53,9 @@ public class CurrentMonth {
       Date date = new Date();
       return Month.getMonthId(date);
     }
-    Glob month = repository.find(org.globsframework.model.Key.create(Month.TYPE, currentMonth.get(LAST_TRANSACTION_MONTH)));
+    Glob month = repository.find(KeyBuilder.create(Month.TYPE, currentMonth.get(LAST_TRANSACTION_MONTH)));
     if (month == null) {
-      month = repository.find(org.globsframework.model.Key.create(Month.TYPE, currentMonth.get(CURRENT_MONTH)));
+      month = repository.find(KeyBuilder.create(Month.TYPE, currentMonth.get(CURRENT_MONTH)));
     }
     if (month == null) {
       month = repository.getAll(Month.TYPE).getFirst();

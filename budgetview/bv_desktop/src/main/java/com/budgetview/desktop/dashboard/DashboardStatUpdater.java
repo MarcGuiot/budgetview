@@ -108,7 +108,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     }
     Date last = null;
     for (Integer accountId : selectedAccounts) {
-      Glob account = repository.find(Key.create(Account.TYPE, accountId));
+      Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
       if (account != null) {
         Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION);
         if (lastTransaction != null) {
@@ -132,7 +132,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
       selectedAccounts = repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(getCurrentMonthAsASet())).getValueSet(Account.ID);
     }
     for (Integer accountId : selectedAccounts) {
-      Glob account = repository.find(Key.create(Account.TYPE, accountId));
+      Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
       if (account != null) {
         Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION);
         if (lastTransaction != null) {
@@ -207,7 +207,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     }
     else {
       for (Integer accountId : selectedAccountIds) {
-        Glob account = repository.get(Key.create(Account.TYPE, accountId));
+        Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
         totalMainAccounts += account.get(Account.POSITION_WITH_PENDING, 0.00);
         totalMainAccountsDate = Utils.min(totalMainAccountsDate, account.get(Account.POSITION_DATE));
       }

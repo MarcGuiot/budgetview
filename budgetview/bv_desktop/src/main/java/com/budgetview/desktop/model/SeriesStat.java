@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
@@ -78,25 +79,25 @@ public class SeriesStat {
   public static BudgetArea getBudgetArea(org.globsframework.model.Key seriesStatKey, GlobRepository repository) {
     Integer targetType = seriesStatKey.get(TARGET_TYPE);
     if (SeriesType.SERIES.getId().equals(targetType)) {
-      Glob series = repository.get(org.globsframework.model.Key.create(Series.TYPE, seriesStatKey.get(TARGET)));
+      Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesStatKey.get(TARGET)));
       return BudgetArea.get(series.get(Series.BUDGET_AREA));
     }
     if (SeriesType.SERIES_GROUP.getId().equals(targetType)) {
-      Glob series = repository.get(org.globsframework.model.Key.create(SeriesGroup.TYPE, seriesStatKey.get(TARGET)));
+      Glob series = repository.get(KeyBuilder.create(SeriesGroup.TYPE, seriesStatKey.get(TARGET)));
       return BudgetArea.get(series.get(SeriesGroup.BUDGET_AREA));
     }
     throw new UnexpectedValue("Unexpected seriesStat type " + targetType + " for: " + seriesStatKey);
   }
 
   public static org.globsframework.model.Key createKeyForSeries(Integer accountId, Integer seriesId, Integer monthId) {
-    return org.globsframework.model.Key.create(ACCOUNT, accountId,
+    return KeyBuilder.create(ACCOUNT, accountId,
                                                TARGET, seriesId,
                                                TARGET_TYPE, SeriesType.SERIES.getId(),
                                                MONTH, monthId);
   }
 
   public static org.globsframework.model.Key createKeyForSeries(Integer seriesId, Integer monthId) {
-    return org.globsframework.model.Key.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+    return KeyBuilder.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                TARGET, seriesId,
                                                TARGET_TYPE, SeriesType.SERIES.getId(),
                                                MONTH, monthId);
@@ -125,7 +126,7 @@ public class SeriesStat {
   }
 
   public static org.globsframework.model.Key keyForGroupSummary(Integer groupId, Integer monthId) {
-    return org.globsframework.model.Key.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+    return KeyBuilder.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                TARGET, groupId,
                                                TARGET_TYPE, SeriesType.SERIES_GROUP.getId(),
                                                MONTH, monthId);
@@ -135,7 +136,7 @@ public class SeriesStat {
     if (!isForSeries(seriesStatValues)) {
       throw new InvalidParameter("Unexpected type for: " + seriesStatValues);
     }
-    return repository.find(org.globsframework.model.Key.create(Series.TYPE, seriesStatValues.get(TARGET)));
+    return repository.find(KeyBuilder.create(Series.TYPE, seriesStatValues.get(TARGET)));
   }
 
   public static Glob getSeries(FieldValues seriesStatValues, GlobRepository repository) throws ItemNotFound {
@@ -147,7 +148,7 @@ public class SeriesStat {
   }
 
   public static Glob findSummaryForSeries(Integer seriesId, Integer monthId, GlobRepository repository) {
-    return repository.find(org.globsframework.model.Key.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+    return repository.find(KeyBuilder.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                                TARGET, seriesId,
                                                                TARGET_TYPE, SeriesType.SERIES.getId(),
                                                                MONTH, monthId));
@@ -199,7 +200,7 @@ public class SeriesStat {
         if ((seriesStat == null) || !isForSeries(seriesStat)) {
           return false;
         }
-        Glob series = repository.find(org.globsframework.model.Key.create(Series.TYPE, seriesStat.get(SeriesStat.TARGET)));
+        Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesStat.get(SeriesStat.TARGET)));
         return series != null && Utils.equal(groupId, series.get(Series.GROUP));
       }
     };
@@ -214,7 +215,7 @@ public class SeriesStat {
         if (isForGroup(seriesStat)) {
           return true;
         }
-        Glob series = repository.find(org.globsframework.model.Key.create(Series.TYPE, seriesStat.get(TARGET)));
+        Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesStat.get(TARGET)));
         return series != null && series.get(Series.GROUP) == null;
       }
     };
@@ -278,11 +279,11 @@ public class SeriesStat {
           return false;
         }
         if (isForSeries(seriesStat)) {
-          Glob series = repository.find(org.globsframework.model.Key.create(Series.TYPE, seriesStat.get(TARGET)));
+          Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesStat.get(TARGET)));
           return series != null && Utils.equal(series.get(Series.BUDGET_AREA), budgetArea.getId());
         }
         if (isForGroup(seriesStat)) {
-          Glob group = repository.find(org.globsframework.model.Key.create(SeriesGroup.TYPE, seriesStat.get(TARGET)));
+          Glob group = repository.find(KeyBuilder.create(SeriesGroup.TYPE, seriesStat.get(TARGET)));
           return group != null && Utils.equal(group.get(SeriesGroup.BUDGET_AREA), budgetArea.getId());
         }
         throw new InvalidParameter("Unexpected value: " + seriesStat.get(TARGET_TYPE));
@@ -301,10 +302,10 @@ public class SeriesStat {
   private static Glob getTarget(Glob seriesStat, GlobRepository repository) {
     Integer targetType = seriesStat.get(TARGET_TYPE);
     if (SeriesType.SERIES.getId().equals(targetType)) {
-      return repository.get(org.globsframework.model.Key.create(Series.TYPE, seriesStat.get(TARGET)));
+      return repository.get(KeyBuilder.create(Series.TYPE, seriesStat.get(TARGET)));
     }
     if (SeriesType.SERIES_GROUP.getId().equals(targetType)) {
-      return repository.get(org.globsframework.model.Key.create(SeriesGroup.TYPE, seriesStat.get(TARGET)));
+      return repository.get(KeyBuilder.create(SeriesGroup.TYPE, seriesStat.get(TARGET)));
     }
     throw new UnexpectedValue("Unexpected seriesStat type " + targetType + " for: " + seriesStat);
   }

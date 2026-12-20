@@ -6,13 +6,14 @@ import junit.framework.TestCase;
 import com.budgetview.model.Month;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 public class HistoButtonDatasetTest extends TestCase {
 
-  private final Key key1 = Key.create(DummyObject.TYPE, 1);
-  private final Key key2 = Key.create(DummyObject.TYPE, 2);
-  private final Key key3 = Key.create(DummyObject.TYPE, 3);
-  private final Key key4 = Key.create(DummyObject.TYPE, 4);
+  private final Key key1 = KeyBuilder.create(DummyObject.TYPE, 1);
+  private final Key key2 = KeyBuilder.create(DummyObject.TYPE, 2);
+  private final Key key3 = KeyBuilder.create(DummyObject.TYPE, 3);
+  private final Key key4 = KeyBuilder.create(DummyObject.TYPE, 4);
 
   private HistoButtonDataset dataset;
 

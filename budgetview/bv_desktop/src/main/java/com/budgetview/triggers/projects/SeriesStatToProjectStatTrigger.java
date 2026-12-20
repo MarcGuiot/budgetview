@@ -37,7 +37,7 @@ public class SeriesStatToProjectStatTrigger implements ChangeSetListener {
       }
     }
     for (Integer seriesId : seriesIds) {
-      Glob series = repository.find(Key.create(Series.TYPE, seriesId));
+      Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesId));
       if (series != null) {
         Glob project = Project.findProject(series, repository);
         if (project != null) {
@@ -57,7 +57,7 @@ public class SeriesStatToProjectStatTrigger implements ChangeSetListener {
         }
       }
 
-      Glob projectStat = repository.findOrCreate(Key.create(ProjectStat.TYPE, project.get(Project.ID)));
+      Glob projectStat = repository.findOrCreate(KeyBuilder.create(ProjectStat.TYPE, project.get(Project.ID)));
       repository.update(projectStat.getKey(),
                         value(ProjectStat.ACTUAL_AMOUNT, actual));
 

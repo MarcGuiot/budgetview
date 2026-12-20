@@ -10,6 +10,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 
@@ -61,7 +62,7 @@ public class ImportPreviewTargetCombo {
 
   public void preselectBestAccount(Integer accountId, Glob realAccount, GlobList importedTransactions) {
     setNewModel();
-    if (accountId != null && repository.contains(Key.create(Account.TYPE, accountId))) {
+    if (accountId != null && repository.contains(KeyBuilder.create(Account.TYPE, accountId))) {
       selectAccount(accountId);
     }
     else if (importedTransactions.isEmpty()) {

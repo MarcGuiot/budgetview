@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -40,7 +41,7 @@ public class DashboardStat {
 
   static {
     TypeLoader.init(DashboardStat.class, "dashboardStat");
-    KEY = org.globsframework.model.Key.create(TYPE, SINGLETON_ID);
+    KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 
   public static Glob get(GlobRepository repository) {

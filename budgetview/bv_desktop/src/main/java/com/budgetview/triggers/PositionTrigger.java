@@ -191,7 +191,7 @@ public class PositionTrigger implements ChangeSetListener {
       if (Account.SUMMARY_ACCOUNT_IDS.contains(id)) {
         continue;
       }
-      Glob account = repository.find(Key.create(Account.TYPE, id));
+      Glob account = repository.find(KeyBuilder.create(Account.TYPE, id));
       if (account != null) {
         Double currentPos = account.get(Account.POSITION_WITH_PENDING);
         if (currentPos != null) {
@@ -281,7 +281,7 @@ public class PositionTrigger implements ChangeSetListener {
       GlobMatcher futureMatcher = getMatcherForFutureOperations(accountId, monthId, day);
       GlobMatcher realMatcher = TransactionMatchers.realTransactions(accountId, monthId, day);
 
-      Key accountKey = Key.create(Account.TYPE, accountId);
+      Key accountKey = KeyBuilder.create(Account.TYPE, accountId);
       Glob account = repository.get(accountKey);
       if (isCreation && account.get(Account.LAST_IMPORT_POSITION) != null) {
         // cas particulier du compte sans aucune operations.
@@ -423,7 +423,7 @@ public class PositionTrigger implements ChangeSetListener {
 
 //    repository.update(account.getKey(), Account.TRANSACTION_ID, lastUpdateTransactionId);
 //    if (lastUpdateTransactionId != null) {
-//      Glob lastTransaction = repository.get(Key.create(Transaction.TYPE, lastUpdateTransactionId));
+//      Glob lastTransaction = repository.get(KeyBuilder.create(Transaction.TYPE, lastUpdateTransactionId));
     if (lastTransaction != null) {
       repository.update(account.getKey(),
                         value(Account.POSITION_DATE,
@@ -483,7 +483,7 @@ public class PositionTrigger implements ChangeSetListener {
         if (checkAccountPosition) {
           if (account.get(Account.LAST_IMPORT_POSITION) != null &&
               !Amounts.equal(lastTransaction.get(Transaction.ACCOUNT_POSITION), account.get(Account.LAST_IMPORT_POSITION))) {
-            Glob accountError = repository.findOrCreate(Key.create(AccountPositionError.TYPE, account.get(Account.ID)));
+            Glob accountError = repository.findOrCreate(KeyBuilder.create(AccountPositionError.TYPE, account.get(Account.ID)));
             repository.update(accountError.getKey(),
                               value(AccountPositionError.UPDATE_DATE, TimeService.getToday()),
                               value(AccountPositionError.CLEARED, false),
@@ -495,7 +495,7 @@ public class PositionTrigger implements ChangeSetListener {
                                                    : null));
           }
           else {
-            Glob accountError = repository.find(Key.create(AccountPositionError.TYPE, account.get(Account.ID)));
+            Glob accountError = repository.find(KeyBuilder.create(AccountPositionError.TYPE, account.get(Account.ID)));
             if (accountError != null) {
               repository.update(accountError.getKey(), AccountPositionError.CLEARED, true);
             }
@@ -546,7 +546,7 @@ public class PositionTrigger implements ChangeSetListener {
 
     int lastTrDate = getLastTransactionDate(repository);
     MapOfMaps<Integer, Integer, Glob> accountDateDeferredOperations = getMonthWithDeferredOperations(repository);
-    Glob account = repository.get(Key.create(Account.TYPE, accountId));
+    Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
     AccountUpdate update = new AccountUpdate(futureMatcher, realMatcher, repository,
                                              changeSet.containsChanges(account.getKey(), Account.LAST_IMPORT_POSITION));
     double positionBefore = 0;
@@ -721,7 +721,7 @@ public class PositionTrigger implements ChangeSetListener {
 
     protected void update(Integer accountId) {
       if (!accountIds.contains(accountId) && !deferredAccountIds.contains(accountId)) {
-        Glob account = repository.find(Key.create(Account.TYPE, accountId));
+        Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
         if (account != null) {
           if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
             deferredAccountIds.add(accountId);

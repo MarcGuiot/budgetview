@@ -8,6 +8,7 @@ import static org.globsframework.model.FieldValue.value;
 import org.globsframework.model.GlobChecker;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.utils.exceptions.InvalidState;
@@ -32,9 +33,9 @@ public class LocalGlobRepositoryTest extends TestCase {
                  value(DummyObject.ID, 3),
                  value(DummyObject.NAME, "obj3"));
 
-    local.update(Key.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
+    local.update(KeyBuilder.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
 
-    local.delete(Key.create(DummyObject.TYPE, 2));
+    local.delete(KeyBuilder.create(DummyObject.TYPE, 2));
 
     checker.assertEquals(source,
                          "<dummyObject id='0' name='name'/>" +
@@ -99,7 +100,7 @@ public class LocalGlobRepositoryTest extends TestCase {
       "<dummyObject2 id='1'/>");
 
     LocalGlobRepository local = LocalGlobRepositoryBuilder.init(source).copy(DummyObject.TYPE)
-      .copy(source.get(Key.create(DummyObject2.TYPE, 1))).get();
+      .copy(source.get(KeyBuilder.create(DummyObject2.TYPE, 1))).get();
     checker.assertEquals(local,
                          "<dummyObject id='0' name='name'/>" +
                          "<dummyObject id='1' name='name' value='1.1'/>" +
@@ -110,11 +111,11 @@ public class LocalGlobRepositoryTest extends TestCase {
                  value(DummyObject.ID, 3),
                  value(DummyObject.NAME, "obj3"));
 
-    local.update(Key.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
+    local.update(KeyBuilder.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
 
-    local.delete(Key.create(DummyObject.TYPE, 2));
+    local.delete(KeyBuilder.create(DummyObject.TYPE, 2));
 
-    local.delete(Key.create(DummyObject2.TYPE, 1));
+    local.delete(KeyBuilder.create(DummyObject2.TYPE, 1));
 
     DummyChangeSetListener listener = new DummyChangeSetListener();
     local.addChangeListener(listener);
@@ -133,9 +134,9 @@ public class LocalGlobRepositoryTest extends TestCase {
                  value(DummyObject.ID, 3),
                  value(DummyObject.NAME, "obj3"));
 
-    local.update(Key.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
+    local.update(KeyBuilder.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
 
-    local.delete(Key.create(DummyObject.TYPE, 2));
+    local.delete(KeyBuilder.create(DummyObject.TYPE, 2));
 
     assertTrue(local.containsChanges());
     checker.assertChangesEqual(local.getCurrentChanges(),

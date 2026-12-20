@@ -1,5 +1,6 @@
 package com.budgetview.desktop.components;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.desktop.components.charts.Gauge;
@@ -31,7 +32,7 @@ public class GlobGaugeViewTest extends GuiTestCase {
   protected void setUp() throws Exception {
     super.setUp();
     repository = GlobRepositoryBuilder.createEmpty();
-    key1 = org.globsframework.model.Key.create(MyObject.TYPE, 1);
+    key1 = KeyBuilder.create(MyObject.TYPE, 1);
     obj1 = create(1, 15.0, 20.0);
     obj2 = create(2, 5.0, 10.0);
 

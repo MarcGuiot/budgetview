@@ -76,7 +76,7 @@ public class Project {
   }
 
   public static Range<Integer> getMonthRange(Glob project, GlobRepository repository) {
-    Glob stat = repository.find(org.globsframework.model.Key.create(ProjectStat.TYPE, project.get(Project.ID)));
+    Glob stat = repository.find(KeyBuilder.create(ProjectStat.TYPE, project.get(Project.ID)));
     if (stat == null) {
       return null;
     }

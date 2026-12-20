@@ -1,5 +1,6 @@
 package com.budgetview.shared.model;
 
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.NamingField;
@@ -71,6 +72,6 @@ public enum AccountType implements GlobConstantContainer {
   }
 
   public org.globsframework.model.Key getKey() {
-    return org.globsframework.model.Key.create(AccountType.TYPE, id);
+    return KeyBuilder.create(AccountType.TYPE, id);
   }
 }

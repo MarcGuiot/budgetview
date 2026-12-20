@@ -7,6 +7,7 @@ import com.budgetview.desktop.utils.ApplicationColors;
 import org.globsframework.gui.splits.layout.SingleComponentPanels;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.directory.DefaultDirectory;
 
@@ -56,6 +57,6 @@ public class StackChartDemo {
   }
 
   private static void add(StackChartDataset dataset, final String label, double value, boolean selected) {
-    dataset.add(label, value, Key.create(DummyObject.TYPE, currentId), selected);
+    dataset.add(label, value, KeyBuilder.create(DummyObject.TYPE, currentId), selected);
   }
 }

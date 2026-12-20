@@ -39,7 +39,7 @@ public class DayTrigger implements ChangeSetListener {
     Integer month = monthKey.get(Month.ID);
     int maxDay = Month.getLastDayNumber(month);
     for (int day = 1; day <= maxDay; day++) {
-      repository.findOrCreate(Key.create(Day.MONTH, month, Day.DAY, day));
+      repository.findOrCreate(KeyBuilder.create(Day.MONTH, month, Day.DAY, day));
     }
   }
 }

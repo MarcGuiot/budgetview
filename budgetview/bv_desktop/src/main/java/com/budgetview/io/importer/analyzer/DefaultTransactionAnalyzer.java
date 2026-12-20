@@ -7,6 +7,7 @@ import com.budgetview.model.TransactionType;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.collections.MultiMap;
@@ -28,7 +29,7 @@ public class DefaultTransactionAnalyzer implements TransactionAnalyzer {
 
 
   public void processTransactions(Integer bankId, List<Glob> transactions, GlobRepository repository) {
-    Integer bankFormatId = repository.get(Key.create(Bank.TYPE, bankId)).get(Bank.BANK_FORMAT);
+    Integer bankFormatId = repository.get(KeyBuilder.create(Bank.TYPE, bankId)).get(Bank.BANK_FORMAT);
     for (Glob transaction : transactions) {
       boolean processed = false;
       boolean originalLabelProcessed = false;

@@ -12,11 +12,11 @@ public class ProjectAccountGraphTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        repository.findOrCreate(Key.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
+        repository.findOrCreate(KeyBuilder.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
       }
 
       public void visitDeletion(Key key, FieldValues values) throws Exception {
-        repository.delete(Key.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
+        repository.delete(KeyBuilder.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
       }
     });
   }
@@ -26,7 +26,7 @@ public class ProjectAccountGraphTrigger implements ChangeSetListener {
         Set<Integer> accountIds = repository.getAll(Account.TYPE).getValueSet(Account.ID);
         accountIds.removeAll(repository.getAll(ProjectAccountGraph.TYPE).getValueSet(ProjectAccountGraph.ACCOUNT));
         for (Integer accountId : accountIds) {
-          repository.findOrCreate(Key.create(ProjectAccountGraph.TYPE, accountId));
+          repository.findOrCreate(KeyBuilder.create(ProjectAccountGraph.TYPE, accountId));
         }
       }
   }

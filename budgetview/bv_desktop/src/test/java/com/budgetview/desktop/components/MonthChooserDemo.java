@@ -8,6 +8,7 @@ import com.budgetview.desktop.PicsouInit;
 import com.budgetview.model.Month;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -22,7 +23,7 @@ public class MonthChooserDemo {
     directory.add(JFrame.class, frame);
     GlobRepository repository = PicsouInit.init(DataAccess.NULL, directory).getRepository();
     for (int monthId = 200701; monthId < 200809; monthId = Month.next(monthId)) {
-      repository.findOrCreate(Key.create(Month.TYPE, monthId));
+      repository.findOrCreate(KeyBuilder.create(Month.TYPE, monthId));
     }
 
     PicsouDialog.FORCE_NONMODAL = true;

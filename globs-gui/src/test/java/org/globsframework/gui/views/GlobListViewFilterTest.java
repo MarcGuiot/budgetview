@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.gui.splits.utils.DummyAction;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
@@ -178,7 +179,7 @@ public class GlobListViewFilterTest extends GuiComponentTestCase {
                     "<dummyObject id='3' name='name3'/>");
     GlobListView view = createList(repository);
     try {
-      GlobListViewFilter.init(view).setDefaultValue(org.globsframework.model.Key.create(DummyObject2.TYPE, 2));
+      GlobListViewFilter.init(view).setDefaultValue(KeyBuilder.create(DummyObject2.TYPE, 2));
       fail();
     }
     catch (InvalidParameter e) {
@@ -216,7 +217,7 @@ public class GlobListViewFilterTest extends GuiComponentTestCase {
     GlobListView view = createList(repository);
 
     viewFilter = GlobListViewFilter.init(view)
-      .setDefaultValue(org.globsframework.model.Key.create(DummyObject.TYPE, id));
+      .setDefaultValue(KeyBuilder.create(DummyObject.TYPE, id));
     filter = new TextBox(viewFilter.getComponent());
   }
 

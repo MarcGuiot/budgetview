@@ -22,6 +22,7 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.utils.GlobFieldComparator;
 import org.globsframework.model.utils.GlobMatchers;
@@ -145,7 +146,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
 
   public void updateFieldEditors() {
     Integer currentBudgeaBankId = currentBank.get(Bank.PROVIDER_ID);
-    Glob budgeaBank = repository.findOrCreate(Key.create(BudgeaBank.TYPE, currentBudgeaBankId));
+    Glob budgeaBank = repository.findOrCreate(KeyBuilder.create(BudgeaBank.TYPE, currentBudgeaBankId));
     GlobList fields = repository.findLinkedTo(budgeaBank, BudgeaBankField.BANK);
     if (fields.isEmpty()) {
       nextAction.setEnabled(false);
@@ -154,7 +155,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
 
     repository.startChangeSet();
     repository.deleteAll(BudgeaConnection.TYPE, BudgeaConnectionValue.TYPE);
-    currentConnection = repository.create(Key.create(BudgeaConnection.TYPE, currentBudgeaBankId));
+    currentConnection = repository.create(KeyBuilder.create(BudgeaConnection.TYPE, currentBudgeaBankId));
     for (Glob field : fields) {
       repository.create(BudgeaConnectionValue.TYPE,
                         value(BudgeaConnectionValue.CONNECTION, currentBudgeaBankId),

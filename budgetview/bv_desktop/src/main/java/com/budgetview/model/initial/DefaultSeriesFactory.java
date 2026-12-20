@@ -11,6 +11,7 @@ import org.globsframework.model.FieldValuesBuilder;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.HashMap;
@@ -37,13 +38,13 @@ public class DefaultSeriesFactory {
   }
 
   private void createSystemSeries() {
-    repository.findOrCreate(Key.create(Series.TYPE, Series.UNCATEGORIZED_SERIES_ID),
+    repository.findOrCreate(KeyBuilder.create(Series.TYPE, Series.UNCATEGORIZED_SERIES_ID),
                             value(Series.BUDGET_AREA, BudgetArea.UNCATEGORIZED.getId()),
                             value(Series.PROFILE_TYPE, ProfileType.IRREGULAR.getId()),
                             value(Series.IS_AUTOMATIC, false),
                             value(Series.DAY, 1),
                             value(Series.NAME, Series.getUncategorizedName()));
-    repository.findOrCreate(Key.create(Series.TYPE, Series.ACCOUNT_SERIES_ID),
+    repository.findOrCreate(KeyBuilder.create(Series.TYPE, Series.ACCOUNT_SERIES_ID),
                             value(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
                             value(Series.PROFILE_TYPE, ProfileType.IRREGULAR.getId()),
                             value(Series.IS_AUTOMATIC, false),

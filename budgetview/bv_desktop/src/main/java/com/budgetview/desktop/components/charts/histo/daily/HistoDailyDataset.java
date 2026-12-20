@@ -7,6 +7,7 @@ import com.budgetview.shared.gui.dailychart.HistoDailyElement;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.Lang;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import java.util.Set;
 
@@ -52,6 +53,6 @@ public class HistoDailyDataset extends AbstractHistoDailyDataset {
   }
 
   public Key getKey(int monthIndex, int dayIndex) {
-    return Key.create(Day.MONTH, getElement(monthIndex).id, Day.DAY, dayIndex + 1);
+    return KeyBuilder.create(Day.MONTH, getElement(monthIndex).id, Day.DAY, dayIndex + 1);
   }
 }

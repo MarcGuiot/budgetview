@@ -62,7 +62,7 @@ public class PeriodAccountStatUpdater implements ChangeSetListener, GlobSelectio
       if (!monthIds.isEmpty()) {
         for (Glob account : repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedMainAccounts(monthIds))) {
           Integer accountId = account.get(Account.ID);
-          Glob stat = repository.findOrCreate(Key.create(PeriodAccountStat.TYPE, accountId));
+          Glob stat = repository.findOrCreate(KeyBuilder.create(PeriodAccountStat.TYPE, accountId));
           computeAccountStat(stat.getKey(), accountId, monthIds);
           repository.update(stat.getKey(), value(PeriodAccountStat.SEQUENCE, account.get(Account.SEQUENCE)));
         }

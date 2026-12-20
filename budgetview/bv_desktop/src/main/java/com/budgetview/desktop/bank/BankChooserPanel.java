@@ -14,6 +14,7 @@ import org.globsframework.gui.views.GlobListView;
 import org.globsframework.gui.views.GlobListViewFilter;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
@@ -53,7 +54,7 @@ public class BankChooserPanel {
 
     filter = GlobListViewFilter.init(bankListView).setIgnoreAccents(true);
     if (matcher == null) {
-      filter.setDefaultValue(Key.create(Bank.TYPE, Bank.GENERIC_BANK_ID));
+      filter.setDefaultValue(KeyBuilder.create(Bank.TYPE, Bank.GENERIC_BANK_ID));
       baseMatcher = GlobMatchers.ALL;
     }
     else {

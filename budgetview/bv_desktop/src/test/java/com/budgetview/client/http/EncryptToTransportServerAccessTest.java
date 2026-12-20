@@ -108,7 +108,7 @@ public class EncryptToTransportServerAccessTest extends FunctionalTestCase {
 
     GlobRepository repository = init(serverAccess);
 
-    Glob expected = repository.create(Key.create(Account.TYPE, 123),
+    Glob expected = repository.create(KeyBuilder.create(Account.TYPE, 123),
                                       value(Account.BANK, 1),
                                       value(Account.BANK_ENTITY_LABEL, "1"),
                                       value(Account.NUMBER, "main account"),
@@ -200,7 +200,7 @@ public class EncryptToTransportServerAccessTest extends FunctionalTestCase {
     assertEquals(1, result.size());
     assertEquals(expected.get(Category.NAME), result.get(0).get(Category.NAME));
 
-    repository.update(Key.create(Category.TYPE, 1), Category.NAME, "other name");
+    repository.update(KeyBuilder.create(Category.TYPE, 1), Category.NAME, "other name");
 
     DummyIdUpdater update = new DummyIdUpdater();
     GlobList updateResult = serverAccess.getUserData(new DefaultChangeSet(), update);

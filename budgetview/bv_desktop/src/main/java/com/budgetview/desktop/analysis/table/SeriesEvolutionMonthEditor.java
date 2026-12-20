@@ -74,7 +74,7 @@ public class SeriesEvolutionMonthEditor extends SeriesEvolutionEditor {
   }
 
   private String getBudgetAreaLabelText(BudgetArea budgetArea) {
-    Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, referenceMonthId));
+    Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, referenceMonthId));
     if (budgetArea.equals(BudgetArea.UNCATEGORIZED)) {
       return format(budgetStat, BudgetStat.UNCATEGORIZED_ABS, budgetArea);
     }
@@ -103,7 +103,7 @@ public class SeriesEvolutionMonthEditor extends SeriesEvolutionEditor {
       return "";
     }
 
-    Glob target = repository.get(Key.create(type, itemId));
+    Glob target = repository.get(KeyBuilder.create(type, itemId));
     BudgetArea budgetArea = BudgetArea.get(target.get(budgetAreaField));
     Double value = seriesStat.get(SeriesStat.SUMMARY_AMOUNT);
     return format(value, budgetArea);
@@ -118,8 +118,8 @@ public class SeriesEvolutionMonthEditor extends SeriesEvolutionEditor {
       return "";
     }
 
-    Glob subSeries = repository.get(Key.create(SubSeries.TYPE, itemId));
-    Glob series = repository.get(Key.create(Series.TYPE, subSeries.get(SubSeries.SERIES)));
+    Glob subSeries = repository.get(KeyBuilder.create(SubSeries.TYPE, itemId));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, subSeries.get(SubSeries.SERIES)));
     BudgetArea budgetArea = BudgetArea.get(series.get(Series.BUDGET_AREA));
     Double value = subSeriesStat.get(SubSeriesStat.ACTUAL_AMOUNT);
     return format(value, budgetArea);
@@ -128,12 +128,12 @@ public class SeriesEvolutionMonthEditor extends SeriesEvolutionEditor {
   private String getSummaryLabelText(Glob seriesWrapper) {
     Integer id = seriesWrapper.get(SeriesWrapper.ID);
     if (id.equals(SeriesWrapper.BALANCE_SUMMARY_ID)) {
-      Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, referenceMonthId));
+      Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, referenceMonthId));
       return format(budgetStat, BudgetStat.MONTH_BALANCE, null);
     }
 
     if (id.equals(SeriesWrapper.MAIN_POSITION_SUMMARY_ID)) {
-      Glob budgetStat = repository.find(Key.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
+      Glob budgetStat = repository.find(KeyBuilder.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
                                                    AccountStat.MONTH, referenceMonthId));
       return format(budgetStat, AccountStat.END_POSITION, null);
     }

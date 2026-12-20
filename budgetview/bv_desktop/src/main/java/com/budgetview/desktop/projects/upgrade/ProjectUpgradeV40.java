@@ -19,6 +19,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFieldsComparator;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
@@ -80,7 +81,7 @@ public class ProjectUpgradeV40 {
 
       Integer itemSeriesId = item.get(ProjectItem.SERIES);
       if ((itemSeriesId != null) && !Utils.equal(projectSeriesId, itemSeriesId)) {
-        repository.update(Key.create(Series.TYPE, itemSeriesId), Series.GROUP, project.get(Project.SERIES_GROUP));
+        repository.update(KeyBuilder.create(Series.TYPE, itemSeriesId), Series.GROUP, project.get(Project.SERIES_GROUP));
         repository.update(item.getKey(),
                           value(ProjectItem.SUB_SERIES, null),
                           value(ProjectItem.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID));
@@ -161,7 +162,7 @@ public class ProjectUpgradeV40 {
           String newItemLabel = itemLabel;
           Integer accountId = mainAccountIds[i];
           if (mainAccountIds.length > 1) {
-            Glob account = repository.find(Key.create(Account.TYPE, accountId));
+            Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
             newItemLabel += " - " + account.get(Account.NAME);
           }
           itemForAccounts[i] = createTransferItem(item, newItemLabel, project, transferField, accountId, allTransactions, repository);
@@ -225,7 +226,7 @@ public class ProjectUpgradeV40 {
   private Integer[] getMainUserCreatedAccounts(GlobList transactions, GlobRepository repository) {
     Set<Integer> result = new HashSet<Integer>();
     for (Integer accountId : transactions.getValueSet(Transaction.ACCOUNT)) {
-      Glob account = repository.find(Key.create(Account.TYPE, accountId));
+      Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
       if (account != null && Account.isUserCreatedMainAccount(account)) {
         result.add(accountId);
       }
@@ -241,7 +242,7 @@ public class ProjectUpgradeV40 {
           repository.delete(Transaction.TYPE,
                             and(fieldEquals(Transaction.SERIES, seriesId),
                                 isTrue(Transaction.PLANNED)));
-          Key seriesKey = Key.create(Series.TYPE, seriesId);
+          Key seriesKey = KeyBuilder.create(Series.TYPE, seriesId);
           repository.update(project.getKey(), Project.SERIES, null);
           repository.delete(SeriesStat.TYPE, SeriesStat.summariesLinkedToSeries(seriesKey));
           repository.delete(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, seriesId));
@@ -390,7 +391,7 @@ public class ProjectUpgradeV40 {
         return;
       }
 
-      Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+      Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
       Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES);
 
       GlobList all = new GlobList();

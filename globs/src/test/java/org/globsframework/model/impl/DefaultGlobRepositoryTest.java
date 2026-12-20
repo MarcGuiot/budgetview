@@ -92,8 +92,8 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     String xmlDescription = "<dummyObject id='1' name='name' value='1.1'/>";
     GlobRepository repository = checker.parse(xmlDescription);
 
-    assertTrue(repository.contains(Key.create(DummyObject.TYPE, 1)));
-    assertFalse(repository.contains(Key.create(DummyObject.TYPE, 2)));
+    assertTrue(repository.contains(KeyBuilder.create(DummyObject.TYPE, 1)));
+    assertFalse(repository.contains(KeyBuilder.create(DummyObject.TYPE, 2)));
 
     assertTrue(repository.contains(DummyObject.TYPE, GlobMatchers.fieldEquals(DummyObject.NAME, "name")));
     assertFalse(repository.contains(DummyObject.TYPE, GlobMatchers.fieldEquals(DummyObject.NAME, "other")));
@@ -153,8 +153,8 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
         .set(DummyObjectWithCompositeKey.ID2, 2)
         .get());
 
-    Glob source0 = repository.get(Key.create(DummyObjectWithLinks.TYPE, 0));
-    Glob source1 = repository.get(Key.create(DummyObjectWithLinks.TYPE, 1));
+    Glob source0 = repository.get(KeyBuilder.create(DummyObjectWithLinks.TYPE, 0));
+    Glob source1 = repository.get(KeyBuilder.create(DummyObjectWithLinks.TYPE, 1));
     TestUtils.assertSetEquals(repository.findLinkedTo(target, DummyObjectWithLinks.COMPOSITE_LINK), source0, source1);
   }
 
@@ -206,11 +206,11 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
   public void testFindOrCreate() throws Exception {
     initRepository();
 
-    Glob obj1 = repository.findOrCreate(Key.create(DummyObject.TYPE, 1),
+    Glob obj1 = repository.findOrCreate(KeyBuilder.create(DummyObject.TYPE, 1),
                                         value(DummyObject.NAME, "name"));
     checker.assertEquals(repository, "<dummyObject id='1' name='name'/>");
 
-    Glob newObj1 = repository.findOrCreate(Key.create(DummyObject.TYPE, 1),
+    Glob newObj1 = repository.findOrCreate(KeyBuilder.create(DummyObject.TYPE, 1),
                                            value(DummyObject.NAME, "newName-ignored"));
     assertNotNull(newObj1);
     checker.assertEquals(repository, "<dummyObject id='1' name='name'/>");
@@ -232,7 +232,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
   public void testCreateWithFromKey() throws Exception {
     initRepository();
 
-    repository.create(Key.create(DummyObject.TYPE, 125),
+    repository.create(KeyBuilder.create(DummyObject.TYPE, 125),
                       value(DummyObject.NAME, "name"));
     checker.assertEquals(repository, "<dummyObject id='125' name='name'/>");
   }
@@ -652,9 +652,9 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     init(
       "<dummyObject id='1' name='value' />" +
       "<dummyObject id='2'/>");
-    Key key1 = Key.create(DummyObject.TYPE, 1);
+    Key key1 = KeyBuilder.create(DummyObject.TYPE, 1);
     Glob glob1 = repository.get(key1);
-    Key key2 = Key.create(DummyObject.TYPE, 2);
+    Key key2 = KeyBuilder.create(DummyObject.TYPE, 2);
     repository.startChangeSet();
     repository.deleteAll(DummyObject.TYPE);
     repository.create(key1, FieldValue.value(DummyObject.VALUE, 3.3));
@@ -664,7 +664,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
   }
 
   public void testDeleteAndRecreateResetDefaultValue() throws Exception {
-    Key key = Key.create(DummyObjectWithDefaultValues.TYPE, 1);
+    Key key = KeyBuilder.create(DummyObjectWithDefaultValues.TYPE, 1);
     repository = new DefaultGlobRepository();
     Glob glob = repository.create(key, FieldValue.value(DummyObjectWithDefaultValues.LONG, 23L));
     repository.startChangeSet();

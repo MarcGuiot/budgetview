@@ -3,6 +3,7 @@ package com.budgetview.desktop.components.charts.stack;
 import com.budgetview.desktop.components.ChartTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.TestUtils;
 
 import java.util.ArrayList;
@@ -11,12 +12,12 @@ import java.util.List;
 public class StackChartMetricsTest extends ChartTestCase {
   private StackChartMetrics metrics;
   private StackChartDataset dataset = new StackChartDataset();
-  private Key key1 = Key.create(DummyObject.TYPE, 1);
-  private Key key2 = Key.create(DummyObject.TYPE, 2);
-  private Key key3 = Key.create(DummyObject.TYPE, 3);
-  private Key key4 = Key.create(DummyObject.TYPE, 4);
-  private Key key5 = Key.create(DummyObject.TYPE, 5);
-  private Key key6 = Key.create(DummyObject.TYPE, 6);
+  private Key key1 = KeyBuilder.create(DummyObject.TYPE, 1);
+  private Key key2 = KeyBuilder.create(DummyObject.TYPE, 2);
+  private Key key3 = KeyBuilder.create(DummyObject.TYPE, 3);
+  private Key key4 = KeyBuilder.create(DummyObject.TYPE, 4);
+  private Key key5 = KeyBuilder.create(DummyObject.TYPE, 5);
+  private Key key6 = KeyBuilder.create(DummyObject.TYPE, 6);
 
   protected void setUp() throws Exception {
     super.setUp();

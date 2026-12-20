@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
@@ -26,7 +27,7 @@ public class CohortCountFunctor implements GlobFunctor {
     }
 
     Glob weekPerfStat =
-      repository.findOrCreate(org.globsframework.model.Key.create(WeekStats.TYPE, user.get(User.COHORT_WEEK)));
+      repository.findOrCreate(KeyBuilder.create(WeekStats.TYPE, user.get(User.COHORT_WEEK)));
 
     int count = increment(weekPerfStat, WeekStats.NEW_USERS, true);
     int activated = increment(weekPerfStat, WeekStats.ACTIVATION_COUNT, user.isTrue(User.ACTIVATED));

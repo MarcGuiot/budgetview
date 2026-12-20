@@ -46,7 +46,7 @@ public class ProjectButton extends JButton implements ChangeSetListener, Disposa
   public ProjectButton(final Key projectKey, final PopupMenuFactory factory, final GlobRepository repository, final Directory directory) {
     this.projectKey = projectKey;
     this.directory = directory;
-    this.projectStatKey = Key.create(ProjectStat.TYPE, projectKey.get(Project.ID));
+    this.projectStatKey = KeyBuilder.create(ProjectStat.TYPE, projectKey.get(Project.ID));
     this.repository = repository;
     repository.addChangeListener(this);
 
@@ -81,7 +81,7 @@ public class ProjectButton extends JButton implements ChangeSetListener, Disposa
               Glob month = null;
               int max = repository.getAll(Month.TYPE).getSortedSet(Month.ID).last();
               while (current <= range.getMax() && month == null && current < max) {
-                month = repository.find(Key.create(Month.TYPE, current));
+                month = repository.find(KeyBuilder.create(Month.TYPE, current));
                 current = Month.next(current);
               }
               if (month != null) {

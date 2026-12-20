@@ -9,6 +9,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Set;
@@ -30,7 +31,7 @@ public class EditTransactionSeriesAction extends MultiSelectionAction {
 
   protected void processClick(GlobList selection, GlobRepository repository, Directory directory) {
     Integer seriesId = selection.getValueSet(Transaction.SERIES).iterator().next();
-    Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
     SeriesEditor.get(directory).showSeries(series, selection.getValueSet(Transaction.BUDGET_MONTH));
   }
 }

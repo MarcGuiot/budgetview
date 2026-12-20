@@ -3,6 +3,7 @@ package com.budgetview.triggers;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.SeriesBudget;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import static org.globsframework.model.FieldValue.value;
 
@@ -12,7 +13,7 @@ public class SeriesBudgetBindTransactionsToItemTriggerTest extends PicsouTrigger
     createEnveloppeSeries();
     createMonths(200807, 200808, 200809);
     Integer[] budgetId = getBudgetId(ENVELOPPE_SERIES_ID);
-    repository.update(Key.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1200.);
+    repository.update(KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1200.);
     listener.assertLastChangesEqual(
       Transaction.TYPE,
       "<update _amount='-1000.0' amount='-1200.0' id='100' type='transaction'/>");
@@ -40,7 +41,7 @@ public class SeriesBudgetBindTransactionsToItemTriggerTest extends PicsouTrigger
       "<create amount='-1000.0' bankMonth='200808' id='0' month='200808' bankDay='1' budgetMonth='200808' " +
       "        planned='false' series='101' type='transaction' mirror='false' createdBySeries='false'" +
       "        account='3'/>");
-    repository.update(Key.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1200.);
+    repository.update(KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1200.);
     listener.assertLastChangesEqual(
       Transaction.TYPE,
       "  <create id='102' account='100' originalAccount='100' amount='-200.0' bankDay='18' bankMonth='200808' mirror='false'\n" +
@@ -61,19 +62,19 @@ public class SeriesBudgetBindTransactionsToItemTriggerTest extends PicsouTrigger
                       value(Transaction.AMOUNT, -1000.0),
                       value(Transaction.SERIES, ENVELOPPE_SERIES_ID),
                       value(Transaction.ACCOUNT, 3));
-    repository.update(Key.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -900.);
+    repository.update(KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -900.);
     Integer[] enveloppeBudgetIds = getBudgetId(ENVELOPPE_SERIES_ID);
     listener.assertLastChangesEqual(Transaction.TYPE, "");
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update _plannedAmount='-1000.0'   plannedAmount='-900.0' id='" + enveloppeBudgetIds[1] + "' type='seriesBudget'/>");
-    repository.update(Key.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1000.);
+    repository.update(KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1000.);
     listener.assertLastChangesEqual(Transaction.TYPE, "");
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "  <update _plannedAmount='-900.0'  plannedAmount='-1000.0' id='" + enveloppeBudgetIds[1] + "'" +
       "          type='seriesBudget'/>");
-    repository.update(Key.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1100.);
+    repository.update(KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]), SeriesBudget.PLANNED_AMOUNT, -1100.);
     Integer[] enveloppeTransactions = getPlannedTransactions(ENVELOPPE_SERIES_ID);
     listener.assertLastChangesEqual(
       Transaction.TYPE,
@@ -99,7 +100,7 @@ public class SeriesBudgetBindTransactionsToItemTriggerTest extends PicsouTrigger
                       value(Transaction.AMOUNT, 1500.0),
                       value(Transaction.SERIES, INCOME_SERIES_ID),
                       value(Transaction.ACCOUNT, 3));
-    Key budget = Key.create(SeriesBudget.TYPE, budgetId[1]);
+    Key budget = KeyBuilder.create(SeriesBudget.TYPE, budgetId[1]);
     Integer[] transaction = getPlannedTransactions(INCOME_SERIES_ID);
     listener.assertLastChangesEqual(
       Transaction.TYPE,

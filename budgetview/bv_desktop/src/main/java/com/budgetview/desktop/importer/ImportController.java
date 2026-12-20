@@ -19,6 +19,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.utils.GlobFieldMatcher;
 import org.globsframework.model.utils.GlobFunctor;
@@ -240,7 +241,7 @@ public class ImportController implements RealAccountImporter, Disposable {
                                 new GlobFieldMatcher(Transaction.IMPORT, key),
                                 hasOperations);
       if (hasOperations.isEmpty()) {
-        localRepository.delete(Key.create(TransactionImport.TYPE, key));
+        localRepository.delete(KeyBuilder.create(TransactionImport.TYPE, key));
       }
     }
   }
@@ -309,7 +310,7 @@ public class ImportController implements RealAccountImporter, Disposable {
       List<Integer> futureMonth = Month.createMonths(firstMonth, currentMonth);
       futureMonth.addAll(Month.createMonths(monthIds.last(), currentMonth));
       for (int month : futureMonth) {
-        localRepository.findOrCreate(Key.create(Month.TYPE, month));
+        localRepository.findOrCreate(KeyBuilder.create(Month.TYPE, month));
       }
     }
     finally {

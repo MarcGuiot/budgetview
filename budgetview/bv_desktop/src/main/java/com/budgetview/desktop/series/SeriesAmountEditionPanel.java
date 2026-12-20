@@ -355,7 +355,7 @@ public class SeriesAmountEditionPanel {
       return false;
     }
     selection.add(budget, SeriesBudget.TYPE);
-    selection.add(repository.get(Key.create(Month.TYPE, monthId)));
+    selection.add(repository.get(KeyBuilder.create(Month.TYPE, monthId)));
     return true;
   }
 
@@ -382,7 +382,7 @@ public class SeriesAmountEditionPanel {
       selectionService.select(nextMonths, Month.TYPE);
     }
     else {
-      Glob firstMonth = repository.get(Key.create(Month.TYPE, firstMonthId));
+      Glob firstMonth = repository.get(KeyBuilder.create(Month.TYPE, firstMonthId));
       selectionService.select(firstMonth);
     }
   }
@@ -447,7 +447,7 @@ public class SeriesAmountEditionPanel {
   }
 
   private void select(int monthId) {
-    Glob month = repository.find(Key.create(Month.TYPE, monthId));
+    Glob month = repository.find(KeyBuilder.create(Month.TYPE, monthId));
     if (month != null) {
       selectionService.select(month);
     }

@@ -8,6 +8,7 @@ import com.budgetview.utils.Lang;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
@@ -35,28 +36,28 @@ public class SeriesWrapperStringifier extends AbstractGlobStringifier {
     switch (SeriesWrapperType.get(wrapper)) {
 
       case BUDGET_AREA:
-        Glob budgetArea = parentRepository.find(Key.create(BudgetArea.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
+        Glob budgetArea = parentRepository.find(KeyBuilder.create(BudgetArea.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
         if (budgetArea == null) {
           return "";
         }
         return budgetAreaStringifier.toString(budgetArea, repository);
 
       case SERIES:
-        Glob series = parentRepository.find(Key.create(Series.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
+        Glob series = parentRepository.find(KeyBuilder.create(Series.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
         if (series == null) {
           return "";
         }
         return seriesStringifier.toString(series, repository);
 
       case SERIES_GROUP:
-        Glob seriesGroup = parentRepository.find(Key.create(SeriesGroup.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
+        Glob seriesGroup = parentRepository.find(KeyBuilder.create(SeriesGroup.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
         if (seriesGroup == null) {
           return "";
         }
         return seriesGroupStringifier.toString(seriesGroup, repository);
 
       case SUB_SERIES:
-        Glob subSeries = parentRepository.find(Key.create(SubSeries.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
+        Glob subSeries = parentRepository.find(KeyBuilder.create(SubSeries.TYPE, wrapper.get(SeriesWrapper.ITEM_ID)));
         if (subSeries == null) {
           return "";
         }

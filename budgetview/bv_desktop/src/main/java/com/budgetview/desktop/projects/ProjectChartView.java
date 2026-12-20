@@ -33,6 +33,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.collections.Range;
 import org.globsframework.utils.directory.Directory;
@@ -82,7 +83,7 @@ public class ProjectChartView extends View implements HistoChartAdjustableRange 
 
         GlobList months = new GlobList();
         for (Integer monthId : selection.getColumnIds()) {
-          months.add(repository.get(Key.create(Month.TYPE, monthId)));
+          months.add(repository.get(KeyBuilder.create(Month.TYPE, monthId)));
         }
         selectionService.select(months, Month.TYPE);
       }
@@ -209,7 +210,7 @@ public class ProjectChartView extends View implements HistoChartAdjustableRange 
   }
 
   private String getTooltip(Glob project) {
-    Glob stat = repository.find(Key.create(ProjectStat.TYPE, project.get(Project.ID)));
+    Glob stat = repository.find(KeyBuilder.create(ProjectStat.TYPE, project.get(Project.ID)));
     if (stat != null) {
       return Lang.get("projectView.chart.element.tooltip",
                       project.get(Project.NAME),

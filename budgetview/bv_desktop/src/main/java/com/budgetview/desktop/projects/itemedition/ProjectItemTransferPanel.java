@@ -38,7 +38,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
     final GlobsPanelBuilder builder = new GlobsPanelBuilder(getClass(), "/layout/projects/projectItemTransferEditionPanel.splits",
                                                             localRepository, directory);
 
-    Key projectTransferKey = Key.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID));
+    Key projectTransferKey = KeyBuilder.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID));
 
     addCommonComponents(builder, true);
 
@@ -73,7 +73,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
   }
 
   protected boolean isNewItem(Glob item) {
-    Key projectTransferKey = Key.create(ProjectTransfer.TYPE, item.get(ProjectItem.ID));
+    Key projectTransferKey = KeyBuilder.create(ProjectTransfer.TYPE, item.get(ProjectItem.ID));
     Glob projectTransfer = parentRepository.get(projectTransferKey);
     return projectTransfer.get(ProjectTransfer.FROM_ACCOUNT) == null ||
            projectTransfer.get(ProjectTransfer.TO_ACCOUNT) == null;
@@ -88,7 +88,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
       return false;
     }
 
-    Key projectTransferKey = Key.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID));
+    Key projectTransferKey = KeyBuilder.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID));
     Glob projectTransfer = localRepository.get(projectTransferKey);
     Integer fromAccount = projectTransfer.get(ProjectTransfer.FROM_ACCOUNT);
     if (fromAccount == null) {
@@ -110,8 +110,8 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
                         directory);
       return false;
     }
-    if (!Account.isSavings(localRepository.get(Key.create(Account.TYPE, fromAccount))) &&
-        !Account.isSavings(localRepository.get(Key.create(Account.TYPE, toAccount)))) {
+    if (!Account.isSavings(localRepository.get(KeyBuilder.create(Account.TYPE, fromAccount))) &&
+        !Account.isSavings(localRepository.get(KeyBuilder.create(Account.TYPE, toAccount)))) {
       ErrorTip.showLeft(fromAccountCombo.getComponent(),
                         Lang.get("projectEdition.error.noSavingsAccount"),
                         directory);
@@ -167,7 +167,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
     }
 
     public void update() {
-      Glob projectTransfer = localRepository.get(Key.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID)));
+      Glob projectTransfer = localRepository.get(KeyBuilder.create(ProjectTransfer.TYPE, itemKey.get(ProjectItem.ID)));
       boolean isSavings = ProjectTransfer.usesSavingsAccounts(projectTransfer, ProjectItemTransferPanel.this.localRepository);
       savingsMessage.setVisible(isSavings);
     }
@@ -221,7 +221,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
 
   protected GlobList getAssignedTransactions(Glob item, GlobRepository repository) {
     Integer seriesId = item.get(ProjectItem.SERIES);
-    Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
     Set<Integer> seriesIds = new HashSet<Integer>();
     seriesIds.add(seriesId);
     Integer mirror = series.get(Series.MIRROR_SERIES);

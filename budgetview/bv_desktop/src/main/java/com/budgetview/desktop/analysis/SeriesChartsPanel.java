@@ -196,7 +196,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
 
   private Glob setMainSummaryWrapperKey() {
     selectedWrapperKeys.clear();
-    Key key = Key.create(SeriesWrapper.TYPE, SeriesWrapper.BALANCE_SUMMARY_ID);
+    Key key = KeyBuilder.create(SeriesWrapper.TYPE, SeriesWrapper.BALANCE_SUMMARY_ID);
     selectedWrapperKeys.add(key);
     return repository.find(key);
   }
@@ -242,7 +242,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
     Set<Integer> seriesIds = getIds(selectedWrappers, SeriesWrapperType.SERIES);
     Set<Integer> subSeriesIds = getIds(selectedWrappers, SeriesWrapperType.SUB_SERIES);
     for (Integer subSeriesId : subSeriesIds) {
-      Glob subSeries = repository.get(Key.create(SubSeries.TYPE, subSeriesId));
+      Glob subSeries = repository.get(KeyBuilder.create(SubSeries.TYPE, subSeriesId));
       seriesIds.add(subSeries.get(SubSeries.SERIES));
       selectedSeriesOrGroups.add(new SeriesOrGroup(subSeries.get(SubSeries.SERIES), SeriesType.SERIES));
     }
@@ -269,7 +269,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
 
     Set<Integer> groupIds = new HashSet<Integer>();
     for (Integer seriesId : seriesIds) {
-      Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+      Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
       if (series.get(Series.GROUP) != null) {
         Glob group = repository.findLinkTarget(series, Series.GROUP);
         groupIds.add(group.get(SeriesGroup.ID));
@@ -345,7 +345,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
     for (BudgetArea budgetArea : BudgetArea.INCOME_AND_EXPENSES_AREAS) {
       double amount = 0.00;
       for (Integer monthId : selectedMonthIds) {
-        Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, monthId));
+        Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, monthId));
         if (budgetStat != null) {
           amount += budgetStat.get(BudgetStat.getSummary(budgetArea));
         }
@@ -399,7 +399,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
 
     installDatasets(groupSeriesChart, incomeDataset, expensesDataset);
 
-    Glob group = repository.get(Key.create(SeriesGroup.TYPE, groupId));
+    Glob group = repository.get(KeyBuilder.create(SeriesGroup.TYPE, groupId));
     updateGroupLabel(group.get(SeriesGroup.NAME));
   }
 
@@ -437,7 +437,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
 
     double uncategorized = 0;
     for (Integer monthId : selectedMonthIds) {
-      Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, monthId));
+      Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, monthId));
       uncategorized += budgetStat != null ? budgetStat.get(BudgetStat.UNCATEGORIZED_ABS) : 0;
     }
 

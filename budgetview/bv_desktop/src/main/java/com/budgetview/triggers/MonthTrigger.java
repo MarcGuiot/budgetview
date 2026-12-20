@@ -53,11 +53,11 @@ public class MonthTrigger implements ChangeSetListener {
       }
       List<Integer> pastMonth = Month.createMonths(startMonth, currentMonthId);
       for (Integer monthId : pastMonth) {
-        repository.findOrCreate(Key.create(Month.TYPE, monthId));
+        repository.findOrCreate(KeyBuilder.create(Month.TYPE, monthId));
       }
       int[] futureMonth = Month.createCountMonthsWithFirst(currentMonthId, monthCount);
       for (int month : futureMonth) {
-        repository.findOrCreate(Key.create(Month.TYPE, month));
+        repository.findOrCreate(KeyBuilder.create(Month.TYPE, month));
       }
       Integer[] months = repository.getAll(Month.TYPE).getSortedArray(Month.ID);
       for (int i = months.length - 1; i >= 0; i--) {
@@ -69,7 +69,7 @@ public class MonthTrigger implements ChangeSetListener {
           if (!all.isEmpty()) {
             return;
           }
-          repository.delete(Key.create(Month.TYPE, month));
+          repository.delete(KeyBuilder.create(Month.TYPE, month));
         }
       }
     }
@@ -80,7 +80,7 @@ public class MonthTrigger implements ChangeSetListener {
 
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
     if (changedTypes.contains(UserPreferences.TYPE)) {
-      Glob userPreferences = repository.find(Key.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID));
+      Glob userPreferences = repository.find(KeyBuilder.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID));
       if (userPreferences != null) {
         updateMonth(repository, userPreferences.get(UserPreferences.FUTURE_MONTH_COUNT));
       }

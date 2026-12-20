@@ -7,6 +7,7 @@ import com.budgetview.utils.PicsouTestCase;
 
 import static org.globsframework.model.FieldValue.value;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatcher;
 import static org.globsframework.model.utils.GlobMatchers.*;
 import org.globsframework.utils.Dates;
@@ -36,7 +37,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
     repository.create(Account.TYPE,
                       value(Account.ID, ACCOUNT_ID),
                       value(Account.NAME, "Account n. 000111"));
-    repository.create(Key.create(Series.TYPE, Series.UNCATEGORIZED_SERIES_ID),
+    repository.create(KeyBuilder.create(Series.TYPE, Series.UNCATEGORIZED_SERIES_ID),
                       value(Series.PROFILE_TYPE, ProfileType.IRREGULAR.getId()),
                       value(Series.IS_AUTOMATIC, false),
                       value(Series.BUDGET_AREA, BudgetArea.VARIABLE.getId()));
@@ -45,7 +46,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected void createSeries(int seriesId, double amount) {
-    repository.create(Key.create(Series.TYPE, seriesId),
+    repository.create(KeyBuilder.create(Series.TYPE, seriesId),
                       value(Series.INITIAL_AMOUNT, amount),
                       value(Series.PROFILE_TYPE, ProfileType.CUSTOM.getId()),
                       value(Series.IS_AUTOMATIC, false),
@@ -56,7 +57,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
 
   protected void createMonths(int... monthIds) {
     for (int monthId : monthIds) {
-      repository.create(Key.create(Month.TYPE, monthId));
+      repository.create(KeyBuilder.create(Month.TYPE, monthId));
     }
   }
 
@@ -75,7 +76,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected void createIncomeSeries() {
-    Key seriesKey = Key.create(Series.TYPE, INCOME_SERIES_ID);
+    Key seriesKey = KeyBuilder.create(Series.TYPE, INCOME_SERIES_ID);
     repository.create(seriesKey,
                       value(Series.INITIAL_AMOUNT, 2000.),
                       value(Series.DAY, 4),
@@ -87,7 +88,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected void createEnveloppeSeries() {
-    Key key = Key.create(Series.TYPE, ENVELOPPE_SERIES_ID);
+    Key key = KeyBuilder.create(Series.TYPE, ENVELOPPE_SERIES_ID);
     repository.create(key,
                       value(Series.INITIAL_AMOUNT, -1000.),
                       value(Series.BUDGET_AREA, BudgetArea.VARIABLE.getId()),
@@ -99,7 +100,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected void createFreeSeries() {
-    Key seriesKey = Key.create(Series.TYPE, FREE_SERIES_ID);
+    Key seriesKey = KeyBuilder.create(Series.TYPE, FREE_SERIES_ID);
     repository.create(seriesKey,
                       value(Series.INITIAL_AMOUNT, -29.90),
                       value(Series.DAY, 7),

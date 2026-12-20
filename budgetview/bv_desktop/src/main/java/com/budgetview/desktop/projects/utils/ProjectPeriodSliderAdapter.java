@@ -9,6 +9,7 @@ import com.budgetview.model.ProjectItem;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 public class ProjectPeriodSliderAdapter implements MonthSliderAdapter {
   public String getText(Glob projectStat, GlobRepository repository) {
@@ -46,7 +47,7 @@ public class ProjectPeriodSliderAdapter implements MonthSliderAdapter {
   public void setMonth(Glob projectStat, int selectedMonthId, GlobRepository repository) {
     int delta = Month.distance(projectStat.get(ProjectStat.FIRST_MONTH), selectedMonthId);
     Integer projectId = projectStat.get(ProjectStat.PROJECT);
-    Glob project = repository.get(Key.create(Project.TYPE, projectId));
+    Glob project = repository.get(KeyBuilder.create(Project.TYPE, projectId));
     repository.startChangeSet();
     try {
       for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {

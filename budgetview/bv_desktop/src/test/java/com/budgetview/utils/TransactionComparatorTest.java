@@ -4,6 +4,7 @@ import com.budgetview.model.Transaction;
 import org.globsframework.model.FieldValue;
 import org.globsframework.model.Glob;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.TestUtils;
 
@@ -12,7 +13,7 @@ import java.util.*;
 public class TransactionComparatorTest extends PicsouTestCase {
 
   public void testSplitComparator() throws Exception {
-    Glob o0 = repository.create(Key.create(Transaction.TYPE, -1),
+    Glob o0 = repository.create(KeyBuilder.create(Transaction.TYPE, -1),
                                 FieldValue.value(Transaction.BANK_DAY, 1),
                                 FieldValue.value(Transaction.BANK_MONTH, 3),
                                 FieldValue.value(Transaction.AMOUNT, 3.));
@@ -28,7 +29,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
     Glob o10 = createAccount1(22);
     Glob o11 = createPlanned(19);
     Glob o12 = createPlanned(20);
-    Glob o13 = repository.create(Key.create(Transaction.TYPE, 23),
+    Glob o13 = repository.create(KeyBuilder.create(Transaction.TYPE, 23),
                                  FieldValue.value(Transaction.BANK_DAY, 1),
                                  FieldValue.value(Transaction.PLANNED, true),
                                  FieldValue.value(Transaction.BANK_MONTH, 1),
@@ -92,7 +93,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createSplitAccount1(int id, int sourceId) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.SPLIT_SOURCE, sourceId),
                              FieldValue.value(Transaction.BANK_DAY, 1),
                              FieldValue.value(Transaction.ACCOUNT, 1),
@@ -102,7 +103,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
 
 
   private Glob createAccount1(int id) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.ACCOUNT, 1),
                              FieldValue.value(Transaction.BANK_DAY, 1),
                              FieldValue.value(Transaction.BANK_MONTH, 2),
@@ -110,7 +111,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createAtPosition(int id, int monthPosition, int monthBank) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.ACCOUNT, 1),
                              FieldValue.value(Transaction.POSITION_DAY, 26),
                              FieldValue.value(Transaction.POSITION_MONTH, monthPosition),
@@ -121,7 +122,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createSplitAccount2(int id, int sourceId) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.SPLIT_SOURCE, sourceId),
                              FieldValue.value(Transaction.ACCOUNT, 2),
                              FieldValue.value(Transaction.BANK_DAY, 1),
@@ -130,7 +131,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createAccount2(int id) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.ACCOUNT, 2),
                              FieldValue.value(Transaction.BANK_DAY, 1),
                              FieldValue.value(Transaction.BANK_MONTH, 2),
@@ -138,7 +139,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createPlanned(int id) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.ACCOUNT, 1),
                              FieldValue.value(Transaction.BANK_DAY, 1),
                              FieldValue.value(Transaction.PLANNED, true),
@@ -147,7 +148,7 @@ public class TransactionComparatorTest extends PicsouTestCase {
   }
 
   private Glob createPlannedAccount2(int id) {
-    return repository.create(Key.create(Transaction.TYPE, id),
+    return repository.create(KeyBuilder.create(Transaction.TYPE, id),
                              FieldValue.value(Transaction.ACCOUNT, 2),
                              FieldValue.value(Transaction.BANK_DAY, 1),
                              FieldValue.value(Transaction.PLANNED, true),

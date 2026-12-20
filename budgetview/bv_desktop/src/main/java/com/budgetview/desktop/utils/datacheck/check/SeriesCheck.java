@@ -8,6 +8,7 @@ import com.budgetview.triggers.MonthsToSeriesBudgetTrigger;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.ReadOnlyGlobRepository;
 import org.globsframework.utils.Utils;
 
@@ -82,7 +83,7 @@ public class SeriesCheck {
     repository.startChangeSet();
     try {
       for (Integer budgetId : budgets) {
-        Key seriesBudgetKey = Key.create(SeriesBudget.TYPE, budgetId);
+        Key seriesBudgetKey = KeyBuilder.create(SeriesBudget.TYPE, budgetId);
         Glob seriesBudget = repository.get(seriesBudgetKey);
         report.addFix("Deleting SeriesBudget for month " + seriesBudget.get(SeriesBudget.MONTH), Series.toString(series));
         repository.delete(seriesBudgetKey);

@@ -58,9 +58,9 @@ public class CloudSerializerTest extends TestCase {
     serializer.readBlob(bytes, targetRepository);
 
     GlobRepositoryChecker checker = new GlobRepositoryChecker(targetRepository);
-    Glob account = targetRepository.get(Key.create(ProviderAccount.TYPE, 1));
+    Glob account = targetRepository.get(KeyBuilder.create(ProviderAccount.TYPE, 1));
     checker.checkFields(account, accountValues);
-    Glob transaction = targetRepository.get(Key.create(ProviderTransaction.TYPE, 1));
+    Glob transaction = targetRepository.get(KeyBuilder.create(ProviderTransaction.TYPE, 1));
     checker.checkFields(transaction, transactionValues);
   }
 }

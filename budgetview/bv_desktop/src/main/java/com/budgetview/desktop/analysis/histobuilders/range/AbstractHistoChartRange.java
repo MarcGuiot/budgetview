@@ -4,6 +4,7 @@ import com.budgetview.desktop.analysis.histobuilders.HistoChartRangeListener;
 import com.budgetview.model.Month;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +43,7 @@ public abstract class AbstractHistoChartRange implements HistoChartRange {
 
     List<Integer> result = new ArrayList<Integer>();
     for (Integer monthId : Month.range(start, end)) {
-      Key monthKey = Key.create(Month.TYPE, monthId);
+      Key monthKey = KeyBuilder.create(Month.TYPE, monthId);
       if (repository.contains(monthKey)) {
         result.add(monthId);
       }

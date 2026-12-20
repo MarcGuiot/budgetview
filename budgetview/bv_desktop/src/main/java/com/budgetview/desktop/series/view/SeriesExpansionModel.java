@@ -9,6 +9,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
@@ -59,7 +60,7 @@ public class SeriesExpansionModel extends TableExpansionModel {
     if (parentId == null) {
       return null;
     }
-    return Key.create(SeriesWrapper.TYPE, parentId);
+    return KeyBuilder.create(SeriesWrapper.TYPE, parentId);
   }
 
   public boolean isExpansionAuthorized(Glob glob) {

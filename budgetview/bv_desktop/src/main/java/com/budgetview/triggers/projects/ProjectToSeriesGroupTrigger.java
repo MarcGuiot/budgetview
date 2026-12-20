@@ -28,7 +28,7 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
         }
 
         if (ProjectItem.usesExtrasSeries(item)) {
-          Glob project = repository.get(Key.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
+          Glob project = repository.get(KeyBuilder.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
           Glob group = repository.findLinkTarget(project, Project.SERIES_GROUP);
           if (group == null) {
             group = createGroup(project, repository);

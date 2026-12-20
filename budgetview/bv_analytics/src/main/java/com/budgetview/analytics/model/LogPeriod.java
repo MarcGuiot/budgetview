@@ -1,5 +1,6 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.DateField;
@@ -24,7 +25,7 @@ public class LogPeriod {
 
   static {
     GlobTypeLoader.init(LogPeriod.class);
-    KEY = org.globsframework.model.Key.create(LogPeriod.TYPE, 1);
+    KEY = KeyBuilder.create(LogPeriod.TYPE, 1);
   }
 
   public static Date getFirstDate(GlobRepository repository) {

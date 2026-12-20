@@ -1,5 +1,6 @@
 package org.globsframework.gui.editors;
 
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
@@ -203,8 +204,8 @@ public class GlobNumericEditorTest extends GuiComponentTestCase {
   }
 
   public void testMultiSelection() throws Exception {
-    Glob glob1 = repository.create(org.globsframework.model.Key.create(DummyObject.TYPE, 2), value(DummyObject.VALUE, 1.0));
-    Glob glob2 = repository.create(org.globsframework.model.Key.create(DummyObject.TYPE, 3), value(DummyObject.VALUE, 2.0));
+    Glob glob1 = repository.create(KeyBuilder.create(DummyObject.TYPE, 2), value(DummyObject.VALUE, 1.0));
+    Glob glob2 = repository.create(KeyBuilder.create(DummyObject.TYPE, 3), value(DummyObject.VALUE, 2.0));
     JTextField textField =
       GlobNumericEditor.init(DummyObject.VALUE, repository, directory)
         .setNotifyOnKeyPressed(true).getComponent();
@@ -226,8 +227,8 @@ public class GlobNumericEditorTest extends GuiComponentTestCase {
   }
 
   public void testSetValueForNullAndNotifyAtKeyPressed() throws Exception {
-    Glob glob1 = repository.create(org.globsframework.model.Key.create(DummyObject.TYPE, 2), value(DummyObject.VALUE, 1.0));
-    Glob glob2 = repository.create(org.globsframework.model.Key.create(DummyObject.TYPE, 3), value(DummyObject.VALUE, 2.0));
+    Glob glob1 = repository.create(KeyBuilder.create(DummyObject.TYPE, 2), value(DummyObject.VALUE, 1.0));
+    Glob glob2 = repository.create(KeyBuilder.create(DummyObject.TYPE, 3), value(DummyObject.VALUE, 2.0));
     JTextField textField =
       GlobNumericEditor.init(DummyObject.VALUE, repository, directory)
         .setNotifyOnKeyPressed(true)

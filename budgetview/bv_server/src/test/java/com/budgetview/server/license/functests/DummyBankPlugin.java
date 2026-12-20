@@ -13,7 +13,7 @@ public class DummyBankPlugin implements BankPlugin {
 
   public DummyBankPlugin(GlobRepository globRepository, Directory directory) {
     BankPluginService bankPluginService = directory.get(BankPluginService.class);
-    Glob bankEntity = globRepository.get(Key.create(BankEntity.TYPE, 4321));
+    Glob bankEntity = globRepository.get(KeyBuilder.create(BankEntity.TYPE, 4321));
     bankPluginService.add(bankEntity.get(BankEntity.BANK), this);
   }
 

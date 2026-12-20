@@ -159,7 +159,7 @@ public class BudgetAreaSeriesView extends View implements Filterable {
     GlobsPanelBuilder builder = new GlobsPanelBuilder(getClass(), "/layout/budget/budgetAreaSeriesView.splits",
                                                       repository, directory);
 
-    Key statKey = Key.create(PeriodBudgetAreaStat.TYPE, budgetArea.getId());
+    Key statKey = KeyBuilder.create(PeriodBudgetAreaStat.TYPE, budgetArea.getId());
 
     JLabel actualAmountLabel = new JLabel();
     builder.add("totalActualAmount", actualAmountLabel);
@@ -277,7 +277,7 @@ public class BudgetAreaSeriesView extends View implements Filterable {
       gauge.setActionListener(new ShowDetailsTipAction(gauge, directory));
       visibles.add(gaugeView);
       if (PeriodSeriesStat.isForSeries(periodSeriesStat)) {
-        gaugeView.setDescriptionSource(Key.create(Series.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)),
+        gaugeView.setDescriptionSource(KeyBuilder.create(Series.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)),
                                        Series.DESCRIPTION);
       }
 

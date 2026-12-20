@@ -9,6 +9,7 @@ import com.budgetview.desktop.PicsouInit;
 import com.budgetview.desktop.description.PicsouDescriptionService;
 import com.budgetview.desktop.time.TimeService;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.repository.DefaultGlobIdGenerator;
 import org.globsframework.model.GlobRepository;
@@ -90,7 +91,7 @@ public class DataCheckingServiceTest extends TestCase {
 
   private void createMonths(final int... months) {
     for (int month : months) {
-      repository.create(Key.create(Month.TYPE, month));
+      repository.create(KeyBuilder.create(Month.TYPE, month));
     }
   }
 
@@ -164,7 +165,7 @@ public class DataCheckingServiceTest extends TestCase {
   }
 
   private void createTransaction(final int monthId) {
-    repository.findOrCreate(Key.create(Account.TYPE, 1),
+    repository.findOrCreate(KeyBuilder.create(Account.TYPE, 1),
                             value(Account.NAME, "Account"),
                             value(Account.ACCOUNT_TYPE, AccountType.MAIN.getId()));
 

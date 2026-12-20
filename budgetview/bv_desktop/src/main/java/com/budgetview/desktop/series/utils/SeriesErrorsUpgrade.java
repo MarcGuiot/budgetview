@@ -9,6 +9,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import static org.globsframework.model.utils.GlobMatchers.linkedTo;
 
@@ -16,7 +17,7 @@ public class SeriesErrorsUpgrade {
   public static void fixMissingGroups(GlobRepository repository) {
     for (Glob series : repository.getAll(Series.TYPE)) {
       Integer groupId = series.get(Series.GROUP);
-      if ((groupId != null) && !repository.contains(Key.create(SeriesGroup.TYPE, groupId))) {
+      if ((groupId != null) && !repository.contains(KeyBuilder.create(SeriesGroup.TYPE, groupId))) {
         fixMissingGroup(series, repository);
       }
     }

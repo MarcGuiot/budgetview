@@ -31,6 +31,7 @@ import org.globsframework.metamodel.fields.BooleanField;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.model.utils.KeyChangeListener;
 import org.globsframework.utils.directory.Directory;
@@ -125,7 +126,7 @@ public class ProjectAccountChartsPanel implements HistoChartAdjustableRange {
     public void registerUserCreatedAccountComponents(PanelBuilder cellBuilder, Glob account) {
 
       cellBuilder.add("toggleGraph", GlobToggleEditor.init(ProjectAccountGraph.SHOW, repository, directory)
-        .forceSelection(Key.create(ProjectAccountGraph.TYPE, account.get(Account.ID)))
+        .forceSelection(KeyBuilder.create(ProjectAccountGraph.TYPE, account.get(Account.ID)))
         .getComponent());
 
       final AccountPopupFactory popupFactory = new AccountPopupFactory(account, repository, directory, true);
@@ -145,7 +146,7 @@ public class ProjectAccountChartsPanel implements HistoChartAdjustableRange {
       accountChart.update();
 
       BooleanFieldListener showHide =
-        BooleanFieldListener.installNodeStyle(Key.create(ProjectAccountGraph.TYPE, account.get(Account.ID)), ProjectAccountGraph.SHOW,
+        BooleanFieldListener.installNodeStyle(KeyBuilder.create(ProjectAccountGraph.TYPE, account.get(Account.ID)), ProjectAccountGraph.SHOW,
                                               chartNode, "accountChartShown", "accountChartHidden", repository);
       cellBuilder.addDisposable(showHide);
     }

@@ -86,7 +86,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
               Glob budget = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
                 .findByIndex(SeriesBudget.MONTH, budgetMonthId)
                 .getGlobs().getFirst();
-              Glob seriesShape = repository.find(Key.create(SeriesShape.TYPE, seriesId));
+              Glob seriesShape = repository.find(KeyBuilder.create(SeriesShape.TYPE, seriesId));
               if (budget != null) {
                 boolean smallDiff = isSmallDiff(budget);
                 if ((smallDiff ||(seriesShape != null && lastTransactionMonthId.equals(seriesShape.get(SeriesShape.LAST_MONTH))))
@@ -157,9 +157,9 @@ public class SeriesShapeTrigger implements ChangeSetListener {
 
     Integer periodInMonth = userPreference.get(UserPreferences.PERIOD_COUNT_FOR_PLANNED);
     for (SeriesToReCompute series : seriesToReCompute.values()) {
-      Glob seriesData = repository.find(Key.create(Series.TYPE, series.seriesId));
+      Glob seriesData = repository.find(KeyBuilder.create(Series.TYPE, series.seriesId));
       if (seriesData != null) {
-        final Glob seriesShape = repository.findOrCreate(Key.create(SeriesShape.TYPE, series.seriesId));
+        final Glob seriesShape = repository.findOrCreate(KeyBuilder.create(SeriesShape.TYPE, series.seriesId));
         if (seriesData.isTrue(Series.FORCE_SINGLE_OPERATION)) {
           setFixedDateToSeriesShape(repository, seriesData, seriesShape);
         }
@@ -199,7 +199,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
       return;
     }
     if (budgetMonthId.equals(lastTransactionMonthId)) {
-      Glob seriesShape = repository.find(Key.create(SeriesShape.TYPE, budget.get(SeriesBudget.SERIES)));
+      Glob seriesShape = repository.find(KeyBuilder.create(SeriesShape.TYPE, budget.get(SeriesBudget.SERIES)));
       boolean smallDiff = isSmallDiff(budget);
       if ((smallDiff || (seriesShape != null && lastTransactionMonthId.equals(seriesShape.get(SeriesShape.LAST_MONTH)))) &&
           budget.get(SeriesBudget.ACTIVE)) {
@@ -249,7 +249,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
       repository.deleteAll(SeriesShape.TYPE);
       for (Glob series : repository.getAll(Series.TYPE)) {
         if (series.isTrue(Series.FORCE_SINGLE_OPERATION)) {
-          final Glob seriesShape = repository.findOrCreate(Key.create(SeriesShape.TYPE, series.get(Series.ID)));
+          final Glob seriesShape = repository.findOrCreate(KeyBuilder.create(SeriesShape.TYPE, series.get(Series.ID)));
           setFixedDateToSeriesShape(repository, series, seriesShape);
         }
         else {
@@ -264,7 +264,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
 
           if (transactionGlobFunctor.hasData()) {
             transactionGlobFunctor.updateForSingleOp();
-            final Glob seriesShape = repository.findOrCreate(Key.create(SeriesShape.TYPE, series.get(Series.ID)));
+            final Glob seriesShape = repository.findOrCreate(KeyBuilder.create(SeriesShape.TYPE, series.get(Series.ID)));
             for (int i = 1; i < SeriesShape.TOTAL.getIndex(); i++) {
               repository.update(seriesShape.getKey(), fields[i], transactionGlobFunctor.getPercent(i));
             }
@@ -320,7 +320,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
     private boolean positif;
 
     public TransactionGlobFunctor(GlobRepository repository, int periodCount, int monthCount, SeriesToReCompute seriesToReCompute) {
-      Glob series = repository.find(Key.create(Series.TYPE, seriesToReCompute.seriesId));
+      Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesToReCompute.seriesId));
       BudgetArea budgetArea = BudgetArea.get(series.get(Series.BUDGET_AREA));
       if (budgetArea == BudgetArea.TRANSFER) {
         positif = series.get(Series.TO_ACCOUNT).equals(series.get(Series.TARGET_ACCOUNT));

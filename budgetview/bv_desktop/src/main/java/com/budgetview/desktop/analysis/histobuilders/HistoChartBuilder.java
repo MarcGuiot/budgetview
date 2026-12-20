@@ -29,6 +29,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.model.utils.GlobUtils;
@@ -211,7 +212,7 @@ public class HistoChartBuilder implements Disposable {
     builder.setKey(BudgetArea.ALL.getKey());
 
     for (int monthId : monthIdsToShow) {
-      Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, monthId));
+      Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, monthId));
       if (budgetStat != null) {
         Double income = budgetStat.get(BudgetStat.INCOME_SUMMARY);
         Double expense = budgetStat.get(BudgetStat.EXPENSE_SUMMARY);
@@ -237,7 +238,7 @@ public class HistoChartBuilder implements Disposable {
     builder.setKeys(BudgetArea.getKeys(budgetAreas));
 
     for (int monthId : monthIdsToShow) {
-      Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, monthId));
+      Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, monthId));
       if (budgetStat != null) {
         double totalPlanned = 0;
         double totalActual = 0;
@@ -275,7 +276,7 @@ public class HistoChartBuilder implements Disposable {
     builder.setKey(Series.UNCATEGORIZED_SERIES);
 
     for (int monthId : monthIdsToShow) {
-      Glob budgetStat = repository.find(Key.create(BudgetStat.TYPE, monthId));
+      Glob budgetStat = repository.find(KeyBuilder.create(BudgetStat.TYPE, monthId));
       double value = budgetStat != null ? budgetStat.get(BudgetStat.UNCATEGORIZED_ABS) : 0.0;
       builder.add(monthId, value, monthId == selectedMonthId);
     }
@@ -346,7 +347,7 @@ public class HistoChartBuilder implements Disposable {
     if (subSeriesIds.size() == 1) {
       messageKey = "subSeries";
       Integer firstSubSeriesId = subSeriesIds.iterator().next();
-      Glob subSeries = repository.get(Key.create(SubSeries.TYPE, firstSubSeriesId));
+      Glob subSeries = repository.get(KeyBuilder.create(SubSeries.TYPE, firstSubSeriesId));
       messageArg = subSeries.get(SubSeries.NAME);
     }
     else {
@@ -368,7 +369,7 @@ public class HistoChartBuilder implements Disposable {
     builder.setKey(Account.MAIN_SUMMARY_KEY);
 
     for (int monthId : monthIdsToShow) {
-      Glob stat = repository.find(Key.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
+      Glob stat = repository.find(KeyBuilder.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
                                              AccountStat.MONTH, monthId));
 
       Double value = stat != null ? stat.get(AccountStat.MIN_POSITION, 0.) : 0.0;
@@ -401,7 +402,7 @@ public class HistoChartBuilder implements Disposable {
       range.reset();
     }
 
-    Glob series = repository.find(Key.create(Series.TYPE, seriesId));
+    Glob series = repository.find(KeyBuilder.create(Series.TYPE, seriesId));
     if (series == null) {
       histoChart.clear();
       return;
@@ -409,7 +410,7 @@ public class HistoChartBuilder implements Disposable {
 
     List<Integer> monthsIdsToShow = getMonthIdsToShow(selectedMonthId);
     HistoDiffDatasetBuilder builder = createDiffDataset(monthsIdsToShow.size(), "series");
-    builder.setKey(Key.create(Series.TYPE, seriesId));
+    builder.setKey(KeyBuilder.create(Series.TYPE, seriesId));
 
     GlobList list =
       repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
@@ -477,7 +478,7 @@ public class HistoChartBuilder implements Disposable {
     public void processClick(HistoSelection selection, Set<Key> objectKeys) {
       GlobList months = new GlobList();
       for (Integer monthId : selection.getColumnIds()) {
-        months.add(repository.get(Key.create(Month.TYPE, monthId)));
+        months.add(repository.get(KeyBuilder.create(Month.TYPE, monthId)));
       }
       parentSelectionService.select(months, Month.TYPE);
     }

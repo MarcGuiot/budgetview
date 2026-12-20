@@ -21,6 +21,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -140,7 +141,7 @@ public class SeriesChartsColors implements ColorChangeListener {
 
   private Color getSummaryForeground(Integer wrapperId, Integer referenceMonthId) {
     if (SeriesWrapper.MAIN_POSITION_SUMMARY_ID.equals(wrapperId)) {
-      Glob budgetStat = parentRepository.find(Key.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
+      Glob budgetStat = parentRepository.find(KeyBuilder.create(AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID,
                                                          AccountStat.MONTH, referenceMonthId));
       if (budgetStat != null) {
         Double amount = budgetStat.get(AccountStat.END_POSITION, 0.);
@@ -168,7 +169,7 @@ public class SeriesChartsColors implements ColorChangeListener {
   }
 
   private Color getBudgetAreaForeground(Glob wrapper, Integer referenceMonthId) {
-    Glob budgetStat = parentRepository.find(Key.create(BudgetStat.TYPE, referenceMonthId));
+    Glob budgetStat = parentRepository.find(KeyBuilder.create(BudgetStat.TYPE, referenceMonthId));
     if (budgetStat == null) {
       return budgetAreaText;
     }

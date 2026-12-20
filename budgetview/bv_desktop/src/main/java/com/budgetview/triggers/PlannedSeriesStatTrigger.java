@@ -63,7 +63,7 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
 
   private void updateSeriesStat(final Glob seriesBudget, GlobRepository repository) {
     Integer seriesId = seriesBudget.get(SeriesBudget.SERIES);
-    if (!repository.contains(Key.create(Series.TYPE, seriesId))) {
+    if (!repository.contains(KeyBuilder.create(Series.TYPE, seriesId))) {
       return;
     }
 

@@ -80,7 +80,7 @@ public abstract class AbstractGlob extends AbstractFieldValues implements Glob {
       if (value == null) {
         return null;
       }
-      return Key.create(link.getTargetType(), value);
+      return KeyBuilder.create(link.getTargetType(), value);
     }
 
     final FieldValuesBuilder valuesBuilder = FieldValuesBuilder.init();

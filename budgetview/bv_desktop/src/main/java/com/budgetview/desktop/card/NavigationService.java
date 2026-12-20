@@ -18,6 +18,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -186,7 +187,7 @@ public class NavigationService implements GlobSelectionListener {
       MessageDialog.show("addons.projects.disabled.title", MessageType.INFO, directory, "addons.projects.disabled");
       return;
     }
-    Glob project = repository.get(Key.create(Project.TYPE, projectItem.get(ProjectItem.PROJECT)));
+    Glob project = repository.get(KeyBuilder.create(Project.TYPE, projectItem.get(ProjectItem.PROJECT)));
     if (project != null) {
       selectionService.select(
         GlobSelectionBuilder.init()

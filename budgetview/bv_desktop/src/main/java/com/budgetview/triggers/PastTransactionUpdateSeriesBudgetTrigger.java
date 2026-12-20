@@ -18,7 +18,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
     changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer currentMonthId = repository.get(CurrentMonth.KEY).get(CurrentMonth.LAST_TRANSACTION_MONTH);
-        Glob series = repository.find(Key.create(Series.TYPE, key.get(SeriesStat.TARGET)));
+        Glob series = repository.find(KeyBuilder.create(Series.TYPE, key.get(SeriesStat.TARGET)));
         if (series == null) {
           return;
         }
@@ -32,7 +32,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
 
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         Integer currentMonthId = repository.get(CurrentMonth.KEY).get(CurrentMonth.LAST_TRANSACTION_MONTH);
-        Glob series = repository.find(Key.create(Series.TYPE, key.get(SeriesStat.TARGET)));
+        Glob series = repository.find(KeyBuilder.create(Series.TYPE, key.get(SeriesStat.TARGET)));
         if (series == null) {
           return;
         }
@@ -133,7 +133,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
         }
       }
       if (previousMonth != null && firstMonthWithObserved < statMonthId) {
-        Glob previousStat = repository.findOrCreate(Key.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+        Glob previousStat = repository.findOrCreate(KeyBuilder.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                                SeriesStat.TARGET, seriesId,
                                                                SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId(),
                                                                SeriesStat.MONTH, previousMonth));
@@ -180,7 +180,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
       }
 
       Glob currentSeriesStat =
-        repository.findOrCreate(Key.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+        repository.findOrCreate(KeyBuilder.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                            SeriesStat.TARGET, seriesId,
                                            SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId(),
                                            SeriesStat.MONTH, budget.get(SeriesBudget.MONTH)));

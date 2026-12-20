@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -37,12 +38,12 @@ public class ProjectTransfer {
   }
 
   public static Glob getTransferFromItem(FieldValues itemValues, GlobRepository repository) {
-    return repository.get(org.globsframework.model.Key.create(ProjectTransfer.TYPE,
+    return repository.get(KeyBuilder.create(ProjectTransfer.TYPE,
                                                               itemValues.get(ProjectItem.ID)));
   }
 
   public static Glob getItemFromTransfer(FieldValues transferValues, GlobRepository repository) {
-    return repository.get(org.globsframework.model.Key.create(ProjectItem.TYPE,
+    return repository.get(KeyBuilder.create(ProjectItem.TYPE,
                                                               transferValues.get(PROJECT_ITEM)));
   }
 
@@ -67,7 +68,7 @@ public class ProjectTransfer {
     if (accountId == null) {
       return null;
     }
-    return Account.getType(repository.find(org.globsframework.model.Key.create(Account.TYPE, accountId)));
+    return Account.getType(repository.find(KeyBuilder.create(Account.TYPE, accountId)));
   }
 
   public static boolean isComplete(Glob transfer) {

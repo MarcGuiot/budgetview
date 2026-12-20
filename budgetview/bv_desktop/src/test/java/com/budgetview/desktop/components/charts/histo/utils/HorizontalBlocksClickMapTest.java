@@ -4,12 +4,13 @@ import com.budgetview.desktop.components.charts.histo.utils.HorizontalBlocksClic
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 public class HorizontalBlocksClickMapTest extends TestCase {
 
-  private Key key1 = Key.create(DummyObject.TYPE, 1);
-  private Key key2 = Key.create(DummyObject.TYPE, 2);
-  private Key key3 = Key.create(DummyObject.TYPE, 3);
+  private Key key1 = KeyBuilder.create(DummyObject.TYPE, 1);
+  private Key key2 = KeyBuilder.create(DummyObject.TYPE, 2);
+  private Key key3 = KeyBuilder.create(DummyObject.TYPE, 3);
 
   public void test() throws Exception {
     HorizontalBlocksClickMap clickMap = new HorizontalBlocksClickMap();
