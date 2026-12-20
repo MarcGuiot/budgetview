@@ -70,8 +70,8 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
         setValue(field, new ValueDateAccessor((Date) value));
       }
 
-      public void visitBlob(BlobField field) throws Exception {
-        setValue(field, new ValueBlobAccessor((byte[]) value));
+      public void visitBytes(BytesField field) throws Exception {
+        setValue(field, new ValueBytesAccessor((byte[]) value));
       }
 
       public void visitLink(LinkField field) throws Exception {
@@ -109,7 +109,7 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
     return setValue(field, new ValueDateAccessor(date));
   }
 
-  public org.globsframework.sqlstreams.SqlCreateBuilder set(BlobField field, BlobAccessor accessor) {
+  public org.globsframework.sqlstreams.SqlCreateBuilder set(BytesField field, BytesAccessor accessor) {
     return setValue(field, accessor);
   }
 
@@ -117,8 +117,8 @@ public class SqlCreateBuilder implements org.globsframework.sqlstreams.SqlCreate
     return setValue(field, accessor);
   }
 
-  public org.globsframework.sqlstreams.SqlCreateBuilder set(BlobField field, byte[] values) {
-    return setValue(field, new ValueBlobAccessor(values));
+  public org.globsframework.sqlstreams.SqlCreateBuilder set(BytesField field, byte[] values) {
+    return setValue(field, new ValueBytesAccessor(values));
   }
 
   public org.globsframework.sqlstreams.SqlCreateBuilder set(StringField field, String value) {

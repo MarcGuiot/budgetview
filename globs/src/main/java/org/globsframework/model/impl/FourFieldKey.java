@@ -91,7 +91,7 @@ public class FourFieldKey extends Key {
     return 4;
   }
 
-  public byte[] get(BlobField field) {
+  public byte[] get(BytesField field) {
     checkIsKeyField(field);
     if (field == keyField1) {
       return (byte[])value1;

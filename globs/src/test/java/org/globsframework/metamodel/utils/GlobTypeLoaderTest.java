@@ -36,7 +36,7 @@ public class GlobTypeLoaderTest extends TestCase {
     public static BooleanField BOOLEAN;
     public static DateField DATE;
     public static LongField LONG;
-    public static BlobField BLOB;
+    public static BytesField BLOB;
 
     public static UniqueIndex ID_INDEX;
 

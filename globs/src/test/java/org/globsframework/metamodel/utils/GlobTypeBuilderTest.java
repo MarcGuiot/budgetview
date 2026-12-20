@@ -33,7 +33,7 @@ public class GlobTypeBuilderTest extends TestCase {
     checkField(type, "int", IntegerField.class);
     checkField(type, "long", LongField.class);
     checkField(type, "double", DoubleField.class);
-    checkField(type, "blob", BlobField.class);
+    checkField(type, "blob", BytesField.class);
     checkField(type, "boolean", BooleanField.class);
     checkField(type, "date", DateField.class);
     checkField(type, "timestamp", TimeStampField.class);

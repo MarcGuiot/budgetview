@@ -25,7 +25,7 @@ public class DummyObject {
   public static BooleanField PRESENT;
   public static DateField DATE;
   public static TimeStampField TIMESTAMP;
-  public static BlobField PASSWORD;
+  public static BytesField PASSWORD;
 
   @Target(DummyObject.class)
   public static LinkField LINK;

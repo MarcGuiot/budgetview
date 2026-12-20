@@ -4,7 +4,7 @@ import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.BlobField;
+import org.globsframework.metamodel.fields.BytesField;
 import org.globsframework.metamodel.fields.BooleanField;
 import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.model.Glob;
@@ -20,8 +20,8 @@ public class User {
   @Key
   public static StringField NAME;
   public static BooleanField AUTO_LOG;
-  public static BlobField ENCRYPTED_PASSWORD;   // Chiffrement PBE a partir du mot de passe de l'utilisateur.
-  public static BlobField LINK_INFO;  // information generee sur lequel on applique un PBE specific
+  public static BytesField ENCRYPTED_PASSWORD;   // Chiffrement PBE a partir du mot de passe de l'utilisateur.
+  public static BytesField LINK_INFO;  // information generee sur lequel on applique un PBE specific
   public static BooleanField IS_REGISTERED_USER;
   public final static byte LASTEST_VERSION = 4;
 

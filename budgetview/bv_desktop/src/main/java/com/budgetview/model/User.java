@@ -23,7 +23,7 @@ public class User {
   public static StringField NAME;
   public static StringField EMAIL;
   public static StringField ACTIVATION_CODE;
-  public static BlobField SIGNATURE;
+  public static BytesField SIGNATURE;
 
   @Target(LicenseActivationState.class)
   public static LinkField LICENSE_ACTIVATION_STATE;

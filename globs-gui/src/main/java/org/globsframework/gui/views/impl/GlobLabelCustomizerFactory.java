@@ -48,7 +48,7 @@ public class GlobLabelCustomizerFactory {
         result.set(stringifier(stringifier, repository));
       }
 
-      public void visitBlob(BlobField field) throws Exception {
+      public void visitBytes(BytesField field) throws Exception {
         result.set(stringifier(stringifier, repository));
       }
 

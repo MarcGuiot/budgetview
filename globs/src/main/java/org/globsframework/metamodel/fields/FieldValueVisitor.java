@@ -15,7 +15,7 @@ public interface FieldValueVisitor {
 
   void visitTimeStamp(TimeStampField field, Date value) throws Exception;
 
-  void visitBlob(BlobField field, byte[] value) throws Exception;
+  void visitBytes(BytesField field, byte[] value) throws Exception;
 
   void visitLong(LongField field, Long value) throws Exception;
 

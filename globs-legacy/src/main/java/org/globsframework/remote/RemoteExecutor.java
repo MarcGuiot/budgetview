@@ -143,7 +143,7 @@ public class RemoteExecutor {
       request.update(field, input.readDate());
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       request.update(field, input.readBytes());
     }
 

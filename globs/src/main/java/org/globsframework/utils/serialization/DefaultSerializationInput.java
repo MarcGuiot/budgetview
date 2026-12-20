@@ -158,7 +158,7 @@ public class DefaultSerializationInput implements SerializedInput {
       builder.set(field, input.readDate());
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       builder.set(field, input.readBytes());
     }
 
@@ -204,7 +204,7 @@ public class DefaultSerializationInput implements SerializedInput {
       builder.set(field, input.readDate(), input.readDate());
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       builder.set(field, input.readBytes(), input.readBytes());
     }
 
@@ -429,7 +429,7 @@ public class DefaultSerializationInput implements SerializedInput {
       builder.set(field, readDate());
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       builder.set(field, readBytes());
     }
 

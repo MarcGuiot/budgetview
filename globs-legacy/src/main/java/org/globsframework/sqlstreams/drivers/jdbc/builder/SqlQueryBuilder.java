@@ -114,7 +114,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
     return createAccessor(field, ref, new TimestampSqlAccessor());
   }
 
-  public SqlSelectBuilder select(BlobField field, Ref<BlobAccessor> accessor) {
+  public SqlSelectBuilder select(BytesField field, Ref<BytesAccessor> accessor) {
     return createAccessor(field, accessor, new BlobSqlAccessor());
   }
 
@@ -160,7 +160,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
     return accessor;
   }
 
-  public BlobSqlAccessor retrieve(BlobField field) {
+  public BlobSqlAccessor retrieve(BytesField field) {
     BlobSqlAccessor accessor = new BlobSqlAccessor();
     fieldToAccessor.put(field, accessor);
     return accessor;
@@ -254,7 +254,7 @@ public class SqlQueryBuilder implements SqlSelectBuilder {
       accessor = retrieve(field);
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       accessor = retrieve(field);
     }
 

@@ -1,14 +1,14 @@
 package org.globsframework.streams.accessors.utils;
 
-import org.globsframework.streams.accessors.BlobAccessor;
+import org.globsframework.streams.accessors.BytesAccessor;
 
-public class ValueBlobAccessor implements BlobAccessor {
+public class ValueBytesAccessor implements BytesAccessor {
   private byte[] values;
 
-  public ValueBlobAccessor() {
+  public ValueBytesAccessor() {
   }
 
-  public ValueBlobAccessor(byte[] values) {
+  public ValueBytesAccessor(byte[] values) {
     this.values = values;
   }
 

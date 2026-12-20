@@ -1,8 +1,8 @@
 package org.globsframework.sqlstreams.accessors;
 
-import org.globsframework.streams.accessors.BlobAccessor;
+import org.globsframework.streams.accessors.BytesAccessor;
 
-public class BlobSqlAccessor extends SqlAccessor implements BlobAccessor {
+public class BlobSqlAccessor extends SqlAccessor implements BytesAccessor {
   public Object getObjectValue() {
     return getValue();
   }

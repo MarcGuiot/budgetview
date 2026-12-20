@@ -145,8 +145,8 @@ public class DefaultDescriptionService implements DescriptionService {
         });
       }
 
-      public void visitBlob(BlobField field) throws Exception {
-        result.set(new AbstractGlobFieldStringifier<BlobField, byte[]>(field) {
+      public void visitBytes(BytesField field) throws Exception {
+        result.set(new AbstractGlobFieldStringifier<BytesField, byte[]>(field) {
           protected String valueToString(byte[] values) {
             return new String(values);
           }

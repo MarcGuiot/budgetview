@@ -23,7 +23,7 @@ public interface FieldSetter {
 
   FieldSetter set(LongField field, Long value) throws ItemNotFound;
 
-  FieldSetter set(BlobField field, byte[] value) throws ItemNotFound;
+  FieldSetter set(BytesField field, byte[] value) throws ItemNotFound;
 
   FieldSetter setValue(Field field, Object value) throws ItemNotFound;
 }

@@ -72,7 +72,7 @@ public class SqlUpdateBuilder implements org.globsframework.sqlstreams.SqlUpdate
         set(field, (Date)value);
       }
 
-      public void visitBlob(BlobField field) throws Exception {
+      public void visitBytes(BytesField field) throws Exception {
         set(field, (byte[])value);
       }
 
@@ -151,11 +151,11 @@ public class SqlUpdateBuilder implements org.globsframework.sqlstreams.SqlUpdate
     return set(field, new ValueBooleanAccessor(value));
   }
 
-  public org.globsframework.sqlstreams.SqlUpdateBuilder set(BlobField field, byte[] value) {
-    return set(field, new ValueBlobAccessor(value));
+  public org.globsframework.sqlstreams.SqlUpdateBuilder set(BytesField field, byte[] value) {
+    return set(field, new ValueBytesAccessor(value));
   }
 
-  public org.globsframework.sqlstreams.SqlUpdateBuilder set(BlobField field, BlobAccessor accessor) {
+  public org.globsframework.sqlstreams.SqlUpdateBuilder set(BytesField field, BytesAccessor accessor) {
     accessors.put(field, accessor);
     return this;
   }

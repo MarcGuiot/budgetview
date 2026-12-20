@@ -12,7 +12,7 @@ public interface SqlCreateBuilder {
 
   SqlCreateBuilder set(IntegerField field, Integer value);
 
-  SqlCreateBuilder set(BlobField field, byte[] value);
+  SqlCreateBuilder set(BytesField field, byte[] value);
 
   SqlCreateBuilder set(StringField field, String value);
 
@@ -38,7 +38,7 @@ public interface SqlCreateBuilder {
 
   SqlCreateBuilder set(DateField field, DateAccessor accessor);
 
-  SqlCreateBuilder set(BlobField field, BlobAccessor accessor);
+  SqlCreateBuilder set(BytesField field, BytesAccessor accessor);
 
   SqlCreateBuilder setValue(Field field, Accessor accessor);
 

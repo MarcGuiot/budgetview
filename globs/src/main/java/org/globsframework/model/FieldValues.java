@@ -36,7 +36,7 @@ public interface FieldValues {
 
   Long get(LongField field) throws ItemNotFound;
 
-  byte[] get(BlobField field) throws ItemNotFound;
+  byte[] get(BytesField field) throws ItemNotFound;
 
   boolean contains(Field field);
 
@@ -123,7 +123,7 @@ public interface FieldValues {
       throw new ItemNotFound(field.getName());
     }
 
-    public byte[] get(BlobField field) throws ItemNotFound {
+    public byte[] get(BytesField field) throws ItemNotFound {
       throw new ItemNotFound(field.getName());
     }
 

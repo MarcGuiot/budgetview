@@ -89,7 +89,7 @@ public class GlobBuilder implements FieldValues.Functor, FieldSetter, FieldValue
     return this;
   }
 
-  public GlobBuilder set(BlobField field, byte[] value) {
+  public GlobBuilder set(BytesField field, byte[] value) {
     fieldValuesBuilder.set(field, value);
     return this;
   }
@@ -175,7 +175,7 @@ public class GlobBuilder implements FieldValues.Functor, FieldSetter, FieldValue
     return fieldValuesBuilder.get().get(field);
   }
 
-  public byte[] get(BlobField field) throws ItemNotFound {
+  public byte[] get(BytesField field) throws ItemNotFound {
     return fieldValuesBuilder.get().get(field);
   }
 

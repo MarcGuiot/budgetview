@@ -27,7 +27,7 @@ public interface FieldValuesWithPrevious extends FieldValues {
 
   Long get(LongField field) throws ItemNotFound;
 
-  byte[] get(BlobField field) throws ItemNotFound;
+  byte[] get(BytesField field) throws ItemNotFound;
 
   Object getPreviousValue(Field field) throws ItemNotFound;
 
@@ -51,7 +51,7 @@ public interface FieldValuesWithPrevious extends FieldValues {
 
   Long getPrevious(LongField field) throws ItemNotFound;
 
-  byte[] getPrevious(BlobField field) throws ItemNotFound;
+  byte[] getPrevious(BytesField field) throws ItemNotFound;
 
   void apply(Functor functor) throws Exception;
 

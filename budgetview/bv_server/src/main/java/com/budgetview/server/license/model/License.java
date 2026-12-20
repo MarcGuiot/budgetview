@@ -26,7 +26,7 @@ public class License {
 
   public static StringField REPO_ID;
 
-  public static BlobField SIGNATURE;
+  public static BytesField SIGNATURE;
 
   public static DateField DATE_KILLED_1;  // plus recent
 

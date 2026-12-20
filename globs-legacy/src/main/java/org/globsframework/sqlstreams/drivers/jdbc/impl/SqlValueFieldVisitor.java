@@ -95,7 +95,7 @@ public class SqlValueFieldVisitor implements FieldVisitor {
     }
   }
 
-  public void visitBlob(BlobField field) throws Exception {
+  public void visitBytes(BytesField field) throws Exception {
     if (value == null) {
       preparedStatement.setNull(index, Types.BLOB);
     }

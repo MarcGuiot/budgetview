@@ -109,7 +109,7 @@ public class DefaultFieldValues extends AbstractFieldValues implements MutableFi
     return this;
   }
 
-  public DefaultFieldValues set(BlobField field, byte[] value) {
+  public DefaultFieldValues set(BytesField field, byte[] value) {
     setValue(field, value);
     return this;
   }

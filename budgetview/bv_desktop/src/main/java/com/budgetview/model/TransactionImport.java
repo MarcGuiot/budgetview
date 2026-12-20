@@ -31,7 +31,7 @@ public class TransactionImport {
   @DefaultBoolean(false)
   public static BooleanField REPLACE_SERIES;
 
-  public static BlobField FILE_CONTENT;
+  public static BytesField FILE_CONTENT;
 
   static {
     TypeLoader.init(TransactionImport.class, "transactionImport");

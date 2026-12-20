@@ -1,6 +1,6 @@
 package org.globsframework.sqlstreams.drivers.hsqldb;
 
-import org.globsframework.metamodel.fields.BlobField;
+import org.globsframework.metamodel.fields.BytesField;
 import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.BlobUpdater;
@@ -32,7 +32,7 @@ public class HsqlConnection extends JdbcConnection {
         add(field, "VARCHAR(" + field.getMaxSize() + ")");
       }
 
-      public void visitBlob(BlobField field) throws Exception {
+      public void visitBytes(BytesField field) throws Exception {
         add(field, "LONGVARBINARY");
       }
     };

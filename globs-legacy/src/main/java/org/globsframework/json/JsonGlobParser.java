@@ -103,7 +103,7 @@ public class JsonGlobParser {
               throw new InvalidParameter("Unexpected type Link for field: " + name);
             }
 
-            public void visitBlob(BlobField field) throws Exception {
+            public void visitBytes(BytesField field) throws Exception {
               throw new InvalidParameter("Unexpected type Blob for field: " + name);
             }
           });

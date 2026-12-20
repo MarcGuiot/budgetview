@@ -162,7 +162,7 @@ public class JdbcCreateRequest implements SqlCreateRequest {
       convertValue = "'" + new SimpleDateFormat("yyyyMMdd HH:mm:ss").format(value) + "'";
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       convertValue = "'" + value.toString() + "'";
     }
 

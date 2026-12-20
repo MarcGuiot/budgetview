@@ -17,7 +17,7 @@ public interface FieldVisitor {
 
   void visitLink(LinkField field) throws Exception;
 
-  void visitBlob(BlobField field) throws Exception;
+  void visitBytes(BytesField field) throws Exception;
 
 }
 

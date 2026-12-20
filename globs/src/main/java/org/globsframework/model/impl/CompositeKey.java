@@ -195,7 +195,7 @@ public class CompositeKey extends Key {
     return doGet(field);
   }
 
-  public byte[] get(BlobField field) {
+  public byte[] get(BytesField field) {
     return (byte[])doGet(field);
   }
 
