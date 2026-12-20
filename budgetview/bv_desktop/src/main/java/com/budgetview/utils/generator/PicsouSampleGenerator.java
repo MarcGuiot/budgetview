@@ -1,5 +1,6 @@
 package com.budgetview.utils.generator;
 
+import org.globsframework.support.GlobConstants;
 import com.budgetview.io.exporter.ofx.OfxExporter;
 import com.budgetview.model.*;
 import org.globsframework.core.model.Glob;
@@ -35,7 +36,7 @@ public class PicsouSampleGenerator {
   private List<MonthGenerator> generators = new ArrayList<MonthGenerator>();
 
   public PicsouSampleGenerator() {
-    this(GlobRepositoryBuilder.init().add(PicsouModel.get().getConstants()).get());
+    this(GlobRepositoryBuilder.init().add(GlobConstants.get(PicsouModel.get())).get());
   }
 
   public PicsouSampleGenerator(GlobRepository repository) {

@@ -1,7 +1,7 @@
 package com.budgetview.desktop.cloud;
 
 import com.budgetview.desktop.Application;
-
+import org.globsframework.support.LinkMatchers;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.WindowManager;
 import com.budgetview.desktop.card.NavigationService;
@@ -97,7 +97,7 @@ public class AutoCloudImportView extends View {
           public void actionPerformed(ActionEvent e) {
             autoImporter.applyChanges(months);
             System.out.println("AutoCloudImportView.importCompleted.actionPerformed: " + createdTransactionImports);
-            GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE, GlobMatchers.linkedTo(createdTransactionImports, Transaction.IMPORT)));
+            GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE, LinkMatchers.linkedTo(createdTransactionImports, Transaction.IMPORT_LINK)));
             directory.get(NavigationService.class).gotoCategorization(transactions, false);
             switchToMainPanel.run();
           }

@@ -57,7 +57,7 @@ public class AccountEditionPanel extends AbstractAccountPanel<GlobRepository> {
       html.appendParagraph(Lang.get("account.readOnly.number", number));
     }
 
-    Glob bank = repository.findLinkTarget(account, Account.BANK);
+    Glob bank = repository.findLinkTarget(account, Account.BANK_LINK);
     if (bank != null) {
       String bankName = localDirectory.get(DescriptionService.class).getStringifier(Bank.TYPE)
         .toString(bank, repository);

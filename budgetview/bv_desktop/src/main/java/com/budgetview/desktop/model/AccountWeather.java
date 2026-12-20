@@ -41,6 +41,6 @@ public class AccountWeather {
   }
 
   public static boolean isForMainAccount(Glob accountWeather, GlobRepository repository) {
-    return Account.isMain(repository.findLinkTarget(accountWeather, ACCOUNT));
+    return Account.isMain(repository.findLinkTarget(accountWeather, ACCOUNT_LINK));
   }
 }

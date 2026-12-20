@@ -143,7 +143,7 @@ public class TransactionAnalyzerFactory {
       String label = matcher.get(PreTransactionTypeMatcher.LABEL);
       String originalLabel = matcher.get(PreTransactionTypeMatcher.ORIGINAL_LABEL);
 
-      Glob bankFormat = repository.findLinkTarget(matcher, PreTransactionTypeMatcher.BANK_FORMAT);
+      Glob bankFormat = repository.findLinkTarget(matcher, PreTransactionTypeMatcher.BANK_FORMAT_LINK);
       TransactionType type = TransactionType.get(matcher);
       String bankType = matcher.get(PreTransactionTypeMatcher.BANK_TYPE);
       String groupForDate = matcher.get(PreTransactionTypeMatcher.GROUP_FOR_DATE);

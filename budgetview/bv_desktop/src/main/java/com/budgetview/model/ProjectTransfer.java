@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.FieldLinks;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.fields.IntegerField;
@@ -72,7 +73,7 @@ public class ProjectTransfer {
     return (fromType == AccountType.SAVINGS) || (toType == AccountType.SAVINGS);
   }
 
-  private static AccountType getAccountType(FieldValues transferValues, GlobRepository repository, LinkField field) {
+  private static AccountType getAccountType(FieldValues transferValues, GlobRepository repository, IntegerField field) {
     Integer accountId = transferValues.get(field);
     if (accountId == null) {
       return null;

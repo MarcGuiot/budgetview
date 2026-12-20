@@ -63,7 +63,7 @@ public class Dump {
       }
     }
     catch (RuntimeException e) {
-      System.out.println("error at : " + ((DefaultSerializationInput)serializedInput).count);
+      System.out.println("error reading serialized data");
       throw e;
     }
   }

@@ -66,7 +66,7 @@ public class SeriesUpgradeV40 {
     Map<Key, Key> savings = new HashMap<Key, Key>();
     for (Glob series : allSavingsSeries) {
       if (!savings.containsKey(series.getKey())) {
-        Glob target = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+        Glob target = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
         if (target != null) {
           savings.put(target.getKey(), series.getKey());
         }
@@ -213,7 +213,7 @@ public class SeriesUpgradeV40 {
         .remove(Series.FROM_ACCOUNT)
         .remove(Series.TO_ACCOUNT);
       CreateTransferSeries createTransfer = new CreateTransferSeries(multiSeries.get(Series.NAME), valuesBuilder, accountId, accountTransactions, monoAccountId, mirrorTransactions);
-      for (Glob seriesBudget : repository.findLinkedTo(multiSeries, SeriesBudget.SERIES)) {
+      for (Glob seriesBudget : repository.findLinkedTo(multiSeries, SeriesBudget.SERIES_LINK)) {
         Integer monthId = seriesBudget.get(SeriesBudget.MONTH);
         double actualAmount = accountTransactions.filter(fieldEquals(Transaction.BUDGET_MONTH, monthId), repository).getSum(Transaction.AMOUNT, 0.00);
         double[] plannedAmounts = Amounts.split(seriesBudget.get(SeriesBudget.PLANNED_AMOUNT, 0.00), multiAccountIds.length);

@@ -79,14 +79,14 @@ public class Project {
     if (series == null) {
       return null;
     }
-    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES)));
+    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES_LINK)));
     if (items.isEmpty()) {
       return null;
     }
     if (items.size() > 1) {
       throw new UnexpectedApplicationState("More than 1 project item for series " + series + " : " + items);
     }
-    return repository.findLinkTarget(items.getFirst(), ProjectItem.PROJECT);
+    return repository.findLinkTarget(items.getFirst(), ProjectItem.PROJECT_LINK);
   }
 
   public static Range<Integer> getMonthRange(Glob project, GlobRepository repository) {
@@ -103,7 +103,7 @@ public class Project {
   }
 
   public static void sortItems(Glob project, GlobRepository repository) {
-    GlobList items = GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT))
+    GlobList items = GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT_LINK))
       .sortSelf(new GlobFieldsComparator(ProjectItem.FIRST_MONTH, true,
                                          ProjectItem.ID, true));
     int sequenceNumber = 0;
@@ -121,7 +121,7 @@ public class Project {
   }
 
   public static Set<Integer> getSeriesIds(Glob project, GlobRepository repository) {
-    return GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT)).getValueSet(ProjectItem.SERIES);
+    return GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)).getValueSet(ProjectItem.SERIES);
   }
 
   public static void duplicate(Glob project, String newProjectName, int offset, GlobRepository repository) {
@@ -131,7 +131,7 @@ public class Project {
                                           value(NAME, newProjectName),
                                           value(ACTIVE, true),
                                           value(PICTURE, project.get(PICTURE)));
-      for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {
+      for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)) {
         ProjectItem.duplicate(item, item.get(ProjectItem.LABEL), newProject, offset, repository);
       }
     }
@@ -145,11 +145,11 @@ public class Project {
     try {
       Glob project = repository.find(key);
       if (project != null) {
-        SeriesGroup.deleteAll(repository.findLinkTarget(project, Project.SERIES_GROUP), repository);
-        for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {
+        SeriesGroup.deleteAll(repository.findLinkTarget(project, Project.SERIES_GROUP_LINK), repository);
+        for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)) {
           ProjectItem.deleteAll(item, repository);
         }
-        repository.delete(ProjectStat.TYPE, linkedTo(project, ProjectStat.PROJECT));
+        repository.delete(ProjectStat.TYPE, linkedTo(project, ProjectStat.PROJECT_LINK));
       }
     }
     finally {

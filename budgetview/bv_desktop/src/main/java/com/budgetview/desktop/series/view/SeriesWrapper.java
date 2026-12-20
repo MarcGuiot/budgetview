@@ -239,7 +239,7 @@ public class SeriesWrapper {
   }
 
   public static Glob getParent(Glob wrapper, GlobRepository repository) {
-    return repository.findLinkTarget(wrapper, SeriesWrapper.PARENT);
+    return repository.findLinkTarget(wrapper, SeriesWrapper.PARENT_LINK);
   }
 
   public static String toString(Collection<Glob> wrappers, GlobRepository repository) {

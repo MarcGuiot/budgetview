@@ -1,10 +1,11 @@
 package com.budgetview.desktop.components.images;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import com.budgetview.desktop.components.dialogs.MessageDialog;
 import com.budgetview.desktop.components.dialogs.MessageType;
 import com.budgetview.model.Picture;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.directory.Directory;
@@ -23,7 +24,7 @@ public class GlobImageActions {
 
   private Key currentKey;
 
-  private final LinkField link;
+  private final IntegerField link;
   private final GlobRepository repository;
   private final Directory directory;
   private final Dimension maxSavedSize;
@@ -32,7 +33,7 @@ public class GlobImageActions {
   private BrowseImageAction browseImagesAction = new BrowseImageAction();
   private ClearImageAction clearImageAction = new ClearImageAction();
 
-  public GlobImageActions(Key currentKey, LinkField link, GlobRepository repository, Directory directory, Dimension maxSavedSize) {
+  public GlobImageActions(Key currentKey, IntegerField link, GlobRepository repository, Directory directory, Dimension maxSavedSize) {
     this.link = link;
     this.repository = repository;
     this.directory = directory;
@@ -128,7 +129,7 @@ public class GlobImageActions {
     }
 
     public void actionPerformed(ActionEvent e) {
-      repository.setTarget(currentKey, link, null);
+      repository.setTarget(currentKey, FieldLinks.find(link), null);
     }
   }
 }

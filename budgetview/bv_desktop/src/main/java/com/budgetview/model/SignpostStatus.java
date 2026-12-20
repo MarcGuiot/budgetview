@@ -181,7 +181,7 @@ public class SignpostStatus {
     try {
       repository.findOrCreate(KEY);
       repository.setTarget(SignpostStatus.KEY,
-                           SignpostStatus.CURRENT_SECTION,
+                           SignpostStatus.CURRENT_SECTION_LINK,
                            section.getKey());
     }
     finally {

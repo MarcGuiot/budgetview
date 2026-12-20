@@ -112,7 +112,7 @@ public class TransactionSeriesColumn extends HyperlinkTableColumn {
   }
 
   private String getTooltipText(Glob transaction, String seriesText) {
-    Glob series = repository.findLinkTarget(transaction, Transaction.SERIES);
+    Glob series = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
     if ((series != null) && !Series.UNCATEGORIZED_SERIES_ID.equals(series.get(Series.ID))) {
       String description = series.get(Series.DESCRIPTION);
       return "<html>" + seriesText + ":<br>" + description + "</html>";

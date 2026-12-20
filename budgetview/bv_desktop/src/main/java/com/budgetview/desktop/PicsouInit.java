@@ -1,7 +1,9 @@
 package com.budgetview.desktop;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.model.*;
 import com.budgetview.client.DataAccess;
+import com.budgetview.desktop.utils.FirstResetExceptionHandler;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.backup.BackupService;
 import com.budgetview.desktop.browsing.BrowsingService;
@@ -66,7 +68,7 @@ public class PicsouInit {
     this.exceptionHandler = directory.get(ExceptionHandler.class);
     this.repository =
       GlobRepositoryBuilder.init(idGenerator, exceptionHandler)
-        .add(directory.get(GlobModel.class).getConstants())
+        .add(GlobConstants.get(directory.get(GlobModel.class)))
         .get();
 
     // Les champs de licence de User (IS_REGISTERED_USER, LICENSE_ACTIVATION_STATE…) restent dans le modèle pour
@@ -218,7 +220,7 @@ public class PicsouInit {
         }
         else {
           repository.completeChangeSet();
-          exceptionHandler.setFirstReset(true);
+          setFirstReset(true);
           userData.addAll(additionalGlobToInsert);
           try {
             repository.reset(userData, typesToReplace);
@@ -227,7 +229,7 @@ public class PicsouInit {
             e.printStackTrace();
             GlobRepository repository =
               GlobRepositoryBuilder.init(idGenerator)
-                .add(directory.get(GlobModel.class).getConstants())
+                .add(GlobConstants.get(directory.get(GlobModel.class)))
                 .get();
             repository.addChangeListener(changeSetListenerToDb);
             // reload data to lauch the check on saved data
@@ -260,7 +262,7 @@ public class PicsouInit {
         throw new InvalidData(Lang.get("login.data.load.fail"), e);
       }
       finally {
-        exceptionHandler.setFirstReset(false);
+        setFirstReset(false);
         repository.removeTrigger(upgradeTrigger);
         repository.startChangeSet();
         try {
@@ -288,7 +290,7 @@ public class PicsouInit {
       additionalGlobToInsert.add(glob);
     }
     for (Glob glob : globRepository.getAll(BankEntity.TYPE,
-                                           GlobMatchers.linkTargetFieldEquals(BankEntity.BANK, Bank.USER_CREATED, Boolean.FALSE, globRepository))) {
+                                           GlobMatchers.linkTargetFieldEquals(BankEntity.BANK_LINK, Bank.USER_CREATED, Boolean.FALSE, globRepository))) {
       additionalGlobToInsert.add(glob);
     }
     return additionalGlobToInsert;
@@ -374,4 +376,11 @@ public class PicsouInit {
     return repository;
   }
 
+
+  // setFirstReset n'est plus dans l'ExceptionHandler du Globs public
+  private void setFirstReset(boolean firstReset) {
+    if (exceptionHandler instanceof FirstResetExceptionHandler) {
+      ((FirstResetExceptionHandler)exceptionHandler).setFirstReset(firstReset);
+    }
+  }
 }

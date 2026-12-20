@@ -10,7 +10,7 @@ import org.globsframework.core.utils.exceptions.ExceptionHandler;
 
 import javax.swing.*;
 
-public class ShowDialogAndExitExceptionHandler implements ExceptionHandler {
+public class ShowDialogAndExitExceptionHandler implements FirstResetExceptionHandler {
 
   private boolean firstReset = true;
   private Directory directory;

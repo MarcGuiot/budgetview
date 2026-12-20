@@ -117,7 +117,7 @@ public class DefaultTransactionAnalyzer implements TransactionAnalyzer {
     TransactionType type =
       amount < 0 ? PRELEVEMENT : VIREMENT;
     repository.setTarget(transaction.getKey(),
-                         Transaction.TRANSACTION_TYPE,
+                         Transaction.TRANSACTION_TYPE_LINK,
                          type.getGlob().getKey());
   }
 

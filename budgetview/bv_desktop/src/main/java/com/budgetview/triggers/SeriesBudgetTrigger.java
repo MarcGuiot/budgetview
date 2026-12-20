@@ -46,7 +46,7 @@ public class SeriesBudgetTrigger extends AbstractChangeSetListener {
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
         GlobList seriesToBudget =
           GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, key.get(Series.ID)).getGlobs());
-        repository.delete(seriesToBudget);
+        repository.deleteGlobs(seriesToBudget);
       }
     });
   }

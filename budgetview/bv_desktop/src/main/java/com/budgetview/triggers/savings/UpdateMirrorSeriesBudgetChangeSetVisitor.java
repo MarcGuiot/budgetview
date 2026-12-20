@@ -31,8 +31,8 @@ public class UpdateMirrorSeriesBudgetChangeSetVisitor implements FieldValuesChan
     if (!series.get(Series.BUDGET_AREA).equals(BudgetArea.TRANSFER.getId())){
       return;
     }
-    Glob fromAccount = localRepository.findLinkTarget(series, Series.FROM_ACCOUNT);
-    Glob toAccount = localRepository.findLinkTarget(series, Series.TO_ACCOUNT);
+    Glob fromAccount = localRepository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+    Glob toAccount = localRepository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
 //    if (Account.areBothImported(fromAccount, toAccount))
     {
 //      if (series.isTrue(Series.IS_MIRROR)) {

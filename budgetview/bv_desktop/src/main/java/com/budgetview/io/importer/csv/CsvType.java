@@ -64,7 +64,7 @@ public class CsvType {
     ENVELOPE = builder.declareStringField("envelope");
     SUB_ENVELOPE = builder.declareStringField("subEnvelope");
     NOT_IMPORTED = builder.declareStringField("notImported");
-    TYPE = builder.build();
+    CSV_TYPE = builder.build();
   }
 
   public interface CsvConverter {

@@ -45,7 +45,7 @@ public class TransactionsContext {
   }
 
   public String getAccountLabel(Glob transaction) {
-    Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+    Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
     if (account == null) {
       return "";
     }

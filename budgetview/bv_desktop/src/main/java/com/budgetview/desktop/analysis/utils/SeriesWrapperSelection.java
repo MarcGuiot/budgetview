@@ -60,7 +60,7 @@ public class SeriesWrapperSelection {
       return false;
     }
     if (SeriesWrapper.isSeries(wrappers.getFirst())) {
-      return repository.contains(SeriesWrapper.TYPE, linkedTo(wrappers.getFirst(), SeriesWrapper.PARENT));
+      return repository.contains(SeriesWrapper.TYPE, linkedTo(wrappers.getFirst(), SeriesWrapper.PARENT_LINK));
     }
     return SeriesWrapper.isSubSeries(wrappers.getFirst());
   }

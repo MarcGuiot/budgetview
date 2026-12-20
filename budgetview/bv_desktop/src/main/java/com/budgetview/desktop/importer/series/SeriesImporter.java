@@ -77,7 +77,7 @@ public class SeriesImporter {
     for (Iterator<Key> iterator = importedSeriesSet.iterator(); iterator.hasNext(); ) {
       Glob importedSeries = localRepository.get(iterator.next());
 
-      Glob initialSeries = localRepository.findLinkTarget(importedSeries, ImportedSeries.SERIES);
+      Glob initialSeries = localRepository.findLinkTarget(importedSeries, ImportedSeries.SERIES_LINK);
       if (initialSeries != null && !Series.isSeriesForAccount(initialSeries, targetAccount.get(Account.ID), localRepository)) {
         localRepository.update(importedSeries.getKey(),
                                value(ImportedSeries.SERIES, null),
@@ -111,7 +111,7 @@ public class SeriesImporter {
         GlobList seriesList = GlobList.of(localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
                                                                       SeriesMatchers.seriesForAccount(targetAccount, localRepository))));
         for (Glob series : seriesList) {
-          GlobList subSeriesList = GlobList.of(localRepository.findLinkedTo(series, SubSeries.SERIES));
+          GlobList subSeriesList = GlobList.of(localRepository.findLinkedTo(series, SubSeries.SERIES_LINK));
           for (Glob subSeries : subSeriesList) {
             if (subSeries.get(SubSeries.NAME).equals(splitted[1])) {
               if (seriesId != null) {

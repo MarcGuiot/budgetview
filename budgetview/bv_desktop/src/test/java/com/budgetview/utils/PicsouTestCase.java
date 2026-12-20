@@ -1,5 +1,6 @@
 package com.budgetview.utils;
 
+import org.globsframework.support.GlobConstants;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobModel;
@@ -25,10 +26,10 @@ public abstract class PicsouTestCase extends ServicesTestCase {
     this.checker = new GlobChecker(model);
     this.repository =
       GlobRepositoryBuilder.init()
-        .add(TransactionType.values())
-        .add(BudgetArea.values())
-        .add(ProfileType.values())
-        .add(AccountCardType.values())
+        .add(GlobConstants.globs(TransactionType.values()))
+        .add(GlobConstants.globs(BudgetArea.values()))
+        .add(GlobConstants.globs(ProfileType.values()))
+        .add(GlobConstants.globs(AccountCardType.values()))
         .get();
 
     Account.createSummary(repository);

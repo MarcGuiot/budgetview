@@ -1,5 +1,7 @@
 package com.budgetview.desktop.dashboard;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -13,7 +15,6 @@ import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.*;
 import org.globsframework.utils.Dates;
 import org.globsframework.core.utils.Utils;
@@ -111,9 +112,9 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     for (Integer accountId : selectedAccounts) {
       Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
       if (account != null) {
-        Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION);
+        Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION_LINK);
         if (lastTransaction != null) {
-          Glob transactionImport = repository.findLinkTarget(lastTransaction, Transaction.IMPORT);
+          Glob transactionImport = repository.findLinkTarget(lastTransaction, Transaction.IMPORT_LINK);
           if (transactionImport != null) {
             Date date = Dates.toDate(transactionImport.get(TransactionImport.IMPORT_DATE));
             if (date != null) {
@@ -135,7 +136,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     for (Integer accountId : selectedAccounts) {
       Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
       if (account != null) {
-        Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION);
+        Glob lastTransaction = repository.findLinkTarget(account, Account.LAST_TRANSACTION_LINK);
         if (lastTransaction != null) {
           return Month.toDate(lastTransaction.get(Transaction.MONTH), lastTransaction.get(Transaction.DAY));
         }
@@ -233,10 +234,10 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
 
   private static class AccountFieldMatcher implements Predicate<Glob> {
 
-    private LinkField field;
+    private IntegerField field;
     private Set<Integer> accountIds;
 
-    private AccountFieldMatcher(LinkField field, Set<Integer> accountIds) {
+    private AccountFieldMatcher(IntegerField field, Set<Integer> accountIds) {
       this.field = field;
       this.accountIds = accountIds;
     }

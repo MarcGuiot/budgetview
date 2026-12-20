@@ -113,7 +113,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
     }
 
     public void run(Glob transaction, GlobRepository repository) throws Exception {
-      Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+      Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
       if (account == null || !AccountType.SAVINGS.getId().equals(account.get(Account.ACCOUNT_TYPE))) {
         return;
       }

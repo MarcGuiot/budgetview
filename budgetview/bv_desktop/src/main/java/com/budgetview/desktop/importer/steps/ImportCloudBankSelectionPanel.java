@@ -144,7 +144,7 @@ public class ImportCloudBankSelectionPanel extends AbstractImportStepPanel imple
 
   private class NotConnectedBankMatcher implements Predicate<Glob> {
     public boolean test(Glob bank) {
-      return !repository.contains(CloudProviderConnection.TYPE, linkedTo(bank, CloudProviderConnection.BANK));
+      return !repository.contains(CloudProviderConnection.TYPE, linkedTo(bank, CloudProviderConnection.BANK_LINK));
     }
   }
 }

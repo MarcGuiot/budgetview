@@ -41,7 +41,7 @@ public class TimeViewTooltipHandler implements TimeViewMouseHandler {
     if (budgetStat == null) {
       return;
     }
-    Glob target = repository.findLinkTarget(budgetStat, AccountStat.MIN_ACCOUNT);
+    Glob target = repository.findLinkTarget(budgetStat, AccountStat.MIN_ACCOUNT_LINK);
     String accountName = target != null ? target.get(Account.NAME) : "";
 
     if (budgetStat.get(AccountStat.ACCOUNT_COUNT) == 1) {

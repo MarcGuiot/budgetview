@@ -97,8 +97,8 @@ public class MainDailyPositionsChartView extends PositionsChartView {
       GlobSelectionBuilder selection = new GlobSelectionBuilder();
       selection.add(new GlobList(), Series.TYPE);
       selection.add(new GlobList(), SeriesGroup.TYPE);
-      for (Glob series : transactions.getTargets(Transaction.SERIES, repository)) {
-        Glob group = repository.findLinkTarget(series, Series.GROUP);
+      for (Glob series : transactions.getTargets(Transaction.SERIES_LINK, repository)) {
+        Glob group = repository.findLinkTarget(series, Series.GROUP_LINK);
         if ((group != null) && !group.isTrue(SeriesGroup.EXPANDED)) {
           selection.add(group);
         }

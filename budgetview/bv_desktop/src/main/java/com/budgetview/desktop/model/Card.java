@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
@@ -36,6 +37,7 @@ public enum Card implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("card");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   Card(String name, int id) {

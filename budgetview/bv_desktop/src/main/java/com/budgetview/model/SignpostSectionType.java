@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
@@ -30,6 +31,7 @@ public enum SignpostSectionType implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("signpostSectionType");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   SignpostSectionType(int id, int nextId) {

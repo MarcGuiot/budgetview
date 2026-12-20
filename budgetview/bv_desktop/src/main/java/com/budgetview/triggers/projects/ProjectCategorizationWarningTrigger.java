@@ -41,7 +41,7 @@ public class ProjectCategorizationWarningTrigger implements ChangeSetListener {
     Set<Key> changedKeys = changeSet.getChanged(SeriesStat.TYPE);
     Set<Integer> result = new HashSet<Integer>();
     for (Key key : changedKeys) {
-      if (SeriesStat.isSummaryForSeries(key)) {
+      if (SeriesStat.isSummaryForSeries(key.asFieldValues())) {
         result.add(key.get(SeriesStat.TARGET));
       }
     }
@@ -60,7 +60,7 @@ public class ProjectCategorizationWarningTrigger implements ChangeSetListener {
     boolean warning = false;
 
     if (projectItem.get(ProjectItem.SERIES) != null) {
-      Glob series = repository.findLinkTarget(projectItem, ProjectItem.SERIES);
+      Glob series = repository.findLinkTarget(projectItem, ProjectItem.SERIES_LINK);
       if (series != null) {
         for (Glob seriesStat : SeriesStat.getAllSummaryMonthsForSeries(series, repository)) {
           if (!monthInProjectItemRange(seriesStat.get(SeriesStat.MONTH), projectItem)

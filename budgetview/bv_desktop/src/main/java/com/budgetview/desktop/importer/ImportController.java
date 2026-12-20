@@ -101,7 +101,7 @@ public class ImportController implements RealAccountImporter, Disposable {
       return;
     }
     for (Glob realAccount : realAccountWithoutImport) {
-      Glob target = localRepository.findLinkTarget(realAccount, RealAccount.ACCOUNT);
+      Glob target = localRepository.findLinkTarget(realAccount, RealAccount.ACCOUNT_LINK);
       if (target != null) {
         String amount = realAccount.get(RealAccount.POSITION);
         if (Strings.isNotEmpty(amount)) {

@@ -10,7 +10,7 @@ import org.globsframework.model.format.utils.AbstractGlobStringifier;
 import org.globsframework.core.utils.Strings;
 
 public class SeriesDescriptionStringifier extends AbstractGlobStringifier {
-  private static final GlobStringifier TRANSACTION_STRINGIFIER = GlobStringifiers.target(Transaction.SERIES, new SeriesDescriptionStringifier());
+  private static final GlobStringifier TRANSACTION_STRINGIFIER = GlobStringifiers.target(Transaction.SERIES_LINK, new SeriesDescriptionStringifier());
 
   public static GlobStringifier transactionSeries() {
     return TRANSACTION_STRINGIFIER;

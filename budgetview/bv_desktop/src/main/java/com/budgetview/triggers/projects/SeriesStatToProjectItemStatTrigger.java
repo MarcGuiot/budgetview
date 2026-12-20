@@ -19,7 +19,7 @@ public class SeriesStatToProjectItemStatTrigger implements ChangeSetListener {
 
     changeSet.safeAccept(SeriesStat.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        if (SeriesStat.isSummaryForSeries(key)) {
+        if (SeriesStat.isSummaryForSeries(key.asFieldValues())) {
           Glob seriesStat = repository.get(key);
           Double delta = seriesStat.get(SeriesStat.ACTUAL_AMOUNT, 0.00);
           updateTargetStat(key.get(SeriesStat.TARGET), delta, repository);
@@ -27,14 +27,14 @@ public class SeriesStatToProjectItemStatTrigger implements ChangeSetListener {
       }
 
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
-        if (SeriesStat.isSummaryForSeries(key) && values.contains(SeriesStat.ACTUAL_AMOUNT)) {
+        if (SeriesStat.isSummaryForSeries(key.asFieldValues()) && values.contains(SeriesStat.ACTUAL_AMOUNT)) {
           Double delta = values.get(SeriesStat.ACTUAL_AMOUNT, 0.00) - values.getPrevious(SeriesStat.ACTUAL_AMOUNT, 0.00);
           updateTargetStat(key.get(SeriesStat.TARGET), delta, repository);
         }
       }
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        if (SeriesStat.isSummaryForSeries(key)) {
+        if (SeriesStat.isSummaryForSeries(key.asFieldValues())) {
           Double delta = -previousValues.get(SeriesStat.ACTUAL_AMOUNT, 0.00);
           updateTargetStat(key.get(SeriesStat.TARGET), delta, repository);
         }

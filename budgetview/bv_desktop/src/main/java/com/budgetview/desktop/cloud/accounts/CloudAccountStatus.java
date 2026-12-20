@@ -1,5 +1,6 @@
 package com.budgetview.desktop.cloud.accounts;
 
+import org.globsframework.support.LinkMatchers;
 import com.budgetview.desktop.cloud.CloudService;
 import com.budgetview.desktop.undo.UndoRedoService;
 import com.budgetview.model.RealAccount;
@@ -26,7 +27,7 @@ public class CloudAccountStatus {
       Integer providerConnectionId = null;
       Integer providerAccountId = null;
       for (Glob realAccount : targetRepository.getAll(RealAccount.TYPE,
-                                                      and(linkedTo(accountKey, RealAccount.ACCOUNT),
+                                                      and(LinkMatchers.linkedTo(accountKey, RealAccount.ACCOUNT_LINK),
                                                           isNotNull(RealAccount.PROVIDER_ACCOUNT_ID)))) {
         if (realAccount.isTrue(RealAccount.ENABLED)) {
           providerConnectionId = realAccount.get(RealAccount.PROVIDER_CONNECTION_ID);

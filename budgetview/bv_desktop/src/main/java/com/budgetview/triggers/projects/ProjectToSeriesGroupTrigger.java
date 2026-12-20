@@ -30,12 +30,12 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
 
         if (ProjectItem.usesExtrasSeries(item)) {
           Glob project = repository.get(KeyBuilder.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
-          Glob group = repository.findLinkTarget(project, Project.SERIES_GROUP);
+          Glob group = repository.findLinkTarget(project, Project.SERIES_GROUP_LINK);
           if (group == null) {
             group = createGroup(project, repository);
           }
 
-          Glob series = repository.findLinkTarget(item, ProjectItem.SERIES);
+          Glob series = repository.findLinkTarget(item, ProjectItem.SERIES_LINK);
           repository.update(series.getKey(), Series.GROUP, group.get(SeriesGroup.ID));
         }
       }
@@ -45,7 +45,7 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.NAME)) {
           Glob project = repository.get(key);
-          Key groupKey = project.getTargetKey(Project.SERIES_GROUP);
+          Key groupKey = project.getTargetKey(Project.SERIES_GROUP_LINK);
           if (repository.contains(groupKey)) {
             repository.update(groupKey, SeriesGroup.NAME, values.get(Project.NAME));
           }
@@ -61,8 +61,8 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
   }
 
   public static void createGroupsForProjects(GlobRepository repository) {
-    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT, repository)) {
-      if (repository.findLinkTarget(project, Project.SERIES_GROUP) == null) {
+    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT_LINK, repository)) {
+      if (repository.findLinkTarget(project, Project.SERIES_GROUP_LINK) == null) {
         createGroup(project, repository);
       }
     }
@@ -76,8 +76,8 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
     repository.update(project.getKey(), Project.SERIES_GROUP, group.get(SeriesGroup.ID));
 
     Integer newGroupId = group.get(SeriesGroup.ID);
-    for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {
-      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES);
+    for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)) {
+      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES_LINK);
       if (series != null && ProjectItem.usesExtrasSeries(item)) {
         Integer previousGroupId = series.get(Series.GROUP);
         if (!Utils.equal(newGroupId, previousGroupId)) {

@@ -44,7 +44,7 @@ public class SeriesDeletionHandler {
   public void delete(Glob currentSeries, boolean closeWindowOnConfirm, boolean commitOnSetDate) {
     seriesToDelete = new GlobList();
     seriesToDelete.add(currentSeries);
-    Glob mirrorSeries = repository.findLinkTarget(currentSeries, Series.MIRROR_SERIES);
+    Glob mirrorSeries = repository.findLinkTarget(currentSeries, Series.MIRROR_SERIES_LINK);
     if (mirrorSeries != null) {
       seriesToDelete.add(mirrorSeries);
     }
@@ -88,7 +88,7 @@ public class SeriesDeletionHandler {
   private void doDelete(Ref<SeriesDeletionDialog.Action> action) {
     GlobList tmp = new GlobList(seriesToDelete);
     selectionService.clear(Series.TYPE);
-    localRepository.delete(tmp);
+    localRepository.deleteGlobs(tmp);
     action.set(SeriesDeletionDialog.Action.DELETE);
   }
 }

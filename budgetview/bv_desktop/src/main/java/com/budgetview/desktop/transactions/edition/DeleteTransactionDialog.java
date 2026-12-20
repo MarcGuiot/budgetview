@@ -115,18 +115,18 @@ public class DeleteTransactionDialog {
         Glob toDelete = transactions.remove(0);
 
         if (Transaction.isSplitSource(toDelete)) {
-          GlobList parts = GlobList.of(repository.findLinkedTo(toDelete, Transaction.SPLIT_SOURCE));
-          repository.delete(parts);
+          GlobList parts = GlobList.of(repository.findLinkedTo(toDelete, Transaction.SPLIT_SOURCE_LINK));
+          repository.deleteGlobs(parts);
           transactions.removeAll(parts);
         }
 
         if (Transaction.isSplitPart(toDelete)) {
-          Glob source = repository.findLinkTarget(toDelete, Transaction.SPLIT_SOURCE);
+          Glob source = repository.findLinkTarget(toDelete, Transaction.SPLIT_SOURCE_LINK);
           repository.update(source.getKey(), Transaction.AMOUNT,
                             source.get(Transaction.AMOUNT) + toDelete.get(Transaction.AMOUNT));
         }
 
-        Glob account = repository.findLinkTarget(toDelete, Transaction.ACCOUNT);
+        Glob account = repository.findLinkTarget(toDelete, Transaction.ACCOUNT_LINK);
         if (account != null && toDelete.get(Transaction.ID).equals(account.get(Account.LAST_TRANSACTION))) {
           repository.update(account.getKey(), Account.LAST_TRANSACTION, null);
         }

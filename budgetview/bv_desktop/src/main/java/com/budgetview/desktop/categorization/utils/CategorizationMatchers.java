@@ -60,7 +60,7 @@ public class CategorizationMatchers {
         return transactionsAreAllInMainAccounts(transactions, repository);
       }
 
-      Glob targetAccount = repository.findLinkTarget(series, Series.TARGET_ACCOUNT);
+      Glob targetAccount = repository.findLinkTarget(series, Series.TARGET_ACCOUNT_LINK);
       if (targetAccount == null) {
         return true;
       }
@@ -86,7 +86,7 @@ public class CategorizationMatchers {
       if (transactionAccount.equals(account.get(Account.ID))) {
         return true;
       }
-      Glob target = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+      Glob target = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
       return target != null && account.get(Account.ID).equals(target.get(Account.DEFERRED_TARGET_ACCOUNT));
     }
 
@@ -96,7 +96,7 @@ public class CategorizationMatchers {
 
     private boolean transactionsAreAllInMainAccounts(GlobList transactions, GlobRepository repository) {
       for (Glob transaction : transactions) {
-        Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+        Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
         if (!Account.isMain(account)) {
           return false;
         }
@@ -105,7 +105,7 @@ public class CategorizationMatchers {
         }
         // Depuis 2015, les operations d'une carte a debit differe sont deplacees dans le compte
         // principal : la carte n'apparait plus que dans ORIGINAL_ACCOUNT.
-        Glob originalAccount = repository.findLinkTarget(transaction, Transaction.ORIGINAL_ACCOUNT);
+        Glob originalAccount = repository.findLinkTarget(transaction, Transaction.ORIGINAL_ACCOUNT_LINK);
         if (excludeCardAccounts && originalAccount != null
             && !AccountCardType.NOT_A_CARD.getId().equals(originalAccount.get(Account.CARD_TYPE))) {
           return false;

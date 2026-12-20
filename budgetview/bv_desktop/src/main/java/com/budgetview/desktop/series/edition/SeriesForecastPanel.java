@@ -52,7 +52,7 @@ public class SeriesForecastPanel {
     builder.add("forecastModeCombo", forecastModeCombo);
     forecastDayCombo =
       builder
-        .addComboEditor("forecastDayCombo", Series.FORCE_SINGLE_OPERATION_DAY)
+        .addComboEditor("forecastDayCombo", Series.FORCE_SINGLE_OPERATION_DAY_LINK)
         .setShowEmptyOption(false);
 
     repository.addChangeListener(new ChangeSetListener() {

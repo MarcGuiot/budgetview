@@ -353,7 +353,7 @@ public class CloudService {
 
     GlobList fields = GlobList.of(budgeaRepository.getAll(BudgeaBankField.TYPE, fieldEquals(BudgeaBankField.BANK, budgeaBankId)));
     budgeaRepository.delete(BudgeaBankFieldValue.TYPE, fieldIn(BudgeaBankFieldValue.FIELD, fields.getValueSet(BudgeaBankField.ID)));
-    budgeaRepository.delete(fields);
+    budgeaRepository.deleteGlobs(fields);
     budgeaRepository.delete(BudgeaConnection.TYPE, fieldEquals(BudgeaConnection.BANK, budgeaBankId));
     budgeaRepository.delete(BudgeaConnectionValue.TYPE, fieldEquals(BudgeaConnectionValue.CONNECTION, budgeaBankId));
     budgeaRepository.findOrCreate(KeyBuilder.create(BudgeaBank.TYPE, budgeaBankId),
@@ -488,7 +488,7 @@ public class CloudService {
             case SECOND_STEP_NEEDED:
               Log.debug("[Cloud] Password update - needs a second step");
               int connectionId = connectionResult.json.getInt("id");
-              resetBankFields(repository.findLinkTarget(bankConnection, BudgeaConnection.BANK), connectionResult.json, repository);
+              resetBankFields(repository.findLinkTarget(bankConnection, BudgeaConnection.BANK_LINK), connectionResult.json, repository);
               callback.processSecondStepResponse(connectionId);
               break;
             case CREDENTIALS_REJECTED:
@@ -512,8 +512,8 @@ public class CloudService {
 
   public static Map<String, String> getParametersMap(GlobRepository repository, Glob bankConnection) {
     Map<String, String> params = new HashMap<String, String>();
-    for (Glob value : repository.findLinkedTo(bankConnection.getKey(), BudgeaConnectionValue.CONNECTION)) {
-      Glob field = repository.findLinkTarget(value, BudgeaConnectionValue.FIELD);
+    for (Glob value : repository.findLinkedTo(bankConnection.getKey(), BudgeaConnectionValue.CONNECTION_LINK)) {
+      Glob field = repository.findLinkTarget(value, BudgeaConnectionValue.FIELD_LINK);
       String name = field.get(BudgeaBankField.NAME);
       params.put(name, value.get(BudgeaConnectionValue.VALUE));
     }

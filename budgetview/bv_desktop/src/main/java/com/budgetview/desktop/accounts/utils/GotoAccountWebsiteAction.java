@@ -43,7 +43,7 @@ public class GotoAccountWebsiteAction extends AbstractAction implements ChangeSe
       return;
     }
 
-    Glob bank = repository.findLinkTarget(account, Account.BANK);
+    Glob bank = repository.findLinkTarget(account, Account.BANK_LINK);
     if (bank != null) {
       url = bank.get(Bank.URL);
     }

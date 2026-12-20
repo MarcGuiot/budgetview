@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -69,5 +70,6 @@ public enum DayOfMonth implements GlobConstantContainer {
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 }

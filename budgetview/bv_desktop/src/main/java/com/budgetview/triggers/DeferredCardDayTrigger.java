@@ -108,7 +108,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
       startMonth = Month.next(startMonth);
     }
 
-    repository.delete(deferredCardDays);
+    repository.deleteGlobs(deferredCardDays);
 
     GlobList newDeferredCardDays = GlobList.of(indexOnDeferredCardDay.getGlobs());
 

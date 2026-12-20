@@ -27,13 +27,13 @@ public class SeriesExpansionModel extends TableExpansionModel {
         GlobList wrappers = selection.getAll(SeriesWrapper.TYPE);
         for (Glob wrapper : wrappers) {
           if (SeriesWrapper.isSeries(wrapper)) {
-            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT));
+            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT_LINK));
           }
           else if (SeriesWrapper.isGroup(wrapper)) {
-            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT));
+            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT_LINK));
           }
           else if (SeriesWrapper.isSubSeries(wrapper)) {
-            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT));
+            setExpanded(repository.findLinkTarget(wrapper, SeriesWrapper.PARENT_LINK));
           }
         }
       }

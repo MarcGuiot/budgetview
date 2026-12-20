@@ -360,7 +360,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
     for (int i = 0; i < accountIds.length; i++) {
       amounts.add(accountIds[i], actual[i]);
     }
-    PlannedTransactionCreationTrigger.levelPlannedWhenExceeded(Utils.box(accountIds), planned, amounts);
+    PlannedTransactionCreationTrigger.levelPlannedWhenExceeded(java.util.Arrays.stream(accountIds).boxed().toArray(Integer[]::new), planned, amounts);
     TestUtils.assertEquals(planned, expectedPlanned);
   }
 }

@@ -171,7 +171,7 @@ public class AbstractAccountPanel<T extends GlobRepository> {
     else {
       selectionService.clear(Account.TYPE);
     }
-    Glob bank = localRepository.findLinkTarget(account, Account.BANK);
+    Glob bank = localRepository.findLinkTarget(account, Account.BANK_LINK);
     if (bank != null) {
       selectionService.select(bank);
     }
@@ -292,7 +292,7 @@ public class AbstractAccountPanel<T extends GlobRepository> {
       bankSelectionAction.setText(Lang.get("account.bankSelector.choose"));
     }
     else {
-      Glob bank = localRepository.findLinkTarget(account, Account.BANK);
+      Glob bank = localRepository.findLinkTarget(account, Account.BANK_LINK);
       if (bank == null) {
         bankSelectionAction.setText(Lang.get("account.bankSelector.choose"));
       }

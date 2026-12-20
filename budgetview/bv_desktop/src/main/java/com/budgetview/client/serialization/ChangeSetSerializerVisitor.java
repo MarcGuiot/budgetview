@@ -29,14 +29,14 @@ public class ChangeSetSerializerVisitor implements FieldValuesChangeSetVisitor {
   }
 
   public void visitCreation(Key key, FieldValues values) throws Exception {
-    GlobSerializer serializer = key.getGlobType().getProperty(SerializationManager.SERIALIZATION_PROPERTY, null);
+    GlobSerializer serializer = SerializationManager.getSerializer(key.getGlobType());
     if (serializer != null) {
       writeData(key, SerializedDeltaState.CREATED, serializer);
     }
   }
 
   public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
-    GlobSerializer serializer = key.getGlobType().getProperty(SerializationManager.SERIALIZATION_PROPERTY, null);
+    GlobSerializer serializer = SerializationManager.getSerializer(key.getGlobType());
     if (serializer != null) {
       writeData(key, SerializedDeltaState.UPDATED, serializer);
     }
@@ -58,7 +58,7 @@ public class ChangeSetSerializerVisitor implements FieldValuesChangeSetVisitor {
 
   public void visitDeletion(Key key, FieldValues values) throws Exception {
     GlobType globType = key.getGlobType();
-    GlobSerializer serializer = globType.getProperty(SerializationManager.SERIALIZATION_PROPERTY, null);
+    GlobSerializer serializer = SerializationManager.getSerializer(globType);
     if (serializer == null) {
       return;
     }

@@ -34,7 +34,7 @@ public class DeferredAccountTrigger implements ChangeSetListener {
             Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
             if (series.get(Series.BUDGET_AREA).equals(BudgetArea.OTHER.getId())
                 && series.get(Series.FROM_ACCOUNT) != null) {
-              Glob target = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
+              Glob target = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
               if (target != null && target.get(Account.DEFERRED_TARGET_ACCOUNT) == null) {
                 Glob transaction = repository.get(key);
                 repository.update(target, Account.DEFERRED_TARGET_ACCOUNT, transaction.get(Transaction.ACCOUNT));
@@ -123,7 +123,7 @@ public class DeferredAccountTrigger implements ChangeSetListener {
       for (Glob series : deferredSeries) {
         SeriesDeletionTrigger.propagateSeriesDeletion(series.getKey(), true, repository);
       }
-      repository.delete(deferredSeries);
+      repository.deleteGlobs(deferredSeries);
     }
     finally {
       repository.completeChangeSet();

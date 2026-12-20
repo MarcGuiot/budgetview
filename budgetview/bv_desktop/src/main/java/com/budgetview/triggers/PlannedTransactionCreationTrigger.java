@@ -181,7 +181,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
   }
 
   public void deletePlannedTransactions(Integer seriesId, Integer monthId, GlobRepository repository) {
-    repository.delete(getPlannedTransactions(seriesId, monthId, repository));
+    repository.deleteGlobs(getPlannedTransactions(seriesId, monthId, repository));
   }
 
   private void updatePlannedTransactions(SeriesAndMonths seriesAndMonths, final GlobRepository repository) {
@@ -199,17 +199,17 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
             Amounts.isNullOrZero(seriesBudget.get(SeriesBudget.PLANNED_AMOUNT)) ||
             !seriesBudget.isTrue(SeriesBudget.ACTIVE) ||
             monthId < currentMonthId) {
-          repository.delete(plannedTransactionsForMonth);
+          repository.deleteGlobs(plannedTransactionsForMonth);
           return;
         }
 
-        Glob series = repository.findLinkTarget(seriesBudget, SeriesBudget.SERIES);
+        Glob series = repository.findLinkTarget(seriesBudget, SeriesBudget.SERIES_LINK);
         if (series == null) {
           Log.write("[Triggers] No series for " + seriesBudget);
           return;
         }
         if (Utils.equal(series.get(Series.TARGET_ACCOUNT), Account.MAIN_SUMMARY_ACCOUNT_ID)) {
-          repository.delete(plannedTransactionsForMonth);
+          repository.deleteGlobs(plannedTransactionsForMonth);
           plannedTransactionsForMonth.clear();
         }
 
@@ -228,21 +228,21 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
             else {
               repository.update(transaction.getKey(), Transaction.AMOUNT, remainder);
               plannedTransactionsForMonth.remove(0);
-              repository.delete(plannedTransactionsForMonth);
+              repository.deleteGlobs(plannedTransactionsForMonth);
             }
           }
         }
         else {
-          repository.delete(plannedTransactionsForMonth);
+          repository.deleteGlobs(plannedTransactionsForMonth);
         }
       }
     });
   }
 
   private void distributePlannedAmountOnShape(Glob seriesBudget, Integer monthId, GlobList plannedTransactionsForMonth, GlobRepository repository) {
-    Glob series = repository.findLinkTarget(seriesBudget, SeriesBudget.SERIES);
+    Glob series = repository.findLinkTarget(seriesBudget, SeriesBudget.SERIES_LINK);
     if (series == null) { // bug : une series a disparu - on continue
-      repository.delete(plannedTransactionsForMonth);
+      repository.deleteGlobs(plannedTransactionsForMonth);
       Log.write("[Triggers] Missing series " + seriesBudget.get(SeriesBudget.SERIES));
       return;
     }
@@ -277,7 +277,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
         }
       }
     }
-    repository.delete(plannedTransactionsForMonth);
+    repository.deleteGlobs(plannedTransactionsForMonth);
   }
 
   private static GlobList getPlannedTransactions(Integer series, Integer month, GlobRepository repository) {
@@ -367,8 +367,8 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       return dayAmounts;
     }
 
-    Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
-    Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
+    Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+    Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
     if (series.get(Series.MIRROR_SERIES) != null) {
       if (fromAccount == null || toAccount == null) {
         Log.write("[Triggers] Series '" + series.get(Series.NAME) + "' is a savings series with both accounts imported" +

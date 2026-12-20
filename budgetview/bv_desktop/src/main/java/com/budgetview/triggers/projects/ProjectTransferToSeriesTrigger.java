@@ -17,7 +17,7 @@ public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(ProjectTransfer.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key projectTransferKey, FieldValues values) throws Exception {
-        Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey, repository);
+        Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey.asFieldValues(), repository);
         if (Utils.equal(ProjectItemType.get(item), ProjectItemType.TRANSFER) &&
             ProjectTransfer.usesSavingsAccounts(values, repository) &&
             ProjectItem.isComplete(item, repository)) {
@@ -56,7 +56,7 @@ public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
 
   public static Glob createSavingsSeriesIfComplete(Key projectTransferKey, GlobRepository repository) {
     Glob projectTransfer = repository.get(projectTransferKey);
-    Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey, repository);
+    Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey.asFieldValues(), repository);
     if (!ProjectItem.isComplete(item, repository)) {
       return null;
     }
@@ -79,7 +79,7 @@ public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
   }
 
   private void updateSavingsSeries(Key projectTransferKey, FieldValues values, GlobRepository repository) {
-    Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey, repository);
+    Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey.asFieldValues(), repository);
     Key seriesKey = KeyBuilder.create(Series.TYPE, item.get(ProjectItem.SERIES));
     // Amounts are always positive so the TARGET_ACCOUNT of the Series should always be its TO_ACCOUNT
     repository.update(seriesKey,
@@ -96,7 +96,7 @@ public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
       if (mirrorId != null) {
         Glob mirror = repository.find(KeyBuilder.create(Series.TYPE, mirrorId));
         if (mirror != null) {
-          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES))), repository);
+          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES_LINK))), repository);
           repository.delete(mirror);
         }
       }

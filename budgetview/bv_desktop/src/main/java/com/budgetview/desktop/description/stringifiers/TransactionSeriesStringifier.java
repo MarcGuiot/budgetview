@@ -25,7 +25,7 @@ public class TransactionSeriesStringifier extends AbstractGlobStringifier {
     
     Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
     String seriesName = seriesStringifier.toString(series, repository);
-    Glob subSeries = repository.findLinkTarget(transaction, Transaction.SUB_SERIES);
+    Glob subSeries = repository.findLinkTarget(transaction, Transaction.SUB_SERIES_LINK);
     if (subSeries != null) {
       return seriesName + " / " + subSeries.get(SubSeries.NAME);
     }

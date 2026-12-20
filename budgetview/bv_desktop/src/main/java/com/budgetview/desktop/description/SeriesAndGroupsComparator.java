@@ -18,7 +18,7 @@ public class SeriesAndGroupsComparator extends GlobTreeComparator {
     if (SeriesGroup.TYPE.equals(glob.getType())) {
       return null;
     }
-    return repository.findLinkTarget(glob, Series.GROUP);
+    return repository.findLinkTarget(glob, Series.GROUP_LINK);
   }
 
   protected int doCompareFields(Glob glob1, Glob glob2) {

@@ -215,7 +215,7 @@ public class Transaction {
       GlobList globs = GlobList.of(repository.findByIndex(POSITION_MONTH_INDEX, month.get(Month.ID)))
         .filterSelf(filter, repository);
       if (total + globs.size() > transactions.length) {
-        transactions = Utils.copyOf(transactions, total + globs.size() * pendingMonthCount);
+        transactions = Arrays.copyOf(transactions, total + globs.size() * pendingMonthCount);
       }
       for (Glob glob : globs) {
         transactions[total++] = glob;
@@ -223,7 +223,7 @@ public class Transaction {
       pendingMonthCount--;
     }
     if (total != transactions.length) {
-      transactions = Utils.copyOf(transactions, total);
+      transactions = Arrays.copyOf(transactions, total);
     }
     Arrays.sort(transactions, 0, total, comparator);
     return transactions;

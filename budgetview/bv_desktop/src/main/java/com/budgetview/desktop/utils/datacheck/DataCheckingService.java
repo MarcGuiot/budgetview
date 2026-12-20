@@ -149,7 +149,7 @@ public class DataCheckingService {
     }
 
     public void run(Glob transaction, GlobRepository repository) throws Exception {
-      Glob target = repository.findLinkTarget(transaction, Transaction.SERIES);
+      Glob target = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
       if (target == null) {
         if (transaction.isTrue(Transaction.PLANNED)) {
           report.addFix("No series for planned transaction, preparing to delete", Transaction.toString(transaction));
@@ -163,7 +163,7 @@ public class DataCheckingService {
     }
 
     public void deletePlanned(GlobRepository repository) {
-      repository.delete(transactionsToDelete);
+      repository.deleteGlobs(transactionsToDelete);
     }
   }
 

@@ -204,8 +204,8 @@ public class BudgetStatTrigger implements ChangeSetListener {
         }
 
         if (budgetArea.equals(BudgetArea.TRANSFER)) {
-          Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
-          Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
+          Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+          Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
           if (!(fromAccount != null && AccountType.MAIN.getId().equals(fromAccount.get(Account.ACCOUNT_TYPE))
                 || (toAccount != null && AccountType.MAIN.getId().equals(toAccount.get(Account.ACCOUNT_TYPE))))) {
             continue;

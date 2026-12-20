@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.accounts.utils.AccountCreation;
@@ -92,7 +93,7 @@ public class ProjectEditionView extends View implements GlobSelectionListener {
     this.currentProjectKey = projectKey;
 
     projectEditor.setCurrentProject(currentProjectKey);
-    repeat.setFilter(linkedTo(currentProjectKey, ProjectItem.PROJECT));
+    repeat.setFilter(LinkMatchers.linkedTo(currentProjectKey, ProjectItem.PROJECT_LINK));
 
     Key projectStatKey = currentProjectKey != null ? KeyBuilder.create(ProjectStat.TYPE, currentProjectKey.get(Project.ID)) : null;
     totalActual.forceSelection(projectStatKey);
@@ -263,7 +264,7 @@ public class ProjectEditionView extends View implements GlobSelectionListener {
   }
 
   private Integer getNewItemMonth() {
-    GlobList items = GlobList.of(repository.findLinkedTo(repository.find(currentProjectKey), ProjectItem.PROJECT));
+    GlobList items = GlobList.of(repository.findLinkedTo(repository.find(currentProjectKey), ProjectItem.PROJECT_LINK));
     if (items.isEmpty()) {
       GlobList selection = selectionService.getSelection(Month.TYPE);
       if (selection.isEmpty()) {
@@ -283,7 +284,7 @@ public class ProjectEditionView extends View implements GlobSelectionListener {
     public void actionPerformed(ActionEvent e) {
       Glob project = repository.get(currentProjectKey);
       if (Strings.isNullOrEmpty(project.get(Project.NAME)) &&
-          repository.findLinkedTo(project, ProjectItem.PROJECT).isEmpty()) {
+          repository.findLinkedTo(project, ProjectItem.PROJECT_LINK).isEmpty()) {
         updateSelection(null, null);
         repository.delete(project);
       }

@@ -38,13 +38,13 @@ public class DeleteAccountHandler {
   }
 
   public void delete(final Glob currentAccount, final boolean closeOwnerOnConfirmation) {
-    transactionMatcher = and(GlobMatchers.linkedTo(currentAccount, Transaction.ACCOUNT), not(fieldEquals(Transaction.TRANSACTION_TYPE,
+    transactionMatcher = and(GlobMatchers.linkedTo(currentAccount, Transaction.ACCOUNT_LINK), not(fieldEquals(Transaction.TRANSACTION_TYPE,
                                                                                                          TransactionType.OPEN_ACCOUNT_EVENT.getId())),
                              not(fieldEquals(Transaction.TRANSACTION_TYPE,
                                              TransactionType.CLOSE_ACCOUNT_EVENT.getId())));
-    seriesMatcher = or(linkedTo(currentAccount, Series.TARGET_ACCOUNT),
-                       linkedTo(currentAccount, Series.FROM_ACCOUNT),
-                       linkedTo(currentAccount, Series.TO_ACCOUNT));
+    seriesMatcher = or(linkedTo(currentAccount, Series.TARGET_ACCOUNT_LINK),
+                       linkedTo(currentAccount, Series.FROM_ACCOUNT_LINK),
+                       linkedTo(currentAccount, Series.TO_ACCOUNT_LINK));
 
     ConfirmationDialog confirmDialog = new ConfirmationDialog("accountDeletion.confirm.title",
                                                               Lang.get(getMessageKey()),

@@ -36,7 +36,7 @@ public class AccountPositionNotificationHandler implements NotificationHandler {
     for (Glob error : errors) {
       Integer fullDate = error.get(AccountPositionError.LAST_PREVIOUS_IMPORT_DATE);
       String date = fullDate != null ? Formatting.toString(fullDate) : null;
-      Glob account = repository.findLinkTarget(error, AccountPositionError.ACCOUNT);
+      Glob account = repository.findLinkTarget(error, AccountPositionError.ACCOUNT_LINK);
       notifications.add(new AccountPositionNotification(error, date, account, repository, directory));
     }
     return notifications;

@@ -45,7 +45,7 @@ public class ReconciliationAnnotationColumn extends ButtonTableColumn {
     }
 
     if ((transaction == null) || (transaction.get(Transaction.SPLIT_SOURCE) != null)) {
-      Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE);
+      Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE_LINK);
       if (source.isTrue(Transaction.RECONCILIATION_ANNOTATION_SET)) {
         button.setDisabledIcon(RECONCILED_ICON_DISABLED);
         setTooltip(button, panel, Lang.get("reconciliation.annotation.tooltip.yes.disabled"));

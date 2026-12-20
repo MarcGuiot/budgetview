@@ -282,7 +282,7 @@ public class TransactionView extends View implements Filterable {
                  new TransactionDateStringifier(comparator), font(dateFont))
       .addColumn(Lang.get("transactionView.date.bank"),
                  new TransactionDateStringifier(new InvertedComparator(TransactionComparator.ASCENDING_ACCOUNT),
-                                                Transaction.POSITION_MONTH_LINK,
+                                                Transaction.POSITION_MONTH,
                                                 Transaction.POSITION_DAY), font(dateFont)
       )
       .addColumn(new TransactionSeriesColumn(view, rendererColors, descriptionService, repository, directory))

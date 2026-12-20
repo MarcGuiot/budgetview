@@ -37,7 +37,7 @@ public class EditTransactionAction extends MultiSelectionAction {
     Set<Glob> set = new HashSet<Glob>();
     set.addAll(transactions);
     for (Glob transaction : transactions) {
-      set.addAll(repository.findLinkedTo(transaction, Transaction.NOT_IMPORTED_TRANSACTION));
+      set.addAll(repository.findLinkedTo(transaction, Transaction.NOT_IMPORTED_TRANSACTION_LINK));
     }
 
     EditTransactionDialog dialog = new EditTransactionDialog(repository, directory);

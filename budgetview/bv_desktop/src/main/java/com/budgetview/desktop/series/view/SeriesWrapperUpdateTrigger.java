@@ -42,7 +42,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
         Glob groupWrapper =
           SeriesWrapper.getWrapperForSeriesGroup(key.get(SeriesGroup.ID), repository);
-        for (Glob wrapper : repository.getAll(SeriesWrapper.TYPE, linkedTo(groupWrapper, SeriesWrapper.PARENT))) {
+        for (Glob wrapper : repository.getAll(SeriesWrapper.TYPE, linkedTo(groupWrapper, SeriesWrapper.PARENT_LINK))) {
           Glob series = SeriesWrapper.getSeries(wrapper, repository);
           if (series != null) {
             BudgetArea budgetArea = BudgetArea.get(series.get(Series.BUDGET_AREA));
@@ -94,9 +94,9 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
           Glob series = repository.get(key);
           Integer budgetAreaId = SeriesWrapper.getBudgetAreaForTarget(wrapper, repository).getId();
           repository.delete(wrapper);
-          GlobList subSeries = GlobList.of(repository.findLinkedTo(repository.get(key), SubSeries.SERIES));
+          GlobList subSeries = GlobList.of(repository.findLinkedTo(repository.get(key), SubSeries.SERIES_LINK));
           for (Glob sub : subSeries) {
-            repository.delete(SeriesWrapper.findAll(repository, SeriesWrapperType.SUB_SERIES, sub.get(SubSeries.ID)));
+            repository.deleteGlobs(SeriesWrapper.findAll(repository, SeriesWrapperType.SUB_SERIES, sub.get(SubSeries.ID)));
           }
 
           if (BudgetArea.OTHER.getId().equals(budgetAreaId)) {
@@ -266,6 +266,6 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
 
   private void delete(Key key, SeriesWrapperType type, IntegerField idField, GlobRepository repository) {
     GlobList wrappers = SeriesWrapper.findAll(repository, type, key.get(idField));
-    repository.delete(wrappers);
+    repository.deleteGlobs(wrappers);
   }
 }

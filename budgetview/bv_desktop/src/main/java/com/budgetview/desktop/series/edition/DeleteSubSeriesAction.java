@@ -36,7 +36,7 @@ public class DeleteSubSeriesAction extends MultiSelectionAction {
       dialog.show();
     }
     else {
-      repository.delete(subSeriesList);
+      repository.deleteGlobs(subSeriesList);
       setEnabled(false);
     }
   }

@@ -272,7 +272,7 @@ public class SeriesChartsPanel implements GlobSelectionListener {
     for (Integer seriesId : seriesIds) {
       Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
       if (series.get(Series.GROUP) != null) {
-        Glob group = repository.findLinkTarget(series, Series.GROUP);
+        Glob group = repository.findLinkTarget(series, Series.GROUP_LINK);
         groupIds.add(group.get(SeriesGroup.ID));
         selectedSeriesOrGroups.add(new SeriesOrGroup(group));
       }
@@ -507,8 +507,8 @@ public class SeriesChartsPanel implements GlobSelectionListener {
         continue;
       }
 
-      Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
-      Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
+      Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+      Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
       boolean isFromSavingsAccount = Account.isSavings(fromAccount);
       boolean isToSavingsAccount = Account.isSavings(toAccount);
       if (isFromSavingsAccount) {

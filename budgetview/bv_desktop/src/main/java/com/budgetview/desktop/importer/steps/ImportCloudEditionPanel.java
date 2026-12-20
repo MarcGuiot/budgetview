@@ -224,7 +224,7 @@ public class ImportCloudEditionPanel extends AbstractImportStepPanel {
       progressPanel.start();
       GuiUtils.runLater(new Runnable() {
         public void run() {
-          cloudService.updateBankFields(cloudProviderConnection.getTargetKey(CloudProviderConnection.BANK), repository, new CloudService.Callback() {
+          cloudService.updateBankFields(cloudProviderConnection.getTargetKey(CloudProviderConnection.BANK_LINK), repository, new CloudService.Callback() {
             public void processCompletion() {
               controller.updatePassword(cloudProviderConnection);
               setAllEnabled(true);

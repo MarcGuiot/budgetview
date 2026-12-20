@@ -73,7 +73,9 @@ public class ImportCloudErrorPanel extends AbstractImportStepPanel {
     errorMessage.setText(Lang.get("import.cloud.error.message.default"));
     detailsTitle.setVisible(true);
     detailsText.setVisible(true);
-    detailsText.setText(Utils.toString(e));
+    java.io.StringWriter stackTrace = new java.io.StringWriter();
+    e.printStackTrace(new java.io.PrintWriter(stackTrace));
+    detailsText.setText(stackTrace.toString());
     GuiUtils.scrollToTop(detailsText);
   }
 

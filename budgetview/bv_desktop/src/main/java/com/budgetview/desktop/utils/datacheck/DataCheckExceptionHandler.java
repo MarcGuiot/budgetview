@@ -1,8 +1,9 @@
 package com.budgetview.desktop.utils.datacheck;
 
+import com.budgetview.desktop.utils.FirstResetExceptionHandler;
 import org.globsframework.core.utils.exceptions.ExceptionHandler;
 
-public class DataCheckExceptionHandler implements ExceptionHandler {
+public class DataCheckExceptionHandler implements FirstResetExceptionHandler {
 
   private DataCheckReport report;
 

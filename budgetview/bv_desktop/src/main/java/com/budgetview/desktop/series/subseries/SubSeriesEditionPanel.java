@@ -71,7 +71,7 @@ public class SubSeriesEditionPanel {
   public void setCurrentSeries(Glob series) {
     this.currentSeries = series;
     nameField.setEnabled(series != null);
-    list.setFilter(GlobMatchers.linkedTo(series, SubSeries.SERIES));
+    list.setFilter(GlobMatchers.linkedTo(series, SubSeries.SERIES_LINK));
     list.selectFirst();
   }
 
@@ -95,7 +95,7 @@ public class SubSeriesEditionPanel {
       String name = nameField.getText();
 
       boolean nameAlreadyUsed =
-        GlobList.of(repository.findLinkedTo(currentSeries, SubSeries.SERIES))
+        GlobList.of(repository.findLinkedTo(currentSeries, SubSeries.SERIES_LINK))
           .getValueSet(SubSeries.NAME)
           .contains(name);
       errorMessage.setVisible(nameAlreadyUsed);

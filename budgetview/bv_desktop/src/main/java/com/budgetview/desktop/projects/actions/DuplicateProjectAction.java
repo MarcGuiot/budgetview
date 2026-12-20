@@ -37,7 +37,7 @@ public class DuplicateProjectAction extends SingleSelectionAction implements Dis
 
   private void doUpdate() {
     Glob project = repository.find(currentSelection);
-    setEnabled(project != null && repository.contains(ProjectItem.TYPE, GlobMatchers.linkedTo(project, ProjectItem.PROJECT)));
+    setEnabled(project != null && repository.contains(ProjectItem.TYPE, GlobMatchers.linkedTo(project, ProjectItem.PROJECT_LINK)));
   }
 
   protected void process(Glob project, GlobRepository repository, Directory directory) {

@@ -167,7 +167,7 @@ public class SeriesEditionDialog {
 
     accountFilter = createAccountFilter();
 
-    targetAccountCombo = GlobLinkComboEditor.init(Series.TARGET_ACCOUNT, localRepository, localDirectory)
+    targetAccountCombo = GlobLinkComboEditor.init(Series.TARGET_ACCOUNT_LINK, localRepository, localDirectory)
       .setFilter(AccountMatchers.userOrSummaryMainAccounts())
       .setShowEmptyOption(false);
     builder.add("targetAccountCombo", targetAccountCombo);
@@ -178,12 +178,12 @@ public class SeriesEditionDialog {
     builder.add("targetAccountLabel", targetAccountLabel);
     targetAccountLabel.setVisible(false);
 
-    fromAccountsCombo = GlobLinkComboEditor.init(Series.FROM_ACCOUNT, localRepository, localDirectory)
+    fromAccountsCombo = GlobLinkComboEditor.init(Series.FROM_ACCOUNT_LINK, localRepository, localDirectory)
       .setShowEmptyOption(false)
       .setFilter(accountFilter);
     builder.add("fromAccount", fromAccountsCombo);
 
-    toAccountCombo = GlobLinkComboEditor.init(Series.TO_ACCOUNT, localRepository, localDirectory)
+    toAccountCombo = GlobLinkComboEditor.init(Series.TO_ACCOUNT_LINK, localRepository, localDirectory)
       .setShowEmptyOption(false)
       .setFilter(accountFilter);
     builder.add("toAccount", toAccountCombo);
@@ -209,7 +209,7 @@ public class SeriesEditionDialog {
     builder.add("dayChooser", dayChooser);
 
     GlobLinkComboEditor profileTypeCombo =
-      GlobLinkComboEditor.init(Series.PROFILE_TYPE, localRepository, localDirectory)
+      GlobLinkComboEditor.init(Series.PROFILE_TYPE_LINK, localRepository, localDirectory)
         .setShowEmptyOption(false)
         .setComparator(new Comparator<Glob>() {
           public int compare(Glob o1, Glob o2) {
@@ -239,8 +239,8 @@ public class SeriesEditionDialog {
           fromAccountsCombo.setVisible(isSavingsSeries);
           toAccountCombo.setVisible(isSavingsSeries);
           dayChooser.setSelectedItem(currentSeries.get(Series.DAY));
-          Glob fromAccount = repository.findLinkTarget(currentSeries, Series.FROM_ACCOUNT);
-          Glob toAccount = repository.findLinkTarget(currentSeries, Series.TO_ACCOUNT);
+          Glob fromAccount = repository.findLinkTarget(currentSeries, Series.FROM_ACCOUNT_LINK);
+          Glob toAccount = repository.findLinkTarget(currentSeries, Series.TO_ACCOUNT_LINK);
           boolean noneImported = Account.areNoneImported(fromAccount, toAccount);
           dayChooser.setVisible(noneImported);
           savingsMessage.setVisible(!Series.isValid(currentSeries));
@@ -272,7 +272,7 @@ public class SeriesEditionDialog {
                         }
                       });
 
-    budgetAreaCombo = builder.addComboEditor("budgetAreaChooser", Series.BUDGET_AREA)
+    budgetAreaCombo = builder.addComboEditor("budgetAreaChooser", Series.BUDGET_AREA_LINK)
       .setShowEmptyOption(false)
       .setFilter(GlobMatchers.contained(BudgetArea.ID, CHANGEABLE_BUDGET_AREAS))
       .setComparator(new GlobFieldComparator(BudgetArea.ID));
@@ -881,8 +881,8 @@ public class SeriesEditionDialog {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           if (values.contains(Series.TO_ACCOUNT) || values.contains(Series.FROM_ACCOUNT)) {
             Glob series = repository.get(key);
-            Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
-            Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
+            Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+            Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
             boolean noneImported = Account.areNoneImported(fromAccount, toAccount);
             SeriesEditionDialog.this.dayChooser.setVisible(noneImported);
             SeriesEditionDialog.this.savingsMessage.setVisible(!Series.isValid(series));

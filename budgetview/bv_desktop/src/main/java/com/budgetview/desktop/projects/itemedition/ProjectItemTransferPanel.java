@@ -45,13 +45,13 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
 
     Predicate<Glob> accountFilter = SeriesEditionDialog.createAccountFilter();
 
-    fromAccountCombo = builder.addComboEditor("fromAccount", ProjectTransfer.FROM_ACCOUNT)
+    fromAccountCombo = builder.addComboEditor("fromAccount", ProjectTransfer.FROM_ACCOUNT_LINK)
       .setEmptyOptionLabel(Lang.get("projectView.item.transfer.noFromAccount"))
       .setFilter(accountFilter)
       .forceSelection(projectTransferKey);
     disposables.add(fromAccountCombo);
 
-    toAccountCombo = builder.addComboEditor("toAccount", ProjectTransfer.TO_ACCOUNT)
+    toAccountCombo = builder.addComboEditor("toAccount", ProjectTransfer.TO_ACCOUNT_LINK)
       .setEmptyOptionLabel(Lang.get("projectView.item.transfer.noToAccount"))
       .setFilter(accountFilter)
       .forceSelection(projectTransferKey);

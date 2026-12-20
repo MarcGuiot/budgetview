@@ -373,7 +373,7 @@ public class EncryptToTransportDataAccess implements DataAccess {
     for (String globTypeName : data.keys()) {
       GlobType globType = getGlobType(globModel, globTypeName);
       GlobSerializer globSerializer =
-        globType.getProperty(SerializationManager.SERIALIZATION_PROPERTY, null);
+        SerializationManager.getSerializer(globType);
       if (globSerializer == null) {
         if (!SerializationManager.REMOVED_GLOB.contains(globType)) {
           throw new RuntimeException("missing serialializer for " + globTypeName);

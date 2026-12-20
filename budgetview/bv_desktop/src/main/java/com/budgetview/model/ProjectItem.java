@@ -159,7 +159,7 @@ public class ProjectItem {
     if (series == null) {
       return null;
     }
-    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES)));
+    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES_LINK)));
     Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
     if (items.isEmpty() && mirrorSeriesId != null) {
       items = GlobList.of(repository.getAll(ProjectItem.TYPE, fieldEquals(ProjectItem.SERIES, mirrorSeriesId)));
@@ -196,7 +196,7 @@ public class ProjectItem {
 
     Glob duplicate = repository.create(TYPE, values.toArray());
 
-    for (Glob projectAmount : repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM)) {
+    for (Glob projectAmount : repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM_LINK)) {
       FieldValues amountValues =
         FieldValuesBuilder.initWithoutKeyFields(projectAmount)
           .set(ProjectItemAmount.PROJECT_ITEM, duplicate.get(ID))
@@ -205,7 +205,7 @@ public class ProjectItem {
       repository.create(ProjectItemAmount.TYPE, amountValues.toArray());
     }
 
-    for (Glob projectTransfer : repository.findLinkedTo(item, ProjectTransfer.PROJECT_ITEM)) {
+    for (Glob projectTransfer : repository.findLinkedTo(item, ProjectTransfer.PROJECT_ITEM_LINK)) {
       FieldValues transferValues =
         FieldValuesBuilder.initWithoutKeyFields(projectTransfer)
           .set(ProjectTransfer.PROJECT_ITEM, duplicate.get(ID))
@@ -217,9 +217,9 @@ public class ProjectItem {
   }
 
   public static void deleteAll(Glob item, GlobRepository repository) {
-    repository.delete(ProjectTransfer.TYPE, linkedTo(item, ProjectTransfer.PROJECT_ITEM));
-    repository.delete(ProjectItemAmount.TYPE, linkedTo(item, ProjectItemAmount.PROJECT_ITEM));
-    repository.delete(ProjectItemStat.TYPE, linkedTo(item, ProjectItemStat.PROJECT_ITEM));
+    repository.delete(ProjectTransfer.TYPE, linkedTo(item, ProjectTransfer.PROJECT_ITEM_LINK));
+    repository.delete(ProjectItemAmount.TYPE, linkedTo(item, ProjectItemAmount.PROJECT_ITEM_LINK));
+    repository.delete(ProjectItemStat.TYPE, linkedTo(item, ProjectItemStat.PROJECT_ITEM_LINK));
     repository.delete(item);
   }
 

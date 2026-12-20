@@ -32,7 +32,7 @@ public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
               .sort(ProjectItemAmount.MONTH);
             repository.update(key, ProjectItem.PLANNED_AMOUNT,
                               itemAmounts.isEmpty() ? 0.00 : itemAmounts.getFirst().get(ProjectItemAmount.PLANNED_AMOUNT));
-            repository.delete(itemAmounts);
+            repository.deleteGlobs(itemAmounts);
           }
           else {
             createAmounts(key, item, repository);
@@ -54,7 +54,7 @@ public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
       .getGlobs())
       .sort(ProjectItemAmount.MONTH);
     Double[] amounts  = itemAmounts.getValues(ProjectItemAmount.PLANNED_AMOUNT);
-    repository.delete(itemAmounts);
+    repository.deleteGlobs(itemAmounts);
 
     ClosedMonthRange monthRange = ProjectItem.getMonthRange(item);
     int index = 0;

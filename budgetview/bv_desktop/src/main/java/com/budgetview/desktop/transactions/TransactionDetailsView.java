@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions;
 
+import org.globsframework.support.FieldLinks;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.categorization.actions.CategorizationTableActions;
 import com.budgetview.desktop.components.JPopupButton;
@@ -18,7 +19,6 @@ import org.globsframework.gui.splits.layout.CardHandler;
 import org.globsframework.gui.views.GlobHtmlView;
 import org.globsframework.gui.views.GlobLabelView;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.GlobRepository;
@@ -160,9 +160,9 @@ public class TransactionDetailsView extends View {
 
   private static class DateVisibilityMatcher implements GlobListMatcher {
     private IntegerField dayField;
-    private LinkField monthField;
+    private IntegerField monthField;
 
-    private DateVisibilityMatcher(final IntegerField dayField, final LinkField monthField) {
+    private DateVisibilityMatcher(final IntegerField dayField, final IntegerField monthField) {
       this.dayField = dayField;
       this.monthField = monthField;
     }

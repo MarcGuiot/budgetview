@@ -130,7 +130,7 @@ public class AutoCategorizationFunctor implements GlobFunctor {
       int currentMonthId = 0;
       while (iterator.hasPrevious()) {
         Glob findTransaction = iterator.previous();
-        Glob currentSeries = referenceRepository.findLinkTarget(findTransaction, Transaction.SERIES);
+        Glob currentSeries = referenceRepository.findLinkTarget(findTransaction, Transaction.SERIES_LINK);
         if (currentSeries.get(Series.ID).equals(Series.UNCATEGORIZED_SERIES_ID) ||
             !isValid(transaction, findTransaction, currentSeries)) {
           continue;

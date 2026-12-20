@@ -182,8 +182,8 @@ public class SeriesChooserComponentFactory implements RepeatComponentFactory<Glo
               }
             }
             Key key = transaction.getKey();
-            repository.setTarget(key, Transaction.SERIES, seriesKey);
-            repository.setTarget(key, Transaction.SUB_SERIES, subSeriesKey);
+            repository.setTarget(key, Transaction.SERIES_LINK, seriesKey);
+            repository.setTarget(key, Transaction.SUB_SERIES_LINK, subSeriesKey);
             if (!Transaction.isManuallyCreated(transaction)) {
               repository.update(key, Transaction.RECONCILIATION_ANNOTATION_SET, true);
             }
@@ -253,7 +253,7 @@ public class SeriesChooserComponentFactory implements RepeatComponentFactory<Glo
     }
 
     public void registerComponents(PanelBuilder cellBuilder, final Glob subSeries) {
-      final Key seriesKey = subSeries.getTargetKey(SubSeries.SERIES);
+      final Key seriesKey = subSeries.getTargetKey(SubSeries.SERIES_LINK);
       String subSeriesName = subSeries.get(SubSeries.NAME);
 
       final Key subSeriesKey = subSeries.getKey();

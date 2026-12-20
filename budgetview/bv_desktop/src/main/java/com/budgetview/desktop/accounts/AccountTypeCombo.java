@@ -1,10 +1,11 @@
 package com.budgetview.desktop.accounts;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import com.budgetview.desktop.accounts.utils.AccountTypeSelector;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.utils.Utils;
@@ -17,8 +18,8 @@ public abstract class AccountTypeCombo {
   protected JComboBox accountTypeCombo;
   private AccountTypeSelector[] accountTypeSelectors;
   private Glob currentAccount;
-  private LinkField accountType;
-  private LinkField cardType;
+  private IntegerField accountType;
+  private IntegerField cardType;
 
   public static AccountTypeCombo create(GlobRepository repository) {
     return new AccountTypeCombo(repository, Account.ACCOUNT_TYPE, Account.CARD_TYPE) {
@@ -33,7 +34,7 @@ public abstract class AccountTypeCombo {
     };
   }
 
-  public AccountTypeCombo(GlobRepository repository, LinkField accountType, LinkField cardType) {
+  public AccountTypeCombo(GlobRepository repository, IntegerField accountType, IntegerField cardType) {
     this.accountType = accountType;
     this.cardType = cardType;
     accountTypeSelectors = createTypeSelectors(repository);

@@ -238,7 +238,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
         return;
       }
 
-      Glob group = remote.findLinkTarget(series, Series.GROUP);
+      Glob group = remote.findLinkTarget(series, Series.GROUP_LINK);
       boolean visible = (group == null) || group.isTrue(SeriesGroup.EXPANDED);
       double signModifier = Series.shouldInvertAmounts(series, selectedAccountId, repository) ? -1 : 1;
 

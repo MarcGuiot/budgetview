@@ -310,10 +310,10 @@ public class Series {
     if (GlobExistence.exists(series, repository)) {
       repository.startChangeSet();
       try {
-        Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES))), repository);
-        Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+        Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES_LINK))), repository);
+        Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
         if (mirror != null) {
-          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(mirror, Transaction.SERIES))), repository);
+          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(mirror, Transaction.SERIES_LINK))), repository);
           doDelete(mirror, repository);
         }
         doDelete(series, repository);
@@ -372,7 +372,7 @@ public class Series {
   }
 
   public static boolean isSeriesInGroupForAccount(Glob group, final Set<Integer> accountIds, GlobRepository repository) {
-    for (Glob series : repository.findLinkedTo(group, GROUP)) {
+    for (Glob series : repository.findLinkedTo(group, GROUP_LINK)) {
       if (isSeriesForAccounts(series, accountIds, repository)) {
         return true;
       }

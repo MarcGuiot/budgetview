@@ -41,7 +41,7 @@ public class CloudEditionChecker extends ViewChecker {
       public void check() {
         List<String> connectionNames = getConnectionNames(panel);
         if (!connectionNames.isEmpty()) {
-          Assert.fail("Unexpected connections: " + Utils.toString(connectionNames));
+          Assert.fail("Unexpected connections: " + "[" + String.join(",", connectionNames) + "]");
         }
       }
     });

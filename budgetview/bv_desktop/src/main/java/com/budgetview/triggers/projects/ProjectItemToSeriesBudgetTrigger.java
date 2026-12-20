@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.*;
@@ -76,7 +77,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
       return;
     }
 
-    for (Glob item : repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT))) {
+    for (Glob item : repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT_LINK))) {
       updateItem(project, item, repository);
     }
   }
@@ -123,7 +124,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
     repository.update(seriesKey, Series.LAST_MONTH, range.getMax());
 
     // Reset all SeriesBudget planned amount to 0.00 and compute total actual
-    for (Glob seriesBudget : repository.getAll(SeriesBudget.TYPE, linkedTo(seriesKey, SeriesBudget.SERIES))) {
+    for (Glob seriesBudget : repository.getAll(SeriesBudget.TYPE, LinkMatchers.linkedTo(seriesKey, SeriesBudget.SERIES_LINK))) {
       Double actual = seriesBudget.get(SeriesBudget.ACTUAL_AMOUNT, 0.00);
       boolean hasActual = Amounts.isNotZero(actual);
       if (range.contains(seriesBudget.get(SeriesBudget.MONTH))) {
