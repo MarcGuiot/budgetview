@@ -1,8 +1,8 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.globsframework</groupId>
+  <groupId>com.budgetview</groupId>
   <packaging>jar</packaging>
-  <artifactId>globs</artifactId>
+  <artifactId>globs-internal</artifactId>
   <name>Generic Lightweight ObjectS</name>
   <version>1.0</version>
   <url>http://www.design-up.com</url>

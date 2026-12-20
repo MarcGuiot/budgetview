@@ -51,6 +51,22 @@ conventions) : [AGENTS.md](AGENTS.md).
 Tests désactivés : JUnit 3, donc la méthode est renommée `disabled_test…`, avec un commentaire
 qui donne la raison.
 
+### Migration vers le Globs public
+
+La copie interne de Globs (`globs/`) est publiée sous `com.budgetview:globs-internal:1.0`, pour ne pas
+entrer en collision avec `org.globsframework:globs` de Maven Central, la cible de la migration
+(version : propriété `globs.public.version` du pom racine).
+
+```sh
+# Après un `mvn install -DskipTests` : compile une copie des sources contre le Globs public
+# (packages renommés comme à la bascule) et résume les erreurs dans target/globs-migration/summary.txt
+scripts/globs-migration/check-public.sh            # sources principales
+scripts/globs-migration/check-public.sh --tests    # + sources de test
+scripts/globs-migration/check-public.sh --record   # + une ligne dans scripts/globs-migration/history.tsv
+```
+
+Le nombre d'erreurs est un plancher : javac ne signale pas tout tant que des symboles manquent.
+
 ## Licence
 
 BudgetView est distribué sous la [licence Apache 2.0](LICENSE).
