@@ -41,7 +41,7 @@ public class CloudService {
    * Synchro bancaire (Budgea) désactivée en usage local : l'agrégateur est arrêté depuis 2018 et le
    * serveur register.budgetview.fr ne répond plus. Le code est gardé pour une reprise éventuelle,
    * et tout appel réseau du service passe par cette garde. Réactivation : -Dbudgetview.server.enabled=true
-   * (docs/perimetre-local.md).
+   * (agents/perimetre-local.md).
    */
   private static boolean isDisabled(String operation) {
     if (Application.isServerEnabled()) {

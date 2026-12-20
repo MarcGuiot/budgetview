@@ -19,6 +19,7 @@ Ce fichier reste court : le détail est dans `agents/`. Lire la note du thème *
 | [agents/architecture.md](agents/architecture.md) | chercher où se trouve quelque chose : modules, paquets, dossiers de données, comportement attendu |
 | [agents/build.md](agents/build.md) | construire, lancer l'application de dev, changer de JDK, toucher aux `pom` |
 | [agents/tests.md](agents/tests.md) | écrire, lancer ou corriger un test |
+| [agents/perimetre-local.md](agents/perimetre-local.md) | toucher à ce qui contactait un serveur (synchro bancaire, mises à jour, envois) ou en ajouter |
 
 Une nouvelle note par thème plutôt qu'un ajout ici : ce fichier ne garde que l'index, les règles qui évitent
 de casser quelque chose, et les conventions qui valent partout. Toute note ajoutée entre dans le tableau
@@ -48,8 +49,10 @@ ci-dessus.
   public. Elles sont compromises, ne jamais les réutiliser. Le `.gitignore` bloque `*.key`, `*.jks`,
   `*.keystore`, `*.p12`, `*.pem`.
 - La clé privée DSA qui signait les licences est écrite en dur dans
-  `bv_server/.../license/generator/LicenseGenerator.java`, public : elle ne protège plus rien.
-- Le serveur `register.budgetview.fr` ne répondait plus en novembre 2026 : vérification de version, licences,
-  cloud et synchronisation bancaire échouent.
+  `bv_server/.../license/generator/LicenseGenerator.java`, public : elle ne protège plus rien (l'application
+  n'a plus de licence).
+- Le serveur `register.budgetview.fr` ne répondait plus en novembre 2026 : l'application fonctionne en local
+  seulement. Licence, mobile, envois au support et mises à jour sont supprimés ; la synchro bancaire est
+  désactivée par `Application.isServerEnabled()`, par où doit passer toute fonction qui contacte un serveur.
 - Les `budgetview/howto/` (livraison, serveur) décrivent l'infrastructure d'origine (adresses, comptes) :
   documentation historique, pas à rejouer telle quelle.

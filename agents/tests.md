@@ -30,8 +30,8 @@ Commandes de test : voir le `README.md`. Index des notes : [AGENTS.md](../AGENTS
   (anglais).
 - **Sorties** : `FunctionalTestCase` remplace `AppExit` par une exception, pour que la JVM de surefire survive à
   une sortie de l'application. D'où la règle : jamais `System.exit`.
-- **Licence** : toutes les extensions sont actives ; `LicenseChecker.register()` ne fait plus rien et le menu
-  « Activer les extensions… » n'existe plus.
+- **Usage local** : licence, extensions et envois au support n'existent plus. Les tests vident l'URL de serveur
+  et ne sortent pas sur le réseau (voir [perimetre-local.md](perimetre-local.md)).
 - **Déconnexion** : un test qui se déconnecte puis se reconnecte doit travailler sur disque
   (`setInMemory(false)` dans son `setUp`, voir `PreferencesTest`). La déconnexion recrée la session, ce qui
   vide une base en mémoire.
