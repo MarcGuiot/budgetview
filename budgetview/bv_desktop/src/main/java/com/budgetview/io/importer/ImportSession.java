@@ -119,7 +119,7 @@ public class ImportSession {
     importService.run(typedInputStream, referenceRepository, importRepository, directory, parentWindow);
     importRepository.completeChangeSet();
     changes = importRepository.getCurrentChanges();
-    changes.safeVisit(RealAccount.TYPE, new DefaultChangeSetVisitor() {
+    changes.safeAccept(RealAccount.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         tmpAccountIds.add(key.get(RealAccount.ID));
       }
@@ -128,7 +128,7 @@ public class ImportSession {
         tmpAccountIds.add(key.get(RealAccount.ID));
       }
     });
-    changes.safeVisit(ImportedTransaction.TYPE, new DefaultChangeSetVisitor() {
+    changes.safeAccept(ImportedTransaction.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         tmpAccountIds.add(values.get(ImportedTransaction.ACCOUNT));
       }
@@ -193,7 +193,7 @@ public class ImportSession {
     Glob currentImportedAccount;
     try {
       currentImportedAccount = realAccounts.remove(0);
-      changes.safeVisit(new ForwardChanges(currentImportedAccount.get(RealAccount.ID)));
+      changes.safeAccept(new ForwardChanges(currentImportedAccount.get(RealAccount.ID)));
     }
     finally {
       localRepository.completeChangeSet();
@@ -436,7 +436,7 @@ public class ImportSession {
 
   public void discard() {
     localRepository.deleteAll(ImportedTransaction.TYPE);
-    importChangeSet.safeVisit(new RevertChanges());
+    importChangeSet.safeAccept(new RevertChanges());
     importChangeSetAggregator.dispose();
   }
 

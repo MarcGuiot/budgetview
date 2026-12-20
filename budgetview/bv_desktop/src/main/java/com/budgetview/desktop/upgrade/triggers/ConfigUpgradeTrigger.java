@@ -27,7 +27,7 @@ public class ConfigUpgradeTrigger extends AbstractChangeSetListener {
         directory.get(UpgradeService.class).upgradeBankData(repository, appVersion);
       }
     }
-    changeSet.safeVisit(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

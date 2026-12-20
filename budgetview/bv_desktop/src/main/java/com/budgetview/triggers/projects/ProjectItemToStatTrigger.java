@@ -20,7 +20,7 @@ public class ProjectItemToStatTrigger implements ChangeSetListener {
     }
 
     final Set<Integer> changedItemIds = new HashSet<Integer>();
-    changeSet.safeVisit(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         repository.findOrCreate(Key.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID)),
                                 value(ProjectItemStat.PLANNED_AMOUNT, ProjectItem.getTotalPlannedAmount(values, repository)));

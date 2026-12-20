@@ -21,7 +21,7 @@ public class XmlChangeSetParserTest extends TestCase {
     ));
 
     assertEquals(3, changeSet.getChangeCount(DummyObject.TYPE));
-    changeSet.visit(new ChangeSetVisitor() {
+    changeSet.accept(new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         assertEquals(1, key.get(DummyObject.ID).intValue());
         assertEquals(9, values.size());

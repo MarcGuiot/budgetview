@@ -14,7 +14,7 @@ public class SerializedRemoteAccess {
   public byte[] apply(ChangeSet changeSet) {
     SerializedByteArrayOutput output = new SerializedByteArrayOutput();
     GlobChangeVisitorSerializer globChangeVisitorSerializer = new GlobChangeVisitorSerializer(output.getOutput());
-    changeSet.safeVisit(globChangeVisitorSerializer);
+    changeSet.safeAccept(globChangeVisitorSerializer);
     globChangeVisitorSerializer.complete();
     return output.toByteArray();
   }

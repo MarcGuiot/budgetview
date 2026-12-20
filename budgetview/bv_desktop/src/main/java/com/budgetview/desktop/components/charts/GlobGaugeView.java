@@ -83,7 +83,7 @@ public class GlobGaugeView extends AbstractGlobComponentHolder<GlobGaugeView>
   }
 
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {
-    changeSet.safeVisit(type, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(type, new DefaultChangeSetVisitor() {
 
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (targetKey.equals(key)) {

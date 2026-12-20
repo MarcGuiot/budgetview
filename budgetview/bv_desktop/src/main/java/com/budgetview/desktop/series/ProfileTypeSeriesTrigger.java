@@ -27,7 +27,7 @@ public class ProfileTypeSeriesTrigger implements ChangeSetListener {
   }
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         ProfileType profileType = ProfileType.get(values.get(Series.PROFILE_TYPE));
         if (profileType == ProfileType.IRREGULAR ||

@@ -10,7 +10,7 @@ import java.util.Set;
 
 public class ProjectAccountGraphTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Account.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         repository.findOrCreate(Key.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
       }

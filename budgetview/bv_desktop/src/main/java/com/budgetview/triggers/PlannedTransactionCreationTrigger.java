@@ -37,7 +37,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     }
 
-    changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 
@@ -56,7 +56,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer seriesId = values.get(Transaction.SERIES);
         Integer monthId = values.get(Transaction.BUDGET_MONTH);
@@ -124,7 +124,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         seriesAndMonths.add(values.get(SeriesBudget.SERIES), values.get(SeriesBudget.MONTH));
       }
@@ -142,7 +142,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesShape.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesShape.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Glob month : repository.getAll(Month.TYPE)) {
           seriesAndMonths.add(key.get(SeriesShape.SERIES_ID), month.get(Month.ID));

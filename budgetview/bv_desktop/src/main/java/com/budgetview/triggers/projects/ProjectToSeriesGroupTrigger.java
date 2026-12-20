@@ -19,7 +19,7 @@ import static org.globsframework.model.FieldValue.value;
 public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key itemKey, FieldValues values) throws Exception {
 
         Glob item = repository.find(itemKey);
@@ -40,7 +40,7 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.NAME)) {
           Glob project = repository.get(key);

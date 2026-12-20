@@ -19,7 +19,7 @@ public class AutoCompletionModel extends Searchable {
     super(new JLabel());
     repository.addChangeListener(new ChangeSetListener() {
       public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-        changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+        changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
           public void visitCreation(Key key, FieldValues values) throws Exception {
             addLabel(values.get(Transaction.LABEL));
           }

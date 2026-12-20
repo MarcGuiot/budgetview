@@ -46,7 +46,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
 
     final Map<Integer, SeriesToReCompute> seriesToReCompute = new HashMap<Integer, SeriesToReCompute>();
     final Integer monthCount = userPreference.get(UserPreferences.MONTH_FOR_PLANNED);
-    changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer budgetMonthId = values.get(Transaction.BUDGET_MONTH);
         if (budgetMonthId >= lastTransactionMonthId) {
@@ -119,7 +119,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addFromSeriesBudget(key, repository, lastTransactionMonthId, seriesToReCompute, monthCount);
       }
@@ -138,7 +138,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
                   seriesToReCompute, repository, lastTransactionMonthId, monthCount);
       }
     });
-    changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addSeries(-1, key.get(Series.ID), seriesToReCompute,
                   repository, lastTransactionMonthId, monthCount);

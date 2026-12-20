@@ -9,7 +9,7 @@ import static org.globsframework.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectToItemTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
         repository.delete(ProjectItem.TYPE, linkedTo(key, ProjectItem.PROJECT));
       }

@@ -17,7 +17,7 @@ import static org.globsframework.model.utils.GlobMatchers.*;
 public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     final Set<Integer> projectIds = new HashSet<Integer>();
-    changeSet.safeVisit(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         projectIds.add(values.get(ProjectItem.PROJECT));
       }

@@ -17,7 +17,7 @@ public class SubSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
     if (changeSet.containsChanges(SubSeries.TYPE)) {
-      changeSet.safeVisit(SubSeries.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(SubSeries.TYPE, new DefaultChangeSetVisitor() {
         public void visitDeletion(Key key, FieldValues values) throws Exception {
           repository.delete(SubSeriesStat.TYPE,
                             fieldEquals(SubSeriesStat.SUB_SERIES, values.get(SubSeries.ID)));
@@ -26,7 +26,7 @@ public class SubSeriesStatTrigger implements ChangeSetListener {
     }
 
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           if (!values.contains(Transaction.SUB_SERIES) || !values.contains(Transaction.AMOUNT)) {
             return;

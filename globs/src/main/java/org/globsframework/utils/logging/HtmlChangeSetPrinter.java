@@ -67,7 +67,7 @@ class HtmlChangeSetPrinter {
   private void printType(final GlobType type, ChangeSet changeSet) {
     final HtmlTable table = new HtmlTable(logger);
     table.writeHeader(createHeaderRow(type));
-    changeSet.safeVisit(type, new ChangeSetVisitor() {
+    changeSet.safeAccept(type, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         List<String> row = new ArrayList<String>();
         row.add("create");

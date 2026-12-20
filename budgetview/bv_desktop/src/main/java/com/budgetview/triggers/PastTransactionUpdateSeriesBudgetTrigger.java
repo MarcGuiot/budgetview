@@ -15,7 +15,7 @@ import java.util.Iterator;
 public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
-    changeSet.safeVisit(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer currentMonthId = repository.get(CurrentMonth.KEY).get(CurrentMonth.LAST_TRANSACTION_MONTH);
         Glob series = repository.find(Key.create(Series.TYPE, key.get(SeriesStat.TARGET)));
@@ -49,7 +49,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
       }
     });
 
-    changeSet.safeVisit(CurrentMonth.KEY, new ChangeSetVisitor() {
+    changeSet.safeAccept(CurrentMonth.KEY, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

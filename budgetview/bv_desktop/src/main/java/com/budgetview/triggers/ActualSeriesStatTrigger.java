@@ -18,7 +18,7 @@ public class ActualSeriesStatTrigger implements ChangeSetListener {
   }
 
   private void processTransactions(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key transactionKey, FieldValues values) throws Exception {
         processTransaction(values, 1, repository, true);
       }

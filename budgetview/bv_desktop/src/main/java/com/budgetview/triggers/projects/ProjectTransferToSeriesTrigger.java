@@ -13,7 +13,7 @@ import static org.globsframework.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectTransfer.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectTransfer.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key projectTransferKey, FieldValues values) throws Exception {
         Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey, repository);
         if (Utils.equal(ProjectItemType.get(item), ProjectItemType.TRANSFER) &&

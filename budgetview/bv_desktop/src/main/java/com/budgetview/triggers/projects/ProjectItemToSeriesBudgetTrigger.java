@@ -26,7 +26,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
 
   private Set<Integer> getProjectsForChangedItems(ChangeSet changeSet, final GlobRepository repository) {
     final Set<Integer> projectIds = new HashSet<Integer>();
-    changeSet.safeVisit(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         projectIds.add(values.get(ProjectItem.PROJECT));
       }
@@ -42,7 +42,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
     for (Key projectKey : changeSet.getUpdated(Project.ACTIVE)) {
       projectIds.add(projectKey.get(Project.ID));
     }
-    changeSet.safeVisit(ProjectItemAmount.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItemAmount.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob projectItem = repository.find(Key.create(ProjectItem.TYPE, values.get(ProjectItemAmount.PROJECT_ITEM)));
         if (projectItem != null) {

@@ -160,7 +160,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
     }
     try {
       if (changeCount == 1) {
-        changeSet.safeVisit(type, new MinorChangesVisitor(repository));
+        changeSet.safeAccept(type, new MinorChangesVisitor(repository));
       }
       else if (changeCount > 1) {
         MajorChanges visitor = new MajorChanges(changeSet, repository);

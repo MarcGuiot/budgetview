@@ -12,7 +12,7 @@ public class SeriesRenameTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
     if (changeSet.containsChanges(Series.TYPE)) {
-      changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           Integer seriesId = key.get(Series.ID);
           if (values.contains(Series.NAME)) {

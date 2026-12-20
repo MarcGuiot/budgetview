@@ -17,7 +17,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class PlannedSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Integer accountId : repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts()).getValues(Account.ID)) {
           Key seriesStatKey = SeriesStat.createKeyForSeries(accountId, values.get(SeriesBudget.SERIES), values.get(SeriesBudget.MONTH));
@@ -44,7 +44,7 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

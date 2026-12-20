@@ -872,7 +872,7 @@ public class CloudService {
 
   public void updateAccounts(ChangeSet changeSet, final GlobRepository repository, Callback callback) {
     final CloudAccountUpdates.Builder updates = CloudAccountUpdates.build();
-    changeSet.safeVisit(RealAccount.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(RealAccount.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer providerConnectionId = values.get(RealAccount.PROVIDER_CONNECTION_ID);
         Integer providerAccountId = values.get(RealAccount.PROVIDER_ACCOUNT_ID);

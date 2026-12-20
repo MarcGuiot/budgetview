@@ -11,7 +11,7 @@ import java.util.Set;
 public class AccountSequenceTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Account.TYPE)) {
-      changeSet.safeVisit(Account.TYPE, new ChangeVisitor() {
+      changeSet.safeAccept(Account.TYPE, new ChangeVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           Integer max = repository.getAll(Account.TYPE).getMaxValue(Account.SEQUENCE);
           if (max == null) {

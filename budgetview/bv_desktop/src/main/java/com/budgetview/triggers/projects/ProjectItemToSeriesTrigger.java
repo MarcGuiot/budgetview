@@ -17,7 +17,7 @@ import static org.globsframework.model.utils.GlobMatchers.linkedTo;
 public class ProjectItemToSeriesTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob project = repository.find(Key.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
         boolean active = project.isTrue(Project.ACTIVE) && values.isTrue(ProjectItem.ACTIVE);
@@ -61,7 +61,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
         }
       }
     });
-    changeSet.safeVisit(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key projectKey, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.ACTIVE)) {
           for (Glob item : repository.getAll(ProjectItem.TYPE, linkedTo(projectKey, ProjectItem.PROJECT))) {

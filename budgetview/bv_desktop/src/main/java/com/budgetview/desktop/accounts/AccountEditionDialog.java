@@ -171,7 +171,7 @@ public class AccountEditionDialog extends AbstractAccountPanel<LocalGlobReposito
         return;
       }
       try {
-        localRepository.getCurrentChanges().safeVisit(Account.TYPE, new DefaultChangeSetVisitor() {
+        localRepository.getCurrentChanges().safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
           public void visitCreation(Key key, FieldValues values) throws Exception {
             localRepository.update(key, value(Account.POSITION_DATE, TimeService.getToday()),
                                    value(Account.SHOW_CHART, Account.isMain(localRepository.get(key))));
