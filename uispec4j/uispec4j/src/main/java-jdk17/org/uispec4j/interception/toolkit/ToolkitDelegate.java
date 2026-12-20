@@ -123,6 +123,9 @@ public abstract class ToolkitDelegate extends SunToolkit implements ComponentFac
   }
 
   public PropertyChangeListener[] getPropertyChangeListeners() {
+    if (!forwardsDesktopProperties()) {
+      return super.getPropertyChangeListeners();
+    }
     return getUnderlyingToolkit().getPropertyChangeListeners();
   }
 
@@ -273,15 +276,35 @@ public abstract class ToolkitDelegate extends SunToolkit implements ComponentFac
   }
 
   public PropertyChangeListener[] getPropertyChangeListeners(String propertyName) {
+    if (!forwardsDesktopProperties()) {
+      return super.getPropertyChangeListeners(propertyName);
+    }
     return getUnderlyingToolkit().getPropertyChangeListeners(propertyName);
   }
 
   public void addPropertyChangeListener(String name, PropertyChangeListener pcl) {
+    if (!forwardsDesktopProperties()) {
+      super.addPropertyChangeListener(name, pcl);
+      return;
+    }
     getUnderlyingToolkit().addPropertyChangeListener(name, pcl);
   }
 
   public void removePropertyChangeListener(String name, PropertyChangeListener pcl) {
+    if (!forwardsDesktopProperties()) {
+      super.removePropertyChangeListener(name, pcl);
+      return;
+    }
     getUnderlyingToolkit().removePropertyChangeListener(name, pcl);
+  }
+
+  /**
+   * Sous X11, XToolkit charge ses réglages (XSettings) en faisant (XToolkit) Toolkit.getDefaultToolkit(),
+   * qui est ici UISpecToolkit : relayer les écouteurs de propriétés desktop lève une ClassCastException
+   * (dès l'initialisation du Look and Feel Metal). Ils sont alors gérés par Toolkit lui-même.
+   */
+  private boolean forwardsDesktopProperties() {
+    return !"sun.awt.X11.XToolkit".equals(getUnderlyingToolkit().getClass().getName());
   }
 
   public Map mapInputMethodHighlight(InputMethodHighlight highlight)

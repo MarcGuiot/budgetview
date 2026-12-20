@@ -19,8 +19,9 @@ jpackage --input budgetview/bv_desktop/target/dist --dest version --main-jar bud
 Il faut un **JDK 21** : le réacteur est compilé en `--release 21`, et `jpackage` est fourni par le JDK.
 uispec4j, dont dépendent les tests d'IHM, sous-classe `sun.awt.SunToolkit` : le jar installé dans
 `~/.m2` ne marche qu'avec le JDK qui l'a construit. Après un changement de JDK, le réinstaller,
-puis refaire un `clean install`. Sous Linux, `UISpec4J.init()` force `awt.toolkit=sun.awt.motif.MToolkit`,
-absent des JDK récents : les tests d'IHM (45 classes de globs-gui, et ceux de bv_desktop) n'y démarrent pas.
+puis refaire un `clean install`. Sous Linux, uispec4j s'appuie sur `sun.awt.X11.XToolkit` (d'où le
+`--add-opens java.desktop/sun.awt.X11` des poms) ; il faut un serveur X (`DISPLAY`). Trois tests de
+globs-gui attendent la police Arial : sans elle (paquet des polices Microsoft), ils échouent.
 
 ```sh
 # Une fois : installer uispec4j dans ~/.m2. Il est hors du réacteur racine, mais
