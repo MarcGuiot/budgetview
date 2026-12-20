@@ -71,6 +71,20 @@ public class SerializationTest extends TestCase {
     inputStream.close();
   }
 
+  public void testJavaStringAccents() throws Exception {
+    output.writeJavaString("Épargne, crédit, dépôt €");
+    outputStream.close();
+    assertEquals("Épargne, crédit, dépôt €", input.readJavaString());
+    inputStream.close();
+  }
+
+  public void testJavaStringWrittenInCp1252IsReadBack() throws Exception {
+    String value = "Épargne, crédit, dépôt €";
+    assertEquals(value, DefaultSerializationInput.decodeJavaString(value.getBytes("windows-1252")));
+    assertEquals(value, DefaultSerializationInput.decodeJavaString(value.getBytes("UTF-8")));
+    assertEquals("blah", DefaultSerializationInput.decodeJavaString("blah".getBytes("windows-1252")));
+  }
+
   public void testGlob() throws Exception {
     Glob glob = GlobBuilder.init(DummyObject.TYPE, createSampleValues()).get();
 

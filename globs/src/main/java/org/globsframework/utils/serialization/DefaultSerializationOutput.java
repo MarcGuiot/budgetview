@@ -133,7 +133,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeBytes(null);
     }
     else {
-      writeBytes(value.getBytes());
+      writeBytes(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
   }
 
