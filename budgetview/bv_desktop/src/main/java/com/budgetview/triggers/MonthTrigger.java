@@ -18,7 +18,7 @@ public class MonthTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(UserPreferences.TYPE)) {
-      changeSet.safeVisit(UserPreferences.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(UserPreferences.TYPE, new DefaultChangeSetVisitor() {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           if (values.contains(UserPreferences.FUTURE_MONTH_COUNT)) {
             updateMonth(repository, values.get(UserPreferences.FUTURE_MONTH_COUNT));

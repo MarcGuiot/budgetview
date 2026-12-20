@@ -18,7 +18,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
       repository.getAll(Account.TYPE, fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()))
         .getValueSet(Account.ID);
 
-    changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer accountId = values.get(Transaction.ACCOUNT);
         if (deferredAccount.contains(accountId)) {
@@ -77,7 +77,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
         updateDay(key, previousValues, repository, previousValues.get(Transaction.SERIES));
       }
     });
-    changeSet.safeVisit(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

@@ -15,7 +15,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!Account.isUserCreatedAccount(key.get(Account.ID))) {
           return;
@@ -67,9 +67,9 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
       }
     });
     final FistLastDateChangeSetVisitor visitor = new FistLastDateChangeSetVisitor(repository);
-    changeSet.safeVisit(Transaction.TYPE, visitor);
+    changeSet.safeAccept(Transaction.TYPE, visitor);
     visitor.updateAccountDates();
-    changeSet.safeVisit(Month.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Glob account : repository.getAll(Account.TYPE)) {
           if (Account.isUserCreatedAccount(account)) {

@@ -37,10 +37,10 @@ public class PositionTrigger implements ChangeSetListener {
 
       final Set<Integer> updatedOperations = new HashSet<Integer>();
       final Set<Integer> createdAccount = new HashSet<Integer>();
-      changeSet.safeVisit(Account.TYPE, new AccountChangesetVisitor(accountIds, deferredAccountIds, createdAccount, repository));
+      changeSet.safeAccept(Account.TYPE, new AccountChangesetVisitor(accountIds, deferredAccountIds, createdAccount, repository));
       TransactionChangeSetVisitor transactionChangeSetVisitor =
         new TransactionChangeSetVisitor(updatedOperations, accountIds, deferredAccountIds, repository);
-      changeSet.safeVisit(Transaction.TYPE, transactionChangeSetVisitor);
+      changeSet.safeAccept(Transaction.TYPE, transactionChangeSetVisitor);
 
       Set<Key> created = changeSet.getCreated(AccountPositionMode.TYPE);
       if (created.size() == 1) {
@@ -275,7 +275,7 @@ public class PositionTrigger implements ChangeSetListener {
                              Set<Integer> deferredAccountIds) {
     if (!Account.SUMMARY_ACCOUNT_IDS.contains(accountId)) {
       ExtractDate extractDate = new ExtractDate(accountId);
-      changeSet.safeVisit(Transaction.TYPE, extractDate);
+      changeSet.safeAccept(Transaction.TYPE, extractDate);
       Integer monthId = currentMonth.get(CurrentMonth.CURRENT_MONTH);
       Integer day = currentMonth.get(CurrentMonth.CURRENT_DAY);
       GlobMatcher futureMatcher = getMatcherForFutureOperations(accountId, monthId, day);

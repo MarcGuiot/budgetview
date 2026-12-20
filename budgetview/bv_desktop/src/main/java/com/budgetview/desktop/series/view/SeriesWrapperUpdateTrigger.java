@@ -22,7 +22,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
-    changeSet.safeVisit(SeriesGroup.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob budgetAreaWrapper =
           SeriesWrapper.getWrapperForBudgetArea(values.get(SeriesGroup.BUDGET_AREA), repository);
@@ -53,7 +53,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!SeriesWrapper.shouldCreateWrapperForSeries(repository.find(key))) {
           return;
@@ -132,7 +132,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SubSeries.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SubSeries.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob parentSeriesWrapper =
           SeriesWrapper.getWrapperForSeries(values.get(SubSeries.SERIES), repository);
@@ -159,7 +159,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues values) throws Exception {
         Integer groupId = key.get(SeriesGroup.ID);
         repository.delete(SeriesWrapper.TYPE,

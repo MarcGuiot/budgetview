@@ -13,7 +13,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!values.isTrue(ProjectItem.USE_SAME_AMOUNTS)) {
           createAmounts(key, values, repository);

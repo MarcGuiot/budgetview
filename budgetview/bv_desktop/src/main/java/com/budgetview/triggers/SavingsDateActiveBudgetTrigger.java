@@ -13,7 +13,7 @@ import static org.globsframework.model.utils.GlobMatchers.*;
 
 public class SavingsDateActiveBudgetTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         updateAllSeries(key, repository);
       }

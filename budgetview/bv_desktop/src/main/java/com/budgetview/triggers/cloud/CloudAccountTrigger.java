@@ -18,7 +18,7 @@ public class CloudAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
     if (changeSet.containsDeletions(CloudProviderConnection.TYPE)) {
-      changeSet.safeVisit(CloudProviderConnection.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(CloudProviderConnection.TYPE, new DefaultChangeSetVisitor() {
         public void visitDeletion(Key key, FieldValues values) throws Exception {
           Integer connectionId = values.get(CloudProviderConnection.PROVIDER_CONNECTION_ID);
           repository.updateAll(RealAccount.TYPE,

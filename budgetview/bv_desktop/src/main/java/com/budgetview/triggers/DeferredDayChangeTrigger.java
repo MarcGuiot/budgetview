@@ -12,7 +12,7 @@ import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
 public class DeferredDayChangeTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(DeferredCardDate.TYPE)) {
-      changeSet.safeVisit(DeferredCardDate.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(DeferredCardDate.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           updateTransaction(key, values, repository);
         }

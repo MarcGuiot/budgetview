@@ -11,7 +11,7 @@ import static org.globsframework.model.FieldValue.value;
 public class UpdateActiveBudgetTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
         }
 

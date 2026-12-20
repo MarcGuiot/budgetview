@@ -302,7 +302,7 @@ public class EncryptToTransportDataAccess implements DataAccess {
   public void applyChanges(ChangeSet changeSet, final GlobRepository repository) {
     PasswordBasedEncryptor passwordBasedEncryptor = directory.get(PasswordBasedEncryptor.class);
     ChangeSetSerializerVisitor serializerVisitor = new ChangeSetSerializerVisitor(passwordBasedEncryptor, repository);
-    changeSet.safeVisit(serializerVisitor);
+    changeSet.safeAccept(serializerVisitor);
     SerializedByteArrayOutput outputStream = new SerializedByteArrayOutput();
     outputStream.getOutput().writeBytes(privateId);
     MultiMap<String, SerializedDelta> stringDeltaGlobMultiMap = serializerVisitor.getSerializableGlob();

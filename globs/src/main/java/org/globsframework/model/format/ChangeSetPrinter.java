@@ -16,7 +16,7 @@ public class ChangeSetPrinter {
 
   public static void printStats(ChangeSet changeSet, Writer writer, String indent) {
     final Map<String, Stat> stats = new HashMap<String, Stat>();
-    changeSet.safeVisit(new ChangeSetVisitor() {
+    changeSet.safeAccept(new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         getStat(key).create();
       }

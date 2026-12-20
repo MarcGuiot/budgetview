@@ -108,7 +108,7 @@ public class DefaultChangeSetTest extends TestCase {
 
   public void testUpdatedFieldsDoNoContainKeys() throws Exception {
     changeSet.processUpdate(key1, DummyObject.VALUE, 1.1, null);
-    changeSet.visit(DummyObject.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.accept(DummyObject.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         assertFalse(values.contains(DummyObject.ID));
       }
@@ -253,7 +253,7 @@ public class DefaultChangeSetTest extends TestCase {
 
     final ChangeSet reverse = changeSet.reverse();
 
-    reverse.visit(new ChangeSetVisitor() {
+    reverse.accept(new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         changeSet.processCreation(key, values);
       }

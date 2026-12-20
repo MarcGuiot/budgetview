@@ -12,7 +12,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class ProjectToStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         repository.create(ProjectStat.TYPE,
                           value(ProjectStat.PROJECT, key.get(Project.ID)));

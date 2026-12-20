@@ -12,9 +12,9 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
-    changeSet.safeVisit(Series.TYPE, new UpdateMirrorSeriesChangeSetVisitor(repository));
+    changeSet.safeAccept(Series.TYPE, new UpdateMirrorSeriesChangeSetVisitor(repository));
 
-    changeSet.safeVisit(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer seriesId = values.get(SeriesBudget.SERIES);
         Glob series = repository.get(Key.create(Series.TYPE, seriesId));

@@ -392,7 +392,7 @@ public class SplitTransactionDialog {
           if (!changeSet.containsChanges(Transaction.TYPE)) {
             return;
           }
-          changeSet.safeVisit(new DefaultChangeSetVisitor() {
+          changeSet.safeAccept(new DefaultChangeSetVisitor() {
             public void visitDeletion(Key key, FieldValues values) throws Exception {
               Double amount = values.get(Transaction.AMOUNT);
               if (amount != null) {

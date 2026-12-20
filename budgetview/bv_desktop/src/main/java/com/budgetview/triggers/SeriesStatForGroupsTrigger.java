@@ -20,7 +20,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
 
     final Set<Integer> groupIds = new HashSet<Integer>();
 
-    changeSet.safeVisit(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addToChangedGroupsIfNeeded(key, values);
       }
@@ -45,7 +45,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Series.GROUP)) {
           Integer groupId = values.get(Series.GROUP);
@@ -66,7 +66,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeVisit(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues values) throws Exception {
         Integer groupId = key.get(SeriesGroup.ID);
         groupIds.remove(groupId);

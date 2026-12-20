@@ -17,7 +17,7 @@ import static org.globsframework.model.utils.GlobMatchers.linkedTo;
 
 public class SeriesDeletionTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
       public void visitDeletion(Key seriesKey, FieldValues values) throws Exception {
         propagateSeriesDeletion(seriesKey, true, repository);
       }

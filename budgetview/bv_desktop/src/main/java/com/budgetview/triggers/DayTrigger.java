@@ -11,7 +11,7 @@ import java.util.Set;
 public class DayTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Month.TYPE)) {
-      changeSet.safeVisit(Month.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           createDays(key, repository);
         }

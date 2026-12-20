@@ -12,7 +12,7 @@ import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
 
 public class DeleteUnusedSeriesGroupTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Series.GROUP)) {
           deleteGroupIfNeeded(values.getPrevious(Series.GROUP), repository);

@@ -9,7 +9,7 @@ import static org.globsframework.model.FieldValue.value;
 
 public class IrregularSeriesBudgetCreationTrigger extends AbstractChangeSetListener{
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!key.get(Series.ID).equals(Series.UNCATEGORIZED_SERIES_ID)) {
           return;

@@ -809,7 +809,7 @@ public class SeriesEditionDialog {
 
   private class ProfileTypeChangeListener extends DefaultChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           Glob series = repository.get(key);
           if (!values.contains(Series.PROFILE_TYPE)) {
@@ -846,7 +846,7 @@ public class SeriesEditionDialog {
 
   private class SingleMonthProfileTypeUpdater extends DefaultChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeVisit(Series.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
         public void visitUpdate(Key seriesKey, FieldValuesWithPrevious values) throws Exception {
           Glob series = repository.get(seriesKey);
           if (values.contains(Series.PROFILE_TYPE) &&
@@ -868,7 +868,7 @@ public class SeriesEditionDialog {
 
   private class ResetAllBudgetIfInAutomaticAndNoneAccountAreImported extends AbstractChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeVisit(Series.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
         }
 

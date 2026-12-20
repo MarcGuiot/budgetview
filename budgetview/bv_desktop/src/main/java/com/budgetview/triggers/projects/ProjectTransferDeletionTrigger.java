@@ -10,7 +10,7 @@ import java.util.Set;
 
 public class ProjectTransferDeletionTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectItem.TYPE,  new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE,  new DefaultChangeSetVisitor() {
       public void visitDeletion(Key projectItemKey, FieldValues values) throws Exception {
         Key projectTransferKey = Key.create(ProjectTransfer.TYPE, projectItemKey.get(ProjectItem.ID));
         Glob transfer = repository.find(projectTransferKey);

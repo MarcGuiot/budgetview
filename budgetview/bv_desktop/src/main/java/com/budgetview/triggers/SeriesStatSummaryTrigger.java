@@ -21,7 +21,7 @@ public class SeriesStatSummaryTrigger implements ChangeSetListener {
     if (referenceMonth == null){
       return;
     }
-    changeSet.safeVisit(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         update(repository, key, values, referenceMonth);
       }

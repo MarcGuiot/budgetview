@@ -12,7 +12,7 @@ import static org.globsframework.model.utils.GlobMatchers.fieldIn;
 
 public class ProjectItemToAmountGlobalTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeVisit(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         Glob item = repository.get(key);
         Integer projectItemId = item.get(ProjectItem.ID);

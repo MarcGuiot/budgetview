@@ -17,7 +17,7 @@ import static org.globsframework.model.utils.GlobMatchers.*;
 public class DeferredAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeVisit(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
 
         }
@@ -48,7 +48,7 @@ public class DeferredAccountTrigger implements ChangeSetListener {
     }
 
     if (changeSet.containsChanges(Account.TYPE)) {
-      changeSet.safeVisit(Account.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           if (values.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
             createDeferredSeries(repository.get(key), repository);
