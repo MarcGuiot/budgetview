@@ -34,3 +34,12 @@ org.globsframework.utils.Log
 
 # Constantes des énumérations (le Glob est construit par org.globsframework.support.ConstantGlobs)
 org.globsframework.model.utils.GlobConstantContainer
+
+# Utilitaires et exceptions (lot 3)
+org.globsframework.model.utils.GlobListMatcher
+org.globsframework.model.utils.GlobListMatchers
+org.globsframework.utils.exceptions.ItemAlreadyUsed
+org.globsframework.utils.exceptions.ParsingFailed
+org.globsframework.utils.exceptions.TimeExpired
+org.globsframework.utils.serialization.Encoder
+org.globsframework.utils.Updatable
