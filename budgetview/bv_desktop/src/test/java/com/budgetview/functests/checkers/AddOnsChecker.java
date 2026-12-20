@@ -2,8 +2,8 @@ package com.budgetview.functests.checkers;
 
 import com.budgetview.desktop.components.PicsouFrame;
 import com.budgetview.model.AddOns;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.GlobRepository;
 import org.uispec4j.Window;
 
 public class AddOnsChecker extends ViewChecker {

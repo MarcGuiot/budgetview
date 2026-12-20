@@ -1,11 +1,11 @@
 package com.budgetview.server.license.model;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.metamodel.annotations.AutoIncrement;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.metamodel.annotations.AutoIncrement;
 
 public class MailError {
   public static GlobType TYPE;

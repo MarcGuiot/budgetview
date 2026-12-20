@@ -6,8 +6,8 @@ import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.printing.PrintStyle;
 import com.budgetview.desktop.printing.utils.PageBlock;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 import java.awt.*;
 

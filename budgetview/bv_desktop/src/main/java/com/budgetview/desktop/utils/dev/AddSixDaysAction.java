@@ -3,13 +3,13 @@ package com.budgetview.desktop.utils.dev;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.Date;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AddSixDaysAction extends AbstractAction {
 

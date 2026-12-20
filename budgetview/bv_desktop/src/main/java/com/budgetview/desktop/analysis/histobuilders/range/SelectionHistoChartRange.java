@@ -4,8 +4,8 @@ import com.budgetview.model.Month;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import java.util.List;
 import java.util.SortedSet;

@@ -1,14 +1,15 @@
 package org.globsframework.sqlstreams.drivers.jdbc;
 
 import org.globsframework.metamodel.*;
-import org.globsframework.metamodel.utils.DefaultGlobModel;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.impl.DefaultGlobModel;
+import org.globsframework.core.model.Key;
 import org.globsframework.sqlstreams.*;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.utils.MultiCreateBuilder;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.streams.accessors.Accessor;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.streams.accessors.Accessor;
 import org.globsframework.utils.ServicesTestCase;
 
 import java.util.Collection;

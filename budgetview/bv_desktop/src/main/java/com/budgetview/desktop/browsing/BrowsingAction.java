@@ -1,6 +1,6 @@
 package com.budgetview.desktop.browsing;
 
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

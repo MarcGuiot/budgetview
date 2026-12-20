@@ -3,12 +3,12 @@ package com.budgetview.desktop.categorization.components.messages;
 import com.budgetview.model.Series;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

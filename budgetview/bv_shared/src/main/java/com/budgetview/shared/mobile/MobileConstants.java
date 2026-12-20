@@ -1,6 +1,6 @@
 package com.budgetview.shared.mobile;
 
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 public class MobileConstants {
 

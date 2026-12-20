@@ -2,8 +2,8 @@ package com.budgetview.desktop.time.actions;
 
 import com.budgetview.model.Month;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class SelectSinceLastJanuaryAction extends AbstractMonthSelectionAction {
   public SelectSinceLastJanuaryAction(GlobRepository repository, Directory directory) {

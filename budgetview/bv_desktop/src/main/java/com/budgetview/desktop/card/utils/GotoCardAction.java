@@ -2,7 +2,7 @@ package com.budgetview.desktop.card.utils;
 
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.model.Card;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

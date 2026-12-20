@@ -1,7 +1,7 @@
 package com.budgetview.desktop.utils.dev;
 
 import com.budgetview.model.SignpostStatus;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

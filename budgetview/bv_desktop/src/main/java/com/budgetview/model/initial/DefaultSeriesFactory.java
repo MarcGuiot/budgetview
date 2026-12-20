@@ -7,17 +7,17 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SignpostStatus;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.model.DefaultSeries;
-import org.globsframework.model.FieldValuesBuilder;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.FieldValuesBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.directory.Directory;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class DefaultSeriesFactory {
 

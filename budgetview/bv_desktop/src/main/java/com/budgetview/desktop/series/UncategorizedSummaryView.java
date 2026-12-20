@@ -13,12 +13,12 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -26,7 +26,7 @@ import java.text.DecimalFormat;
 import java.util.Set;
 import java.util.SortedSet;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class UncategorizedSummaryView
   extends View

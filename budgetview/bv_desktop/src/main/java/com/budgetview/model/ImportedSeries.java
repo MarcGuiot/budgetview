@@ -2,14 +2,14 @@ package com.budgetview.model;
 
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultInteger;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Required;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.fields.StringField;
 
 public class ImportedSeries {
   public static GlobType TYPE;

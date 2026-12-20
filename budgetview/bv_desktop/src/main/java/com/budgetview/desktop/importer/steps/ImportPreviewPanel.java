@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.steps;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.AccountEditionPanel;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.help.HyperlinkHandler;
@@ -18,23 +19,23 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.layout.CardHandler;
-import org.globsframework.model.*;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.List;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class ImportPreviewPanel extends AbstractImportStepPanel implements MessageHandler {
   private GlobRepository globalRepository;

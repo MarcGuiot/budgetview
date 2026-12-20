@@ -3,11 +3,11 @@ package com.budgetview.persistence.direct;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.users.PRootDataManager;
 import com.budgetview.session.serialization.SerializedDeltaState;
-import org.globsframework.utils.exceptions.EOFIOFailure;
-import org.globsframework.utils.serialization.DefaultSerializationInput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.YANBuffereInputStream;
+import org.globsframework.core.utils.exceptions.EOFIOFailure;
+import org.globsframework.core.utils.serialization.DefaultSerializationInput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.YANBuffereInputStream;
 
 import java.io.File;
 import java.io.FileInputStream;

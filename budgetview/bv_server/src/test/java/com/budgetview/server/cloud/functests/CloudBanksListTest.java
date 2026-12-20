@@ -5,9 +5,9 @@ import com.budgetview.model.Bank;
 import com.budgetview.shared.cloud.budgea.BudgeaAPI;
 import com.budgetview.shared.cloud.budgea.BudgeaConstants;
 import com.budgetview.shared.model.Provider;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Assert;
@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class CloudBanksListTest extends LoggedInFunctionalTestCase {
 

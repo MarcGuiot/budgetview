@@ -2,11 +2,11 @@ package org.globsframework.gui.views.impl;
 
 import org.globsframework.gui.views.LabelCustomizer;
 import static org.globsframework.gui.views.utils.LabelCustomizers.*;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.Ref;
+import org.globsframework.core.utils.Ref;
 
 public class GlobLabelCustomizerFactory {
 

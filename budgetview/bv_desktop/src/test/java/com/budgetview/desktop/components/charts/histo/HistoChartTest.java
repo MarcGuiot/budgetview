@@ -6,8 +6,8 @@ import junit.framework.TestCase;
 import com.budgetview.desktop.components.charts.histo.line.HistoLineColors;
 import com.budgetview.desktop.components.charts.histo.line.HistoLinePainter;
 import org.globsframework.gui.splits.color.ColorService;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.Mouse;
 import org.uispec4j.interception.toolkit.Empty;
 

@@ -1,15 +1,15 @@
 package org.globsframework.remote.impl;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.FieldValues;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.FieldValues;
 import org.globsframework.remote.RemoteExecutor;
 import org.globsframework.sqlstreams.SqlCreateBuilder;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.SqlRequest;
-import org.globsframework.streams.accessors.Accessor;
-import org.globsframework.streams.accessors.LongAccessor;
-import org.globsframework.streams.accessors.utils.ValueAccessor;
+import org.globsframework.core.streams.accessors.Accessor;
+import org.globsframework.core.streams.accessors.LongAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueAccessor;
 
 import java.util.HashMap;
 import java.util.Map;

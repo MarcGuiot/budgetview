@@ -3,8 +3,8 @@ package com.budgetview.desktop.components.dialogs;
 import com.budgetview.desktop.help.HyperlinkHandler;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.SplitsBuilder;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

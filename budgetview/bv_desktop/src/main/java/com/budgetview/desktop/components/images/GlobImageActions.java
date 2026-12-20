@@ -4,11 +4,11 @@ import com.budgetview.desktop.components.dialogs.MessageDialog;
 import com.budgetview.desktop.components.dialogs.MessageType;
 import com.budgetview.model.Picture;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 import javax.swing.*;
 import java.awt.*;

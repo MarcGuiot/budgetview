@@ -5,11 +5,11 @@ import com.budgetview.desktop.components.dialogs.MonthChooserDialog;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

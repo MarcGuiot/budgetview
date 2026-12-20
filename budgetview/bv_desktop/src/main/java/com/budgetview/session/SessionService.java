@@ -2,8 +2,8 @@ package com.budgetview.session;
 
 import com.budgetview.client.exceptions.InvalidActionForState;
 import com.budgetview.client.exceptions.UnknownId;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public interface SessionService {
 

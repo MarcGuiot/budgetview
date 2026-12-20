@@ -2,7 +2,7 @@ package com.budgetview.desktop.printing.utils;
 
 import com.budgetview.desktop.printing.PrintableReport;
 import com.budgetview.desktop.printing.PrinterService;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 
 import java.awt.print.PrinterException;
 import java.awt.print.PrinterJob;

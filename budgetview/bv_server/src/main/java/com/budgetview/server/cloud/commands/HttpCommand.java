@@ -4,7 +4,7 @@ import com.budgetview.shared.cloud.CloudConstants;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.json.JSONObject;
 import org.json.JSONWriter;
 

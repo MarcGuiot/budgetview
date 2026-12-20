@@ -3,8 +3,8 @@ package com.budgetview.session.serialization;
 import com.budgetview.model.*;
 import com.budgetview.model.deprecated.*;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.metamodel.properties.Property;
 
 import java.util.HashSet;

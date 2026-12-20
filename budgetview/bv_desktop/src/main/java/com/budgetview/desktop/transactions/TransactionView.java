@@ -35,19 +35,19 @@ import org.globsframework.gui.views.GlobLabelView;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.gui.views.LabelCustomizer;
 import org.globsframework.gui.views.utils.LabelCustomizers;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifiers;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.model.utils.GlobUtils;
-import org.globsframework.model.utils.TypeChangeSetListener;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.GlobUtils;
+import org.globsframework.core.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.comparators.InvertedComparator;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
@@ -55,7 +55,7 @@ import java.awt.event.ActionEvent;
 import java.util.Set;
 
 import static org.globsframework.gui.views.utils.LabelCustomizers.font;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class TransactionView extends View implements Filterable {
   public static final int DATE_COLUMN_INDEX = 0;

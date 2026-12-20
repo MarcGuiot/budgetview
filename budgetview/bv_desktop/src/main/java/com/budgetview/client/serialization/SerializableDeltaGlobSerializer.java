@@ -3,9 +3,9 @@ package com.budgetview.client.serialization;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.List;
 import java.util.Map;

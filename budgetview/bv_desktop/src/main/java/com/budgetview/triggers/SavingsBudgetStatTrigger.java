@@ -1,22 +1,23 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.model.SavingsBudgetStat;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.collections.MapOfMaps;
-import org.globsframework.utils.collections.MultiMap;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.collections.MapOfMaps;
+import org.globsframework.core.utils.collections.MultiMap;
 
 import java.util.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SavingsBudgetStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

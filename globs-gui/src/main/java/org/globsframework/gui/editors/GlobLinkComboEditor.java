@@ -1,16 +1,17 @@
 package org.globsframework.gui.editors;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
 import org.globsframework.gui.views.GlobComboView;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.Link;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.links.Link;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.Comparator;

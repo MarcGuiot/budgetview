@@ -4,7 +4,7 @@ import com.budgetview.server.config.ConfigService;
 import com.budgetview.server.utils.Servlets;
 import com.budgetview.server.web.WebServer;
 import org.apache.log4j.Logger;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

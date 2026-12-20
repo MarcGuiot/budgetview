@@ -6,7 +6,7 @@ import com.budgetview.server.cloud.model.CloudUserDevice;
 import com.budgetview.server.cloud.model.ProviderUpdate;
 import com.budgetview.server.cloud.utils.CloudDb;
 import com.budgetview.server.config.ConfigService;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.format.GlobTreePrinter;
 import org.globsframework.sqlstreams.GlobsDatabase;

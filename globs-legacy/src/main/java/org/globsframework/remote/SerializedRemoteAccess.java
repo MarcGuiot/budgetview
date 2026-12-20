@@ -1,13 +1,14 @@
 package org.globsframework.remote;
 
+import org.globsframework.model.*;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.utils.Dates;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.ChangeVisitor;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.ChangeVisitor;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Date;
 

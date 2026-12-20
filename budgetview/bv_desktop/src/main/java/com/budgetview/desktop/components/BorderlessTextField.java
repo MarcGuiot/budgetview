@@ -1,6 +1,6 @@
 package com.budgetview.desktop.components;
 
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import javax.swing.border.Border;

@@ -1,5 +1,6 @@
 package com.budgetview.io.importer.qif;
 
+import org.globsframework.model.*;
 import com.budgetview.io.importer.utils.ImportedTransactionIdGenerator;
 import com.budgetview.io.importer.utils.TypedInputStream;
 import com.budgetview.model.ImportType;
@@ -7,15 +8,15 @@ import com.budgetview.model.ImportedSeries;
 import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.*;
-import org.globsframework.model.repository.GlobIdGenerator;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.repository.GlobIdGenerator;
+import org.globsframework.core.utils.Strings;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class QifParser {
 

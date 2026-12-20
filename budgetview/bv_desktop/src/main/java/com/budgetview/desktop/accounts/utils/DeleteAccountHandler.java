@@ -9,16 +9,16 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class DeleteAccountHandler {
 

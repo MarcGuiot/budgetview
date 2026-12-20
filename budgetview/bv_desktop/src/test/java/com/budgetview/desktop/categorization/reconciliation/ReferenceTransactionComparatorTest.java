@@ -2,8 +2,8 @@ package com.budgetview.desktop.categorization.reconciliation;
 
 import com.budgetview.model.Transaction;
 import junit.framework.TestCase;
-import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.utils.GlobBuilder;
 
 import java.util.ArrayList;
 import java.util.Collections;

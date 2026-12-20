@@ -2,20 +2,20 @@ package org.globsframework.sqlstreams.drivers.jdbc;
 
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.SqlSelect;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.streams.accessors.IntegerAccessor;
-import org.globsframework.streams.accessors.StringAccessor;
-import org.globsframework.streams.accessors.utils.ValueIntegerAccessor;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.streams.accessors.IntegerAccessor;
+import org.globsframework.core.streams.accessors.StringAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueIntegerAccessor;
 import org.globsframework.streams.xml.XmlGlobStreamReader;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.Ref;
+import org.globsframework.core.utils.Ref;
 import org.globsframework.utils.TestUtils;
 
 import java.util.Arrays;

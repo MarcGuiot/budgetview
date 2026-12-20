@@ -6,7 +6,7 @@ import org.globsframework.gui.splits.SplitsBuilder;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.ui.UIService;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

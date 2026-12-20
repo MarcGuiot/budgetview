@@ -1,8 +1,8 @@
 package org.globsframework.gui.utils;
 
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 
 import javax.swing.*;
 

@@ -1,9 +1,9 @@
 package com.budgetview.desktop.addons.dev;
 
 import com.budgetview.model.AddOns;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

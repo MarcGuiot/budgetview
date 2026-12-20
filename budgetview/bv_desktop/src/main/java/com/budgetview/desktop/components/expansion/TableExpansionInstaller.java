@@ -2,7 +2,7 @@ package com.budgetview.desktop.components.expansion;
 
 import com.budgetview.desktop.utils.Gui;
 import org.globsframework.gui.utils.TableUtils;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import javax.swing.*;
 import java.awt.event.MouseAdapter;

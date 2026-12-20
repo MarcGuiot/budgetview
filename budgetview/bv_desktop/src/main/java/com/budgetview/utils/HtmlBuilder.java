@@ -1,6 +1,6 @@
 package com.budgetview.utils;
 
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 public class HtmlBuilder {
   private StringBuilder builder = new StringBuilder();

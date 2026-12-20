@@ -1,20 +1,21 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.triggers.DeleteUnusedSeriesGroupTrigger;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Set;
 
 import static com.budgetview.model.ProjectItemType.isExpenses;
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
 

@@ -1,6 +1,6 @@
 package com.budgetview.analytics.utils;
 
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.joda.time.DateTime;
 
 import java.util.Date;

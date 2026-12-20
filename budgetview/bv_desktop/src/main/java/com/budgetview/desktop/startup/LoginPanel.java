@@ -13,8 +13,8 @@ import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.AbstractDocumentListener;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

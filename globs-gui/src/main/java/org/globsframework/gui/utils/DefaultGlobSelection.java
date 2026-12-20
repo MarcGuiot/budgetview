@@ -1,8 +1,8 @@
 package org.globsframework.gui.utils;
 
 import org.globsframework.gui.GlobSelection;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 import java.util.Collection;

@@ -3,9 +3,9 @@ package com.budgetview.persistence.prevayler.users;
 import com.budgetview.session.model.HiddenUser;
 import com.budgetview.session.model.User;
 import junit.framework.TestCase;
-import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 
 import java.util.Arrays;
 

@@ -1,11 +1,11 @@
 package com.budgetview.model.util;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.index.MultiFieldNotUniqueIndex;
-import org.globsframework.metamodel.index.MultiFieldUniqueIndex;
-import org.globsframework.metamodel.index.NotUniqueIndex;
-import org.globsframework.metamodel.index.UniqueIndex;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.index.MultiFieldNotUniqueIndex;
+import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.core.metamodel.index.NotUniqueIndex;
+import org.globsframework.core.metamodel.index.UniqueIndex;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 
 public class TypeLoader {
 

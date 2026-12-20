@@ -1,6 +1,6 @@
 package com.budgetview.server.cloud.utils;
 
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 public class WebsiteUrls {
 

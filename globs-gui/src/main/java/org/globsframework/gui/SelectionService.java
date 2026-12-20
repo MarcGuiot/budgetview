@@ -1,16 +1,16 @@
 package org.globsframework.gui;
 
 import org.globsframework.gui.utils.GlobSelectionBuilder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.ReadOnlyGlobRepository;
+import org.globsframework.core.model.ReadOnlyGlobRepository;
 import org.globsframework.support.GlobExistence;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.CopyOnWriteMultiMap;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.util.*;
 

@@ -1,14 +1,14 @@
 package org.globsframework.sqlstreams.drivers.jdbc;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.drivers.hsqldb.HsqlConnection;
 import org.globsframework.sqlstreams.drivers.mysql.MysqlConnection;
 import org.globsframework.sqlstreams.utils.AbstractGlobsDatabase;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import java.sql.Connection;
 import java.sql.Driver;

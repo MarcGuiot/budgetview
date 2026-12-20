@@ -4,7 +4,7 @@ import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.utils.Gui;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.SplitsBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

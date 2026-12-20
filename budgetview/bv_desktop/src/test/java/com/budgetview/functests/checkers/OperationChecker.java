@@ -11,7 +11,7 @@ import com.budgetview.functests.checkers.printing.PrintDialogChecker;
 import com.budgetview.utils.Lang;
 import junit.framework.TestCase;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.Ref;
+import org.globsframework.core.utils.Ref;
 import org.globsframework.utils.TestUtils;
 import org.uispec4j.*;
 import org.uispec4j.assertion.UISpecAssert;

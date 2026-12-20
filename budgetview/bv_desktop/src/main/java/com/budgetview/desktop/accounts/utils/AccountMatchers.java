@@ -6,10 +6,10 @@ import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Date;
 import java.util.SortedSet;

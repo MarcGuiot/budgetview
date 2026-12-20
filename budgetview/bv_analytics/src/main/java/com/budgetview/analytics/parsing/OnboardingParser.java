@@ -1,9 +1,9 @@
 package com.budgetview.analytics.parsing;
 
 import com.budgetview.analytics.model.OnboardingInfoEntry;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.FieldValuesBuilder;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.FieldValuesBuilder;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

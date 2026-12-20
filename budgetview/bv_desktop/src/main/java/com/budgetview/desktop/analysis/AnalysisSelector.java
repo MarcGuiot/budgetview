@@ -10,10 +10,10 @@ import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.utils.GlobSelectionNodeStyleUpdater;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import javax.swing.*;
 

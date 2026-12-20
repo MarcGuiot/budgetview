@@ -5,8 +5,8 @@ import com.budgetview.desktop.utils.datacheck.DataCheckReport;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
 import com.budgetview.triggers.projects.ProjectToSeriesGroupTrigger;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 import static com.budgetview.model.ProjectItemType.isExpenses;
 

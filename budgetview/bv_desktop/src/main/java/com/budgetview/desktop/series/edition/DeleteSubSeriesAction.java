@@ -5,12 +5,12 @@ import com.budgetview.model.Transaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.MultiSelectionAction;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class DeleteSubSeriesAction extends MultiSelectionAction {
   private JDialog owner;

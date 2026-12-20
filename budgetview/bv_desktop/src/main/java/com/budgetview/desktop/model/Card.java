@@ -1,19 +1,19 @@
 package com.budgetview.desktop.model;
 
 import org.globsframework.support.ConstantGlobs;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public enum Card implements GlobConstantContainer {
   DASHBOARD("home", 0),
@@ -85,7 +85,7 @@ public enum Card implements GlobConstantContainer {
     return Card.valueOf(Strings.toNiceUpperCase(name));
   }
 
-  public org.globsframework.model.Key getKey() {
+  public org.globsframework.core.model.Key getKey() {
     return KeyBuilder.newKey(Card.TYPE, id);
   }
 

@@ -1,16 +1,16 @@
 package com.budgetview.analytics.gui;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.analytics.model.User;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 import javax.swing.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class UserTableFilter {
 

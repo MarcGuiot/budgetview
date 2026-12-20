@@ -10,9 +10,9 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.utils.Lang;
 import junit.framework.Assert;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.IntSet;
 import org.uispec4j.Button;
 import org.uispec4j.*;
@@ -221,7 +221,7 @@ public class TransactionChecker extends FilteredViewChecker<TransactionChecker> 
   }
 
   public void delete(int row, int... additionalRows) {
-    openDeletionDialog(org.globsframework.utils.Utils.join(row, additionalRows))
+    openDeletionDialog(org.globsframework.core.utils.Utils.join(row, additionalRows))
       .checkTitle("Delete operations")
       .validate();
   }

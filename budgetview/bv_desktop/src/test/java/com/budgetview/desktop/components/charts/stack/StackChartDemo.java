@@ -6,10 +6,10 @@ import com.budgetview.desktop.components.charts.stack.StackChartDataset;
 import com.budgetview.desktop.utils.ApplicationColors;
 import org.globsframework.gui.splits.layout.SingleComponentPanels;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 import java.awt.*;

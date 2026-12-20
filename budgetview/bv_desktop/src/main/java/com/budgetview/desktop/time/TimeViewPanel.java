@@ -1,5 +1,6 @@
 package com.budgetview.desktop.time;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.BudgetStat;
 import com.budgetview.desktop.time.mousestates.MouseState;
@@ -16,10 +17,10 @@ import com.budgetview.model.UserPreferences;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.Timer;

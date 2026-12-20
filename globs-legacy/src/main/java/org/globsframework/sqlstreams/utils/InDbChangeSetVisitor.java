@@ -1,10 +1,10 @@
 package org.globsframework.sqlstreams.utils;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.ChangeSetVisitor;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.FieldValuesWithPrevious;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.ChangeSetVisitor;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.FieldValuesWithPrevious;
+import org.globsframework.core.model.Key;
 import org.globsframework.sqlstreams.SqlCreateBuilder;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.SqlUpdateBuilder;

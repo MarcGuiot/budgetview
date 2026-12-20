@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.creation;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.accounts.utils.AccountCreation;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -21,18 +22,18 @@ import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.repository.ReplicationGlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.repository.ReplicationGlobRepository;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class TransactionCreationPanel extends View implements GlobSelectionListener, ChangeSetListener {
 

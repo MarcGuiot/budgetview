@@ -2,8 +2,8 @@ package com.budgetview.io.importer.utils;
 
 import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.Transaction;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.repository.GlobIdGenerator;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.repository.GlobIdGenerator;
 
 public class ImportedTransactionIdGenerator implements GlobIdGenerator {
   private final GlobIdGenerator originalGenerator;

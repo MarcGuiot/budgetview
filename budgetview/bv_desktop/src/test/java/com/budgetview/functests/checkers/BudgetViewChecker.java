@@ -10,7 +10,7 @@ import com.budgetview.desktop.series.ui.SeriesPanelUI;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import junit.framework.Assert;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 import org.globsframework.utils.TestUtils;
 import org.uispec4j.Button;
 import org.uispec4j.Panel;

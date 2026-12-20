@@ -3,7 +3,7 @@ package com.budgetview.desktop.components.charts.histo.utils;
 import com.budgetview.desktop.analysis.histobuilders.range.HistoChartAdjustableRange;
 import com.budgetview.desktop.analysis.histobuilders.range.HistoChartRange;
 import com.budgetview.desktop.analysis.histobuilders.range.ScrollableHistoChartRange;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ComponentAdapter;

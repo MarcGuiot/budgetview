@@ -1,6 +1,6 @@
 package com.budgetview.io.importer.ofx;
 
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.io.*;
 

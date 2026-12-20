@@ -2,10 +2,10 @@ package com.budgetview.session.states;
 
 import com.budgetview.client.exceptions.IdentificationFailed;
 import com.budgetview.persistence.prevayler.AccountDataManager;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.List;
 

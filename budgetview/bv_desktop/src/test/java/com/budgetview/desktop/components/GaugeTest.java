@@ -7,8 +7,8 @@ import com.budgetview.functests.checkers.components.GaugeChecker;
 import com.budgetview.desktop.components.charts.Gauge;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.color.ColorService;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.MouseEvent;

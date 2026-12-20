@@ -1,8 +1,8 @@
 package com.budgetview.functests.checkers.utils;
 
 import junit.framework.Assert;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.uispec4j.Panel;
 import org.uispec4j.assertion.Assertion;
 import org.uispec4j.finder.ComponentMatchers;

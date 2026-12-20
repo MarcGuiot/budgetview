@@ -5,7 +5,7 @@ import com.budgetview.server.cloud.functests.checkers.CloudChecker;
 import com.budgetview.server.cloud.functests.checkers.PaymentChecker;
 import com.budgetview.server.cloud.services.CloudSerializationBuilder;
 import junit.framework.TestCase;
-import org.globsframework.utils.exceptions.InvalidConfiguration;
+import org.globsframework.core.utils.exceptions.InvalidConfiguration;
 import org.junit.Assert;
 import org.junit.Test;
 

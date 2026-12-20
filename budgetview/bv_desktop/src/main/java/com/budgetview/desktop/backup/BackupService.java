@@ -14,19 +14,19 @@ import com.budgetview.session.serialization.SerializedGlob;
 import com.budgetview.shared.encryption.MD5PasswordBasedEncryptor;
 import com.budgetview.shared.encryption.PasswordBasedEncryptor;
 import com.budgetview.triggers.AddOnTrigger;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.delta.DefaultChangeSet;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.model.repository.DefaultGlobIdGenerator;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.delta.DefaultChangeSet;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.model.repository.DefaultGlobIdGenerator;
 import org.globsframework.utils.Files;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.collections.MapOfMaps;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.collections.MapOfMaps;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidData;
 
 import java.io.File;
 import java.io.IOException;
@@ -34,7 +34,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class BackupService {
   private DataAccess dataAccess;

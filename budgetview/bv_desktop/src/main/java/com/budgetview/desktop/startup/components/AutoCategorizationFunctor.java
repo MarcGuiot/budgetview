@@ -6,10 +6,10 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 import java.util.ListIterator;
 

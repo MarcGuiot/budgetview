@@ -1,13 +1,13 @@
 package com.budgetview.analytics.functors;
 
 import org.globsframework.utils.Dates;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
 import com.budgetview.analytics.utils.Weeks;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 import java.util.Date;
 

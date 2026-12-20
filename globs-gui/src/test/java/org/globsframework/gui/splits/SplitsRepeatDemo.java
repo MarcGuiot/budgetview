@@ -2,7 +2,7 @@ package org.globsframework.gui.splits;
 
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 import java.util.Arrays;

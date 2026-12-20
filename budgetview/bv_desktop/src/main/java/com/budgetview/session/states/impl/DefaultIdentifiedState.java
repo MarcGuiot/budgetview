@@ -4,9 +4,9 @@ import com.budgetview.client.exceptions.IdentificationFailed;
 import com.budgetview.session.model.User;
 import com.budgetview.session.states.IdentifiedState;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.utils.serialization.Encoder;
-import org.globsframework.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInput;
 
 public class DefaultIdentifiedState extends AbstractSessionState implements IdentifiedState {
   private Glob user;

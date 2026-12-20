@@ -4,7 +4,7 @@ import org.globsframework.gui.DummySelectionListener;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.GlobFieldComparator;
 import org.uispec4j.Panel;
 import org.uispec4j.ToggleButton;
 

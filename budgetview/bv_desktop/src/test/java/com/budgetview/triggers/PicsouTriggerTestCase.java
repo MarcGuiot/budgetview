@@ -2,16 +2,16 @@ package com.budgetview.triggers;
 
 import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.PicsouTestCase;
 
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 import org.globsframework.utils.Dates;
 
 public abstract class PicsouTriggerTestCase extends PicsouTestCase {

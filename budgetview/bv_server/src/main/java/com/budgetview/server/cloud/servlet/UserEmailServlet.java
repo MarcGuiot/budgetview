@@ -8,7 +8,7 @@ import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.shared.cloud.CloudConstants;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;

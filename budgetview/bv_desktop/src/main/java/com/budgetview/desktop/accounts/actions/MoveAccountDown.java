@@ -4,9 +4,9 @@ import org.globsframework.model.GlobList;
 import com.budgetview.model.Account;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleGlobAction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 
 public class MoveAccountDown extends SingleGlobAction {
   protected MoveAccountDown(Key key, GlobRepository repository) {

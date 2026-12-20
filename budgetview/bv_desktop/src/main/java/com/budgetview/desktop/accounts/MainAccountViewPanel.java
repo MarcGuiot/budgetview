@@ -1,20 +1,20 @@
 package com.budgetview.desktop.accounts;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.desktop.model.BudgetStat;
 import com.budgetview.desktop.signpost.SignpostService;
 import com.budgetview.model.Account;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class MainAccountViewPanel extends AccountViewPanel {
 

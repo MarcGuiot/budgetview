@@ -2,7 +2,7 @@ package org.globsframework.gui.splits.styles;
 
 import junit.framework.TestCase;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 public class SelectorTest extends TestCase {
   public void test() throws Exception {

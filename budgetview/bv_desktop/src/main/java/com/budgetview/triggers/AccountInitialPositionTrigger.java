@@ -1,18 +1,19 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.*;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.BreakException;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.BreakException;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

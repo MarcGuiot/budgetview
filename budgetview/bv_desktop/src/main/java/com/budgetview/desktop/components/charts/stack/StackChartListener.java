@@ -1,6 +1,6 @@
 package com.budgetview.desktop.components.charts.stack;
 
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 public interface StackChartListener {
   void processClick(Key selectedKey, boolean expandSelection);

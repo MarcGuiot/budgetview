@@ -3,8 +3,8 @@ package com.budgetview.desktop.signpost.sections;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.model.Card;
 import com.budgetview.model.SignpostStatus;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

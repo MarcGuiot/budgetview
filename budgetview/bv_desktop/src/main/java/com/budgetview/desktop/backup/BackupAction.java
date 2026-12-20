@@ -8,9 +8,9 @@ import com.budgetview.desktop.components.dialogs.MessageType;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.desktop.utils.Gui;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

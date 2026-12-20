@@ -1,6 +1,6 @@
 package com.budgetview.desktop.series.view;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.desktop.description.Labels;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
@@ -10,20 +10,20 @@ import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.index.MultiFieldUniqueIndex;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.InvalidState;
-import org.globsframework.utils.exceptions.ItemAmbiguity;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.ItemAmbiguity;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -140,7 +140,7 @@ public class SeriesWrapper {
     return globs;
   }
 
-  private static org.globsframework.model.Key getWrappedKey(Glob wrapper) {
+  private static org.globsframework.core.model.Key getWrappedKey(Glob wrapper) {
     Integer itemId = wrapper.get(SeriesWrapper.ITEM_ID);
     switch (SeriesWrapperType.get(wrapper)) {
       case SERIES:
@@ -274,7 +274,7 @@ public class SeriesWrapper {
            !seriesId.equals(Series.ACCOUNT_SERIES_ID);
   }
 
-  public static org.globsframework.model.Key createSeriesStatKey(Glob wrapper, int monthId) {
+  public static org.globsframework.core.model.Key createSeriesStatKey(Glob wrapper, int monthId) {
     return KeyBuilder.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                SeriesStat.TARGET_TYPE, getSeriesType(wrapper).getId(),
                                                SeriesStat.TARGET, wrapper.get(ITEM_ID),

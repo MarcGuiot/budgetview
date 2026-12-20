@@ -2,7 +2,7 @@ package com.budgetview.desktop.help.actions;
 
 import com.budgetview.desktop.browsing.BrowsingAction;
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 public class GotoWebsiteAction extends BrowsingAction {
 

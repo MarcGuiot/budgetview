@@ -17,11 +17,11 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.OnLoadListener;
 import org.globsframework.gui.splits.xml.SplitsParser;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.GlobsException;
-import org.globsframework.utils.exceptions.InvalidData;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.GlobsException;
+import org.globsframework.core.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkListener;

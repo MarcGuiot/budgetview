@@ -5,12 +5,12 @@ import com.budgetview.io.importer.json.JsonImporter;
 import com.budgetview.io.importer.ofx.OfxImporter;
 import com.budgetview.io.importer.qif.QifImporter;
 import com.budgetview.io.importer.utils.TypedInputStream;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.OperationCancelled;
-import org.globsframework.utils.exceptions.TruncatedFile;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
+import org.globsframework.core.utils.exceptions.TruncatedFile;
 
 import java.awt.*;
 import java.io.IOException;

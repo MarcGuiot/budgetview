@@ -5,8 +5,8 @@ import com.budgetview.server.utils.Lang;
 import com.budgetview.server.utils.Template;
 import org.apache.log4j.Logger;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import javax.mail.*;
 import javax.mail.internet.AddressException;

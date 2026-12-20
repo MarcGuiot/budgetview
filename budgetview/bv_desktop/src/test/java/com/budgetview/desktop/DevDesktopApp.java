@@ -5,7 +5,7 @@ import com.budgetview.desktop.components.layoutconfig.LayoutConfigService;
 import com.budgetview.desktop.plaf.PicsouMacLookAndFeel;
 import com.budgetview.desktop.utils.Gui;
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.ArrayList;

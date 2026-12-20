@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.impl;
 
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.globsframework.gui.splits.styles.StyleContext;
 
 import javax.swing.event.HyperlinkListener;

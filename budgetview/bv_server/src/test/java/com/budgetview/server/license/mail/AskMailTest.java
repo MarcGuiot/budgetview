@@ -14,7 +14,7 @@ import org.apache.http.params.CoreProtocolPNames;
 import com.budgetview.server.license.ConnectedTestCase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.io.IOException;
 

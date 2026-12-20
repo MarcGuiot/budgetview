@@ -9,8 +9,8 @@ import org.globsframework.gui.splits.font.FontLocator;
 import org.globsframework.gui.splits.ImageLocator;
 import org.globsframework.gui.splits.TextLocator;
 import org.globsframework.gui.splits.layout.LayoutService;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
 import org.uispec4j.UISpecTestCase;
 
 import javax.swing.*;

@@ -1,19 +1,19 @@
 package com.budgetview.model;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultBoolean;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 public class User {
 
   public static final Integer SINGLETON_ID = 0;
-  public static org.globsframework.model.Key KEY;
+  public static org.globsframework.core.model.Key KEY;
 
   public static GlobType TYPE;
 

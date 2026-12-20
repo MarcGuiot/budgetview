@@ -27,19 +27,19 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.utils.BooleanFieldListener;
 import org.globsframework.gui.views.GlobButtonView;
 import org.globsframework.gui.views.GlobLabelView;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.model.utils.KeyChangeListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.ArrayList;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class ProjectAccountChartsPanel implements HistoChartAdjustableRange {
   private final AccountType accountType;

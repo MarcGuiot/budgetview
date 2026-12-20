@@ -3,11 +3,11 @@ package com.budgetview.model.upgrade;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 public class DeferredAccountUpgradeV40 {
 

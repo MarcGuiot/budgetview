@@ -2,13 +2,13 @@ package com.budgetview.analytics.functors;
 
 import com.budgetview.analytics.model.OnboardingStats;
 import com.budgetview.analytics.utils.AnalyticsUtils;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.GlobFunctor;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class OnboardingStatFunctor implements GlobFunctor {
   public void run(Glob usageCount, GlobRepository repository) throws Exception {

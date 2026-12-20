@@ -3,9 +3,9 @@ package com.budgetview.desktop.components.charts.histo;
 import com.budgetview.desktop.components.charts.histo.utils.DefaultHistoSelection;
 import com.budgetview.shared.gui.histochart.HistoDataset;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.Key;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;
 import java.util.*;

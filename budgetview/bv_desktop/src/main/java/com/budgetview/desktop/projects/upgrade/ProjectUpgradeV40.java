@@ -14,16 +14,16 @@ import com.budgetview.shared.utils.Amounts;
 import com.budgetview.triggers.projects.ProjectItemToSeriesTrigger;
 import com.budgetview.triggers.projects.ProjectTransferToSeriesTrigger;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobFieldsComparator;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -31,8 +31,8 @@ import java.util.SortedSet;
 
 import static com.budgetview.model.ProjectItemType.isExpenses;
 import static com.budgetview.model.ProjectItemType.isTransfer;
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class ProjectUpgradeV40 {
 

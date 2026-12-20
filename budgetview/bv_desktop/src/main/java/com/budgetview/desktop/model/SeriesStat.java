@@ -1,37 +1,37 @@
 package com.budgetview.desktop.model;
 
 import java.util.function.Predicate;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultDouble;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.index.NotUniqueIndex;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.index.NotUniqueIndex;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
-import static org.globsframework.utils.Utils.equal;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
+import static org.globsframework.core.utils.Utils.equal;
 
 public class SeriesStat {
   public static GlobType TYPE;
@@ -76,7 +76,7 @@ public class SeriesStat {
     loader.defineNonUniqueIndex(SERIES_INDEX, TARGET);
   }
 
-  public static BudgetArea getBudgetArea(org.globsframework.model.Key seriesStatKey, GlobRepository repository) {
+  public static BudgetArea getBudgetArea(org.globsframework.core.model.Key seriesStatKey, GlobRepository repository) {
     Integer targetType = seriesStatKey.get(TARGET_TYPE);
     if (SeriesType.SERIES.getId().equals(targetType)) {
       Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesStatKey.get(TARGET)));
@@ -89,14 +89,14 @@ public class SeriesStat {
     throw new UnexpectedValue("Unexpected seriesStat type " + targetType + " for: " + seriesStatKey);
   }
 
-  public static org.globsframework.model.Key createKeyForSeries(Integer accountId, Integer seriesId, Integer monthId) {
+  public static org.globsframework.core.model.Key createKeyForSeries(Integer accountId, Integer seriesId, Integer monthId) {
     return KeyBuilder.create(ACCOUNT, accountId,
                                                TARGET, seriesId,
                                                TARGET_TYPE, SeriesType.SERIES.getId(),
                                                MONTH, monthId);
   }
 
-  public static org.globsframework.model.Key createKeyForSeries(Integer seriesId, Integer monthId) {
+  public static org.globsframework.core.model.Key createKeyForSeries(Integer seriesId, Integer monthId) {
     return KeyBuilder.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                TARGET, seriesId,
                                                TARGET_TYPE, SeriesType.SERIES.getId(),
@@ -104,7 +104,7 @@ public class SeriesStat {
   }
 
   public static Glob findOrCreateForSeries(Integer seriesId, Integer monthId, GlobRepository repository) {
-    org.globsframework.model.Key key = createKeyForSeries(seriesId, monthId);
+    org.globsframework.core.model.Key key = createKeyForSeries(seriesId, monthId);
     Glob stat = repository.find(key);
     return stat != null ? stat : repository.create(key);
   }
@@ -125,7 +125,7 @@ public class SeriesStat {
     return isSummary(seriesStat) && isForGroup(seriesStat);
   }
 
-  public static org.globsframework.model.Key keyForGroupSummary(Integer groupId, Integer monthId) {
+  public static org.globsframework.core.model.Key keyForGroupSummary(Integer groupId, Integer monthId) {
     return KeyBuilder.create(ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                TARGET, groupId,
                                                TARGET_TYPE, SeriesType.SERIES_GROUP.getId(),
@@ -232,7 +232,7 @@ public class SeriesStat {
               repository);
   }
 
-  public static Predicate<Glob> linkedToSeries(final org.globsframework.model.Key seriesKey) {
+  public static Predicate<Glob> linkedToSeries(final org.globsframework.core.model.Key seriesKey) {
     return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&
@@ -242,7 +242,7 @@ public class SeriesStat {
     };
   }
 
-  public static Predicate<Glob> summariesLinkedToSeries(final org.globsframework.model.Key seriesKey) {
+  public static Predicate<Glob> summariesLinkedToSeries(final org.globsframework.core.model.Key seriesKey) {
     return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&

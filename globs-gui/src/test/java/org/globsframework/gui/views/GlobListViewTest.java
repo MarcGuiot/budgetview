@@ -1,17 +1,18 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.model.*;
 import org.globsframework.gui.DummySelectionListener;
 import org.globsframework.gui.splits.utils.DummyAction;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import static org.globsframework.metamodel.DummyObject.*;
 import org.globsframework.metamodel.DummyObject2;
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.*;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.TestUtils;
 import org.uispec4j.ListBox;
 

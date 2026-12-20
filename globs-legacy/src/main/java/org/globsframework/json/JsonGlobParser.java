@@ -1,11 +1,12 @@
 package org.globsframework.json;
 
-import org.globsframework.utils.Dates;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.*;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.utils.Dates;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.globsframework.utils.exceptions.ParsingFailed;
 import org.json.JSONObject;
 

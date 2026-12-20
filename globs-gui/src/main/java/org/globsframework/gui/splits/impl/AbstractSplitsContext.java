@@ -7,7 +7,7 @@ import org.globsframework.gui.splits.repeat.RepeatHandler;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.splits.utils.OnLoadListener;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkListener;

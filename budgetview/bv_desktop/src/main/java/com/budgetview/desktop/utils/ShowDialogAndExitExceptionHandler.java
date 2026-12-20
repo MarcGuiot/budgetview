@@ -4,9 +4,9 @@ import com.budgetview.desktop.Application;
 import com.budgetview.desktop.about.AboutDialog;
 import com.budgetview.desktop.components.dialogs.MessageAndDetailsDialog;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ExceptionHandler;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ExceptionHandler;
 
 import javax.swing.*;
 

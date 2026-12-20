@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
@@ -7,23 +8,23 @@ import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.metamodel.index.MultiFieldNotUniqueIndex;
-import org.globsframework.metamodel.index.NotUniqueIndex;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.metamodel.index.MultiFieldNotUniqueIndex;
+import org.globsframework.core.metamodel.index.NotUniqueIndex;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Arrays;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class Transaction {
   public static GlobType TYPE;

@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.AccountWeather;
@@ -8,15 +9,15 @@ import com.budgetview.model.Account;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.model.UserPreferences;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class AccountWeatherTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

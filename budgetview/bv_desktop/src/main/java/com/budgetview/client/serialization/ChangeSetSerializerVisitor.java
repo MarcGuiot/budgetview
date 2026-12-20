@@ -1,15 +1,16 @@
 package com.budgetview.client.serialization;
 
+import org.globsframework.model.*;
 import com.budgetview.session.serialization.SerializationManager;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
 import com.budgetview.shared.encryption.PasswordBasedEncryptor;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
-import org.globsframework.utils.collections.MultiMap;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.collections.MultiMap;
 
 public class ChangeSetSerializerVisitor implements ChangeSetVisitor {
   private PasswordBasedEncryptor passwordBasedEncryptor;

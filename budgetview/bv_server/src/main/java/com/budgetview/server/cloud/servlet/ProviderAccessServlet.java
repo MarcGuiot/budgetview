@@ -10,12 +10,12 @@ import org.apache.http.client.fluent.Form;
 import org.apache.http.client.fluent.Request;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;

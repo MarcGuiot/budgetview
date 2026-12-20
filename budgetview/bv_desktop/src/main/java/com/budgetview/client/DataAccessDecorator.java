@@ -3,11 +3,11 @@ package com.budgetview.client;
 import com.budgetview.client.exceptions.IdentificationFailed;
 import com.budgetview.client.exceptions.UserAlreadyExists;
 import com.budgetview.session.serialization.SerializedGlob;
-import org.globsframework.model.ChangeSet;
+import org.globsframework.core.model.ChangeSet;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.utils.collections.MapOfMaps;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.utils.collections.MapOfMaps;
 
 import java.util.List;
 

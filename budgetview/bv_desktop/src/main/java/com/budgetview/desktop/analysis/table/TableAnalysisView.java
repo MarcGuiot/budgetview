@@ -5,8 +5,8 @@ import com.budgetview.desktop.actions.SelectPreviousMonthAction;
 import com.budgetview.desktop.analysis.SeriesChartsColors;
 import com.budgetview.desktop.analysis.utils.AnalysisViewPanel;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import java.util.SortedSet;
 

@@ -2,8 +2,8 @@ package com.budgetview.session;
 
 import com.budgetview.client.exceptions.InvalidActionForState;
 import com.budgetview.session.states.*;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class DefaultSessionService implements SessionService {
   private SessionStateHandler sessionStateHandler;

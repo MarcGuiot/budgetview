@@ -1,8 +1,8 @@
 package com.budgetview.shared.gui.histochart;
 
 import com.budgetview.shared.gui.TextMetrics;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.ArrayList;
 import java.util.Collections;

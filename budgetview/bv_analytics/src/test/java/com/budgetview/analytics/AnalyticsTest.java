@@ -5,14 +5,14 @@ import com.budgetview.analytics.checker.AnalyticsChecker;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.OnboardingInfoEntry;
 import junit.framework.TestCase;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AnalyticsTest extends TestCase {
   public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMdd");

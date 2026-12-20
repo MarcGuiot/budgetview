@@ -1,8 +1,8 @@
 package com.budgetview.shared.encryption;
 
 import org.globsframework.utils.Log;
-import org.globsframework.utils.exceptions.GlobsException;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.exceptions.GlobsException;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;

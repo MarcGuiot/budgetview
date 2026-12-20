@@ -1,7 +1,7 @@
 package com.budgetview.desktop.help.actions;
 
 import com.budgetview.desktop.help.HelpService;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

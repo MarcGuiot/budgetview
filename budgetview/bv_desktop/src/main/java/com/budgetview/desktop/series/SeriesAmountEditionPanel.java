@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.analysis.SeriesAmountChartPanel;
 import com.budgetview.desktop.components.AmountEditor;
 import com.budgetview.desktop.components.charts.histo.diff.HistoDiffLegendPanel;
@@ -17,12 +18,12 @@ import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.gui.splits.layout.CardHandler;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.Range;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -30,8 +31,8 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.SortedSet;
 
-import static org.globsframework.model.utils.GlobFunctors.update;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobFunctors.update;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesAmountEditionPanel {
 

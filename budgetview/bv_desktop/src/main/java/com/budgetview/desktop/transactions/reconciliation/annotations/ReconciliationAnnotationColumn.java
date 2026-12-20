@@ -5,14 +5,14 @@ import com.budgetview.desktop.utils.Gui;
 import com.budgetview.model.Transaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
-import org.globsframework.model.utils.GlobFieldsComparator;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

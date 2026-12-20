@@ -1,20 +1,21 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.model.*;
 import org.globsframework.gui.ComponentHolder;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.model.utils.KeyChangeListener;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.core.utils.Strings;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.Panel;
 
 import javax.swing.*;
 import java.awt.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class GlobRepeatViewTest extends GuiComponentTestCase {
   private StringBuilder disposeLogger;

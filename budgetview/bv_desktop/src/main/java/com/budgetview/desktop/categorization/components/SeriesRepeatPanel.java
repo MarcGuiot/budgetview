@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.categorization.utils.CategorizationFilter;
 import com.budgetview.desktop.categorization.utils.CategorizationMatchers;
 import com.budgetview.desktop.categorization.utils.FilteredRepeats;
@@ -8,11 +9,11 @@ import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

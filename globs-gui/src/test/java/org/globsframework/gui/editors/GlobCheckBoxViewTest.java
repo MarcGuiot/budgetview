@@ -5,7 +5,7 @@ import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.GlobList;
 import org.uispec4j.CheckBox;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class GlobCheckBoxViewTest extends GuiComponentTestCase {
 

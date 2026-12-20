@@ -5,7 +5,7 @@ import com.budgetview.server.license.checkers.EmailList;
 import com.budgetview.server.license.checkers.MailServerChecker;
 import com.budgetview.shared.http.Http;
 import org.apache.http.client.fluent.Request;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.InvalidState;
 import org.junit.Assert;
 import org.uispec4j.assertion.Assertion;
 

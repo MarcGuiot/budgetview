@@ -2,10 +2,10 @@ package com.budgetview.utils.generator;
 
 import com.budgetview.io.exporter.ofx.OfxExporter;
 import com.budgetview.model.*;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.utils.Dates;
 
 import java.io.File;
@@ -16,7 +16,7 @@ import java.util.List;
 
 import static com.budgetview.utils.generator.DayGenerator.anyDay;
 import static com.budgetview.utils.generator.DayGenerator.dayBetween;
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class PicsouSampleGenerator {
   private Integer accountId;

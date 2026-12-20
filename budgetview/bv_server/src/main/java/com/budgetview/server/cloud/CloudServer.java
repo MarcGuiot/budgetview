@@ -12,8 +12,8 @@ import com.budgetview.shared.cloud.budgea.BudgeaConstants;
 import com.budgetview.shared.license.LicenseConstants;
 import org.apache.log4j.Logger;
 import org.globsframework.sqlstreams.GlobsDatabase;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.http.HttpServlet;
 

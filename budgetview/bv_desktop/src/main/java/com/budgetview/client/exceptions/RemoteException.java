@@ -1,6 +1,6 @@
 package com.budgetview.client.exceptions;
 
-import org.globsframework.utils.exceptions.GlobsException;
+import org.globsframework.core.utils.exceptions.GlobsException;
 
 import java.util.HashSet;
 import java.util.Set;

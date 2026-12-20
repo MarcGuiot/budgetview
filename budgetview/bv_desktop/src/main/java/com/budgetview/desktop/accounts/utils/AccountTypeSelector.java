@@ -1,7 +1,7 @@
 package com.budgetview.desktop.accounts.utils;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 public abstract class AccountTypeSelector {
   private String label;

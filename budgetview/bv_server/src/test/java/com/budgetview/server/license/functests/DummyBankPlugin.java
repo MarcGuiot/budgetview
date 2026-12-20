@@ -1,12 +1,13 @@
 package com.budgetview.server.license.functests;
 
+import org.globsframework.model.*;
 import com.budgetview.bank.BankPlugin;
 import com.budgetview.bank.BankPluginService;
 import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.BankEntity;
-import org.globsframework.model.*;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.directory.Directory;
 
 /** @deprecated  */
 public class DummyBankPlugin implements BankPlugin {

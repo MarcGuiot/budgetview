@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams.drivers.jdbc.impl;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.constraints.ConstraintVisitor;
 import org.globsframework.sqlstreams.constraints.OperandVisitor;

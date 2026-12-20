@@ -7,10 +7,10 @@ import com.budgetview.functests.utils.OfxBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Series;
 import com.budgetview.model.TransactionType;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.junit.Test;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class AccountDeletionTest extends LoggedInFunctionalTestCase {
 

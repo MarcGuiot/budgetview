@@ -4,16 +4,16 @@ import org.globsframework.model.GlobList;
 import com.budgetview.model.Picture;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
-import static org.globsframework.model.utils.GlobMatchers.not;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.not;
 
 public class ProjectPicturesDelectionTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

@@ -7,17 +7,17 @@ import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class SeriesDeletionHandler {
 

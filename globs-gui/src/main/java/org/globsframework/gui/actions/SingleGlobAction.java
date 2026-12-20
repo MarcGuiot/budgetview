@@ -1,8 +1,9 @@
 package org.globsframework.gui.actions;
 
-import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
+import org.globsframework.gui.splits.utils.Disposable;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

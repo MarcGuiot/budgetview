@@ -1,11 +1,12 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.upgrade.UpgradeService;
 import com.budgetview.model.Account;
 import com.budgetview.model.AppVersionInformation;
 import com.budgetview.model.UserVersionInformation;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 public class ConfigUpgradeTrigger extends AbstractChangeSetListener {
   private Directory directory;

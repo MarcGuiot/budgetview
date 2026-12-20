@@ -12,8 +12,8 @@ import org.globsframework.gui.splits.ui.UIService;
 import org.globsframework.gui.splits.utils.DummyImageLocator;
 import org.globsframework.gui.splits.utils.DummyTextLocator;
 import org.globsframework.gui.splits.repeat.RepeatLayoutService;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.UISpecTestCase;
 
 import javax.swing.*;

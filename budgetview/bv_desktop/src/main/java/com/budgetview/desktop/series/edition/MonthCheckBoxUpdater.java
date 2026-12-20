@@ -1,14 +1,15 @@
 package com.budgetview.desktop.series.edition;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Month;
 import com.budgetview.model.ProfileType;
 import com.budgetview.model.Series;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.*;
 
 import javax.swing.*;
 import java.awt.event.ItemEvent;

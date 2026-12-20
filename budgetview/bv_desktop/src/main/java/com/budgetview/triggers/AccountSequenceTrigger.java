@@ -1,10 +1,11 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AutomaticAccountComparator;
 import com.budgetview.model.Account;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.ChangeVisitor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.ChangeVisitor;
 
 import java.util.Set;
 

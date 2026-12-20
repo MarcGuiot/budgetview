@@ -1,11 +1,12 @@
 package com.budgetview.desktop.upgrade;
 
+import org.globsframework.model.*;
 import com.budgetview.io.importer.analyzer.TransactionAnalyzer;
 import com.budgetview.io.importer.analyzer.TransactionAnalyzerFactory;
 import com.budgetview.model.*;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
 
 public class UpgradeService {
   private Directory directory;

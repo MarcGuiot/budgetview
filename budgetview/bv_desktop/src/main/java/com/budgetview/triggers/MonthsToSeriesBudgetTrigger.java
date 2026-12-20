@@ -1,15 +1,16 @@
 package com.budgetview.triggers;
 
-import com.budgetview.model.*;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.collections.Pair;
-import org.globsframework.utils.directory.Directory;
+import com.budgetview.model.*;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.collections.Pair;
+import org.globsframework.core.directory.Directory;
 
 import java.util.*;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class MonthsToSeriesBudgetTrigger extends AbstractChangeSetListener {
   private Directory directory;

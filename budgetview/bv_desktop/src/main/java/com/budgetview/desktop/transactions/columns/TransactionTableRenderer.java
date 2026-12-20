@@ -1,6 +1,6 @@
 package com.budgetview.desktop.transactions.columns;
 
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import javax.swing.*;
 import javax.swing.border.Border;

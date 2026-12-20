@@ -4,9 +4,9 @@ import com.budgetview.model.ImportType;
 import com.budgetview.model.PreTransactionTypeMatcher;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 import java.text.SimpleDateFormat;
 import java.util.regex.Pattern;

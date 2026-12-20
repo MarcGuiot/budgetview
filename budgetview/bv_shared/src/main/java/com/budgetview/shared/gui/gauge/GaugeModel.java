@@ -2,7 +2,7 @@ package com.budgetview.shared.gui.gauge;
 
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.util.ArrayList;
 import java.util.List;

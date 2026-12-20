@@ -4,8 +4,8 @@ import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.color.ColorUpdater;
 import org.globsframework.gui.splits.color.utils.ForegroundColorUpdater;
 import org.globsframework.gui.views.LabelCustomizer;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

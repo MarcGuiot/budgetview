@@ -5,7 +5,7 @@ import org.apache.http.HttpResponse;
 import org.apache.http.client.fluent.Request;
 import org.apache.http.client.fluent.Response;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.json.JSONException;
 import org.json.JSONObject;
 

@@ -5,7 +5,7 @@ import com.budgetview.functests.checkers.converters.ReconciliationAnnotationCell
 import com.budgetview.desktop.transactions.reconciliation.annotations.ReconciliationAnnotationColumn;
 import com.budgetview.model.Transaction;
 import junit.framework.Assert;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.Button;
 import org.uispec4j.MenuItem;
 import org.uispec4j.Panel;

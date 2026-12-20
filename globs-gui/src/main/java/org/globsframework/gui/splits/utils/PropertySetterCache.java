@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits.utils;
 
-import org.globsframework.utils.collections.Pair;
+import org.globsframework.core.utils.collections.Pair;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;

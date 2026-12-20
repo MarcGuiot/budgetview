@@ -1,6 +1,6 @@
 package com.budgetview.server.license.servlet;
 
-import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueDateTimeAccessor;
 import org.globsframework.utils.Dates;
 import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.server.license.model.License;
@@ -8,19 +8,19 @@ import com.budgetview.server.license.model.RepoInfo;
 import com.budgetview.shared.license.LicenseConstants;
 import com.budgetview.shared.mobile.MobileConstants;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlSelect;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.SqlRequest;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.streams.accessors.utils.ValueDateAccessor;
-import org.globsframework.streams.accessors.utils.ValueIntegerAccessor;
-import org.globsframework.streams.accessors.utils.ValueLongAccessor;
-import org.globsframework.streams.accessors.utils.ValueStringAccessor;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.streams.accessors.utils.ValueDateAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueIntegerAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueLongAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueStringAccessor;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

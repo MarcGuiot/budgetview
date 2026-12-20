@@ -10,10 +10,10 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.ToggleBooleanAction;
 import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.gui.utils.DisposablePopupMenuFactory;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.TypeChangeSetListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

@@ -4,7 +4,7 @@ import com.budgetview.desktop.Application;
 import com.budgetview.desktop.components.dialogs.MessageDialog;
 import com.budgetview.desktop.components.dialogs.MessageType;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.io.IOException;

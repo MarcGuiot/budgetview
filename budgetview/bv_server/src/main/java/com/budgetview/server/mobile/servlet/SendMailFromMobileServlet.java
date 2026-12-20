@@ -3,8 +3,8 @@ package com.budgetview.server.mobile.servlet;
 import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.shared.mobile.MobileConstants;
 import org.apache.log4j.Logger;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

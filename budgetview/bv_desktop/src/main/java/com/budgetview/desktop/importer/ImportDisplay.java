@@ -1,8 +1,8 @@
 package com.budgetview.desktop.importer;
 
 import com.budgetview.shared.cloud.CloudSubscriptionStatus;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
 
 import java.awt.*;
 import java.io.File;

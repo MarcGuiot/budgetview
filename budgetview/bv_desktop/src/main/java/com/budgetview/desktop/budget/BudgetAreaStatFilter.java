@@ -1,5 +1,6 @@
 package com.budgetview.desktop.budget;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.series.utils.SeriesMatchers;
@@ -8,9 +9,9 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Collections;
 import java.util.Set;

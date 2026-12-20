@@ -6,8 +6,8 @@ import com.budgetview.desktop.importer.ImportController;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

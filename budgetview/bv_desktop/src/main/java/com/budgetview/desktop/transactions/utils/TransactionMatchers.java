@@ -4,19 +4,19 @@ import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class TransactionMatchers {
   public static Predicate<Glob> transactionsForMainAccounts(GlobRepository repository) {

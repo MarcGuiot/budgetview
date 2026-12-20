@@ -5,15 +5,15 @@ import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.SubSeries;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class SeriesWrapperStringifier extends AbstractGlobStringifier {
   private GlobStringifier seriesStringifier;

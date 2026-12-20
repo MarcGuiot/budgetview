@@ -1,7 +1,7 @@
 package com.budgetview.desktop.startup.components;
 
 import org.globsframework.utils.Log;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.io.*;

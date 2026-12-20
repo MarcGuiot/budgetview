@@ -1,8 +1,8 @@
 package com.budgetview.desktop.description.stringifiers;
 
 import com.budgetview.model.Bank;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Comparator;
 

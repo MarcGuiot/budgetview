@@ -9,10 +9,10 @@ import com.budgetview.shared.cloud.CloudSubscriptionStatus;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.actions.DisabledAction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

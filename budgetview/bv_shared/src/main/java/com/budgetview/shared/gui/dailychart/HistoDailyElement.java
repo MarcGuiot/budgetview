@@ -1,7 +1,7 @@
 package com.budgetview.shared.gui.dailychart;
 
 import com.budgetview.shared.gui.histochart.HistoDatasetElement;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.Arrays;
 

@@ -3,7 +3,7 @@ package com.budgetview.desktop.components.charts;
 import com.budgetview.desktop.components.ActionablePanel;
 import com.budgetview.shared.gui.gauge.GaugeModel;
 import com.budgetview.shared.gui.gauge.GaugeModelListener;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.awt.*;
 

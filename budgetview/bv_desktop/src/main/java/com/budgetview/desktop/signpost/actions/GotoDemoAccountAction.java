@@ -1,7 +1,7 @@
 package com.budgetview.desktop.signpost.actions;
 
 import com.budgetview.desktop.startup.components.LogoutService;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

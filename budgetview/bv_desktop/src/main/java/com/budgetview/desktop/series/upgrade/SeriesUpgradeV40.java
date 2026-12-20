@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.upgrade;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.description.stringifiers.AccountComparator;
 import com.budgetview.desktop.notifications.standard.StandardMessageNotificationHandler;
@@ -13,17 +14,17 @@ import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesUpgradeV40 {
 

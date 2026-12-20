@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.utils;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.components.filtering.FilterClearer;
 import com.budgetview.desktop.components.filtering.FilterManager;
@@ -12,10 +13,10 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Arrays;
 import java.util.List;

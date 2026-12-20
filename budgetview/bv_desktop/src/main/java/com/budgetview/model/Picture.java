@@ -1,21 +1,22 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Required;
-import org.globsframework.metamodel.fields.BytesField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.*;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.OperationFailed;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.fields.BytesField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -41,12 +42,12 @@ public class Picture {
     TypeLoader.init(Picture.class, "picture");
   }
 
-  public static void setIcon(org.globsframework.model.Key key, LinkField link, GlobRepository repository, Image image, Dimension maxSize) throws InvalidFormat {
+  public static void setIcon(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, Image image, Dimension maxSize) throws InvalidFormat {
     byte[] bytes = getScaledImageAsBytes(image, maxSize);
     doSetLink(key, link, repository, bytes);
   }
 
-  public static void setIcon(org.globsframework.model.Key key, LinkField link, GlobRepository repository, String path, Dimension maxSize) throws InvalidFormat {
+  public static void setIcon(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, String path, Dimension maxSize) throws InvalidFormat {
     byte[] bytes = getScaledImageAsBytes(path, maxSize);
     doSetLink(key, link, repository, bytes);
   }
@@ -65,7 +66,7 @@ public class Picture {
     return new ImageIcon(bufferedImage);
   }
 
-  private static void doSetLink(org.globsframework.model.Key key, LinkField link, GlobRepository repository, byte[] bytes) {
+  private static void doSetLink(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, byte[] bytes) {
     repository.startChangeSet();
     try {
       Glob picture = repository.create(Picture.TYPE, FieldValue.value(Picture.IMAGE_DATA, bytes));

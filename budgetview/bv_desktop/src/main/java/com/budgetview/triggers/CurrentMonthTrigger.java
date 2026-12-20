@@ -1,13 +1,14 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFunctor;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class CurrentMonthTrigger extends AbstractChangeSetListener {
 

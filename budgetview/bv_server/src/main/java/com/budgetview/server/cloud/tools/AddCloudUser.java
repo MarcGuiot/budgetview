@@ -5,11 +5,11 @@ import com.budgetview.server.cloud.utils.CloudDb;
 import com.budgetview.server.config.ConfigService;
 import com.budgetview.server.utils.Args;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import java.io.IOException;
 import java.util.Date;

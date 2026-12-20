@@ -9,12 +9,12 @@ import org.globsframework.gui.components.GlobRepeat;
 import org.globsframework.gui.components.GlobRepeatListener;
 import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.collections.Pair;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.collections.Pair;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.HashMap;

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.accounts.utils.DeleteAccountHandler;
 import com.budgetview.desktop.accounts.utils.MonthDay;
@@ -14,19 +15,19 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.layout.TabHandler;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.*;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AccountEditionDialog extends AbstractAccountPanel<LocalGlobRepository> {
   private PicsouDialog dialog;

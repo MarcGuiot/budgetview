@@ -1,6 +1,6 @@
 package com.budgetview.shared.cloud;
 
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 public class CloudConstants {
 

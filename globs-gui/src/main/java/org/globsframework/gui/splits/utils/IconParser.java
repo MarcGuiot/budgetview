@@ -6,7 +6,7 @@ import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.color.ColorUpdater;
 import org.globsframework.gui.splits.color.Colors;
 import org.globsframework.gui.splits.icons.*;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import java.awt.*;

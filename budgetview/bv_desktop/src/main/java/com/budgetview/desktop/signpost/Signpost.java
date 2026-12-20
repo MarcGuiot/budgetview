@@ -9,10 +9,10 @@ import net.java.balloontip.BalloonTip;
 import net.java.balloontip.styles.BalloonTipStyle;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.KeyChangeListener;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import javax.swing.*;
 import java.awt.event.HierarchyEvent;

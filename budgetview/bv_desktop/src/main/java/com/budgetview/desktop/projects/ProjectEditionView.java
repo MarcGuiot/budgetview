@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.accounts.utils.AccountCreation;
 import com.budgetview.desktop.components.MonthSlider;
@@ -32,11 +33,11 @@ import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.gui.views.GlobLabelView;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
@@ -45,8 +46,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectEditionView extends View implements GlobSelectionListener {
 

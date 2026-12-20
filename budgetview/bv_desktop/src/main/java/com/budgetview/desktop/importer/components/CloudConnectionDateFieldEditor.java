@@ -4,15 +4,15 @@ import com.budgetview.budgea.model.BudgeaConnectionValue;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class CloudConnectionDateFieldEditor extends CloudConnectionFieldEditor {
   private JPanel panel = new JPanel();

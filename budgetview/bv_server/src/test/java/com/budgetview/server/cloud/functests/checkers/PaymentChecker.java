@@ -11,9 +11,9 @@ import org.apache.http.client.fluent.Request;
 import org.apache.http.entity.ContentType;
 import org.apache.log4j.Logger;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 import org.junit.Assert;
 
 import java.util.Date;

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.bank.BankChooserDialog;
 import com.budgetview.desktop.components.MandatoryFieldFlag;
 import com.budgetview.desktop.components.TextFieldLimit;
@@ -18,20 +19,20 @@ import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.editors.GlobTextEditor;
 import org.globsframework.gui.splits.SplitsLoader;
 import org.globsframework.gui.splits.SplitsNode;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.Collections;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class AbstractAccountPanel<T extends GlobRepository> {
 

@@ -4,10 +4,10 @@ import com.budgetview.desktop.printing.PrintablePage;
 import com.budgetview.desktop.printing.PrintableReport;
 import com.budgetview.desktop.printing.utils.BlockColumnPage;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.awt.print.PageFormat;
 import java.awt.print.Paper;

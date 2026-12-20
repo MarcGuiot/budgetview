@@ -1,17 +1,18 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
 import com.budgetview.model.Project;
 import com.budgetview.model.Series;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SeriesStatToProjectStatTrigger implements ChangeSetListener {
 

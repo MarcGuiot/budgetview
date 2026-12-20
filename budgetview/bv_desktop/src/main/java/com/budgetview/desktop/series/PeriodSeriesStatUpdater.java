@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesStat;
@@ -12,13 +13,13 @@ import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -26,8 +27,8 @@ import java.util.SortedSet;
 
 import static com.budgetview.desktop.model.SeriesStat.isSeriesForAccount;
 import static com.budgetview.desktop.model.SeriesStat.isSummaryForSeries;
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSetListener {
 

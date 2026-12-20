@@ -1,16 +1,17 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectItemStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.ProjectItem;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class ProjectCategorizationWarningTrigger implements ChangeSetListener {
 

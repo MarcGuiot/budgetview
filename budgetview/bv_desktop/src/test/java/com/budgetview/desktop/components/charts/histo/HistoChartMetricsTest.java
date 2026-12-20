@@ -6,7 +6,7 @@ import com.budgetview.shared.gui.TextMetrics;
 import com.budgetview.shared.gui.histochart.HistoChartConfig;
 import com.budgetview.shared.gui.histochart.HistoChartMetrics;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.Arrays;
 import java.util.List;

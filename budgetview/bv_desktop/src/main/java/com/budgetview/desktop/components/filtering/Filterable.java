@@ -1,7 +1,7 @@
 package com.budgetview.desktop.components.filtering;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 
 public interface Filterable {

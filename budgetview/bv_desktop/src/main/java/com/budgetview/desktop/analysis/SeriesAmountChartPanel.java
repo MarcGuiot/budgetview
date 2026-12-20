@@ -9,8 +9,8 @@ import com.budgetview.desktop.components.charts.histo.utils.HistoChartListenerAd
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.shared.gui.histochart.HistoChartConfig;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class SeriesAmountChartPanel {
 

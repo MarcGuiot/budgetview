@@ -2,7 +2,7 @@ package com.budgetview.session.states.impl;
 
 import com.budgetview.session.states.CreatingUserState;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInput;
 
 public class DefaultCreatingUserState extends AbstractSessionState implements CreatingUserState {
   private Persistence persistence;

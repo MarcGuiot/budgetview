@@ -1,7 +1,7 @@
 package org.globsframework.gui;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 public interface GlobSelection {

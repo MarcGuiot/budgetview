@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.position.DailyAccountPositionComputer;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -11,14 +12,14 @@ import com.budgetview.model.Transaction;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 import java.util.SortedSet;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class PeriodAccountStatUpdater implements ChangeSetListener, GlobSelectionListener {
 

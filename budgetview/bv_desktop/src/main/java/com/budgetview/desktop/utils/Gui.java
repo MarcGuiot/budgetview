@@ -10,7 +10,7 @@ import org.globsframework.gui.splits.font.Fonts;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.splits.utils.JarImageLocator;
 import org.globsframework.gui.utils.TableUtils;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import javax.swing.table.TableColumnModel;

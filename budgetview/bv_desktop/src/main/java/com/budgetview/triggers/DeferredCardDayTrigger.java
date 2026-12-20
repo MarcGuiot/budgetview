@@ -1,17 +1,18 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Date;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class DeferredCardDayTrigger extends DefaultChangeSetListener {
 

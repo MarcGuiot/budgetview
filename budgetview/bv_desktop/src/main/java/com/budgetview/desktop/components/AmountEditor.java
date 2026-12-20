@@ -4,11 +4,11 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobNumericEditor;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

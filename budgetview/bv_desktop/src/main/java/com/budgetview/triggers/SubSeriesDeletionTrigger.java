@@ -2,15 +2,15 @@ package com.budgetview.triggers;
 
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobUtils;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobUtils;
 
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class SubSeriesDeletionTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

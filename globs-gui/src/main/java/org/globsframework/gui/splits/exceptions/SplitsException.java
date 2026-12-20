@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits.exceptions;
 
-import org.globsframework.utils.exceptions.GlobsException;
+import org.globsframework.core.utils.exceptions.GlobsException;
 
 public class SplitsException extends GlobsException {
   public SplitsException(String message) {

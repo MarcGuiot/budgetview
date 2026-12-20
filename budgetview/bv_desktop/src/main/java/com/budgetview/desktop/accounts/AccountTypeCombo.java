@@ -4,10 +4,10 @@ import com.budgetview.desktop.accounts.utils.AccountTypeSelector;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

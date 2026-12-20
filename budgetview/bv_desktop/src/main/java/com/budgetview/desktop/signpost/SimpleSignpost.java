@@ -1,12 +1,12 @@
 package com.budgetview.desktop.signpost;
 
 import com.budgetview.model.SignpostStatus;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits;
 
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 

@@ -2,9 +2,9 @@ package com.budgetview.utils;
 
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Comparator;
 

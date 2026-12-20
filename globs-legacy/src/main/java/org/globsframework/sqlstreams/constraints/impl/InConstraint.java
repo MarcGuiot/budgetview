@@ -1,6 +1,6 @@
 package org.globsframework.sqlstreams.constraints.impl;
 
-import org.globsframework.metamodel.Field;
+import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.constraints.ConstraintVisitor;
 

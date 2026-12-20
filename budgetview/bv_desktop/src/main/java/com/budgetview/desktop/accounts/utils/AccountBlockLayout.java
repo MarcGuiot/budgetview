@@ -1,7 +1,7 @@
 package com.budgetview.desktop.accounts.utils;
 
 import com.budgetview.desktop.components.layout.CustomLayout;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import javax.swing.*;
 import java.awt.*;

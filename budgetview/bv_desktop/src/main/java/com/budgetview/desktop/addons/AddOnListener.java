@@ -2,10 +2,10 @@ package com.budgetview.desktop.addons;
 
 import com.budgetview.model.AddOns;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.KeyChangeListener;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.KeyChangeListener;
 
 public abstract class AddOnListener {
 

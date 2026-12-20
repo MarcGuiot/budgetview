@@ -2,12 +2,12 @@ package com.budgetview.server.cloud.services;
 
 import com.budgetview.server.cloud.model.*;
 import com.budgetview.shared.cloud.budgea.BudgeaAPI;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import java.io.IOException;
 

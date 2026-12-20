@@ -4,8 +4,8 @@ import com.budgetview.desktop.components.charts.stack.utils.StackChartAdapter;
 import com.budgetview.desktop.utils.Gui;
 import org.globsframework.gui.splits.color.Colors;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.Key;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import java.awt.*;

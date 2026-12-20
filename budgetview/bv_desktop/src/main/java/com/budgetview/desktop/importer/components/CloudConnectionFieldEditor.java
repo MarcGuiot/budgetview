@@ -3,9 +3,9 @@ package com.budgetview.desktop.importer.components;
 import com.budgetview.budgea.model.BudgeaBankField;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.views.GlobLabelView;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

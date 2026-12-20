@@ -1,6 +1,6 @@
 package com.budgetview.shared.gui.histochart;
 
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.util.Set;
 

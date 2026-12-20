@@ -1,7 +1,7 @@
 package org.globsframework.gui.components;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 public interface GlobRepeat {

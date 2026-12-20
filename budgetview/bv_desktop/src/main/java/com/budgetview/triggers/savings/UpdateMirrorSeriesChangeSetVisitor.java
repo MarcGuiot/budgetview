@@ -1,13 +1,14 @@
 package com.budgetview.triggers.savings;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.*;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Utils;
 
-import static org.globsframework.model.utils.GlobMatchers.isFalse;
+import static org.globsframework.core.model.utils.GlobMatchers.isFalse;
 
 public class UpdateMirrorSeriesChangeSetVisitor implements ChangeSetVisitor {
   private GlobRepository localRepository;

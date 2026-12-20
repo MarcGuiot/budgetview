@@ -1,5 +1,6 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.Application;
 import com.budgetview.desktop.PicsouInit;
@@ -22,22 +23,22 @@ import com.budgetview.triggers.AddOnTrigger;
 import com.budgetview.triggers.PositionTrigger;
 import com.budgetview.triggers.savings.UpdateMirrorSeriesChangeSetVisitor;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.*;
-import org.globsframework.model.format.GlobPrinter;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.format.GlobPrinter;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.*;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class UpgradeTrigger implements ChangeSetListener {
   private Directory directory;

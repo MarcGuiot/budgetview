@@ -1,7 +1,7 @@
 package com.budgetview.session.states;
 
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public interface ConnectedState extends SessionState {
   void getUserData(SerializedInput input, SerializedOutput output);

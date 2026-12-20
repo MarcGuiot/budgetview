@@ -2,7 +2,7 @@ package com.budgetview.server.common;
 
 import com.budgetview.server.config.ConfigService;
 import org.apache.log4j.Logger;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

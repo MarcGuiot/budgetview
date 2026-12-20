@@ -1,5 +1,6 @@
 package com.budgetview.desktop.budget;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.budget.components.NameLabelPopupButton;
@@ -36,14 +37,14 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GlobListener;
 import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.gui.views.GlobButtonView;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.model.utils.GlobUtils;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.model.utils.GlobUtils;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,7 +1,7 @@
 package com.budgetview.client;
 
 import com.budgetview.client.exceptions.*;
-import org.globsframework.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInput;
 
 public interface DataTransport {
 

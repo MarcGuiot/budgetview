@@ -6,7 +6,7 @@ import com.budgetview.desktop.components.charts.histo.button.HistoButtonDataset;
 import com.budgetview.desktop.components.charts.histo.button.HistoButtonElement;
 import junit.framework.Assert;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.Range;
 import org.uispec4j.Trigger;
 import org.uispec4j.Window;

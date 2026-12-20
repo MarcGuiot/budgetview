@@ -7,9 +7,9 @@ import com.budgetview.desktop.components.charts.histo.daily.HistoDailyDataset;
 import com.budgetview.model.Day;
 import com.budgetview.shared.utils.Amounts;
 import junit.framework.Assert;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.utils.Utils;
 import org.uispec4j.Mouse;
 import org.uispec4j.Panel;
 

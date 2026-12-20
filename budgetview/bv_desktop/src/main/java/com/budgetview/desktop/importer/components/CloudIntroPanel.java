@@ -13,13 +13,13 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.BooleanFieldListener;
 import org.globsframework.gui.utils.BooleanListener;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class CloudIntroPanel implements Disposable {
   private JPanel initialPanel = new JPanel();

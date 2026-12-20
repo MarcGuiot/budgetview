@@ -1,11 +1,12 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class IrregularSeriesBudgetCreationTrigger extends AbstractChangeSetListener{
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

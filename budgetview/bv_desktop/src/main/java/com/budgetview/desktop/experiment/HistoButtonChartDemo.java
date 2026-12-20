@@ -12,10 +12,10 @@ import com.budgetview.model.Project;
 import com.budgetview.shared.gui.histochart.HistoChartConfig;
 import org.globsframework.gui.splits.SplitsEditor;
 import org.globsframework.gui.splits.layout.SingleComponentPanels;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

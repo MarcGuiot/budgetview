@@ -12,7 +12,7 @@ import com.budgetview.persistence.direct.ReadOnlyAccountDataManager;
 import junit.framework.Assert;
 import org.globsframework.utils.Files;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.collections.MapOfMaps;
+import org.globsframework.core.utils.collections.MapOfMaps;
 import org.junit.Test;
 import org.uispec4j.Trigger;
 import org.uispec4j.Window;

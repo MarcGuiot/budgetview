@@ -1,11 +1,11 @@
 package com.budgetview.desktop.description.stringifiers;
 
 import com.budgetview.desktop.description.Formatting;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.GlobFieldComparator;
 
 import java.util.Comparator;
 

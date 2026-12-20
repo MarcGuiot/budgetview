@@ -8,7 +8,7 @@ import com.budgetview.shared.mobile.MobileConstants;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.log4j.Logger;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

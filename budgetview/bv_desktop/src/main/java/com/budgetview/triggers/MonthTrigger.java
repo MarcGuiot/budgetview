@@ -1,18 +1,19 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.UserPreferences;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 
 import java.util.List;
 import java.util.Set;
 import java.util.SortedSet;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class MonthTrigger implements ChangeSetListener {
 

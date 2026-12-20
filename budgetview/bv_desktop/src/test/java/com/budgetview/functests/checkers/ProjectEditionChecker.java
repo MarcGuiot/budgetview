@@ -8,7 +8,7 @@ import com.budgetview.desktop.description.Formatting;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import junit.framework.Assert;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 import org.uispec4j.MenuItem;
 import org.uispec4j.*;
 import org.uispec4j.Panel;

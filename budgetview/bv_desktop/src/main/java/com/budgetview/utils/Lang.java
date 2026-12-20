@@ -2,9 +2,9 @@ package com.budgetview.utils;
 
 import org.globsframework.gui.splits.TextLocator;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import java.io.InputStream;
 import java.text.MessageFormat;

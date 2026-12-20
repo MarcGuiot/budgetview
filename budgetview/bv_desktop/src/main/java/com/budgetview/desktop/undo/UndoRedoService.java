@@ -1,10 +1,10 @@
 package com.budgetview.desktop.undo;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.io.PrintStream;
 import java.util.*;

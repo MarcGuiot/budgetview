@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits.styles;
 
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.util.ArrayList;
 import java.util.Arrays;

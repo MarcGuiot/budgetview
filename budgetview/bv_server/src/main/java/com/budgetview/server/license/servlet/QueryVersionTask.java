@@ -5,11 +5,11 @@ import org.apache.log4j.Logger;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlSelect;
 import org.globsframework.sqlstreams.SqlConnection;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.streams.accessors.IntegerAccessor;
-import org.globsframework.streams.accessors.LongAccessor;
-import org.globsframework.streams.accessors.StringAccessor;
-import org.globsframework.utils.Ref;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.streams.accessors.IntegerAccessor;
+import org.globsframework.core.streams.accessors.LongAccessor;
+import org.globsframework.core.streams.accessors.StringAccessor;
+import org.globsframework.core.utils.Ref;
 
 import java.util.TimerTask;
 

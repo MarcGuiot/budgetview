@@ -1,17 +1,17 @@
 package com.budgetview.model;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LongField;
-import org.globsframework.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LongField;
+import org.globsframework.core.metamodel.fields.StringField;
 
 public class AppVersionInformation {
 
   public static final Integer SINGLETON_ID = 0;
-  public static org.globsframework.model.Key KEY;
+  public static org.globsframework.core.model.Key KEY;
 
   public static GlobType TYPE;
 

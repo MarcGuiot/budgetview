@@ -1,11 +1,12 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 
-import static org.globsframework.model.utils.GlobMatchers.isTrue;
+import static org.globsframework.core.model.utils.GlobMatchers.isTrue;
 
 public class SeriesRenameTrigger extends AbstractChangeSetListener {
 

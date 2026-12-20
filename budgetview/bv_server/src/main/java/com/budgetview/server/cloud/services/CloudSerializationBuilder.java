@@ -3,14 +3,14 @@ package com.budgetview.server.cloud.services;
 import com.budgetview.server.cloud.model.CloudConfig;
 import com.budgetview.server.config.ConfigService;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidConfiguration;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidConfiguration;
 
 import javax.crypto.BadPaddingException;
 

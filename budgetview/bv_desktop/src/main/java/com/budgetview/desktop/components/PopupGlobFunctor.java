@@ -2,9 +2,9 @@ package com.budgetview.desktop.components;
 
 import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import javax.swing.*;
 

@@ -1,20 +1,21 @@
 package com.budgetview.bank;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.bank.plugins.AbstractBankPlugin;
 import com.budgetview.model.Account;
 import com.budgetview.model.Bank;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.*;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.utils.Strings;
 
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class BankPluginService {
   private Map<Integer, BankPlugin> specific = new HashMap<Integer, BankPlugin>();

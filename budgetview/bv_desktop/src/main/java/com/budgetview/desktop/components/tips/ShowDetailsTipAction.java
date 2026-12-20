@@ -1,6 +1,6 @@
 package com.budgetview.desktop.components.tips;
 
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

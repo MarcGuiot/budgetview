@@ -1,13 +1,14 @@
 package com.budgetview.desktop.series.edition;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.series.SeriesEditionDialog;
 import com.budgetview.model.Series;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobLinkComboEditor;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

@@ -1,13 +1,13 @@
 package org.globsframework.gui.views;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.gui.splits.utils.DummyAction;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.uispec4j.Key;
 import org.uispec4j.ListBox;
 import org.uispec4j.TextBox;

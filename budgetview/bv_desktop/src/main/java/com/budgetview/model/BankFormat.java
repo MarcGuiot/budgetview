@@ -1,10 +1,10 @@
 package com.budgetview.model;
 
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NoObfuscation;
-import org.globsframework.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NoObfuscation;
+import org.globsframework.core.metamodel.fields.IntegerField;
 
 public class BankFormat {
   public static GlobType TYPE;

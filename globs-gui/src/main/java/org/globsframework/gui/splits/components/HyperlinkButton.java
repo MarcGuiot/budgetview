@@ -4,7 +4,7 @@ import org.globsframework.gui.splits.layout.Anchor;
 import org.globsframework.gui.splits.layout.Fill;
 import org.globsframework.gui.splits.layout.GridBagBuilder;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import java.awt.*;

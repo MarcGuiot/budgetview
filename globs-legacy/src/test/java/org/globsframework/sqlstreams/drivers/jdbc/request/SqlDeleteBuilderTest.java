@@ -6,7 +6,7 @@ import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.drivers.jdbc.GlobsDatabaseTestCase;
-import org.globsframework.streams.GlobStream;
+import org.globsframework.core.streams.GlobStream;
 import org.globsframework.streams.xml.XmlGlobStreamReader;
 
 public class SqlDeleteBuilderTest extends GlobsDatabaseTestCase {

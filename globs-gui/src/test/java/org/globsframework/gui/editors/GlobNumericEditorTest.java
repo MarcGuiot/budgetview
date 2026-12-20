@@ -1,12 +1,12 @@
 package org.globsframework.gui.editors;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.metamodel.Field;
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.Field;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.Key;
 import org.uispec4j.TextBox;
 

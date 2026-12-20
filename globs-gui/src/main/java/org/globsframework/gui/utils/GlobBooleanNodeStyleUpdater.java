@@ -1,9 +1,9 @@
 package org.globsframework.gui.utils;
 
 import org.globsframework.gui.splits.SplitsNode;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class GlobBooleanNodeStyleUpdater extends AbstractGlobBooleanUpdater {
   private SplitsNode splitsNode;

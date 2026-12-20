@@ -5,9 +5,9 @@ import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.series.view.SeriesWrapper;
 import com.budgetview.desktop.series.view.SeriesWrapperType;
 import com.budgetview.model.*;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.utils.DefaultGlobModel;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.impl.DefaultGlobModel;
 
 import java.util.ArrayList;
 import java.util.Arrays;

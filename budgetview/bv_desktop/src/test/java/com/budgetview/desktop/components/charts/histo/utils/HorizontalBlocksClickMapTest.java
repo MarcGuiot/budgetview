@@ -3,8 +3,8 @@ package com.budgetview.desktop.components.charts.histo.utils;
 import com.budgetview.desktop.components.charts.histo.utils.HorizontalBlocksClickMap;
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
 public class HorizontalBlocksClickMapTest extends TestCase {
 

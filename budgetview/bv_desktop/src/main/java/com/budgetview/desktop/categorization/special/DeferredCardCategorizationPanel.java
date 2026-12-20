@@ -12,10 +12,10 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.TypeChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

@@ -3,7 +3,7 @@ package com.budgetview.functests.checkers.components;
 import com.budgetview.desktop.components.charts.Gauge;
 import com.budgetview.shared.utils.Amounts;
 import junit.framework.Assert;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.uispec4j.AbstractUIComponent;
 import org.uispec4j.Mouse;
 import org.uispec4j.Panel;

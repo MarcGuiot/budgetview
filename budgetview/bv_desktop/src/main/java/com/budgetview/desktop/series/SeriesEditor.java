@@ -1,11 +1,12 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.model.Account;
 import com.budgetview.model.ProjectItem;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

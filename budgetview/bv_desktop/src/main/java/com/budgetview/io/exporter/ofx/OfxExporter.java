@@ -7,10 +7,10 @@ import com.budgetview.io.importer.ofx.OfxImporter;
 import com.budgetview.io.importer.ofx.OfxWriter;
 import com.budgetview.model.*;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Strings;
 
 import java.io.IOException;
 import java.io.Writer;

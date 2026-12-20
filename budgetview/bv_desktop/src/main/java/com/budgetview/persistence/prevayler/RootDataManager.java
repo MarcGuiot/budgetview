@@ -1,7 +1,7 @@
 package com.budgetview.persistence.prevayler;
 
 import com.budgetview.session.states.Persistence;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 public interface RootDataManager {

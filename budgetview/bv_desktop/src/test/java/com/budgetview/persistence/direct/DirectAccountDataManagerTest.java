@@ -7,12 +7,12 @@ import com.budgetview.client.serialization.SerializableDeltaGlobSerializer;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.collections.MapOfMaps;
-import org.globsframework.utils.collections.MultiMap;
+import org.globsframework.core.utils.collections.MapOfMaps;
+import org.globsframework.core.utils.collections.MultiMap;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 import org.prevayler.implementation.PrevaylerDirectory;
 
 import java.io.ByteArrayOutputStream;

@@ -7,7 +7,7 @@ import com.stripe.model.Invoice;
 import com.stripe.model.Subscription;
 import org.apache.log4j.Logger;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 
 import java.util.Date;
 import java.util.HashMap;

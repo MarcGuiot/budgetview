@@ -1,8 +1,8 @@
 package com.budgetview.desktop.categorization.components.messages;
 
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class NoSeriesMessageFactory {
   public static DynamicMessage create(BudgetArea budgetArea, GlobRepository repository, Directory directory) {

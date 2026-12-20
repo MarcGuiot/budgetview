@@ -25,13 +25,13 @@ import com.budgetview.session.SessionDirectory;
 import com.budgetview.shared.encryption.PasswordBasedEncryptor;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
@@ -44,7 +44,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executors;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class MainWindow implements WindowManager {
   public static final String DEMO_USER_NAME = "anonymous";

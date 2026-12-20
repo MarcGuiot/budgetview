@@ -3,7 +3,7 @@ package com.budgetview.shared.gui.histochart.utils;
 import com.budgetview.shared.gui.histochart.HistoDataset;
 import com.budgetview.shared.gui.histochart.HistoDatasetElement;
 import com.budgetview.shared.utils.AmountFormat;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,15 +1,16 @@
 package com.budgetview.triggers;
 
-import com.budgetview.model.*;
-import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.*;
-import org.globsframework.utils.collections.Pair;
+import com.budgetview.model.*;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.collections.Pair;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SeriesBudgetTrigger extends AbstractChangeSetListener {
   private GlobRepository parentRepository;

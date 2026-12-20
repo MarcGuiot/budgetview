@@ -1,6 +1,6 @@
 package com.budgetview.shared.cloud;
 
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 public enum CloudRequestStatus {
   OK("ok"),

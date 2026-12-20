@@ -3,13 +3,13 @@ package org.globsframework.remote;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.utils.Dates;
 import org.globsframework.support.JavaStrings;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.FieldValuesBuilder;
-import org.globsframework.utils.serialization.SerializedInput;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.FieldValuesBuilder;
+import org.globsframework.core.utils.serialization.SerializedInput;
 
 public class RemoteExecutor {
   private GlobModel model;

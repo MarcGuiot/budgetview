@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.icons;
 
 import org.globsframework.gui.splits.utils.Java2DUtils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;
 import java.awt.geom.GeneralPath;

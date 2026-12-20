@@ -1,8 +1,8 @@
 package com.budgetview.persistence.prevayler;
 
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public interface CustomSerializable {
 

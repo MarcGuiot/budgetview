@@ -4,9 +4,9 @@ import com.budgetview.server.cloud.model.CloudUser;
 import com.budgetview.server.cloud.model.CloudUserDevice;
 import com.budgetview.server.cloud.model.ProviderUpdate;
 import com.budgetview.server.license.mail.Mailer;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.utils.GlobModelBuilder;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.utils.GlobModelBuilder;
 
 import java.util.Collection;
 

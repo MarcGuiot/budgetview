@@ -1,16 +1,17 @@
 package com.budgetview.desktop.components.charts;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

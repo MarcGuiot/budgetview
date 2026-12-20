@@ -1,8 +1,8 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

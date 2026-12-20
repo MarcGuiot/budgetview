@@ -1,9 +1,9 @@
 package com.budgetview.desktop.components;
 
 import com.budgetview.model.Month;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 public class SingleMonthAdapter implements MonthSliderAdapter {
   private IntegerField monthField;

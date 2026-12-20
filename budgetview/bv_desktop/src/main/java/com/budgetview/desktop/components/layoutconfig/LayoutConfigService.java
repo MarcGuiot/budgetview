@@ -1,11 +1,12 @@
 package com.budgetview.desktop.components.layoutconfig;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.utils.FrameSize;
 import com.budgetview.model.LayoutConfig;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class LayoutConfigService {
   private List<LayoutConfigListener> listeners = new ArrayList<LayoutConfigListener>();

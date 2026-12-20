@@ -1,5 +1,6 @@
 package com.budgetview.desktop.budget.summary;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.desktop.model.BudgetStat;
 import com.budgetview.desktop.model.SavingsBudgetStat;
@@ -10,9 +11,9 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 import java.util.Set;

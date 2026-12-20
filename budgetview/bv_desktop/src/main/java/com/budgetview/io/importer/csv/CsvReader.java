@@ -2,7 +2,7 @@ package com.budgetview.io.importer.csv;
 
 import com.budgetview.desktop.importer.csv.CsvSeparator;
 import com.budgetview.io.importer.csv.utils.InvalidCsvFileFormat;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -3,12 +3,12 @@ package com.budgetview.desktop.accounts.position;
 import com.budgetview.desktop.model.SavingsBudgetStat;
 import com.budgetview.desktop.utils.AmountColors;
 import com.budgetview.model.Account;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 

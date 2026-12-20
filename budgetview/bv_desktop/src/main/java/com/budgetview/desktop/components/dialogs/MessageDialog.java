@@ -3,8 +3,8 @@ package com.budgetview.desktop.components.dialogs;
 import com.budgetview.desktop.utils.Gui;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.SplitsBuilder;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import java.awt.*;

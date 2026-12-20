@@ -1,8 +1,9 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 
 import java.util.Set;
 

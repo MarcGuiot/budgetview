@@ -3,7 +3,7 @@ package com.budgetview.functests.checkers;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.utils.Lang;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 import org.junit.Assert;
 import org.uispec4j.Button;
 import org.uispec4j.Panel;

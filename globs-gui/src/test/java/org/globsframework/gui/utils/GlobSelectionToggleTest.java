@@ -3,8 +3,8 @@ package org.globsframework.gui.utils;
 import org.globsframework.gui.DummySelectionListener;
 import org.globsframework.gui.components.GlobSelectionToggle;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Glob;
-import org.globsframework.model.repository.DefaultGlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.repository.DefaultGlobRepository;
 
 import javax.swing.*;
 import java.util.Arrays;

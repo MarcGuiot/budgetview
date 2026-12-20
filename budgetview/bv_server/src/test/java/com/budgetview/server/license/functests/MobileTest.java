@@ -13,7 +13,7 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.params.HttpClientParams;
 import org.apache.http.impl.client.DefaultHttpClient;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.globsframework.utils.TestUtils;
 
 import java.io.File;

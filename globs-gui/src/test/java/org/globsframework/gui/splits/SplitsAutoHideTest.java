@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits;
 
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 import org.uispec4j.TextBox;
 
 import javax.swing.*;

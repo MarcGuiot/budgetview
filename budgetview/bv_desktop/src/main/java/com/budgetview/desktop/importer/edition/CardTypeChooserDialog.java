@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.edition;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.model.Account;
@@ -14,19 +15,19 @@ import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class CardTypeChooserDialog {
   private GlobRepository repository;

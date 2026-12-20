@@ -1,10 +1,10 @@
 package com.budgetview.desktop.projects.utils;
 
 import com.budgetview.model.Project;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobUtils;
+import org.globsframework.core.model.utils.GlobUtils;
 
 import java.util.Comparator;
 

@@ -5,11 +5,11 @@ import org.globsframework.gui.components.GlobSelectablePanel;
 import org.globsframework.gui.splits.DummySplitsNode;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.repository.DefaultGlobRepository;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.uispec4j.Mouse;
 import org.uispec4j.Panel;
 

@@ -5,9 +5,9 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.model.util.ClosedMonthRange;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Utils;
 
 public class ReferenceTransactionFilter implements Predicate<Glob> {
 

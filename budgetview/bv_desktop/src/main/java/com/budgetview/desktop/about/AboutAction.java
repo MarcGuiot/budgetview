@@ -1,7 +1,7 @@
 package com.budgetview.desktop.about;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

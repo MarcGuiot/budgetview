@@ -1,7 +1,7 @@
 package com.budgetview.server.utils;
 
 import org.globsframework.utils.Files;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import java.io.InputStream;
 import java.text.MessageFormat;

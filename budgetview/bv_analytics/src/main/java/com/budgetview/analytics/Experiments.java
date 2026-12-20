@@ -1,9 +1,9 @@
 package com.budgetview.analytics;
 
 import com.budgetview.analytics.model.Experiment;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class Experiments {
 

@@ -2,7 +2,7 @@ package org.globsframework.sqlstreams.drivers.jdbc;
 
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.sqlstreams.SqlSelect;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;

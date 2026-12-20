@@ -1,8 +1,8 @@
 package org.globsframework.gui;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.directory.Directory;
 import org.globsframework.xml.XmlTestLogger;
 
 import java.io.IOException;

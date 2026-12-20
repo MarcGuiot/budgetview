@@ -1,6 +1,6 @@
 package com.budgetview.desktop.components.charts.histo;
 
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.util.Set;
 

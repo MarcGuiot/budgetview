@@ -3,10 +3,10 @@ package com.budgetview.desktop.importer.components;
 import com.budgetview.budgea.model.BudgeaBankField;
 import com.budgetview.budgea.model.BudgeaBankFieldType;
 import com.budgetview.budgea.model.BudgeaConnectionValue;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class CloudConnectionFieldEditorFactory {
   public static CloudConnectionFieldEditor create(Glob budgeaConnectionValue, GlobRepository repository, Directory directory) {

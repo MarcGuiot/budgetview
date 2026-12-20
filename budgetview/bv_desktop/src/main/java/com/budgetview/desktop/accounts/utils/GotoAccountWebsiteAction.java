@@ -1,15 +1,16 @@
 package com.budgetview.desktop.accounts.utils;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.browsing.BrowsingService;
 import com.budgetview.model.Account;
 import com.budgetview.model.Bank;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

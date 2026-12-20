@@ -2,9 +2,9 @@ package com.budgetview.desktop.analysis.histobuilders.range;
 
 import com.budgetview.desktop.analysis.histobuilders.HistoChartRangeListener;
 import com.budgetview.model.Month;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -5,7 +5,7 @@ import com.budgetview.server.license.model.LicenseDatabaseModel;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.drivers.jdbc.JdbcGlobsDatabase;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 public class LicenseDb {
   public static final String DATABASE_URL = "budgetview.database.url";

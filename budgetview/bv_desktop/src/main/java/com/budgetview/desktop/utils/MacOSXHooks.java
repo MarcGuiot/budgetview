@@ -2,7 +2,7 @@ package com.budgetview.desktop.utils;
 
 import com.budgetview.desktop.startup.components.OpenFilesHandler;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

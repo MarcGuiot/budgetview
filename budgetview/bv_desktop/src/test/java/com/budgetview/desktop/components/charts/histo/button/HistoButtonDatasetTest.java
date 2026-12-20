@@ -5,8 +5,8 @@ import com.budgetview.desktop.components.charts.histo.button.HistoButtonDataset;
 import junit.framework.TestCase;
 import com.budgetview.model.Month;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
 public class HistoButtonDatasetTest extends TestCase {
 

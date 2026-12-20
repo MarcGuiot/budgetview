@@ -1,17 +1,18 @@
 package org.globsframework.remote;
 
-import org.globsframework.metamodel.DummyObject;
-import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.KeyBuilder.newKey;
+import org.globsframework.metamodel.DummyObject;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.KeyBuilder.newKey;
 import org.globsframework.remote.impl.DefaultCreateRequest;
 import org.globsframework.remote.impl.DefaultDeleteRequest;
 import org.globsframework.remote.impl.DefaultUpdateRequest;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.drivers.jdbc.GlobsDatabaseTestCase;
 import org.globsframework.streams.xml.XmlGlobStreamReader;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 
 import java.util.Set;
 

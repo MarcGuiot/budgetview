@@ -2,14 +2,14 @@ package org.globsframework.gui.actions;
 
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.StringInputDialog;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeUtils;
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.utils.GlobTypeUtils;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

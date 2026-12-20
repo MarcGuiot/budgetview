@@ -1,7 +1,7 @@
 package com.budgetview.desktop.utils.dev;
 
 import com.budgetview.desktop.importer.components.SynchroErrorDialog;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

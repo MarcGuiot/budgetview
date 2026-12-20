@@ -2,8 +2,8 @@ package com.budgetview.desktop.components.charts.histo.button;
 
 import com.budgetview.shared.gui.histochart.HistoDatasetElement;
 import com.budgetview.shared.gui.histochart.utils.AbstractHistoDataset;
-import org.globsframework.model.Key;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.util.*;
 

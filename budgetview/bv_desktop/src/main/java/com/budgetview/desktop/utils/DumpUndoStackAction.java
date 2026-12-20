@@ -1,8 +1,8 @@
 package com.budgetview.desktop.utils;
 
 import com.budgetview.desktop.undo.UndoRedoService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

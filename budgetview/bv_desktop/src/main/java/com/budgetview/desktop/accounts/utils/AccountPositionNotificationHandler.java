@@ -4,17 +4,17 @@ import com.budgetview.desktop.description.Formatting;
 import com.budgetview.desktop.notifications.Notification;
 import com.budgetview.desktop.notifications.NotificationHandler;
 import com.budgetview.model.AccountPositionError;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFieldsComparator;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
+import org.globsframework.core.directory.Directory;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.globsframework.model.utils.GlobMatchers.isFalse;
+import static org.globsframework.core.model.utils.GlobMatchers.isFalse;
 
 public class AccountPositionNotificationHandler implements NotificationHandler {
 

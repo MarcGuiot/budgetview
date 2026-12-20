@@ -1,8 +1,8 @@
 package com.budgetview.server.cloud.model;
 
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.utils.GlobModelBuilder;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.utils.GlobModelBuilder;
 
 import java.util.Collection;
 

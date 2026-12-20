@@ -2,9 +2,9 @@ package com.budgetview.desktop.components.expansion;
 
 import com.budgetview.desktop.series.view.SeriesWrapper;
 import org.globsframework.gui.actions.SingleSelectionAction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class CollapseSelectionAction extends SingleSelectionAction {
   private TableExpansionModel expansionModel;

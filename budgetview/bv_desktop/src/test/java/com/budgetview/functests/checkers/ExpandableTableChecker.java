@@ -2,7 +2,7 @@ package com.budgetview.functests.checkers;
 
 import com.budgetview.desktop.components.expansion.TableExpansionColumn;
 import junit.framework.Assert;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.uispec4j.*;
 
 import javax.swing.*;
