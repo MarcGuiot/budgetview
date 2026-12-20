@@ -31,8 +31,8 @@ public class StandardMessageNotificationHandler implements NotificationHandler {
   public List<Notification> getNotifications(GlobRepository repository, Directory directory) {
     List<Notification> notifications = new ArrayList<Notification>();
     GlobList messages =
-      repository
-        .getAll(StandardMessage.TYPE, isFalse(StandardMessage.CLEARED))
+      GlobList.of(repository
+        .getAll(StandardMessage.TYPE, isFalse(StandardMessage.CLEARED)))
         .sortSelf(new GlobFieldsComparator(StandardMessage.DATE, false,
                                            StandardMessage.MESSAGE, true));
     for (Glob message : messages) {

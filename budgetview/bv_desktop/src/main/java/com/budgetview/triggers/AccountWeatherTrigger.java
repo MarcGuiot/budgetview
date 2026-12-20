@@ -43,9 +43,9 @@ public class AccountWeatherTrigger implements ChangeSetListener {
       Integer accountId = account.get(Account.ID);
       double periodMin = Double.MAX_VALUE;
       WeatherType weather = WeatherType.SUNNY;
-      GlobList stats = repository.getAll(AccountStat.TYPE,
+      GlobList stats = GlobList.of(repository.getAll(AccountStat.TYPE,
                                          and(fieldEquals(AccountStat.ACCOUNT, accountId),
-                                             fieldIn(AccountStat.MONTH, months)));
+                                             fieldIn(AccountStat.MONTH, months))));
       if (!stats.isEmpty()) {
         for (Glob accountStat : stats) {
           Double monthMin = accountStat.get(AccountStat.FUTURE_MIN_POSITION, 0.00);

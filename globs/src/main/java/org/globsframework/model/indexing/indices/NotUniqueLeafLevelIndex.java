@@ -1,5 +1,6 @@
 package org.globsframework.model.indexing.indices;
 
+import java.util.List;
 import org.globsframework.metamodel.Field;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
@@ -18,7 +19,7 @@ public class NotUniqueLeafLevelIndex implements UpdatableMultiFieldIndex, GlobRe
     this.field = field;
   }
 
-  public GlobList getGlobs() {
+  public List<Glob> getGlobs() {
     GlobList globs = new GlobList();
     for (GlobList glob : indexedGlob.values()) {
       globs.addAll(glob);
@@ -39,7 +40,7 @@ public class NotUniqueLeafLevelIndex implements UpdatableMultiFieldIndex, GlobRe
     }
   }
 
-  public GlobList findByIndex(Object value) {
+  public List<Glob> findByIndex(Object value) {
     GlobList glob = indexedGlob.get(value);
     if (glob == null) {
       return new GlobList(); // do not use empty as the caller can modify the list
@@ -67,7 +68,7 @@ public class NotUniqueLeafLevelIndex implements UpdatableMultiFieldIndex, GlobRe
 
   public GlobRepository.MultiFieldIndexed findByIndex(Field field, final Object value) {
     return new GlobRepository.MultiFieldIndexed() {
-      public GlobList getGlobs() {
+      public List<Glob> getGlobs() {
         return NotUniqueLeafLevelIndex.this.findByIndex(value);
       }
 
@@ -86,7 +87,7 @@ public class NotUniqueLeafLevelIndex implements UpdatableMultiFieldIndex, GlobRe
         }
       }
 
-      public GlobList findByIndex(Object value) {
+      public List<Glob> findByIndex(Object value) {
         return new GlobList();
       }
 

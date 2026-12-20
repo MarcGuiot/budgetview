@@ -1,5 +1,6 @@
 package com.budgetview.desktop.bank;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.components.MandatoryFieldFlag;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.components.tips.ErrorTip;
@@ -141,7 +142,7 @@ public class BankEditionDialog {
   }
 
   private Integer getEntityId() {
-    Set<Integer> ids = localRepository.getAll(BankEntity.TYPE).getValueSet(BankEntity.ID);
+    Set<Integer> ids = GlobList.of(localRepository.getAll(BankEntity.TYPE)).getValueSet(BankEntity.ID);
     int id = -1;
     while (ids.contains(id)) {
       id--;

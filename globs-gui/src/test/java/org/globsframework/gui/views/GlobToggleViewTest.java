@@ -17,7 +17,7 @@ public class GlobToggleViewTest extends GuiComponentTestCase {
       checker.parse("<dummyObject id='1' name='name1'/>" +
                     "<dummyObject id='2' name='name2'/>" +
                     "<dummyObject id='3' name='name3'/>");
-    GlobList list = repository.getAll(DummyObject.TYPE);
+    GlobList list = GlobList.of(repository.getAll(DummyObject.TYPE));
     Collections.sort(list, new GlobFieldComparator(DummyObject.NAME));
     JPanel jPanel = GlobToggleView.init(DummyObject.TYPE, list, repository, directory).getComponent();
     Panel panel = new Panel(jPanel);

@@ -50,7 +50,7 @@ public class SeriesDeletionHandler {
     }
 
     Set<Integer> seriesIds = seriesToDelete.getValueSet(Series.ID);
-    GlobList transactionsForSeries = localRepository.getAll(Transaction.TYPE, fieldIn(Transaction.SERIES, seriesIds));
+    GlobList transactionsForSeries = GlobList.of(localRepository.getAll(Transaction.TYPE, fieldIn(Transaction.SERIES, seriesIds)));
     final Ref<SeriesDeletionDialog.Action> action = new Ref<SeriesDeletionDialog.Action>(SeriesDeletionDialog.Action.CANCEL);
     if (transactionsForSeries.isEmpty()) {
       doDelete(action);

@@ -53,7 +53,7 @@ public class BankEntity {
   }
 
   public static Integer find(String bankEntityLabel, GlobRepository repository) throws ItemAmbiguity {
-    GlobList entities = repository.getAll(BankEntity.TYPE, fieldEquals(BankEntity.LABEL, bankEntityLabel));
+    GlobList entities = GlobList.of(repository.getAll(BankEntity.TYPE, fieldEquals(BankEntity.LABEL, bankEntityLabel)));
     if (entities.size() > 1) {
       throw new ItemAmbiguity("Several bank entities found with label " + bankEntityLabel);
     }

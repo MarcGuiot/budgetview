@@ -29,7 +29,7 @@ public class GlobChecker {
   public GlobList loadGlobs(String xmlInput, GlobType type) {
     GlobRepository tempGlobRepository = GlobRepositoryBuilder.createEmpty();
     parse(tempGlobRepository, xmlInput);
-    return tempGlobRepository.getAll(type);
+    return GlobList.of(tempGlobRepository.getAll(type));
   }
 
   public void assertEquals(GlobRepository repository, String xml) {

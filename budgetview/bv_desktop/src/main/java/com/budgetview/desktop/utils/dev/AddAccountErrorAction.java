@@ -21,7 +21,7 @@ public class AddAccountErrorAction extends AbstractAction {
   }
 
   public void actionPerformed(ActionEvent e) {
-    GlobList accounts = repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts());
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts()));
     if (accounts.isEmpty()) {
       return;
     }

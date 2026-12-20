@@ -83,9 +83,9 @@ public class SeriesShapeTrigger implements ChangeSetListener {
             }
             for (Integer seriesId : new Integer[]{glob.get(Transaction.SERIES),
                                                   previousId}) {
-              Glob budget = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
+              Glob budget = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
                 .findByIndex(SeriesBudget.MONTH, budgetMonthId)
-                .getGlobs().getFirst();
+                .getGlobs()).getFirst();
               Glob seriesShape = repository.find(KeyBuilder.create(SeriesShape.TYPE, seriesId));
               if (budget != null) {
                 boolean smallDiff = isSmallDiff(budget);

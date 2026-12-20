@@ -114,14 +114,14 @@ public class NavigationService implements GlobSelectionListener {
     SortedSet<Integer> selectedMonthIds = selectionService.getSelection(Month.TYPE).getSortedSet(Month.ID);
     if (Collections.disjoint(transactionMonthIds, selectedMonthIds)) {
       ClosedMonthRange range = new ClosedMonthRange(transactionMonthIds.first(), transactionMonthIds.last());
-      GlobList months = repository.getAll(Month.TYPE, GlobMatchers.fieldIn(Month.ID, range.asList()));
+      GlobList months = GlobList.of(repository.getAll(Month.TYPE, GlobMatchers.fieldIn(Month.ID, range.asList())));
       selectionService.select(months, Month.TYPE);
     }
     else if (!selectedMonthIds.containsAll(transactionMonthIds)) {
       List<Integer> monthIds = new ArrayList<Integer>();
       monthIds.addAll(selectedMonthIds);
       monthIds.addAll(transactionMonthIds);
-      GlobList months = repository.getAll(Month.TYPE, GlobMatchers.fieldIn(Month.ID, monthIds));
+      GlobList months = GlobList.of(repository.getAll(Month.TYPE, GlobMatchers.fieldIn(Month.ID, monthIds)));
       selectionService.select(months, Month.TYPE);
     }
     transactionView.setTransactionsFilter(transactions);
@@ -150,7 +150,7 @@ public class NavigationService implements GlobSelectionListener {
 
   public void gotoDataForSeriesGroup(Glob group) {
     selectionService.clear(Account.TYPE);
-    Set<Integer> seriesIds = repository.findLinkedTo(group, Series.GROUP).getValueSet(Series.ID);
+    Set<Integer> seriesIds = GlobList.of(repository.findLinkedTo(group, Series.GROUP)).getValueSet(Series.ID);
     transactionView.setSeriesFilter(seriesIds);
     select(Card.DATA, false);
   }

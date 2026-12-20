@@ -113,7 +113,7 @@ public class TransactionAnalyzerFactory {
         }
       });
 
-      GlobList matchers = repository.getAll(PreTransactionTypeMatcher.TYPE);
+      GlobList matchers = GlobList.of(repository.getAll(PreTransactionTypeMatcher.TYPE));
       for (Glob matcher : matchers) {
         if (matcher.get(PreTransactionTypeMatcher.FOR_OFX) == null) {
           if (OfxTransactionFinalizer.isOfType(matcher)) {
@@ -138,7 +138,7 @@ public class TransactionAnalyzerFactory {
   }
 
   private void registerMatchers(GlobRepository repository) {
-    for (Glob matcher : repository.getAll(PreTransactionTypeMatcher.TYPE).sort(PreTransactionTypeMatcher.ID)) {
+    for (Glob matcher : GlobList.of(repository.getAll(PreTransactionTypeMatcher.TYPE)).sort(PreTransactionTypeMatcher.ID)) {
 
       String label = matcher.get(PreTransactionTypeMatcher.LABEL);
       String originalLabel = matcher.get(PreTransactionTypeMatcher.ORIGINAL_LABEL);

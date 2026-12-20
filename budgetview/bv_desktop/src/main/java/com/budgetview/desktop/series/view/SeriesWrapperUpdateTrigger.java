@@ -92,7 +92,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
           Glob series = repository.get(key);
           Integer budgetAreaId = SeriesWrapper.getBudgetAreaForTarget(wrapper, repository).getId();
           repository.delete(wrapper);
-          GlobList subSeries = repository.findLinkedTo(repository.get(key), SubSeries.SERIES);
+          GlobList subSeries = GlobList.of(repository.findLinkedTo(repository.get(key), SubSeries.SERIES));
           for (Glob sub : subSeries) {
             repository.delete(SeriesWrapper.findAll(repository, SeriesWrapperType.SUB_SERIES, sub.get(SubSeries.ID)));
           }

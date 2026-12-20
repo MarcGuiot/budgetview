@@ -65,7 +65,7 @@ public class CloudIntroPanel implements Disposable {
 
     final AbstractAction refreshAction = new AbstractAction(Lang.get("import.fileSelection.cloud.refresh.button")) {
       public void actionPerformed(ActionEvent e) {
-        GlobList connections = repository.getAll(CloudProviderConnection.TYPE, fieldEquals(CloudProviderConnection.INITIALIZED, false));
+        GlobList connections = GlobList.of(repository.getAll(CloudProviderConnection.TYPE, fieldEquals(CloudProviderConnection.INITIALIZED, false)));
         if (connections.isEmpty()) {
           controller.showCloudDownload();
         }

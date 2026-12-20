@@ -65,7 +65,7 @@ public class MainDailyPositionsChartView extends PositionsChartView {
     if (histoChartBuilder.isDisposed()) {
       return;
     }
-    Set<Integer> accountIdSet = repository.getAll(Account.TYPE, accountMatcher).getValueSet(Account.ID);
+    Set<Integer> accountIdSet = GlobList.of(repository.getAll(Account.TYPE, accountMatcher)).getValueSet(Account.ID);
     histoChartBuilder.showAccountDailyHisto(currentMonthId, showFullMonthLabels, accountIdSet, DaySelection.EMPTY, tooltipKey, accountChartColors.getDailyColors());
   }
 
@@ -134,15 +134,15 @@ public class MainDailyPositionsChartView extends PositionsChartView {
   }
 
   protected GlobList getTransactions(Integer monthId, Integer day) {
-    Set<Integer> accountIdSet = repository.getAll(Account.TYPE, accountMatcher).getValueSet(Account.ID);
+    Set<Integer> accountIdSet = GlobList.of(repository.getAll(Account.TYPE, accountMatcher)).getValueSet(Account.ID);
     if (accountIdSet.isEmpty()) {
       return super.getTransactions(monthId, day);
     }
-    return repository.getAll(Transaction.TYPE,
+    return GlobList.of(repository.getAll(Transaction.TYPE,
                              and(fieldEquals(Transaction.POSITION_MONTH, monthId),
                                  fieldEquals(Transaction.POSITION_DAY, day),
                                  fieldIn(Transaction.ACCOUNT, accountIdSet))
-    );
+    ));
   }
 
   public void dispose() {

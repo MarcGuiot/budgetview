@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import org.globsframework.model.Glob;
 import com.budgetview.desktop.time.TimeService;
@@ -63,7 +64,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected Integer[] getBudgetId(int seriesId) {
-    return repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, seriesId))
+    return GlobList.of(repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, seriesId)))
       .sort(SeriesBudget.MONTH)
       .getValues(SeriesBudget.ID);
   }
@@ -73,7 +74,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
     for (Integer series : seriesId) {
       globMatcher = and(globMatcher, fieldEquals(Transaction.SERIES, series));
     }
-    return repository.getAll(Transaction.TYPE, globMatcher).sort(Transaction.MONTH).getValues(Transaction.ID);
+    return GlobList.of(repository.getAll(Transaction.TYPE, globMatcher)).sort(Transaction.MONTH).getValues(Transaction.ID);
   }
 
   protected void createIncomeSeries() {

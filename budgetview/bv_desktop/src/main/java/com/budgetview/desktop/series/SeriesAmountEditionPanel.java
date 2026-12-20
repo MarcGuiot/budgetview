@@ -67,7 +67,7 @@ public class SeriesAmountEditionPanel {
       new GlobSelectionListener() {
         public void selectionUpdated(GlobSelection selection) {
           if (selection.isRelevantForType(Series.TYPE)) {
-            Glob first = selection.getAll(Series.TYPE).getFirst();
+            Glob first = GlobList.of(selection.getAll(Series.TYPE)).getFirst();
             if (first == null) {
               clear();
             }
@@ -197,7 +197,7 @@ public class SeriesAmountEditionPanel {
     propagationCheckBox.setSelected(autoPropagate);
 
     if (autoPropagate) {
-      selectMonths(repository.getAll(Month.TYPE).getValueSet(Month.ID));
+      selectMonths(GlobList.of(repository.getAll(Month.TYPE)).getValueSet(Month.ID));
     }
 
     amountPanel.applyStyle(noValueDefined && !creation ? "amountPanelHighlighted" : "amountPanelNormal");
@@ -327,7 +327,7 @@ public class SeriesAmountEditionPanel {
         Integer firstMonth = monthIds.iterator().next();
         int previous = firstMonth;
         int next = firstMonth;
-        GlobList list = repository.getAll(Month.TYPE);
+        GlobList list = GlobList.of(repository.getAll(Month.TYPE));
         int realFirst = list.getFirst().get(Month.ID);
         int realLast = list.getLast().get(Month.ID);
 
@@ -378,7 +378,7 @@ public class SeriesAmountEditionPanel {
     if (autoSelectFutureMonths) {
       propagateValue(firstMonthId);
       GlobList nextMonths =
-        repository.getAll(Month.TYPE, fieldGreaterOrEqual(Month.ID, firstMonthId));
+        GlobList.of(repository.getAll(Month.TYPE, fieldGreaterOrEqual(Month.ID, firstMonthId)));
       selectionService.select(nextMonths, Month.TYPE);
     }
     else {
@@ -393,7 +393,7 @@ public class SeriesAmountEditionPanel {
     }
 
     GlobList nextMonths =
-      repository.getAll(Month.TYPE, fieldGreaterOrEqual(Month.ID, Utils.min(monthIds)));
+      GlobList.of(repository.getAll(Month.TYPE, fieldGreaterOrEqual(Month.ID, Utils.min(monthIds))));
     return nextMonths.getValueSet(Month.ID);
   }
 

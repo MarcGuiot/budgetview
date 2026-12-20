@@ -60,7 +60,7 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
   }
 
   public static void createGroupsForProjects(GlobRepository repository) {
-    for (Glob project : repository.getAll(ProjectItem.TYPE, isExpenses()).getTargets(ProjectItem.PROJECT, repository)) {
+    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT, repository)) {
       if (repository.findLinkTarget(project, Project.SERIES_GROUP) == null) {
         createGroup(project, repository);
       }

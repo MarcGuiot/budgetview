@@ -57,7 +57,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
         if (!values.contains(CurrentMonth.LAST_TRANSACTION_MONTH)) {
           return;
         }
-        GlobList series = repository.getAll(Series.TYPE);
+        GlobList series = GlobList.of(repository.getAll(Series.TYPE));
         for (Glob oneSeries : series) {
           if (!oneSeries.isTrue(Series.IS_AUTOMATIC)) {
             continue;
@@ -65,13 +65,13 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
           Integer currentMonthId = values.get(CurrentMonth.LAST_TRANSACTION_MONTH);
           ReadOnlyGlobRepository.MultiFieldIndexed seriesBudgets =
             repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, oneSeries.get(Series.ID));
-          Glob currentSeriesBudget = seriesBudgets.findByIndex(SeriesBudget.MONTH, currentMonthId)
-            .getGlobs().getFirst();
+          Glob currentSeriesBudget = GlobList.of(seriesBudgets.findByIndex(SeriesBudget.MONTH, currentMonthId)
+            .getGlobs()).getFirst();
           if (currentSeriesBudget == null || !currentSeriesBudget.isTrue(SeriesBudget.ACTIVE)) {
             continue;
           }
           Integer previousActiveMonth = null;
-          for (Glob seriesBudget : seriesBudgets.getGlobs().sort(SeriesBudget.MONTH)) {
+          for (Glob seriesBudget : GlobList.of(seriesBudgets.getGlobs()).sort(SeriesBudget.MONTH)) {
             if (seriesBudget.isTrue(SeriesBudget.ACTIVE) && seriesBudget.get(SeriesBudget.MONTH) < currentMonthId) {
               previousActiveMonth = seriesBudget.get(SeriesBudget.MONTH);
             }
@@ -103,7 +103,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
                                   Double actualAmount, GlobRepository repository) {
     ReadOnlyGlobRepository.MultiFieldIndexed budgetIndex =
       repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId);
-    Glob currentBudget = budgetIndex.findByIndex(SeriesBudget.MONTH, statMonthId).getGlobs().getFirst();
+    Glob currentBudget = GlobList.of(budgetIndex.findByIndex(SeriesBudget.MONTH, statMonthId).getGlobs()).getFirst();
     if (currentBudget == null || !currentBudget.isTrue(SeriesBudget.ACTIVE)) {
       return;
     }
@@ -114,7 +114,7 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
     }
 
     if (statMonthId.equals(currentMonthId)) {
-      GlobList seriesBudgets = budgetIndex.getGlobs().sort(SeriesBudget.MONTH);
+      GlobList seriesBudgets = GlobList.of(budgetIndex.getGlobs()).sort(SeriesBudget.MONTH);
       Integer previousMonth = null;
       int firstMonthWithObserved = Integer.MAX_VALUE;
       for (Glob budget : seriesBudgets) {
@@ -167,9 +167,9 @@ public class PastTransactionUpdateSeriesBudgetTrigger extends AbstractChangeSetL
       return;
     }
 
-    GlobList serieBudgets = repository
+    GlobList serieBudgets = GlobList.of(repository
       .findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID))
-      .getGlobs().sort(SeriesBudget.MONTH);
+      .getGlobs()).sort(SeriesBudget.MONTH);
 
     double firstMonthAmout = 0;
     int firstMonthWithObserved = 0;

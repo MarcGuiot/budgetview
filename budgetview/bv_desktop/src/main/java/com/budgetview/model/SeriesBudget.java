@@ -60,16 +60,16 @@ public class SeriesBudget {
   }
 
   public static GlobList getAll(Integer seriesId, GlobRepository repository) {
-    return repository
+    return GlobList.of(repository
       .findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
-      .getGlobs();
+      .getGlobs());
   }
 
   public static GlobList getAll(Integer seriesId, Integer monthId, GlobRepository repository) {
-    return repository
+    return GlobList.of(repository
       .findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
       .findByIndex(SeriesBudget.MONTH, monthId)
-      .getGlobs();
+      .getGlobs());
   }
 
   public static void deleteAllForSeries(Glob series, GlobRepository repository) {
@@ -77,10 +77,10 @@ public class SeriesBudget {
   }
 
   public static Glob get(Integer seriesId, Integer monthId, GlobRepository repository) {
-    return repository
+    return GlobList.of(repository
       .findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
       .findByIndex(SeriesBudget.MONTH, monthId)
-      .getGlobs()
+      .getGlobs())
       .getFirst();
   }
 

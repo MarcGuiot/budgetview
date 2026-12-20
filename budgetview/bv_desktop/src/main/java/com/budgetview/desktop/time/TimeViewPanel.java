@@ -74,7 +74,7 @@ public class TimeViewPanel extends JPanel implements MouseListener, MouseMotionL
     Font yearFont = monthFont.deriveFont((float) monthFont.getSize() - 2);
     colors = new TimeViewColors(directory, yearFont, monthFont);
     GlobList currentMonth;
-    currentMonth = repository.getAll(Month.TYPE).sort(Month.ID);
+    currentMonth = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
     if (currentMonth.isEmpty()) {
       currentMonth = new GlobList();
       for (int i = 40001; i < 40013; i++) {
@@ -373,7 +373,7 @@ public class TimeViewPanel extends JPanel implements MouseListener, MouseMotionL
 
   private void reloadMonth() {
     previousWidth = -1;
-    GlobList list = repository.getAll(Month.TYPE).sort(Month.ID);
+    GlobList list = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
     timeGraph = new TimeGraph(list, colors, timeService, getFontMetrics(colors.getYearFont()),
                               getFontMetrics(colors.getMonthFont()), this);
     timeGraph.init(getWidth());

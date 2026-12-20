@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.components;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.budgea.model.BudgeaBankFieldValue;
 import com.budgetview.budgea.model.BudgeaConnectionValue;
 import org.globsframework.model.Glob;
@@ -40,7 +41,7 @@ public class CloudConnectionListFieldEditor extends CloudConnectionFieldEditor {
   }
 
   public Glob[] createModel(Glob budgeaField, GlobRepository repository) {
-    Glob[] values = repository.findLinkedTo(budgeaField, BudgeaBankFieldValue.FIELD).toArray();
+    Glob[] values = GlobList.of(repository.findLinkedTo(budgeaField, BudgeaBankFieldValue.FIELD)).toArray();
     Glob[] model = new Glob[values.length + 1];
     model[0] = null;
     System.arraycopy(values, 0, model, 1, values.length);

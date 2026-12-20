@@ -407,7 +407,7 @@ public class CsvImporterDialog {
       }
       String newSeries = envelope + (Strings.isNotEmpty(subEnvelope) ? ":" + subEnvelope : "");
       if (Strings.isNotEmpty(newSeries)) {
-        Glob series = localRepository.getAll(ImportedSeries.TYPE, GlobMatchers.fieldEquals(ImportedSeries.NAME, newSeries)).getFirst();
+        Glob series = GlobList.of(localRepository.getAll(ImportedSeries.TYPE, GlobMatchers.fieldEquals(ImportedSeries.NAME, newSeries))).getFirst();
         if (series == null) {
           series = localRepository.create(ImportedSeries.TYPE, value(ImportedSeries.NAME, newSeries));
         }

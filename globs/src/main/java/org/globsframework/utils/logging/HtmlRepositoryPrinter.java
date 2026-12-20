@@ -61,7 +61,7 @@ class HtmlRepositoryPrinter {
   private void printType(GlobType type) {
     HtmlTable table = new HtmlTable(logger);
     table.writeHeader(createHeaderRow(type));
-    GlobList globs = repository.getAll(type);
+    GlobList globs = GlobList.of(repository.getAll(type));
     for (Glob glob : globs) {
       List<String> row = new ArrayList<String>();
       for (Field field : type.getFields()) {

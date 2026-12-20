@@ -1,5 +1,6 @@
 package com.budgetview.desktop.bank;
 
+import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import org.globsframework.model.Glob;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
@@ -94,7 +95,7 @@ public class BankChooserPanel {
 
   private Country getDefaultCountry(GlobRepository repository) {
     Set<String> countries =
-      repository.getAll(Account.TYPE, AccountMatchers.userCreatedAccounts())
+      GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedAccounts()))
         .getTargets(Account.BANK, repository)
         .getValueSet(Bank.COUNTRY);
     if (countries.isEmpty() && "fr".equals(Lang.getLocale().getLanguage())) {

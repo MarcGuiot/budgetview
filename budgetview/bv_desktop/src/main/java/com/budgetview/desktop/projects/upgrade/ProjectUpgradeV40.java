@@ -49,7 +49,7 @@ public class ProjectUpgradeV40 {
   private ProjectUpgradeV40(GlobRepository repository, PostProcessor postProcessor) {
     this.repository = repository;
     this.postProcessor = postProcessor;
-    GlobList accounts = repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts()).sortSelf(new AccountComparator());
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts())).sortSelf(new AccountComparator());
     this.defaultMainAccount = accounts.isEmpty() ? null : accounts.getFirst().get(Account.ID);
   }
 
@@ -63,7 +63,7 @@ public class ProjectUpgradeV40 {
   }
 
   private void createMissingGroupsForProjects(GlobRepository repository) {
-    for (Glob project : repository.getAll(ProjectItem.TYPE, isExpenses()).getTargets(ProjectItem.PROJECT, repository)) {
+    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT, repository)) {
       if (repository.findLinkTarget(project, Project.SERIES_GROUP) == null) {
         Glob group = repository.create(SeriesGroup.TYPE,
                                        value(SeriesGroup.BUDGET_AREA, BudgetArea.EXTRAS.getId()),
@@ -88,10 +88,10 @@ public class ProjectUpgradeV40 {
         return;
       }
 
-      GlobList transactions = repository.getAll(Transaction.TYPE,
+      GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE,
                                                 and(fieldEquals(Transaction.SERIES, projectSeriesId),
                                                     fieldEquals(Transaction.SUB_SERIES, item.get(ProjectItem.SUB_SERIES)),
-                                                    isFalse(Transaction.PLANNED)));
+                                                    isFalse(Transaction.PLANNED))));
       repository.update(item.getKey(),
                         value(ProjectItem.SUB_SERIES, null),
                         value(ProjectItem.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID));
@@ -135,8 +135,8 @@ public class ProjectUpgradeV40 {
           continue;
         }
 
-        GlobList seriesTransactions = repository.findLinkedTo(series, Transaction.SERIES);
-        GlobList mirrorTransactions = repository.findLinkedTo(mirror, Transaction.SERIES);
+        GlobList seriesTransactions = GlobList.of(repository.findLinkedTo(series, Transaction.SERIES));
+        GlobList mirrorTransactions = GlobList.of(repository.findLinkedTo(mirror, Transaction.SERIES));
         allTransactions.addAll(seriesTransactions);
         allTransactions.addAll(mirrorTransactions);
       }
@@ -250,7 +250,7 @@ public class ProjectUpgradeV40 {
           repository.delete(seriesKey);
           repository.update(project.getKey(), Project.SERIES, null);
 
-          GlobList transactions = repository.getAll(Transaction.TYPE, and(fieldEquals(Transaction.SERIES, seriesId)));
+          GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE, and(fieldEquals(Transaction.SERIES, seriesId))));
           if (!transactions.isEmpty()) {
             clearTransactionSeries(transactions, repository);
             postProcessor.add(new CreateMiscProjectItem(project, transactions));
@@ -281,9 +281,9 @@ public class ProjectUpgradeV40 {
     if (series == null) {
       return;
     }
-    GlobList transactions = repository.getAll(Transaction.TYPE,
+    GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE,
                                               and(fieldEquals(Transaction.SERIES, series.get(Series.ID)),
-                                                  isFalse(Transaction.PLANNED)));
+                                                  isFalse(Transaction.PLANNED))));
     storeSeriesBinding(series, transactions, repository);
   }
 
@@ -303,7 +303,7 @@ public class ProjectUpgradeV40 {
                         Amounts.normalize(planned / item.get(ProjectItem.MONTH_COUNT)));
     }
     else {
-      GlobList amounts = repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM);
+      GlobList amounts = GlobList.of(repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM));
       Glob[] amountsArray = amounts.toArray();
       double[] plannedAmounts = Amounts.adjustTotal(amounts.getValues(ProjectItemAmount.PLANNED_AMOUNT), planned);
       for (int i = 0; i < amountsArray.length; i++) {
@@ -362,7 +362,7 @@ public class ProjectUpgradeV40 {
   private class UpdateSequenceNumbers implements PostProcessor.Functor {
     public void apply(GlobRepository repository) {
       for (Glob project : repository.getAll(Project.TYPE)) {
-        GlobList items = repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT));
+        GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT)));
         if (items.containsValue(ProjectItem.SEQUENCE_NUMBER, null)) {
           items.sortSelf(new GlobFieldsComparator(ProjectItem.FIRST_MONTH, true, ProjectItem.LABEL, true));
           int index = 0;

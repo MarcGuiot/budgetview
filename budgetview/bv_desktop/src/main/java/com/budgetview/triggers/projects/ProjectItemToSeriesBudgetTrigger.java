@@ -93,8 +93,8 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
     }
 
     GlobList transactions =
-      repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
-        .getGlobs()
+      GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
+        .getGlobs())
         .filterSelf(isFalse(Transaction.PLANNED), repository);
 
     // Gather months for the transactions associated to this project item

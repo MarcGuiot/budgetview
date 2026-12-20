@@ -91,7 +91,7 @@ public class XmlGlobWriter {
     GlobList children = new GlobList();
     for (Link link : inLinks) {
       if (link.hasAnnotation(ContainmentLink.class)) {
-        GlobList list = repository.findLinkedTo(target, link);
+        GlobList list = GlobList.of(repository.findLinkedTo(target, link));
         children.addAll(list);
       }
     }

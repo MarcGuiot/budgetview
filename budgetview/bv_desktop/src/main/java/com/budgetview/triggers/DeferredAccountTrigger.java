@@ -59,9 +59,9 @@ public class DeferredAccountTrigger implements ChangeSetListener {
           if (values.contains(Account.NAME)) {
             if (repository.get(key).get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
               Glob deferredSeries =
-                repository.getAll(Series.TYPE,
+                GlobList.of(repository.getAll(Series.TYPE,
                                   and(fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
-                                      fieldEquals(Series.FROM_ACCOUNT, key.get(Account.ID)))).getFirst();
+                                      fieldEquals(Series.FROM_ACCOUNT, key.get(Account.ID))))).getFirst();
               if (deferredSeries != null) {
                 repository.update(deferredSeries.getKey(), Series.NAME, values.get(Account.NAME));
               }
@@ -91,10 +91,10 @@ public class DeferredAccountTrigger implements ChangeSetListener {
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
     if (changedTypes.contains(Account.TYPE)) {
       final GlobList deferredSeries =
-        repository.getAll(Series.TYPE,
+        GlobList.of(repository.getAll(Series.TYPE,
                           and(
                             fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
-                            isNotNull(Series.FROM_ACCOUNT)));
+                            isNotNull(Series.FROM_ACCOUNT))));
       repository.safeApply(Account.TYPE,
                            fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()),
                            new GlobFunctor() {
@@ -115,9 +115,9 @@ public class DeferredAccountTrigger implements ChangeSetListener {
     try {
       repository.startChangeSet();
       final GlobList deferredSeries =
-        repository.getAll(Series.TYPE,
+        GlobList.of(repository.getAll(Series.TYPE,
                           and(fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
-                              fieldEquals(Series.FROM_ACCOUNT, key.get(Account.ID))));
+                              fieldEquals(Series.FROM_ACCOUNT, key.get(Account.ID)))));
       for (Glob series : deferredSeries) {
         SeriesDeletionTrigger.propagateSeriesDeletion(series.getKey(), true, repository);
       }

@@ -23,8 +23,8 @@ public class ProjectAccountGraphTrigger implements ChangeSetListener {
 
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
       if (changedTypes.contains(Account.TYPE)) {
-        Set<Integer> accountIds = repository.getAll(Account.TYPE).getValueSet(Account.ID);
-        accountIds.removeAll(repository.getAll(ProjectAccountGraph.TYPE).getValueSet(ProjectAccountGraph.ACCOUNT));
+        Set<Integer> accountIds = GlobList.of(repository.getAll(Account.TYPE)).getValueSet(Account.ID);
+        accountIds.removeAll(GlobList.of(repository.getAll(ProjectAccountGraph.TYPE)).getValueSet(ProjectAccountGraph.ACCOUNT));
         for (Integer accountId : accountIds) {
           repository.findOrCreate(KeyBuilder.create(ProjectAccountGraph.TYPE, accountId));
         }

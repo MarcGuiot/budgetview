@@ -38,13 +38,13 @@ public class TransactionMatchers {
     accountIds = new HashSet<Integer>(accountIds);
     if (accountIds.contains(Account.MAIN_SUMMARY_ACCOUNT_ID)) {
       accountIds.addAll(
-        repository.getAll(Account.TYPE).filterSelf(
+        GlobList.of(repository.getAll(Account.TYPE)).filterSelf(
           not(fieldEquals(Account.ACCOUNT_TYPE, AccountType.SAVINGS.getId())), repository)
           .getValueSet(Account.ID));
     }
     if (accountIds.contains(Account.SAVINGS_SUMMARY_ACCOUNT_ID)) {
       accountIds.addAll(
-        repository.getAll(Account.TYPE)
+        GlobList.of(repository.getAll(Account.TYPE))
           .filterSelf(fieldEquals(Account.ACCOUNT_TYPE, AccountType.SAVINGS.getId()), repository)
           .getValueSet(Account.ID));
     }

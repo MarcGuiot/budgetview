@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.dev;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.*;
@@ -29,7 +30,7 @@ public class DumpRepositoryAction extends AbstractAction {
 
   public void doPrint(GlobType... types) {
 
-    GlobPrinter.print(repository.getAll(Transaction.TYPE, isNull(Transaction.IMPORT)));
+    GlobPrinter.print(GlobList.of(repository.getAll(Transaction.TYPE, isNull(Transaction.IMPORT))));
 
     GlobPrinter.init(repository)
       .showOnly(types)

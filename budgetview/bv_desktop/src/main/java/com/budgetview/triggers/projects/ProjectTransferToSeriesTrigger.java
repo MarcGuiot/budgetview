@@ -94,7 +94,7 @@ public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
       if (mirrorId != null) {
         Glob mirror = repository.find(KeyBuilder.create(Series.TYPE, mirrorId));
         if (mirror != null) {
-          Transaction.uncategorize(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES)), repository);
+          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES))), repository);
           repository.delete(mirror);
         }
       }

@@ -68,9 +68,9 @@ public class BudgetStatTrigger implements ChangeSetListener {
   private void computeStat(GlobRepository repository, int summaryAccountId, AccountType accountType) {
     BudgetStatComputer budgetStatComputer = new BudgetStatComputer(summaryAccountId, repository);
     Set<Integer> accountIds =
-      repository.getAll(Account.TYPE,
+      GlobList.of(repository.getAll(Account.TYPE,
                         and(fieldEquals(Account.ACCOUNT_TYPE, accountType.getId()),
-                            not(GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()))))
+                            not(GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())))))
         .getValueSet(Account.ID);
     Glob[] transactions = Transaction
       .getAllSortedByPositionDate(repository,
@@ -84,7 +84,7 @@ public class BudgetStatTrigger implements ChangeSetListener {
       budgetStatComputer.minSummaryPosition.newMonth(transactions[transactions.length - 1].get(Transaction.POSITION_MONTH));
     }
 
-    Integer[] months = repository.getAll(Month.TYPE).getSortedArray(Month.ID);
+    Integer[] months = GlobList.of(repository.getAll(Month.TYPE)).getSortedArray(Month.ID);
     for (Integer accountId : accountIds) {
       Glob last = null;
       for (Integer month : months) {
@@ -155,7 +155,7 @@ public class BudgetStatTrigger implements ChangeSetListener {
     }
 
     private void complete() {
-      GlobList months = repository.getAll(Month.TYPE).sort(Month.ID);
+      GlobList months = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
       for (Glob month : months) {
         Integer monthId = month.get(Month.ID);
         FieldValuesBuilder values =

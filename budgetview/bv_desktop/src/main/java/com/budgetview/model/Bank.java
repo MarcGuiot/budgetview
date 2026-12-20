@@ -88,8 +88,8 @@ public class Bank {
   }
 
   public static Glob findByProviderId(int provider, int providerBankId, GlobRepository repository) {
-    GlobList banks = repository.getAll(TYPE, and(fieldEquals(PROVIDER, provider),
-                                                 fieldEquals(PROVIDER_ID, providerBankId)));
+    GlobList banks = GlobList.of(repository.getAll(TYPE, and(fieldEquals(PROVIDER, provider),
+                                                 fieldEquals(PROVIDER_ID, providerBankId))));
     return banks.isEmpty() ? null : banks.getFirst();
   }
 

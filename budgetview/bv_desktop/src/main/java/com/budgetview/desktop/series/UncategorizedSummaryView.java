@@ -62,7 +62,7 @@ public class UncategorizedSummaryView
 
     SortedSet<Integer> selectedMonthIds = selectionService.getSelection(Month.TYPE).getSortedSet(Month.ID);
     GlobList budgetStats =
-      repository.getAll(BudgetStat.TYPE, fieldIn(BudgetStat.MONTH, selectedMonthIds))
+      GlobList.of(repository.getAll(BudgetStat.TYPE, fieldIn(BudgetStat.MONTH, selectedMonthIds)))
         .sort(BudgetStat.MONTH);
 
     if (!repository.contains(Transaction.TYPE) || budgetStats.isEmpty()) {

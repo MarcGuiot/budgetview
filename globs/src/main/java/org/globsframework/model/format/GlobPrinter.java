@@ -85,7 +85,7 @@ public class GlobPrinter {
   private GlobPrinter(GlobRepository repository) {
     this.repository = repository;
     this.types = repository.getTypes();
-    this.globs = repository.getAll();
+    this.globs = GlobList.of(repository.getAll());
   }
 
   private GlobPrinter(GlobList list) {

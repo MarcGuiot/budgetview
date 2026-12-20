@@ -60,7 +60,7 @@ public class MonthsToSeriesBudgetTrigger extends AbstractChangeSetListener {
   }
 
   public static void addMonth(GlobRepository repository, final Integer monthId) {
-    GlobList seriesList = repository.getAll(Series.TYPE,
+    GlobList seriesList = GlobList.of(repository.getAll(Series.TYPE,
                                             GlobMatchers.and(
                                               GlobMatchers.or(
                                                 GlobMatchers.isNull(Series.LAST_MONTH),
@@ -69,7 +69,7 @@ public class MonthsToSeriesBudgetTrigger extends AbstractChangeSetListener {
                                               GlobMatchers.or(
                                                 GlobMatchers.isNull(Series.FIRST_MONTH),
                                                 GlobMatchers.fieldLessOrEqual(Series.FIRST_MONTH, monthId)
-                                              )));
+                                              ))));
     for (Glob series : seriesList) {
       addMonthForSeries(repository, monthId, series);
     }
@@ -91,7 +91,7 @@ public class MonthsToSeriesBudgetTrigger extends AbstractChangeSetListener {
     if (!index.findByIndex(SeriesBudget.MONTH, monthId).getGlobs().isEmpty()) {
       return;
     }
-    GlobList globs = index.getGlobs();
+    GlobList globs = GlobList.of(index.getGlobs());
     Glob[] existingSeriesBudget = globs.sort(SeriesBudget.MONTH).toArray();
 
     Pair<Integer, Integer> startEndMonth = Account.getValidMonth(series, repository);

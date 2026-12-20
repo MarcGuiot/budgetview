@@ -38,13 +38,13 @@ public class SeriesGroupMenu {
     menu.removeAll();
 
     Glob series = repository.get(seriesKey);
-    GlobList groups = repository.getAll(SeriesGroup.TYPE,
+    GlobList groups = GlobList.of(repository.getAll(SeriesGroup.TYPE,
                                         and(fieldEquals(SeriesGroup.BUDGET_AREA, series.get(Series.BUDGET_AREA)),
                                             new Predicate<Glob>() {
                                               public boolean test(Glob group) {
                                                 return !SeriesGroup.isForProject(group, repository);
                                               }
-                                            }))
+                                            })))
       .sort(SeriesGroup.NAME);
     for (Glob group : groups) {
       menu.add(new JMenuItem(new AddToExistingSeriesGroupAction(seriesKey, group, repository)));

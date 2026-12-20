@@ -413,8 +413,8 @@ public class HistoChartBuilder implements Disposable {
     builder.setKey(KeyBuilder.create(Series.TYPE, seriesId));
 
     GlobList list =
-      repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
-        .getGlobs()
+      GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
+        .getGlobs())
         .filterSelf(GlobMatchers.isTrue(SeriesBudget.ACTIVE), repository)
         .sort(SeriesBudget.MONTH);
 

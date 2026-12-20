@@ -71,7 +71,7 @@ public class ImportPreviewTargetCombo {
     else {
       accountId = AccountFinder.findBestAccount(importedTransactions, globalRepository);
 
-      Glob associatedImportedAccount = repository.getAll(RealAccount.TYPE)
+      Glob associatedImportedAccount = GlobList.of(repository.getAll(RealAccount.TYPE))
         .filter(GlobMatchers.fieldEquals(RealAccount.ACCOUNT, accountId), repository)
         .getFirst();
       if (associatedImportedAccount != null && !RealAccount.areNearEquivalent(associatedImportedAccount, realAccount)) {
@@ -100,7 +100,7 @@ public class ImportPreviewTargetCombo {
     newAccountIndex = 0;
 
     int index = 1;
-    for (final Glob account : repository.getAll(Account.TYPE, AccountMatchers.nonSummaryAccounts()).sortSelf(new AccountComparator())) {
+    for (final Glob account : GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.nonSummaryAccounts())).sortSelf(new AccountComparator())) {
       actions.add(new ComboAction(Lang.get("import.preview.targetCombo.existingAccount", account.get(Account.NAME))) {
         public void actionPerformed(ActionEvent e) {
           callback.processAccount(account);

@@ -96,10 +96,10 @@ public class AccountPositionEditionPanel {
 
   private void updateTransactionInfo(Glob account, GlobRepository transactionsRepository) {
     Glob currentMonth = transactionsRepository.get(CurrentMonth.KEY);
-    transaction = transactionsRepository.getAll(Transaction.TYPE,
+    transaction = GlobList.of(transactionsRepository.getAll(Transaction.TYPE,
                                                 TransactionMatchers.realTransactions(account.get(Account.ID),
                                                                                      currentMonth.get(CurrentMonth.CURRENT_MONTH),
-                                                                                     currentMonth.get(CurrentMonth.CURRENT_DAY)))
+                                                                                     currentMonth.get(CurrentMonth.CURRENT_DAY))))
       .sortSelf(TransactionComparator.ASCENDING_ACCOUNT).getLast();
     if (transaction != null) {
       selectionService.select(transaction);

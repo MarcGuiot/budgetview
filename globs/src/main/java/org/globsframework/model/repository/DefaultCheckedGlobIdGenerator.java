@@ -69,7 +69,7 @@ public class DefaultCheckedGlobIdGenerator implements GlobIdGenerator {
       return 0;
     }
 
-    GlobList globs = repository.getAll(keyField.getGlobType());
+    GlobList globs = GlobList.of(repository.getAll(keyField.getGlobType()));
     if (globs.isEmpty()) {
       return -1;
     }

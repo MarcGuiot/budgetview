@@ -80,7 +80,7 @@ public class BudgetAreaStatFilter implements Predicate<Glob> {
     int notActive = 0;
     for (Integer monthId : selectedMonthIds) {
       GlobList seriesBudget =
-        seriesBudgetIndex.findByIndex(SeriesBudget.MONTH, monthId).getGlobs();
+        GlobList.of(seriesBudgetIndex.findByIndex(SeriesBudget.MONTH, monthId).getGlobs());
       if (seriesBudget.size() == 0 || !seriesBudget.getFirst().isTrue(SeriesBudget.ACTIVE)) {
         notActive++;
       }

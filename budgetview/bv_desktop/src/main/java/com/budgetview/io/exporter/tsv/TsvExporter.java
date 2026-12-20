@@ -57,8 +57,8 @@ public class TsvExporter implements Exporter {
     writer.write('\n');
 
     GlobList transactions =
-      repository
-        .getAll(Transaction.TYPE, TransactionMatchers.exportableTransactions())
+      GlobList.of(repository
+        .getAll(Transaction.TYPE, TransactionMatchers.exportableTransactions()))
         .sortSelf(TransactionComparator.DESCENDING_SPLIT_AFTER);
 
     List<GlobStringifier> stringifiers = Arrays.asList(

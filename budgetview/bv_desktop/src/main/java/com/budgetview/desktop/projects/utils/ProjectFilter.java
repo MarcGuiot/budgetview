@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects.utils;
 
+import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import com.budgetview.model.ProjectItem;
 import org.globsframework.model.Glob;
@@ -29,7 +30,7 @@ public class ProjectFilter implements Predicate<Glob> {
     }
 
     Integer lastItemMonth =
-      repository.getAll(ProjectItem.TYPE, linkedTo(project.getKey(), ProjectItem.PROJECT))
+      GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(project.getKey(), ProjectItem.PROJECT)))
         .getSortedSet(ProjectItem.FIRST_MONTH)
         .last();
 

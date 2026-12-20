@@ -16,7 +16,7 @@ public class IrregularSeriesBudgetCreationTrigger extends AbstractChangeSetListe
         }
         ReadOnlyGlobRepository.MultiFieldIndexed index =
           repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, values.get(Series.ID));
-        GlobList months = repository.getAll(Month.TYPE);
+        GlobList months = GlobList.of(repository.getAll(Month.TYPE));
         for (Glob month : months) {
           createSeriesBudget(values, repository, month.get(Month.ID), index);
         }

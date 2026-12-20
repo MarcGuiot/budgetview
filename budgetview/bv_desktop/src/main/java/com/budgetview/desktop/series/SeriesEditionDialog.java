@@ -368,8 +368,8 @@ public class SeriesEditionDialog {
                                                    dialog, localRepository, localDirectory) {
       protected Integer getMonthLimit() {
         GlobList transactions =
-          localRepository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, currentSeries.get(Series.ID))
-            .getGlobs()
+          GlobList.of(localRepository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, currentSeries.get(Series.ID))
+            .getGlobs())
             .filterSelf(isFalse(Transaction.PLANNED), localRepository)
             .sort(Transaction.BUDGET_MONTH);
         Glob firstMonth = transactions.getFirst();
@@ -397,8 +397,8 @@ public class SeriesEditionDialog {
                                                  dialog, localRepository, localDirectory) {
       protected Integer getMonthLimit() {
         GlobList transactions =
-          localRepository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, currentSeries.get(Series.ID))
-            .getGlobs()
+          GlobList.of(localRepository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, currentSeries.get(Series.ID))
+            .getGlobs())
             .sort(Transaction.BUDGET_MONTH);
         Glob lastMonth = transactions.getLast();
         if (lastMonth == null) {
@@ -506,7 +506,7 @@ public class SeriesEditionDialog {
   }
 
   private void retrieveAssociatedTransactions(Glob series) {
-    selectedTransactions = repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID)).getGlobs();
+    selectedTransactions = GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID)).getGlobs());
     Integer mirrorId = series.get(Series.MIRROR_SERIES);
     if (mirrorId != null) {
       selectedTransactions.addAll(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, mirrorId).getGlobs());
@@ -644,7 +644,7 @@ public class SeriesEditionDialog {
 
   public static void loadSeries(LocalGlobRepository localRepository, GlobRepository repository) {
     GlobList seriesList =
-      repository.getAll(Series.TYPE, not(fieldEquals(Series.BUDGET_AREA, BudgetArea.UNCATEGORIZED.getId())));
+      GlobList.of(repository.getAll(Series.TYPE, not(fieldEquals(Series.BUDGET_AREA, BudgetArea.UNCATEGORIZED.getId()))));
 
     GlobList globsToLoad = new GlobList();
     for (Glob series : seriesList) {
@@ -653,7 +653,7 @@ public class SeriesEditionDialog {
                                                 series.get(Series.ID)).getGlobs());
       ReadOnlyGlobRepository.MultiFieldIndexed index =
         repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID));
-      globsToLoad.addAll(index.getGlobs().filterSelf(isFalse(Transaction.PLANNED), repository));
+      globsToLoad.addAll(GlobList.of(index.getGlobs()).filterSelf(isFalse(Transaction.PLANNED), repository));
     }
     localRepository.reset(globsToLoad, SeriesBudget.TYPE, Series.TYPE, Transaction.TYPE);
   }
@@ -798,7 +798,7 @@ public class SeriesEditionDialog {
     }
 
     private void update(GlobRepository repository) {
-      GlobList allSeries = repository.getAll(Series.TYPE);
+      GlobList allSeries = GlobList.of(repository.getAll(Series.TYPE));
       for (Glob series : allSeries) {
         if (!Series.isValid(series)) {
           okAction.setEnabled(false);
@@ -822,7 +822,7 @@ public class SeriesEditionDialog {
               && (values.contains(Series.IS_AUTOMATIC) || series.isTrue(Series.IS_AUTOMATIC))) {
             // le trigger de passage en automatique peut ne pas etre encore appelle
             GlobList seriesBudgets =
-              repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, series.get(Series.ID)));
+              GlobList.of(repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, series.get(Series.ID))));
             Glob currentMonth = repository.get(CurrentMonth.KEY);
             for (Glob budget : seriesBudgets) {
               if (budget.get(SeriesBudget.MONTH) > currentMonth.get(CurrentMonth.LAST_TRANSACTION_MONTH)) {

@@ -97,7 +97,7 @@ public class AutoCloudImportView extends View {
           public void actionPerformed(ActionEvent e) {
             autoImporter.applyChanges(months);
             System.out.println("AutoCloudImportView.importCompleted.actionPerformed: " + createdTransactionImports);
-            GlobList transactions = repository.getAll(Transaction.TYPE, GlobMatchers.linkedTo(createdTransactionImports, Transaction.IMPORT));
+            GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE, GlobMatchers.linkedTo(createdTransactionImports, Transaction.IMPORT)));
             directory.get(NavigationService.class).gotoCategorization(transactions, false);
             switchToMainPanel.run();
           }

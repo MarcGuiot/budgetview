@@ -58,7 +58,7 @@ public class DailyAccountPositionComputer {
 
         Predicate<Glob> accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
 
-        GlobList transactions = repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId)
+        GlobList transactions = GlobList.of(repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId))
           .filterSelf(accountMatcher, repository)
           .sortSelf(TransactionComparator.ASCENDING_ACCOUNT);
 
@@ -99,7 +99,7 @@ public class DailyAccountPositionComputer {
     Double lastValue = getLastValue(accountMatcher, monthIdsToShow.get(0), position, repository);
 
     for (int monthId : monthIdsToShow) {
-      GlobList transactions = repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId)
+      GlobList transactions = GlobList.of(repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId))
         .filterSelf(accountMatcher, repository)
         .sortSelf(TransactionComparator.ASCENDING_ACCOUNT);
 
@@ -153,7 +153,7 @@ public class DailyAccountPositionComputer {
     Integer monthId = currentMonthId;
     monthId = Month.previous(monthId);
     while (callback.transaction == null && repository.find(KeyBuilder.create(Month.TYPE, monthId)) != null) {
-      repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId).safeApply(callback, repository);
+      GlobList.of(repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId)).safeApply(callback, repository);
       monthId = Month.previous(monthId);
     }
     if (callback.transaction != null) {
@@ -163,7 +163,7 @@ public class DailyAccountPositionComputer {
     FirstGlobFunctor firstCallback = new FirstGlobFunctor(accountMatcher);
     monthId = currentMonthId;
     while (firstCallback.transaction == null && repository.find(KeyBuilder.create(Month.TYPE, monthId)) != null) {
-      repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId).safeApply(firstCallback, repository);
+      GlobList.of(repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId)).safeApply(firstCallback, repository);
       monthId = Month.previous(monthId);
     }
     if (firstCallback.transaction == null) {

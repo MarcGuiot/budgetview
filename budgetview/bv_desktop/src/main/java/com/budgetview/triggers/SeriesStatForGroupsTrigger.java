@@ -82,7 +82,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
     if (changedTypes.contains(SeriesStat.TYPE)) {
       repository.delete(SeriesStat.TYPE, isSummaryForGroup());
-      updateAll(repository.getAll(SeriesGroup.TYPE).getValueSet(SeriesGroup.ID), repository);
+      updateAll(GlobList.of(repository.getAll(SeriesGroup.TYPE)).getValueSet(SeriesGroup.ID), repository);
     }
   }
 
@@ -94,8 +94,8 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
 
   private void updateStatForGroup(Integer groupId, GlobRepository repository) {
 
-    Set<Integer> seriesIds = repository.getAll(Series.TYPE, fieldEquals(Series.GROUP, groupId)).getValueSet(Series.ID);
-    GlobList seriesStatList = repository.getAll(SeriesStat.TYPE, and(isSummaryForSeries(), fieldIn(SeriesStat.TARGET, seriesIds)));
+    Set<Integer> seriesIds = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.GROUP, groupId))).getValueSet(Series.ID);
+    GlobList seriesStatList = GlobList.of(repository.getAll(SeriesStat.TYPE, and(isSummaryForSeries(), fieldIn(SeriesStat.TARGET, seriesIds))));
 
     for (Integer monthId : seriesStatList.getValueSet(SeriesStat.MONTH)) {
       FieldValuesBuilder values = new FieldValuesBuilder();

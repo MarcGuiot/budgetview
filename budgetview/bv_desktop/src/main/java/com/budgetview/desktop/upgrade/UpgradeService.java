@@ -17,7 +17,7 @@ public class UpgradeService {
   public void upgradeBankData(GlobRepository repository, Glob version) {
     repository.startChangeSet();
     try {
-      GlobList accounts = repository.getAll(Account.TYPE);
+      GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
       for (Glob account : accounts) {
         if (Account.SUMMARY_ACCOUNT_IDS.contains(account.get(Account.ID))) {
           continue;
@@ -44,10 +44,10 @@ public class UpgradeService {
   }
 
   public void updateOperations(GlobRepository repository, Glob account) {
-    GlobList transactions = repository.getAll(Transaction.TYPE,
+    GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE,
                                               GlobMatchers.and(
                                               GlobMatchers.fieldEquals(Transaction.ACCOUNT, account.get(Account.ID)),
-                                              GlobMatchers.fieldEquals(Transaction.PLANNED, false)));
+                                              GlobMatchers.fieldEquals(Transaction.PLANNED, false))));
     TransactionAnalyzerFactory analyzerFactory = directory.get(TransactionAnalyzerFactory.class);
     TransactionAnalyzer transactionAnalyzer = analyzerFactory.getAnalyzer();
     transactionAnalyzer.processTransactions(account.get(Account.BANK), transactions, repository);

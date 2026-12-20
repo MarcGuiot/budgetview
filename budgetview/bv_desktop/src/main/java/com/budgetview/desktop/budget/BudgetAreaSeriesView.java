@@ -125,7 +125,7 @@ public class BudgetAreaSeriesView extends View implements Filterable {
     for (SeriesRepeatComponentFactory.SeriesButtonsUpdater updater : signpostUpdaters) {
       updater.releaseSignpost();
     }
-    List<Key> newStat = repository.getAll(PeriodSeriesStat.TYPE, statFilter)
+    List<Key> newStat = GlobList.of(repository.getAll(PeriodSeriesStat.TYPE, statFilter))
       .sortSelf(comparator)
       .toKeyList();
     seriesRepeat.startUpdate();

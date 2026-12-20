@@ -101,8 +101,8 @@ public class ProjectItem {
       return planned * monthCount;
     }
 
-    return repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItem.get(ID))
-      .getGlobs()
+    return GlobList.of(repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItem.get(ID))
+      .getGlobs())
       .getSum(ProjectItemAmount.PLANNED_AMOUNT);
   }
 
@@ -137,10 +137,10 @@ public class ProjectItem {
     if (series == null) {
       return null;
     }
-    GlobList items = repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES));
+    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES)));
     Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
     if (items.isEmpty() && mirrorSeriesId != null) {
-      items = repository.getAll(ProjectItem.TYPE, fieldEquals(ProjectItem.SERIES, mirrorSeriesId));
+      items = GlobList.of(repository.getAll(ProjectItem.TYPE, fieldEquals(ProjectItem.SERIES, mirrorSeriesId)));
       if (items.isEmpty()) {
         return null;
       }
@@ -152,11 +152,11 @@ public class ProjectItem {
   }
 
   public static GlobList getItemsForSeries(Integer seriesId, GlobRepository repository) {
-    return repository.findByIndex(ProjectItem.SERIES_INDEX, seriesId);
+    return GlobList.of(repository.findByIndex(ProjectItem.SERIES_INDEX, seriesId));
   }
 
   public static Integer getNextSequenceNumber(Integer projectId, GlobRepository repository) {
-    SortedSet<Integer> numbers = repository.getAll(TYPE, fieldEquals(PROJECT, projectId))
+    SortedSet<Integer> numbers = GlobList.of(repository.getAll(TYPE, fieldEquals(PROJECT, projectId)))
       .getSortedSet(SEQUENCE_NUMBER);
     if (numbers.isEmpty()) {
       return 0;

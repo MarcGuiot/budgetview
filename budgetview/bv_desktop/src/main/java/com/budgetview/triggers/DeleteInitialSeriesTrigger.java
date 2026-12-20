@@ -21,7 +21,7 @@ public class DeleteInitialSeriesTrigger extends DefaultChangeSetListener {
         Glob transactionImport = repository.find(key);
         if (transactionImport != null) {
           if (transactionImport.isTrue(TransactionImport.IS_WITH_SERIES) && transactionImport.isTrue(TransactionImport.REPLACE_SERIES)) {
-            GlobList seriesList = repository.getAll(Series.TYPE, fieldEquals(Series.IS_INITIAL, Boolean.TRUE));
+            GlobList seriesList = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.IS_INITIAL, Boolean.TRUE)));
             for (Glob series : seriesList) {
               if (repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID))
                 .getGlobs().isEmpty()) {

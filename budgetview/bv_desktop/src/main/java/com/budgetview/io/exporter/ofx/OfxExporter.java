@@ -48,7 +48,7 @@ public class OfxExporter implements Exporter {
   private void write() {
     writer.writeHeader();
 
-    GlobList accounts = repository.getAll(Account.TYPE).sort(Account.ID);
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE)).sort(Account.ID);
 
     for (Glob account : accounts) {
       if (Account.SUMMARY_ACCOUNT_IDS.contains(account.get(Account.ID))) {
@@ -58,7 +58,7 @@ public class OfxExporter implements Exporter {
         String bankEntity = account.get(Account.BANK_ENTITY_LABEL);
         if (bankEntity == null) {
           Glob bank = repository.findLinkTarget(account, Account.BANK);
-          GlobList bankEntities = repository.findLinkedTo(bank, BankEntity.BANK);
+          GlobList bankEntities = GlobList.of(repository.findLinkedTo(bank, BankEntity.BANK));
           if (!bankEntities.isEmpty()) {
             bankEntity = bankEntities.getFirst().get(BankEntity.LABEL);
           }

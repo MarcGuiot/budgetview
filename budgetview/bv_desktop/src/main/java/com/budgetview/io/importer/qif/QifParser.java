@@ -242,7 +242,7 @@ public class QifParser {
 
   private void addEnveloppe(String line) {
     String seriesName = line.trim();
-    Glob series = globRepository.getAll(ImportedSeries.TYPE, fieldEquals(ImportedSeries.NAME, seriesName)).getFirst();
+    Glob series = GlobList.of(globRepository.getAll(ImportedSeries.TYPE, fieldEquals(ImportedSeries.NAME, seriesName))).getFirst();
     if (series == null) {
       series = globRepository.create(ImportedSeries.TYPE, value(ImportedSeries.NAME, seriesName));
     }

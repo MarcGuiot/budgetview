@@ -83,9 +83,9 @@ public class PositionTrigger implements ChangeSetListener {
       Set<Integer> allDeferredAccountIds = getAllDeferredAccounts(repository);
 
       Set<Integer> allAccountIds =
-        repository.getAll(Account.TYPE,
+        GlobList.of(repository.getAll(Account.TYPE,
                           and(not(fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())),
-                              not(contained(Account.ID, accountIds))))
+                              not(contained(Account.ID, accountIds)))))
           .getValueSet(Account.ID);
       updateTransactionImpactAccounts(repository, changeSet, Collections.<Integer>emptySet(), allAccountIds,
                                       Collections.<Integer>emptySet(), false, transactions, allDeferredAccountIds);
@@ -96,8 +96,8 @@ public class PositionTrigger implements ChangeSetListener {
   }
 
   private Set<Integer> getAllDeferredAccounts(GlobRepository repository) {
-    return repository.getAll(Account.TYPE,
-                             fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())).getValueSet(Account.ID);
+    return GlobList.of(repository.getAll(Account.TYPE,
+                             fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()))).getValueSet(Account.ID);
   }
 
   public static void computeTotal(GlobRepository repository, final Glob[] transactions) {
@@ -108,7 +108,7 @@ public class PositionTrigger implements ChangeSetListener {
     Glob month = repository.get(CurrentMonth.KEY);
     Integer monthId = month.get(CurrentMonth.LAST_TRANSACTION_MONTH);
     Integer day = month.get(CurrentMonth.LAST_TRANSACTION_DAY);
-    GlobList globs = repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId);
+    GlobList globs = GlobList.of(repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId));
     for (Integer id : deferredAccountIds) {
       Glob lastTransaction = null;
       double total = 0;
@@ -156,7 +156,7 @@ public class PositionTrigger implements ChangeSetListener {
     Predicate<Glob> futureOperations = getMatcherForFutureOperations(currentMonth.get(CurrentMonth.CURRENT_MONTH), currentMonth.get(CurrentMonth.CURRENT_DAY));
 
     {
-      GlobList accounts = repository.getAll(Account.TYPE);
+      GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
       GlobList tmp = new GlobList();
       for (Glob account : accounts) {
         if (AccountType.MAIN.getId().equals(account.get(Account.ACCOUNT_TYPE))
@@ -170,7 +170,7 @@ public class PositionTrigger implements ChangeSetListener {
     }
 //    if (savingsPositionComputed)
     {
-      GlobList accounts = repository.getAll(Account.TYPE);
+      GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
       GlobList tmp = new GlobList();
       for (Glob account : accounts) {
         if (AccountType.SAVINGS.getId().equals(account.get(Account.ACCOUNT_TYPE))
@@ -615,8 +615,8 @@ public class PositionTrigger implements ChangeSetListener {
 
     int lastTrDate = getLastTransactionDate(repository);
 
-    Set<Integer> deferredAccounts = repository.getAll(Account.TYPE,
-                                                      fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()))
+    Set<Integer> deferredAccounts = GlobList.of(repository.getAll(Account.TYPE,
+                                                      fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())))
       .getSortedSet(Account.ID);
     MapOfMaps<Integer, Integer, Glob> accountDateDeferredOperations = getMonthWithDeferredOperations(repository);
 
@@ -664,7 +664,7 @@ public class PositionTrigger implements ChangeSetListener {
 //                        value(Account.POSITION_DATE,
 //                              Month.toDate(realPosition.get(Transaction.BANK_MONTH),
 //                                           realPosition.get(Transaction.BANK_DAY))));
-      GlobList accounts = repository.getAll(Account.TYPE).filter(new Predicate<Glob>() {
+      GlobList accounts = GlobList.of(repository.getAll(Account.TYPE)).filter(new Predicate<Glob>() {
         public boolean test(Glob item) {
           return sameCheckerAccount.isSame(item.get(Account.ID)) && Account.isUserCreatedAccount(item) &&
                  Account.isNotDeferred(item);
@@ -695,12 +695,12 @@ public class PositionTrigger implements ChangeSetListener {
   }
 
   private static MapOfMaps<Integer, Integer, Glob> getMonthWithDeferredOperations(GlobRepository repository) {
-    GlobList deferredSeries = repository.getAll(Series.TYPE, and(GlobMatchers.isNotNull(Series.FROM_ACCOUNT),
-                                                                 GlobMatchers.isNull(Series.TO_ACCOUNT)));
+    GlobList deferredSeries = GlobList.of(repository.getAll(Series.TYPE, and(GlobMatchers.isNotNull(Series.FROM_ACCOUNT),
+                                                                 GlobMatchers.isNull(Series.TO_ACCOUNT))));
     MapOfMaps<Integer, Integer, Glob> isWithDrawBySeriesByMonth = new MapOfMaps<Integer, Integer, Glob>();
     for (Glob series : deferredSeries) {
-      GlobList deferredTransactions = repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID))
-        .getGlobs();
+      GlobList deferredTransactions = GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID))
+        .getGlobs());
       for (Glob transaction : deferredTransactions) {
         isWithDrawBySeriesByMonth.put(series.get(Series.FROM_ACCOUNT), transaction.get(Transaction.POSITION_MONTH), transaction);
       }

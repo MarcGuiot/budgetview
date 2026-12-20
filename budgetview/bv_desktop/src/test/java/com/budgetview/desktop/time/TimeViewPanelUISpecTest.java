@@ -61,7 +61,7 @@ public class TimeViewPanelUISpecTest extends UISpecTestCase {
     Mouse.pressed(panel, 200, 5);
     Mouse.released(panel, 200, 5);
     GlobList list = listener.getReceived();
-    GlobList allMonth = repository.getAll(Month.TYPE).sort(Month.ID);
+    GlobList allMonth = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
     int i = allMonth.indexOf(list.get(0));
     assertTrue(i != -1);
     final GlobList expected = allMonth.subList(i, allMonth.size());

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.actions;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.model.Account;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleGlobAction;
@@ -13,7 +14,7 @@ public class MoveAccountUp extends SingleGlobAction {
   }
 
   protected void processClick(Glob account, GlobRepository repository) {
-    Integer min = repository.getAll(Account.TYPE).getMinValue(Account.SEQUENCE);
+    Integer min = GlobList.of(repository.getAll(Account.TYPE)).getMinValue(Account.SEQUENCE);
     if (min == null) {
       min = 1;
     }

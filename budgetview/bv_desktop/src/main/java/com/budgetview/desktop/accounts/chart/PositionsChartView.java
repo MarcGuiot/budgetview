@@ -137,8 +137,8 @@ public abstract class PositionsChartView
   }
 
   protected GlobList getTransactions(Integer monthId, Integer day) {
-    return repository.getAll(Transaction.TYPE,
+    return GlobList.of(repository.getAll(Transaction.TYPE,
                              and(fieldEquals(Transaction.POSITION_MONTH, monthId),
-                                 fieldEquals(Transaction.POSITION_DAY, day)));
+                                 fieldEquals(Transaction.POSITION_DAY, day))));
   }
 }

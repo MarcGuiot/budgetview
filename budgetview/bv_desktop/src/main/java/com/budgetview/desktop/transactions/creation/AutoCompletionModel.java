@@ -49,8 +49,8 @@ public class AutoCompletionModel extends Searchable {
   private void reloadLabels(GlobRepository repository) {
     labels.clear();
     SortedSet<String> transactionLabels = new TreeSet<String>();
-    for (String label : repository
-      .getAll(Transaction.TYPE, GlobMatchers.isNotTrue(Transaction.PLANNED))
+    for (String label : GlobList.of(repository
+      .getAll(Transaction.TYPE, GlobMatchers.isNotTrue(Transaction.PLANNED)))
       .getValueSet(Transaction.LABEL)) {
       if (Strings.isNotEmpty(label)) {
         transactionLabels.add(label.toUpperCase());

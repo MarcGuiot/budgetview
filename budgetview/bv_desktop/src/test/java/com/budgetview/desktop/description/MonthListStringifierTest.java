@@ -1,5 +1,6 @@
 package com.budgetview.desktop.description;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.description.stringifiers.MonthListStringifier;
 import com.budgetview.desktop.description.stringifiers.MonthRangeFormatter;
 import com.budgetview.model.Month;
@@ -50,6 +51,6 @@ public class MonthListStringifierTest extends TestCase {
     for (int monthId : monthIds) {
       repository.create(Month.TYPE, value(Month.ID, monthId));
     }
-    assertEquals(expected, stringifier.toString(repository.getAll(Month.TYPE), repository));
+    assertEquals(expected, stringifier.toString(GlobList.of(repository.getAll(Month.TYPE)), repository));
   }
 }

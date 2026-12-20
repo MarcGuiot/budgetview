@@ -25,7 +25,7 @@ public class SameAccountChecker {
     else if (AccountType.SAVINGS.getId().equals(accountType)) {
       summaryAccountId = Account.SAVINGS_SUMMARY_KEY;
     }
-    GlobList accounts = repository.getAll(Account.TYPE);
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
     for (Glob account : accounts) {
       if (accountType.equals(account.get(Account.ACCOUNT_TYPE)) &&
           account.get(Account.ID) != Account.EXTERNAL_ACCOUNT_ID &&

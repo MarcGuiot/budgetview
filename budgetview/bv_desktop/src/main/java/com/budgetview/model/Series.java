@@ -288,8 +288,8 @@ public class Series {
   }
 
   public static GlobList getRealTransactions(Integer seriesId, GlobRepository repository) {
-    return repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
-      .getGlobs().filter(GlobMatchers.isFalse(Transaction.PLANNED), repository);
+    return GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
+      .getGlobs()).filter(GlobMatchers.isFalse(Transaction.PLANNED), repository);
   }
 
   public static GlobList getRealTransactions(Integer seriesId, GlobList transactionList, GlobRepository repository) {
@@ -300,10 +300,10 @@ public class Series {
     if (GlobExistence.exists(series, repository)) {
       repository.startChangeSet();
       try {
-        Transaction.uncategorize(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES)), repository);
+        Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES))), repository);
         Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES);
         if (mirror != null) {
-          Transaction.uncategorize(repository.getAll(Transaction.TYPE, linkedTo(mirror, Transaction.SERIES)), repository);
+          Transaction.uncategorize(GlobList.of(repository.getAll(Transaction.TYPE, linkedTo(mirror, Transaction.SERIES))), repository);
           doDelete(mirror, repository);
         }
         doDelete(series, repository);

@@ -79,7 +79,7 @@ public class ProjectButton extends JButton implements ChangeSetListener, Disposa
             if (currentMonth == null || !range.contains(currentMonth.get(Month.ID))) {
               int current = range.getMin();
               Glob month = null;
-              int max = repository.getAll(Month.TYPE).getSortedSet(Month.ID).last();
+              int max = GlobList.of(repository.getAll(Month.TYPE)).getSortedSet(Month.ID).last();
               while (current <= range.getMax() && month == null && current < max) {
                 month = repository.find(KeyBuilder.create(Month.TYPE, current));
                 current = Month.next(current);

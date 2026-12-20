@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.datacheck.check;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.utils.datacheck.DataCheckReport;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
@@ -49,7 +50,7 @@ public class TransactionCheck {
   }
 
   public static void allTransactionAreLinkedToSeries(GlobRepository repository, DataCheckReport report) {
-    Set<Integer> series = repository.getAll(Series.TYPE).getValueSet(Series.ID);
+    Set<Integer> series = GlobList.of(repository.getAll(Series.TYPE)).getValueSet(Series.ID);
     for (Glob transaction : repository.getAll(Transaction.TYPE, GlobMatchers.linkTargetIsNull(Transaction.SERIES, repository))) {
       if (!series.contains(transaction.get(Transaction.SERIES))) {
         if (transaction.isTrue(Transaction.PLANNED)) {

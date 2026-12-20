@@ -30,6 +30,14 @@ public class GlobList extends ArrayList<Glob> {
     super(globs);
   }
 
+  /**
+   * La liste elle-même si c'est déjà une GlobList, sinon une copie. Le repository rend des List<Glob>, comme
+   * le Globs public ; à n'utiliser que sur une liste fraîche (retour du repository), jamais sur une liste partagée.
+   */
+  public static GlobList of(Collection<Glob> globs) {
+    return (globs instanceof GlobList) ? (GlobList)globs : new GlobList(globs);
+  }
+
   public GlobList(Collection<Glob> globs) {
     super(globs);
   }

@@ -19,7 +19,7 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        for (Integer accountId : repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts()).getValues(Account.ID)) {
+        for (Integer accountId : GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts())).getValues(Account.ID)) {
           Key seriesStatKey = SeriesStat.createKeyForSeries(accountId, values.get(SeriesBudget.SERIES), values.get(SeriesBudget.MONTH));
           Glob seriesStat = repository.findOrCreate(seriesStatKey);
 
@@ -49,8 +49,8 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
       }
 
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
-        Glob seriesBudget = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, key.get(SeriesStat.TARGET))
-          .findByIndex(SeriesBudget.MONTH, key.get(SeriesStat.MONTH)).getGlobs().getFirst();
+        Glob seriesBudget = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, key.get(SeriesStat.TARGET))
+          .findByIndex(SeriesBudget.MONTH, key.get(SeriesStat.MONTH)).getGlobs()).getFirst();
         if (seriesBudget != null) {
           updateSeriesStat(seriesBudget, repository);
         }
@@ -67,7 +67,7 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
       return;
     }
 
-    for (Integer accountId : repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts()).getValues(Account.ID)) {
+    for (Integer accountId : GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts())).getValues(Account.ID)) {
       doUpdateStat(seriesBudget, repository, seriesId, accountId);
     }
   }
@@ -96,9 +96,9 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
         repository.findOrCreate(SeriesStat.createKeyForSeries(series.get(Series.ID), month.get(Month.ID)));
       }
     }
-    GlobList seriesBudgets = repository.getAll(SeriesBudget.TYPE);
+    GlobList seriesBudgets = GlobList.of(repository.getAll(SeriesBudget.TYPE));
     for (Glob seriesBudget : seriesBudgets) {
-      for (Integer accountId : repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts()).getValues(Account.ID)) {
+      for (Integer accountId : GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts())).getValues(Account.ID)) {
         doUpdateStat(seriesBudget, repository, seriesBudget.get(SeriesBudget.SERIES), accountId);
       }
     }

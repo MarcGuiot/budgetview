@@ -31,8 +31,8 @@ public class AutomaticSeriesBudgetTrigger extends AbstractChangeSetListener {
     final Glob currentMonth = repository.get(CurrentMonth.KEY);
     Integer seriesId = seriesKey.get(Series.ID);
     GlobList seriesBudgets =
-      repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
-        .getGlobs().sort(SeriesBudget.MONTH);
+      GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
+        .getGlobs()).sort(SeriesBudget.MONTH);
     Double previousAmount = 0.00;
     boolean firstUpdate = true;
     for (Glob seriesBudget : seriesBudgets) {

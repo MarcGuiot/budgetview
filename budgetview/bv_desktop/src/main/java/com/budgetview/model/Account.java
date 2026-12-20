@@ -314,7 +314,7 @@ public class Account {
   }
 
   public static Integer getDefaultMainAccountId(GlobRepository repository) {
-    Glob first = repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts()).sort(Account.SEQUENCE).getFirst();
+    Glob first = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts())).sort(Account.SEQUENCE).getFirst();
     return first != null ? first.get(Account.ID) : null;
   }
 

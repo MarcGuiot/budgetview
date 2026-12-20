@@ -178,12 +178,12 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
     }
 
     void complete() {
-      GlobList months = repository.getAll(Month.TYPE).sort(Month.ID);
+      GlobList months = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
       for (Map.Entry<Integer, List<Integer>> seriesToAccounts : accountBySeries.entries()) {
         ReadOnlyGlobRepository.MultiFieldIndexed index =
           repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesToAccounts.getKey());
         for (Glob month : months) {
-          Glob seriesBudget = index.findByIndex(SeriesBudget.MONTH, month.get(Month.ID)).getGlobs().getFirst();
+          Glob seriesBudget = GlobList.of(index.findByIndex(SeriesBudget.MONTH, month.get(Month.ID)).getGlobs()).getFirst();
           for (Integer accountId : seriesToAccounts.getValue()) {
             Boolean isSavings = isSavingsSeriesAndAccount.get(seriesToAccounts.getKey(), accountId);
             SavingsData data = getOrCreateStat(month.get(Month.ID), accountId);

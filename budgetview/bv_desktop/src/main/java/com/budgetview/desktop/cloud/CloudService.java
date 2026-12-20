@@ -349,7 +349,7 @@ public class CloudService {
 
     Integer budgeaBankId = bank.get(Bank.PROVIDER_ID);
 
-    GlobList fields = budgeaRepository.getAll(BudgeaBankField.TYPE, fieldEquals(BudgeaBankField.BANK, budgeaBankId));
+    GlobList fields = GlobList.of(budgeaRepository.getAll(BudgeaBankField.TYPE, fieldEquals(BudgeaBankField.BANK, budgeaBankId)));
     budgeaRepository.delete(BudgeaBankFieldValue.TYPE, fieldIn(BudgeaBankFieldValue.FIELD, fields.getValueSet(BudgeaBankField.ID)));
     budgeaRepository.delete(fields);
     budgeaRepository.delete(BudgeaConnection.TYPE, fieldEquals(BudgeaConnection.BANK, budgeaBankId));

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.signpost.guides;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.model.Card;
 import com.budgetview.desktop.signpost.PersistentSignpost;
 import com.budgetview.model.SignpostStatus;
@@ -46,7 +47,7 @@ public class GotoCategorizationSignpost extends PersistentSignpost implements Gl
   }
 
   public void selectionUpdated(GlobSelection selection) {
-    Glob card = selection.getAll(Card.TYPE).getFirst();
+    Glob card = GlobList.of(selection.getAll(Card.TYPE)).getFirst();
     if (isShowing() && (card != null && Card.get(card) == Card.CATEGORIZATION)) {
       dispose();
     }
