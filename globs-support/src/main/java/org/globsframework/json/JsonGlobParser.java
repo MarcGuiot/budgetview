@@ -72,7 +72,7 @@ public class JsonGlobParser {
           builder.setValue(field, converters.get(field).convert(json.opt(name)));
         }
         else {
-          field.visit(new FieldVisitor() {
+          field.accept(new FieldVisitor.AbstractWithErrorVisitor() {
             public void visitInteger(IntegerField field) throws Exception {
               builder.set(field, json.getInt(name));
             }
@@ -99,10 +99,6 @@ public class JsonGlobParser {
 
             public void visitDateTime(DateTimeField field) throws Exception {
               throw new InvalidParameter("Unexpected type TimeStamp for field: " + name);
-            }
-
-            public void visitLink(LinkField field) throws Exception {
-              throw new InvalidParameter("Unexpected type Link for field: " + name);
             }
 
             public void visitBytes(BytesField field) throws Exception {

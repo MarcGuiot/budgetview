@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -38,7 +39,7 @@ public class CloudProviderAccount {
     NUMBER = builder.declareStringField("number");
     ENABLED = builder.declareBooleanField("enabled");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        CONNECTION_LINK = CONNECTION_LINK != null ? CONNECTION_LINK : linkModel.getDirectLinkBuilder(null, "connection", false).add(CONNECTION, CloudProviderConnection.ID).publish();
+        CONNECTION_LINK = Links.first(CONNECTION_LINK, linkModel.getDirectLinkBuilder(null, "connection", false).add(CONNECTION, CloudProviderConnection.ID).publish());
     });
     TYPE = builder.build();
   }

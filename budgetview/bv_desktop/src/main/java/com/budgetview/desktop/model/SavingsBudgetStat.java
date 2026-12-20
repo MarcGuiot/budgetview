@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultDouble;
@@ -70,8 +71,8 @@ public class SavingsBudgetStat {
     SAVINGS_OUT_OVERRUN = builder.declareDoubleField("savingsOutOverrun", DefaultDouble.create(0.0));
     SAVINGS_OUT_PLANNED = builder.declareDoubleField("savingsOutPlanned", DefaultDouble.create(0.0));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -1,7 +1,7 @@
 package org.globsframework.metamodel;
 
 import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
-import org.globsframework.core.metamodel.impl.DefaultGlobModel;
+import org.globsframework.support.GlobModels;
 
 public class DummyModel {
   private static GlobModel globModel;
@@ -11,7 +11,7 @@ public class DummyModel {
   }
 
   static {
-    globModel = new DefaultGlobModel(
+    globModel = GlobModels.create(
       DummyObject.TYPE,
       DummyObject2.TYPE,
       DummyObjectWithLinks.TYPE,

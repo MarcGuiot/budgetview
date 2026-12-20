@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.ProfileType;
 import com.budgetview.model.Series;
@@ -28,7 +29,7 @@ public class ProfileTypeSeriesTrigger implements ChangeSetListener {
   }
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         ProfileType profileType = ProfileType.get(values.get(Series.PROFILE_TYPE));
         if (profileType == ProfileType.IRREGULAR ||

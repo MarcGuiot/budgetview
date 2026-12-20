@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -53,7 +54,7 @@ public class SeriesShape {
     LAST_MONTH = builder.declareIntegerField("lastMonth");
     FIXED_DATE = builder.declareIntegerField("fixedDate");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_ID_LINK = SERIES_ID_LINK != null ? SERIES_ID_LINK : linkModel.getDirectLinkBuilder(null, "seriesId", false).add(SERIES_ID, Series.ID).publish();
+        SERIES_ID_LINK = Links.first(SERIES_ID_LINK, linkModel.getDirectLinkBuilder(null, "seriesId", false).add(SERIES_ID, Series.ID).publish());
     });
     TYPE = builder.build();
   }

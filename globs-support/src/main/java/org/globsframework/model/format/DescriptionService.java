@@ -4,7 +4,6 @@ import org.globsframework.core.model.format.*;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.links.Link;
-import org.globsframework.core.metamodel.fields.LinkField;
 
 public interface DescriptionService {
 
@@ -26,11 +25,7 @@ public interface DescriptionService {
   
   GlobStringifier getStringifier(Link link);
 
-  GlobStringifier getStringifier(LinkField link);
-
   GlobListStringifier getListStringifier(Link link);
-
-  GlobListStringifier getListStringifier(LinkField link);
 
   GlobListStringifier getListStringifier(Link link, String textForEmptySelection, String textForMultipleValues);
 }

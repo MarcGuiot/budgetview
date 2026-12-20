@@ -236,12 +236,15 @@ public class GlobComboView extends AbstractGlobComponentHolder<GlobComboView> im
 
         public void globListReset() {
           listener.globListReset();
-          fireContentsChanged(this, 0, model != null ? model.size() : 0);
+          // La sélection est vidée avant de prévenir la JComboBox : celle-ci compare les sélections par equals,
+          // et dans le Globs public deux Globs de même clé sont égaux. Sinon elle garderait l'ancienne instance et
+          // ignorerait la sélection de la nouvelle.
           if (model != null) {
             if (((selected == null) || (model.indexOf(selected) < 0)) && (model.size() > 0)) {
               selected = null;
             }
           }
+          fireContentsChanged(this, 0, model != null ? model.size() : 0);
         }
 
         public void startUpdate() {

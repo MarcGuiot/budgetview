@@ -1,5 +1,6 @@
 package com.budgetview.triggers.savings;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
@@ -10,7 +11,7 @@ import org.globsframework.core.utils.Utils;
 
 import static org.globsframework.core.model.utils.GlobMatchers.isFalse;
 
-public class UpdateMirrorSeriesChangeSetVisitor implements ChangeSetVisitor {
+public class UpdateMirrorSeriesChangeSetVisitor implements FieldValuesChangeSetVisitor {
   private GlobRepository localRepository;
 
   public UpdateMirrorSeriesChangeSetVisitor(GlobRepository localRepository) {

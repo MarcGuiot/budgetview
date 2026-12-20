@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectItemStat;
 import com.budgetview.desktop.model.SeriesStat;
@@ -16,7 +17,7 @@ public class SeriesStatToProjectItemStatTrigger implements ChangeSetListener {
       return;
     }
 
-    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (SeriesStat.isSummaryForSeries(key)) {
           Glob seriesStat = repository.get(key);

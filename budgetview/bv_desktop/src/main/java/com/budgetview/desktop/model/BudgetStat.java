@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -215,7 +216,7 @@ public class BudgetStat {
     UNCATEGORIZED = builder.declareDoubleField("uncategorized", DefaultDouble.create(0.0));
     UNCATEGORIZED_ABS = builder.declareDoubleField("uncategorizedAbs", DefaultDouble.create(0.0));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
     EXPENSE_FIELDS = new DoubleField[]{VARIABLE, RECURRING, EXTRAS};

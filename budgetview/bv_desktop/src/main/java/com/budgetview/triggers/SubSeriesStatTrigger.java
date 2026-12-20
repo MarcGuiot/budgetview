@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.SubSeriesStat;
 import com.budgetview.model.SubSeries;
@@ -7,7 +8,7 @@ import com.budgetview.model.Transaction;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -18,7 +19,7 @@ public class SubSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
     if (changeSet.containsChanges(SubSeries.TYPE)) {
-      changeSet.safeAccept(SubSeries.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(SubSeries.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitDeletion(Key key, FieldValues values) throws Exception {
           repository.delete(SubSeriesStat.TYPE,
                             fieldEquals(SubSeriesStat.SUB_SERIES, values.get(SubSeries.ID)));
@@ -27,7 +28,7 @@ public class SubSeriesStatTrigger implements ChangeSetListener {
     }
 
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           if (!values.contains(Transaction.SUB_SERIES) || !values.contains(Transaction.AMOUNT)) {
             return;

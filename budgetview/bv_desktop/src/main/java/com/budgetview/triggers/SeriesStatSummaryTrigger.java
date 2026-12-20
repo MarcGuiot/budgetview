@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.CurrentMonth;
@@ -22,7 +23,7 @@ public class SeriesStatSummaryTrigger implements ChangeSetListener {
     if (referenceMonth == null){
       return;
     }
-    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         update(repository, key, values, referenceMonth);
       }

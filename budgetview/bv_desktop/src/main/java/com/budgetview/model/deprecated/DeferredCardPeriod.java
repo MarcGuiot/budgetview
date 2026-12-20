@@ -1,5 +1,6 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultInteger;
@@ -42,9 +43,9 @@ public class DeferredCardPeriod {
     FROM_MONTH = builder.declareIntegerField("fromMonth");
     DAY = builder.declareIntegerField("day", DefaultInteger.create(31));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        FROM_MONTH_LINK = FROM_MONTH_LINK != null ? FROM_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "fromMonth", false).add(FROM_MONTH, Month.ID).publish();
-        DAY_LINK = DAY_LINK != null ? DAY_LINK : linkModel.getDirectLinkBuilder(null, "day", false).add(DAY, MonthDay.ID).publish();
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        FROM_MONTH_LINK = Links.first(FROM_MONTH_LINK, linkModel.getDirectLinkBuilder(null, "fromMonth", false).add(FROM_MONTH, Month.ID).publish());
+        DAY_LINK = Links.first(DAY_LINK, linkModel.getDirectLinkBuilder(null, "day", false).add(DAY, MonthDay.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -17,7 +17,7 @@ public class CompactSeriesStringifier extends AbstractGlobStringifier {
 
   public CompactSeriesStringifier(Directory directory) {
     DescriptionService descriptionService = directory.get(DescriptionService.class);
-    seriesStringifier = descriptionService.getStringifier(Transaction.SERIES);
+    seriesStringifier = descriptionService.getStringifier(Transaction.SERIES_LINK);
   }
 
   public String toString(Glob transaction, GlobRepository repository) {

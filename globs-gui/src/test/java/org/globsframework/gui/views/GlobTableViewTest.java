@@ -105,7 +105,7 @@ public class GlobTableViewTest extends GuiComponentTestCase {
       checker.parse("<dummyObject id='1' name='name1' value='1.1'/>");
     Table table = createTableWithNameAndValueColumns(repository);
     Key keyForDummy2 = newKey(DummyObject2.TYPE, 1);
-    repository.create(DummyObject2.TYPE, keyForDummy2.toArray());
+    repository.create(DummyObject2.TYPE, keyForDummy2.asFieldValues().toArray());
     repository.update(keyForDummy2, DummyObject2.LABEL, "label");
     assertTrue(table.contentEquals(new String[][]{
       {"name1", "1.1"},

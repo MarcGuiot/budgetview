@@ -1,5 +1,6 @@
 package org.globsframework.metamodel;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -35,15 +36,12 @@ public class DummyObjectWithLinks {
     PARENT_ID = builder.declareIntegerField("parentId");
     SIBLING_ID = builder.declareIntegerField("siblingId");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-      COMPOSITE_LINK = COMPOSITE_LINK != null ? COMPOSITE_LINK :
-                       linkModel.getDirectLinkBuilder(null, "compositeLink")
+      COMPOSITE_LINK = Links.first(COMPOSITE_LINK, linkModel.getDirectLinkBuilder(null, "compositeLink")
                          .add(TARGET_ID_1, DummyObjectWithCompositeKey.ID1)
                          .add(TARGET_ID_2, DummyObjectWithCompositeKey.ID2)
-                         .publish();
-      PARENT_LINK = PARENT_LINK != null ? PARENT_LINK :
-                    linkModel.getDirectLinkBuilder(null, "parentLink").add(PARENT_ID, DummyObject.ID).publish();
-      SIBLING_LINK = SIBLING_LINK != null ? SIBLING_LINK :
-                     linkModel.getDirectLinkBuilder(null, "siblingLink").add(SIBLING_ID, DummyObjectWithLinks.ID).publish();
+                         .publish());
+      PARENT_LINK = Links.first(PARENT_LINK, linkModel.getDirectLinkBuilder(null, "parentLink").add(PARENT_ID, DummyObject.ID).publish());
+      SIBLING_LINK = Links.first(SIBLING_LINK, linkModel.getDirectLinkBuilder(null, "siblingLink").add(SIBLING_ID, DummyObjectWithLinks.ID).publish());
     });
     TYPE = builder.build();
   }

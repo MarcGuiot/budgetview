@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
@@ -8,7 +9,7 @@ import com.budgetview.model.Series;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -18,7 +19,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 public class ProjectItemToSeriesTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob project = repository.find(KeyBuilder.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
         boolean active = project.isTrue(Project.ACTIVE) && values.isTrue(ProjectItem.ACTIVE);
@@ -62,7 +63,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
         }
       }
     });
-    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key projectKey, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.ACTIVE)) {
           for (Glob item : repository.getAll(ProjectItem.TYPE, linkedTo(projectKey, ProjectItem.PROJECT))) {

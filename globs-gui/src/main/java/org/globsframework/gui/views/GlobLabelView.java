@@ -3,7 +3,6 @@ package org.globsframework.gui.views;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.links.Link;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.format.DescriptionService;
@@ -35,12 +34,7 @@ public class GlobLabelView extends AbstractGlobTextAndIconView<GlobLabelView> {
     return init(link.getSourceType(), repository, directory, stringifier);
   }
 
-  public static GlobLabelView init(LinkField link, GlobRepository repository, Directory directory) {
-    GlobListStringifier stringifier = directory.get(DescriptionService.class).getListStringifier(link);
-    return init(link.getSourceType(), repository, directory, stringifier);
-  }
-
-  public static GlobLabelView init(LinkField link, String textForEmptySelection, String textForMultipleValues,
+  public static GlobLabelView init(Link link, String textForEmptySelection, String textForMultipleValues,
                                    GlobRepository repository, Directory directory) {
     GlobListStringifier stringifier = directory.get(DescriptionService.class)
       .getListStringifier(link, textForEmptySelection, textForMultipleValues);

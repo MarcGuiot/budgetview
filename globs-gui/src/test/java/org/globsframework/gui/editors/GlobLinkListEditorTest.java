@@ -18,7 +18,7 @@ public class GlobLinkListEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkListEditor editor = new GlobLinkListEditor(DummyObject.LINK, repository, directory);
+    GlobLinkListEditor editor = new GlobLinkListEditor(DummyObject.LINK_LINK, repository, directory);
     ListBox combo = new ListBox(editor.getComponent());
 
     assertTrue(combo.contentEquals(" ", "name1", "name2", "name3"));
@@ -54,7 +54,7 @@ public class GlobLinkListEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkListEditor editor = new GlobLinkListEditor(DummyObject.LINK, repository, directory);
+    GlobLinkListEditor editor = new GlobLinkListEditor(DummyObject.LINK_LINK, repository, directory);
     ListBox list = new ListBox(editor.getComponent());
 
     selectionService.select(Arrays.asList(glob1, glob2), DummyObject.TYPE);

@@ -4,14 +4,14 @@ import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.DefaultChangeSetListener;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import static org.globsframework.core.model.FieldValue.value;
 
 public class AccountGraphTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Account.TYPE)) {
-      changeSet.safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Account.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           repository.update(key, value(Account.SHOW_CHART, Account.isMain(repository.get(key))));
         }

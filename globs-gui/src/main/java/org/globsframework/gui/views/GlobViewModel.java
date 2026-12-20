@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.utils.*;
 import org.globsframework.model.*;
 import java.util.function.Predicate;
@@ -197,7 +198,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
     globs.clear();
   }
 
-  private class MinorChangesVisitor implements ChangeSetVisitor {
+  private class MinorChangesVisitor implements FieldValuesChangeSetVisitor {
     private final GlobRepository repository;
 
     public MinorChangesVisitor(GlobRepository repository) {

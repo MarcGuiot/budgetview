@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
@@ -38,9 +39,9 @@ public class ProjectTransfer {
     FROM_ACCOUNT = builder.declareIntegerField("fromAccount", Required.UNIQUE_GLOB);
     TO_ACCOUNT = builder.declareIntegerField("toAccount", Required.UNIQUE_GLOB);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        PROJECT_ITEM_LINK = PROJECT_ITEM_LINK != null ? PROJECT_ITEM_LINK : linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish();
-        FROM_ACCOUNT_LINK = FROM_ACCOUNT_LINK != null ? FROM_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "fromAccount", true).add(FROM_ACCOUNT, Account.ID).publish();
-        TO_ACCOUNT_LINK = TO_ACCOUNT_LINK != null ? TO_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "toAccount", true).add(TO_ACCOUNT, Account.ID).publish();
+        PROJECT_ITEM_LINK = Links.first(PROJECT_ITEM_LINK, linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish());
+        FROM_ACCOUNT_LINK = Links.first(FROM_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "fromAccount", true).add(FROM_ACCOUNT, Account.ID).publish());
+        TO_ACCOUNT_LINK = Links.first(TO_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "toAccount", true).add(TO_ACCOUNT, Account.ID).publish());
     });
     TYPE = builder.build();
   }

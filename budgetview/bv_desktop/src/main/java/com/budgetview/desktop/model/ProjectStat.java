@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -34,7 +35,7 @@ public class ProjectStat {
     FIRST_MONTH = builder.declareIntegerField("firstMonth");
     LAST_MONTH = builder.declareIntegerField("lastMonth");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        PROJECT_LINK = PROJECT_LINK != null ? PROJECT_LINK : linkModel.getDirectLinkBuilder(null, "project", false).add(PROJECT, Project.ID).publish();
+        PROJECT_LINK = Links.first(PROJECT_LINK, linkModel.getDirectLinkBuilder(null, "project", false).add(PROJECT, Project.ID).publish());
     });
     TYPE = builder.build();
   }

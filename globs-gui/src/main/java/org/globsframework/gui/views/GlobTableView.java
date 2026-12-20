@@ -18,7 +18,6 @@ import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.utils.comparators.CompositeComparator;
@@ -125,10 +124,6 @@ public class GlobTableView extends AbstractGlobComponentHolder<GlobTableView> im
       .setEditor(editor);
     columnAdded(builder.getColumn());
     return this;
-  }
-
-  public GlobTableView addColumn(LinkField link) {
-    return addColumn((Link)link);
   }
 
   public GlobTableView addColumn(Link link) {

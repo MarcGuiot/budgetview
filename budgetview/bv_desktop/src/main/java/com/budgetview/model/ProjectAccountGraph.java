@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -31,7 +32,7 @@ public class ProjectAccountGraph {
     ACCOUNT = builder.declareIntegerField("account", KeyField.ZERO);
     SHOW = builder.declareBooleanField("show", DefaultBoolean.create(true));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
     });
     TYPE = builder.build();
   }

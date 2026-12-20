@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -36,9 +37,9 @@ public class ImportedSeries {
     SERIES = builder.declareIntegerField("series");
     SUB_SERIES = builder.declareIntegerField("subSeries");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", true).add(BUDGET_AREA, BudgetArea.ID).publish();
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
-        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
+        BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", true).add(BUDGET_AREA, BudgetArea.ID).publish());
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish());
+        SUB_SERIES_LINK = Links.first(SUB_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish());
     });
     TYPE = builder.build();
   }

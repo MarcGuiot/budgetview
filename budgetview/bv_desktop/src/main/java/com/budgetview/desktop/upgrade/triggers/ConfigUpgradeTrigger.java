@@ -1,5 +1,6 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.upgrade.UpgradeService;
 import com.budgetview.model.Account;
@@ -28,7 +29,7 @@ public class ConfigUpgradeTrigger extends AbstractChangeSetListener {
         directory.get(UpgradeService.class).upgradeBankData(repository, appVersion);
       }
     }
-    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

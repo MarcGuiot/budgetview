@@ -11,7 +11,7 @@ import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.GlobStringifiers;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
@@ -84,7 +84,7 @@ public class GlobGaugeView extends AbstractGlobComponentHolder<GlobGaugeView>
   }
 
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {
-    changeSet.safeAccept(type, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(type, new DefaultFieldValuesChangeSetVisitor() {
 
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (targetKey.equals(key)) {

@@ -5,7 +5,7 @@ import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.Project;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -13,7 +13,7 @@ import static org.globsframework.core.model.FieldValue.value;
 
 public class ProjectToStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         repository.create(ProjectStat.TYPE,
                           value(ProjectStat.PROJECT, key.get(Project.ID)));

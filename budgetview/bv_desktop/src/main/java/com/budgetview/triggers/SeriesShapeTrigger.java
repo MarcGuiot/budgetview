@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.SeriesShape;
 import com.budgetview.model.*;
@@ -47,7 +48,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
 
     final Map<Integer, SeriesToReCompute> seriesToReCompute = new HashMap<Integer, SeriesToReCompute>();
     final Integer monthCount = userPreference.get(UserPreferences.MONTH_FOR_PLANNED);
-    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer budgetMonthId = values.get(Transaction.BUDGET_MONTH);
         if (budgetMonthId >= lastTransactionMonthId) {
@@ -120,7 +121,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addFromSeriesBudget(key, repository, lastTransactionMonthId, seriesToReCompute, monthCount);
       }
@@ -139,7 +140,7 @@ public class SeriesShapeTrigger implements ChangeSetListener {
                   seriesToReCompute, repository, lastTransactionMonthId, monthCount);
       }
     });
-    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addSeries(-1, key.get(Series.ID), seriesToReCompute,
                   repository, lastTransactionMonthId, monthCount);

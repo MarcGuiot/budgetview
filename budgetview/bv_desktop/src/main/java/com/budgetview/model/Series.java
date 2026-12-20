@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -168,14 +169,14 @@ public class Series {
     FORCE_SINGLE_OPERATION = builder.declareBooleanField("forceSingleOperation", DefaultBoolean.create(false));
     FORCE_SINGLE_OPERATION_DAY = builder.declareIntegerField("forceSingleOperationDay", DefaultInteger.create(15));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", true).add(BUDGET_AREA, BudgetArea.ID).publish();
-        PROFILE_TYPE_LINK = PROFILE_TYPE_LINK != null ? PROFILE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "profileType", true).add(PROFILE_TYPE, ProfileType.ID).publish();
-        GROUP_LINK = GROUP_LINK != null ? GROUP_LINK : linkModel.getDirectLinkBuilder(null, "group", false).add(GROUP, SeriesGroup.ID).publish();
-        FROM_ACCOUNT_LINK = FROM_ACCOUNT_LINK != null ? FROM_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "fromAccount", false).add(FROM_ACCOUNT, Account.ID).publish();
-        TO_ACCOUNT_LINK = TO_ACCOUNT_LINK != null ? TO_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "toAccount", false).add(TO_ACCOUNT, Account.ID).publish();
-        MIRROR_SERIES_LINK = MIRROR_SERIES_LINK != null ? MIRROR_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "mirrorSeries", false).add(MIRROR_SERIES, Series.ID).publish();
-        TARGET_ACCOUNT_LINK = TARGET_ACCOUNT_LINK != null ? TARGET_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "targetAccount", false).add(TARGET_ACCOUNT, Account.ID).publish();
-        FORCE_SINGLE_OPERATION_DAY_LINK = FORCE_SINGLE_OPERATION_DAY_LINK != null ? FORCE_SINGLE_OPERATION_DAY_LINK : linkModel.getDirectLinkBuilder(null, "forceSingleOperationDay", false).add(FORCE_SINGLE_OPERATION_DAY, DayOfMonth.ID).publish();
+        BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", true).add(BUDGET_AREA, BudgetArea.ID).publish());
+        PROFILE_TYPE_LINK = Links.first(PROFILE_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "profileType", true).add(PROFILE_TYPE, ProfileType.ID).publish());
+        GROUP_LINK = Links.first(GROUP_LINK, linkModel.getDirectLinkBuilder(null, "group", false).add(GROUP, SeriesGroup.ID).publish());
+        FROM_ACCOUNT_LINK = Links.first(FROM_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "fromAccount", false).add(FROM_ACCOUNT, Account.ID).publish());
+        TO_ACCOUNT_LINK = Links.first(TO_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "toAccount", false).add(TO_ACCOUNT, Account.ID).publish());
+        MIRROR_SERIES_LINK = Links.first(MIRROR_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "mirrorSeries", false).add(MIRROR_SERIES, Series.ID).publish());
+        TARGET_ACCOUNT_LINK = Links.first(TARGET_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "targetAccount", false).add(TARGET_ACCOUNT, Account.ID).publish());
+        FORCE_SINGLE_OPERATION_DAY_LINK = Links.first(FORCE_SINGLE_OPERATION_DAY_LINK, linkModel.getDirectLinkBuilder(null, "forceSingleOperationDay", false).add(FORCE_SINGLE_OPERATION_DAY, DayOfMonth.ID).publish());
     });
     TYPE = builder.build();
     UNCATEGORIZED_SERIES = KeyBuilder.create(TYPE, UNCATEGORIZED_SERIES_ID);

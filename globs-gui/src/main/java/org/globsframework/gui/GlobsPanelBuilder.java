@@ -140,11 +140,7 @@ public class GlobsPanelBuilder extends SplitsBuilder {
     return store(GlobLabelView.init(link, repository, directory)).setName(name);
   }
 
-  public GlobLabelView addLabel(String name, LinkField link) {
-    return store(GlobLabelView.init(link, repository, directory)).setName(name);
-  }
-
-  public GlobLabelView addLabel(String name, LinkField link, String textForEmptySelection, String textForMultipleValues) {
+  public GlobLabelView addLabel(String name, Link link, String textForEmptySelection, String textForMultipleValues) {
     return store(GlobLabelView.init(link, textForEmptySelection, textForMultipleValues, repository, directory))
       .setName(name);
   }

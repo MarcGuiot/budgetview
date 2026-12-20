@@ -1,73 +1,29 @@
 package org.globsframework.utils.logging;
 
-import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.GlobRepository;
-
+/**
+ * Traces de mise au point. Dans l'ancienne copie interne de Globs, elles allaient dans un journal HTML
+ * (HtmlLogger, impression des repositories et des changesets) ; seuls enter/exit/print servent encore.
+ */
 public class Debug {
-
-  private static HtmlLogger logger;
   private static boolean enabled = false;
+  private static int depth = 0;
 
   public static void setEnabled(boolean enabled) {
     Debug.enabled = enabled;
   }
 
-  public static void print(String html) {
-    if (!enabled) {
-      return;
+  public static void print(String message) {
+    if (enabled) {
+      System.out.println("  ".repeat(depth) + message);
     }
-    getLogger().writeBlock(html);
   }
 
-  public static void enter(String htmlTitle) {
-    if (!enabled) {
-      return;
-    }
-    getLogger().startBlock(htmlTitle);
+  public static void enter(String title) {
+    print("> " + title);
+    depth++;
   }
 
   public static void exit() {
-    if (!enabled) {
-      return;
-    }
-    getLogger().endBlock();
-  }
-
-  public static void print(GlobRepository repository, GlobType... types) {
-    if (!enabled) {
-      return;
-    }
-    print(null, repository, types);
-  }
-
-  public static void print(String message, GlobRepository repository, GlobType... types) {
-    if (!enabled) {
-      return;
-    }
-    HtmlRepositoryPrinter repositoryPrinter = new HtmlRepositoryPrinter(message, getLogger(), repository,
-                                                                        types);
-    repositoryPrinter.run();
-  }
-
-  private static HtmlLogger getLogger() {
-    if (logger == null) {
-      logger = new HtmlLogger();
-    }
-    return logger;
-  }
-
-  public static void printChanges(GlobRepository repository) {
-    if (!enabled) {
-      return;
-    }
-    new HtmlChangeSetPrinter(getLogger(), repository);
-  }
-
-  public static void printFile(String fileName) {
-    if (!enabled) {
-      return;
-    }
-    getLogger().writeFile(fileName);
+    depth = Math.max(0, depth - 1);
   }
 }
-

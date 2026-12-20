@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultInteger;
@@ -48,9 +49,9 @@ public class AccountStat {
     ACCOUNT_COUNT = builder.declareIntegerField("accountCount", DefaultInteger.create(0));
     SUMMARY_POSITION_AT_MIN = builder.declareDoubleField("summaryPositionAtMin");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        MIN_ACCOUNT_LINK = MIN_ACCOUNT_LINK != null ? MIN_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "minAccount", false).add(MIN_ACCOUNT, Account.ID).publish();
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        MIN_ACCOUNT_LINK = Links.first(MIN_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "minAccount", false).add(MIN_ACCOUNT, Account.ID).publish());
     });
     TYPE = builder.build();
   }

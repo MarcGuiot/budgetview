@@ -1,5 +1,6 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -19,7 +20,7 @@ public class BudgeaConnection {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaConnection");
     BANK = builder.declareIntegerField("bank", KeyField.ZERO);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, BudgeaBank.ID).publish();
+        BANK_LINK = Links.first(BANK_LINK, linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, BudgeaBank.ID).publish());
     });
     TYPE = builder.build();
   }

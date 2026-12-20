@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.creation;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Transaction;
 import com.jidesoft.swing.Searchable;
@@ -20,7 +21,7 @@ public class AutoCompletionModel extends Searchable {
     super(new JLabel());
     repository.addChangeListener(new ChangeSetListener() {
       public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-        changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+        changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
           public void visitCreation(Key key, FieldValues values) throws Exception {
             addLabel(values.get(Transaction.LABEL));
           }

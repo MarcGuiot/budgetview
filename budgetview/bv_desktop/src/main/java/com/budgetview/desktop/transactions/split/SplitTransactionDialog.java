@@ -38,7 +38,7 @@ import org.globsframework.model.format.GlobStringifiers;
 import org.globsframework.core.model.repository.LocalGlobRepository;
 import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.model.utils.DefaultChangeSetListener;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.model.utils.GlobUtils;
 import org.globsframework.core.utils.Strings;
@@ -396,7 +396,7 @@ public class SplitTransactionDialog {
           if (!changeSet.containsChanges(Transaction.TYPE)) {
             return;
           }
-          changeSet.safeAccept(new DefaultChangeSetVisitor() {
+          changeSet.safeAccept(new DefaultFieldValuesChangeSetVisitor() {
             public void visitDeletion(Key key, FieldValues values) throws Exception {
               Double amount = values.get(Transaction.AMOUNT);
               if (amount != null) {

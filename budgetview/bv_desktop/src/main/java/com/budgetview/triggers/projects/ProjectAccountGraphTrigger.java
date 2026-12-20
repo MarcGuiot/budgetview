@@ -5,13 +5,13 @@ import com.budgetview.model.Account;
 import com.budgetview.model.ProjectAccountGraph;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
 public class ProjectAccountGraphTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         repository.findOrCreate(KeyBuilder.create(ProjectAccountGraph.TYPE, key.get(Account.ID)));
       }

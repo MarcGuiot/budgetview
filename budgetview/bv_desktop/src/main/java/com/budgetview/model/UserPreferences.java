@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
@@ -151,15 +152,15 @@ public class UserPreferences {
     ANALYSIS_VIEW_TYPE = builder.declareIntegerField("analysisViewType", DefaultInteger.create(0));
     RAINY_WEATHER_THRESHOLD = builder.declareDoubleField("rainyWeatherThreshold", DefaultDouble.create(-100.00));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_ORDER_INCOME_LINK = SERIES_ORDER_INCOME_LINK != null ? SERIES_ORDER_INCOME_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderIncome", false).add(SERIES_ORDER_INCOME, SeriesOrder.ID).publish();
-        SERIES_ORDER_SAVINGS_LINK = SERIES_ORDER_SAVINGS_LINK != null ? SERIES_ORDER_SAVINGS_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderSavings", false).add(SERIES_ORDER_SAVINGS, SeriesOrder.ID).publish();
-        SERIES_ORDER_RECURRING_LINK = SERIES_ORDER_RECURRING_LINK != null ? SERIES_ORDER_RECURRING_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderRecurring", false).add(SERIES_ORDER_RECURRING, SeriesOrder.ID).publish();
-        SERIES_ORDER_VARIABLE_LINK = SERIES_ORDER_VARIABLE_LINK != null ? SERIES_ORDER_VARIABLE_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderVariable", false).add(SERIES_ORDER_VARIABLE, SeriesOrder.ID).publish();
-        SERIES_ORDER_EXTRA_LINK = SERIES_ORDER_EXTRA_LINK != null ? SERIES_ORDER_EXTRA_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderExtra", false).add(SERIES_ORDER_EXTRA, SeriesOrder.ID).publish();
-        COLOR_THEME_LINK = COLOR_THEME_LINK != null ? COLOR_THEME_LINK : linkModel.getDirectLinkBuilder(null, "colorTheme", false).add(COLOR_THEME, ColorTheme.ID).publish();
-        NUMERIC_DATE_TYPE_LINK = NUMERIC_DATE_TYPE_LINK != null ? NUMERIC_DATE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "numericDateType", false).add(NUMERIC_DATE_TYPE, NumericDateType.ID).publish();
-        TEXT_DATE_TYPE_LINK = TEXT_DATE_TYPE_LINK != null ? TEXT_DATE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "textDateType", false).add(TEXT_DATE_TYPE, TextDateType.ID).publish();
-        ANALYSIS_VIEW_TYPE_LINK = ANALYSIS_VIEW_TYPE_LINK != null ? ANALYSIS_VIEW_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "analysisViewType", false).add(ANALYSIS_VIEW_TYPE, AnalysisViewType.ID).publish();
+        SERIES_ORDER_INCOME_LINK = Links.first(SERIES_ORDER_INCOME_LINK, linkModel.getDirectLinkBuilder(null, "seriesOrderIncome", false).add(SERIES_ORDER_INCOME, SeriesOrder.ID).publish());
+        SERIES_ORDER_SAVINGS_LINK = Links.first(SERIES_ORDER_SAVINGS_LINK, linkModel.getDirectLinkBuilder(null, "seriesOrderSavings", false).add(SERIES_ORDER_SAVINGS, SeriesOrder.ID).publish());
+        SERIES_ORDER_RECURRING_LINK = Links.first(SERIES_ORDER_RECURRING_LINK, linkModel.getDirectLinkBuilder(null, "seriesOrderRecurring", false).add(SERIES_ORDER_RECURRING, SeriesOrder.ID).publish());
+        SERIES_ORDER_VARIABLE_LINK = Links.first(SERIES_ORDER_VARIABLE_LINK, linkModel.getDirectLinkBuilder(null, "seriesOrderVariable", false).add(SERIES_ORDER_VARIABLE, SeriesOrder.ID).publish());
+        SERIES_ORDER_EXTRA_LINK = Links.first(SERIES_ORDER_EXTRA_LINK, linkModel.getDirectLinkBuilder(null, "seriesOrderExtra", false).add(SERIES_ORDER_EXTRA, SeriesOrder.ID).publish());
+        COLOR_THEME_LINK = Links.first(COLOR_THEME_LINK, linkModel.getDirectLinkBuilder(null, "colorTheme", false).add(COLOR_THEME, ColorTheme.ID).publish());
+        NUMERIC_DATE_TYPE_LINK = Links.first(NUMERIC_DATE_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "numericDateType", false).add(NUMERIC_DATE_TYPE, NumericDateType.ID).publish());
+        TEXT_DATE_TYPE_LINK = Links.first(TEXT_DATE_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "textDateType", false).add(TEXT_DATE_TYPE, TextDateType.ID).publish());
+        ANALYSIS_VIEW_TYPE_LINK = Links.first(ANALYSIS_VIEW_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "analysisViewType", false).add(ANALYSIS_VIEW_TYPE, AnalysisViewType.ID).publish());
     });
     TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);

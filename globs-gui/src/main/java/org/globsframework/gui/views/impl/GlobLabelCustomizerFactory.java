@@ -19,7 +19,7 @@ public class GlobLabelCustomizerFactory {
                                        final GlobRepository repository) {
 
     final Ref<LabelCustomizer> result = new Ref<LabelCustomizer>();
-    field.safeVisit(new FieldVisitor() {
+    field.safeAccept(new FieldVisitor.AbstractWithErrorVisitor() {
       public void visitInteger(IntegerField field) throws Exception {
         result.set(createNumberCellRenderer(stringifier, repository));
       }
@@ -51,10 +51,7 @@ public class GlobLabelCustomizerFactory {
       public void visitBytes(BytesField field) throws Exception {
         result.set(stringifier(stringifier, repository));
       }
-
-      public void visitLink(LinkField field) throws Exception {
-        visitInteger(field);
-      }
+
     });
     return result.get();
   }

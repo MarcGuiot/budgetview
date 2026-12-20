@@ -22,11 +22,6 @@ public class JsonGlobWriter extends JSONWriter {
     value(fieldValues.get(field));
   }
 
-  public void field(LinkField field, String key) {
-    key(key);
-    value(fieldValues.get(field));
-  }
-
   public void field(DoubleField field, String key) {
     key(key);
     value(fieldValues.get(field));

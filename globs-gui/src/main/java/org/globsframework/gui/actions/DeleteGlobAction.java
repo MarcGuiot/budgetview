@@ -48,7 +48,7 @@ public class DeleteGlobAction extends AbstractAction implements GlobSelectionLis
   }
 
   public void actionPerformed(ActionEvent e) {
-    repository.delete(lastSelection);
+    repository.deleteGlobs(lastSelection);
     lastSelection = GlobList.EMPTY;
     setEnabled(false);
   }

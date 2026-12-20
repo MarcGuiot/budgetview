@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
@@ -39,7 +40,7 @@ public class ProviderConnection {
     PASSWORD_ERROR = builder.declareBooleanField("passwordError");
     ACTION_NEEDED = builder.declareBooleanField("actionNeeded");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        USER_LINK = USER_LINK != null ? USER_LINK : linkModel.getDirectLinkBuilder(null, "user", false).add(USER, CloudUser.ID).publish();
+        USER_LINK = Links.first(USER_LINK, linkModel.getDirectLinkBuilder(null, "user", false).add(USER, CloudUser.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultDouble;
@@ -33,8 +34,8 @@ public class AccountWeather {
     LAST_FORECAST_MONTH = builder.declareIntegerField("lastForecastMonth");
     FUTURE_MIN = builder.declareDoubleField("futureMin", DefaultDouble.create(0));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        WEATHER_LINK = WEATHER_LINK != null ? WEATHER_LINK : linkModel.getDirectLinkBuilder(null, "weather", false).add(WEATHER, WeatherType.ID).publish();
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        WEATHER_LINK = Links.first(WEATHER_LINK, linkModel.getDirectLinkBuilder(null, "weather", false).add(WEATHER, WeatherType.ID).publish());
     });
     TYPE = builder.build();
   }

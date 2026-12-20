@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
@@ -31,7 +32,7 @@ public class PeriodAccountStat {
     UNCATEGORIZED_COUNT = builder.declareIntegerField("uncategorizedCount", DefaultInteger.create(0));
     SEQUENCE = builder.declareIntegerField("sequence");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
     });
     TYPE = builder.build();
   }

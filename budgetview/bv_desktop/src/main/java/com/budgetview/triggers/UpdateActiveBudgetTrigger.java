@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
@@ -12,7 +13,7 @@ import static org.globsframework.core.model.FieldValue.value;
 public class UpdateActiveBudgetTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
         }
 

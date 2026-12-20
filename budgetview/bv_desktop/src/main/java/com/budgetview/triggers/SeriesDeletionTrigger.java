@@ -9,7 +9,7 @@ import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.DefaultChangeSetListener;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.model.utils.GlobFunctor;
 
 import static com.budgetview.desktop.model.SeriesStat.linkedToSeries;
@@ -19,7 +19,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class SeriesDeletionTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitDeletion(Key seriesKey, FieldValues values) throws Exception {
         propagateSeriesDeletion(seriesKey, true, repository);
       }

@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultString;
@@ -63,9 +64,9 @@ public class Project {
     PICTURE = builder.declareIntegerField("picture");
     SERIES = builder.declareIntegerField("series");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_GROUP_LINK = SERIES_GROUP_LINK != null ? SERIES_GROUP_LINK : linkModel.getDirectLinkBuilder(null, "seriesGroup", false).add(SERIES_GROUP, SeriesGroup.ID).publish();
-        PICTURE_LINK = PICTURE_LINK != null ? PICTURE_LINK : linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish();
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
+        SERIES_GROUP_LINK = Links.first(SERIES_GROUP_LINK, linkModel.getDirectLinkBuilder(null, "seriesGroup", false).add(SERIES_GROUP, SeriesGroup.ID).publish());
+        PICTURE_LINK = Links.first(PICTURE_LINK, linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish());
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish());
     });
     TYPE = builder.build();
   }

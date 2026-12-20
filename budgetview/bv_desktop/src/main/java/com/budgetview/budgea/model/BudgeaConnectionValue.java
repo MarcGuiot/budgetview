@@ -1,5 +1,6 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -33,8 +34,8 @@ public class BudgeaConnectionValue {
     VALUE = builder.declareStringField("value");
     SEQUENCE_INDEX = builder.declareIntegerField("sequenceIndex");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        CONNECTION_LINK = CONNECTION_LINK != null ? CONNECTION_LINK : linkModel.getDirectLinkBuilder(null, "connection", false).add(CONNECTION, BudgeaConnection.BANK).publish();
-        FIELD_LINK = FIELD_LINK != null ? FIELD_LINK : linkModel.getDirectLinkBuilder(null, "field", false).add(FIELD, BudgeaBankField.ID).publish();
+        CONNECTION_LINK = Links.first(CONNECTION_LINK, linkModel.getDirectLinkBuilder(null, "connection", false).add(CONNECTION, BudgeaConnection.BANK).publish());
+        FIELD_LINK = Links.first(FIELD_LINK, linkModel.getDirectLinkBuilder(null, "field", false).add(FIELD, BudgeaBankField.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -3,7 +3,6 @@ package org.globsframework.gui.views;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.links.Link;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
@@ -34,11 +33,6 @@ public class GlobButtonView extends AbstractGlobTextAndIconView<GlobButtonView> 
   }
 
   public static GlobButtonView init(Link link, GlobRepository repository, Directory directory, GlobListFunctor callback) {
-    GlobListStringifier stringifier = directory.get(DescriptionService.class).getListStringifier(link);
-    return init(link.getSourceType(), repository, directory, stringifier, callback);
-  }
-
-  public static GlobButtonView init(LinkField link, GlobRepository repository, Directory directory, GlobListFunctor callback) {
     GlobListStringifier stringifier = directory.get(DescriptionService.class).getListStringifier(link);
     return init(link.getSourceType(), repository, directory, stringifier, callback);
   }

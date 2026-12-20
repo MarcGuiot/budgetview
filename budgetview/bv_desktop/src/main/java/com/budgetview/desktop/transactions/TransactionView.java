@@ -282,7 +282,7 @@ public class TransactionView extends View implements Filterable {
                  new TransactionDateStringifier(comparator), font(dateFont))
       .addColumn(Lang.get("transactionView.date.bank"),
                  new TransactionDateStringifier(new InvertedComparator(TransactionComparator.ASCENDING_ACCOUNT),
-                                                Transaction.POSITION_MONTH,
+                                                Transaction.POSITION_MONTH_LINK,
                                                 Transaction.POSITION_DAY), font(dateFont)
       )
       .addColumn(new TransactionSeriesColumn(view, rendererColors, descriptionService, repository, directory))
@@ -308,7 +308,7 @@ public class TransactionView extends View implements Filterable {
       .addColumn(Lang.get("transactionView.position"),
                  balanceColumn, balanceColumn.getStringifier())
       .addColumn(Lang.get("transactionView.account.name"),
-                 descriptionService.getStringifier(Transaction.ORIGINAL_ACCOUNT));
+                 descriptionService.getStringifier(Transaction.ORIGINAL_ACCOUNT_LINK));
 
     view.registerSaving(UserPreferences.KEY, new GlobTableView.FieldAccess() {
       public IntegerField getPosField(int modelIndex) {

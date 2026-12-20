@@ -85,7 +85,7 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
   private Object convertValue(String text) {
     StringParserVisitor visitor = new StringParserVisitor(text, descriptionService, valueForNull);
     try {
-      field.visit(visitor);
+      field.accept(visitor);
     }
     catch (Exception e) {
       throw new InvalidFormat(e);
@@ -102,7 +102,7 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
       }
 
       StringifierFieldValueVisitor visitor = new StringifierFieldValueVisitor(descriptionService);
-      field.safeVisit(visitor, value);
+      field.safeAcceptValue(visitor, value);
       String text;
       if (value.equals(valueForNull)) {
         text = visitor.getText();
@@ -189,7 +189,7 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
     });
   }
 
-  private static class StringParserVisitor implements FieldVisitor {
+  private static class StringParserVisitor extends FieldVisitor.AbstractWithErrorVisitor {
     private String text;
     private Object value;
     private DescriptionService descriptionService;
@@ -243,15 +243,12 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
     public void visitLong(LongField field) throws Exception {
     }
 
-    public void visitLink(LinkField field) throws Exception {
-    }
-
     public Object getValue() {
       return value;
     }
   }
 
-  private static class StringifierFieldValueVisitor implements FieldValueVisitor {
+  private static class StringifierFieldValueVisitor extends FieldValueVisitor.AbstractWithErrorVisitor {
     private String text;
     private DescriptionService descriptionService;
 
@@ -305,8 +302,6 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
       }
     }
 
-    public void visitLink(LinkField field, Integer value) throws Exception {
-    }
   }
 
 }

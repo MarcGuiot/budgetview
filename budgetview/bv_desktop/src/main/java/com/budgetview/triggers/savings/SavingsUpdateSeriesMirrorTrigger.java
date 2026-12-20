@@ -1,5 +1,6 @@
 package com.budgetview.triggers.savings;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
@@ -15,7 +16,7 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
 
     changeSet.safeAccept(Series.TYPE, new UpdateMirrorSeriesChangeSetVisitor(repository));
 
-    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer seriesId = values.get(SeriesBudget.SERIES);
         Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));

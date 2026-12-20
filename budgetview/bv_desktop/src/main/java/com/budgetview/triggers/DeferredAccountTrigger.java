@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
@@ -18,7 +19,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.*;
 public class DeferredAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Transaction.TYPE)) {
-      changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
 
         }
@@ -49,7 +50,7 @@ public class DeferredAccountTrigger implements ChangeSetListener {
     }
 
     if (changeSet.containsChanges(Account.TYPE)) {
-      changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Account.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           if (values.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
             createDeferredSeries(repository.get(key), repository);

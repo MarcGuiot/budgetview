@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
@@ -82,8 +83,8 @@ public class PeriodSeriesStat {
     VISIBLE = builder.declareBooleanField("visible", DefaultBoolean.create(true));
     TO_SET = builder.declareBooleanField("toSet", DefaultBoolean.create(false));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        TARGET_TYPE_LINK = TARGET_TYPE_LINK != null ? TARGET_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish();
-        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+        TARGET_TYPE_LINK = Links.first(TARGET_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish());
+        BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish());
     });
     TYPE = builder.build();
   }

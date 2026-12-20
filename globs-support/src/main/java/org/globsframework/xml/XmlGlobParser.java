@@ -7,8 +7,8 @@ import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
-import org.globsframework.core.metamodel.links.FieldMappingFunctor;
+import org.globsframework.core.metamodel.links.DirectSingleLink;
+import org.globsframework.core.metamodel.links.FieldMappingFunction;
 import org.globsframework.core.metamodel.utils.GlobTypeUtils;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.exceptions.*;
@@ -129,7 +129,7 @@ public class XmlGlobParser {
 
     private void processParent(GlobType globType, final FieldValuesBuilder builder) {
       Link linkToUse = null;
-      for (Link link : globType.getOutboundLinks()) {
+      for (Link link : model.getLinkModel().getLinks(globType)) {
         if (link.getTargetType().equals(parent.getType())) {
           if (linkToUse != null) {
             throw new ItemAmbiguity("More than one Link from " + globType.getName() + " to " +
@@ -142,7 +142,7 @@ public class XmlGlobParser {
         throw new ItemNotFound("There are no links from " + globType.getName() + " to " +
                                parent.getType().getName() + " - XML containment cannot be used");
       }
-      linkToUse.apply(new FieldMappingFunctor() {
+      linkToUse.apply(new FieldMappingFunction() {
         public void process(Field sourceField, Field targetField) {
           builder.setValue(sourceField, parent.getValue(targetField));
         }
@@ -163,15 +163,15 @@ public class XmlGlobParser {
           continue;
         }
 
-        Link link = globType.findOutboundLink(xmlAttrName);
+        Link link = findLink(globType, xmlAttrName);
         if (link != null) {
           processLinkValue(link, xmlValue, fieldValuesBuilder);
           continue;
         }
 
-        LinkField linkField = findLinkFieldByTargetName(globType, xmlAttrName);
+        DirectSingleLink linkField = findLinkFieldByTargetName(globType, xmlAttrName);
         if (linkField != null) {
-          if (xmlAttrs.getIndex(linkField.getName()) < 0) {
+          if (xmlAttrs.getIndex(linkField.getSourceField().getName()) < 0) {
             processLinkValue(linkField, xmlValue, fieldValuesBuilder);
           }
           continue;
@@ -207,20 +207,28 @@ public class XmlGlobParser {
                                    + namingField.getName() + "=" + xmlValue);
       }
 
-      link.apply(new FieldMappingFunctor() {
+      link.apply(new FieldMappingFunction() {
         public void process(Field sourceField, Field targetField) {
           fieldValuesBuilder.setValue(sourceField, targetGlob.getValue(targetField));
         }
       });
     }
 
-    private LinkField findLinkFieldByTargetName(GlobType globType, String xmlName) {
-      for (Field field : globType.getFields()) {
-        if (field instanceof LinkField) {
-          LinkField linkField = (LinkField)field;
+    private Link findLink(GlobType globType, String name) {
+      for (Link link : model.getLinkModel().getLinks(globType)) {
+        if (link.getName().equals(name)) {
+          return link;
+        }
+      }
+      return null;
+    }
+
+    private DirectSingleLink findLinkFieldByTargetName(GlobType globType, String xmlName) {
+      for (Link link : model.getLinkModel().getLinks(globType)) {
+        if (link instanceof DirectSingleLink linkField) {
           Field namingField = GlobTypeUtils.findNamingField(linkField.getTargetType());
           if (namingField != null) {
-            String targetName = linkField.getName() + "Name";
+            String targetName = linkField.getSourceField().getName() + "Name";
             if (xmlName.equals(targetName)) {
               return linkField;
             }

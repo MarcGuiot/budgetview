@@ -113,7 +113,7 @@ public class GlobListViewTest extends GuiComponentTestCase {
       checker.parse("<dummyObject id='1' name='name1'/>");
     ListBox list = createList(repository);
     Key keyForDummy2 = KeyBuilder.create(DummyObject2.TYPE, 1);
-    repository.create(DummyObject2.TYPE, keyForDummy2.toArray());
+    repository.create(DummyObject2.TYPE, keyForDummy2.asFieldValues().toArray());
     repository.update(keyForDummy2, DummyObject2.LABEL, "label");
     assertTrue(list.contentEquals("name1"));
 

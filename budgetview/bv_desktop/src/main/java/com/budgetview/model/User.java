@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
@@ -50,7 +51,7 @@ public class User {
     IS_DEMO_USER = builder.declareBooleanField("isDemoUser", DefaultBoolean.create(false));
     AUTO_LOGIN = builder.declareBooleanField("autoLogin", DefaultBoolean.create(false));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        LICENSE_ACTIVATION_STATE_LINK = LICENSE_ACTIVATION_STATE_LINK != null ? LICENSE_ACTIVATION_STATE_LINK : linkModel.getDirectLinkBuilder(null, "licenseActivationState", false).add(LICENSE_ACTIVATION_STATE, LicenseActivationState.ID).publish();
+        LICENSE_ACTIVATION_STATE_LINK = Links.first(LICENSE_ACTIVATION_STATE_LINK, linkModel.getDirectLinkBuilder(null, "licenseActivationState", false).add(LICENSE_ACTIVATION_STATE, LicenseActivationState.ID).publish());
     });
     TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
