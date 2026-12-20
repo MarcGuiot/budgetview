@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler.users;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.client.exceptions.IdentificationFailed;
 import com.budgetview.client.exceptions.UserAlreadyExists;
 import com.budgetview.persistence.prevayler.CustomSerializable;
@@ -99,10 +100,10 @@ public class CreateUserAndHiddenUser implements TransactionWithQuery, CustomSeri
   }
 
   private void readV1(SerializedInput input) {
-    name = input.readJavaString();
+    name = JavaStrings.read(input);
     encryptedPassword = input.readBytes();
     linkInfo = input.readBytes();
-    encryptedLinkInfo = input.readJavaString();
+    encryptedLinkInfo = JavaStrings.read(input);
     isRegisteredUser = input.readBoolean();
   }
 
@@ -110,7 +111,7 @@ public class CreateUserAndHiddenUser implements TransactionWithQuery, CustomSeri
     name = input.readUtf8String();
     encryptedPassword = input.readBytes();
     linkInfo = input.readBytes();
-    encryptedLinkInfo = input.readJavaString();
+    encryptedLinkInfo = JavaStrings.read(input);
     isRegisteredUser = input.readBoolean();
   }
 
@@ -119,7 +120,7 @@ public class CreateUserAndHiddenUser implements TransactionWithQuery, CustomSeri
     autoLog = input.readBoolean();
     encryptedPassword = input.readBytes();
     linkInfo = input.readBytes();
-    encryptedLinkInfo = input.readJavaString();
+    encryptedLinkInfo = JavaStrings.read(input);
     isRegisteredUser = input.readBoolean();
   }
 
@@ -128,7 +129,7 @@ public class CreateUserAndHiddenUser implements TransactionWithQuery, CustomSeri
     autoLog = input.readBoolean();
     encryptedPassword = input.readBytes();
     linkInfo = input.readBytes();
-    encryptedLinkInfo = input.readJavaString();
+    encryptedLinkInfo = JavaStrings.read(input);
     isRegisteredUser = input.readBoolean();
     newUserId = input.readInteger();
   }

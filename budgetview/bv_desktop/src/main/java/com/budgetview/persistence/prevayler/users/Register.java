@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler.users;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.CustomSerializable;
 import com.budgetview.persistence.prevayler.CustomSerializableFactory;
 import org.globsframework.utils.directory.Directory;
@@ -37,7 +38,7 @@ public class Register implements Transaction, CustomSerializable {
     if (version == V1) {
       mail = input.readBytes();
       signature = input.readBytes();
-      activationCode = input.readJavaString();
+      activationCode = JavaStrings.read(input);
     }
     if (version == V2) {
       mail = input.readBytes();

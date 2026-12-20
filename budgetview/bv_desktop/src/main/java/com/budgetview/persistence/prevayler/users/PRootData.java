@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler.users;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.CustomSerializable;
 import com.budgetview.persistence.prevayler.CustomSerializableFactory;
 import com.budgetview.persistence.prevayler.RootDataManager;
@@ -110,20 +111,20 @@ public class PRootData implements CustomSerializable {
       output.write(hidenUsers.size());
       Set<Map.Entry<String, Glob>> entries = hidenUsers.entrySet();
       for (Map.Entry<String, Glob> entry : entries) {
-        output.writeJavaString(entry.getKey());
+        output.writeUtf8String(entry.getKey());
         HiddenUser.write(output, entry.getValue());
       }
     }
     output.writeBytes(id);
     output.writeBytes(mail);
     output.write(count);
-    output.writeJavaString(activationCode);
+    output.writeUtf8String(activationCode);
     output.writeBytes(signature);
     {
       output.write(users.size());
       Set<Map.Entry<String, Glob>> entries = users.entrySet();
       for (Map.Entry<String, Glob> entry : entries) {
-        output.writeJavaString(entry.getKey());
+        output.writeUtf8String(entry.getKey());
         User.write(output, entry.getValue());
       }
     }
@@ -203,19 +204,19 @@ public class PRootData implements CustomSerializable {
     {
       int size = input.readNotNullInt();
       while (size != 0) {
-        addHiddenUser(Strings.removeNewLine(input.readJavaString()), HiddenUser.read(input));
+        addHiddenUser(Strings.removeNewLine(JavaStrings.read(input)), HiddenUser.read(input));
         size--;
       }
     }
     id = input.readBytes();
     mail = input.readBytes();
     count = input.readNotNullLong();
-    activationCode = Strings.removeNewLine(input.readJavaString());
+    activationCode = Strings.removeNewLine(JavaStrings.read(input));
     signature = input.readBytes();
     {
       int size = input.readNotNullInt();
       while (size != 0) {
-        addUser(Strings.removeNewLine(input.readJavaString()), User.read(input));
+        addUser(Strings.removeNewLine(JavaStrings.read(input)), User.read(input));
         size--;
       }
     }

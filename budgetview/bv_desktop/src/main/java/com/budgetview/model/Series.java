@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
@@ -665,8 +666,8 @@ public class Series {
     }
 
     private void processLabelAndName(FieldSetter fieldSetter, SerializedInput input) {
-      String label = input.readJavaString();
-      String name = input.readJavaString();
+      String label = JavaStrings.read(input);
+      String name = JavaStrings.read(input);
       if (Strings.isNotEmpty(name)) {
         fieldSetter.set(Series.NAME, name);
       }
@@ -680,7 +681,7 @@ public class Series {
 
     private void deserializeDataV6(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(Series.NAME, input.readJavaString());
+      fieldSetter.set(Series.NAME, JavaStrings.read(input));
       fieldSetter.set(Series.BUDGET_AREA, input.readInteger());
       input.readInteger(); // DEFAULT_CATEGORY removed
       Integer profileType = input.readInteger();

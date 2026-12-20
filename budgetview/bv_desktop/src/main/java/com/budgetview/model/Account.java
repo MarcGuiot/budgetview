@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.accounts.utils.MonthDay;
@@ -700,10 +701,10 @@ public class Account {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(NUMBER, input.readJavaString());
+      fieldSetter.set(NUMBER, JavaStrings.read(input));
       fieldSetter.set(BANK_ENTITY, input.readInteger());
       fieldSetter.set(BRANCH_ID, input.readInteger());
-      fieldSetter.set(NAME, input.readJavaString());
+      fieldSetter.set(NAME, JavaStrings.read(input));
       fieldSetter.set(POSITION_WITH_PENDING, input.readDouble());
       fieldSetter.set(LAST_TRANSACTION, input.readInteger());
       fieldSetter.set(POSITION_DATE, input.readDate());

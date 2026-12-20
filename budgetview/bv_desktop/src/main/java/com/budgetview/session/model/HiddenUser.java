@@ -1,5 +1,6 @@
 package com.budgetview.session.model;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -59,7 +60,7 @@ public class HiddenUser {
   private static Glob readV1(SerializedInput input) {
     GlobBuilder builder = GlobBuilder.init(TYPE);
     builder.set(USER_ID, input.readInteger());
-    builder.set(ENCRYPTED_LINK_INFO, Strings.removeNewLine(input.readJavaString()));
+    builder.set(ENCRYPTED_LINK_INFO, Strings.removeNewLine(JavaStrings.read(input)));
     return builder.get();
   }
 
@@ -73,7 +74,7 @@ public class HiddenUser {
   private static void writeV1(SerializedOutput output, Glob glob) {
     output.writeByte(V1);
     output.writeInteger(glob.get(USER_ID));
-    output.writeJavaString(glob.get(ENCRYPTED_LINK_INFO));
+    output.writeUtf8String(glob.get(ENCRYPTED_LINK_INFO));
   }
 
   private static void writeV2(SerializedOutput output, Glob glob) {

@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler.users;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.CustomSerializable;
 import com.budgetview.persistence.prevayler.CustomSerializableFactory;
 import org.globsframework.utils.directory.Directory;
@@ -55,13 +56,13 @@ public class DeleteUserAndHiddenUser implements Transaction, CustomSerializable 
   }
 
   private void readV1(SerializedInput input) {
-    name = input.readJavaString();
-    cryptedLinkInfo = input.readJavaString();
+    name = JavaStrings.read(input);
+    cryptedLinkInfo = JavaStrings.read(input);
   }
 
   private void readV2(SerializedInput input) {
     name = input.readUtf8String();
-    cryptedLinkInfo = input.readJavaString();
+    cryptedLinkInfo = JavaStrings.read(input);
   }
 
   private void readV3(SerializedInput input) {

@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
@@ -986,11 +987,11 @@ public class Transaction {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(Transaction.ORIGINAL_LABEL, input.readJavaString());
-      fieldSetter.set(Transaction.LABEL, input.readJavaString());
-      fieldSetter.set(Transaction.LABEL_FOR_CATEGORISATION, input.readJavaString());
-      fieldSetter.set(Transaction.BANK_TRANSACTION_TYPE, input.readJavaString());
-      fieldSetter.set(Transaction.NOTE, input.readJavaString());
+      fieldSetter.set(Transaction.ORIGINAL_LABEL, JavaStrings.read(input));
+      fieldSetter.set(Transaction.LABEL, JavaStrings.read(input));
+      fieldSetter.set(Transaction.LABEL_FOR_CATEGORISATION, JavaStrings.read(input));
+      fieldSetter.set(Transaction.BANK_TRANSACTION_TYPE, JavaStrings.read(input));
+      fieldSetter.set(Transaction.NOTE, JavaStrings.read(input));
       Integer userMonth = input.readInteger();
       Integer userDay = input.readInteger();
       fieldSetter.set(Transaction.BUDGET_MONTH, userMonth);

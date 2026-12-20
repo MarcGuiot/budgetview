@@ -1,5 +1,6 @@
 package com.budgetview.persistence.direct;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
@@ -34,7 +35,7 @@ public class ReadOnlyAccountDataManager {
     try {
       inputStream = new YANBuffereInputStream(fileStream);
       SerializedInput serializedInput = SerializedInputOutputFactory.init(inputStream);
-      String version = serializedInput.readJavaString();
+      String version = JavaStrings.read(serializedInput);
       if ("2".equals(version)) {
         if (globs != null){
           readVersion2(serializedInput, globs);
@@ -70,7 +71,7 @@ public class ReadOnlyAccountDataManager {
 
   private static SnapshotInfo readVersion3(SerializedInput serializedInput,
                                      MapOfMaps<String, Integer, SerializedGlob> data) {
-    String password = serializedInput.readJavaString();
+    String password = JavaStrings.read(serializedInput);
     long version = serializedInput.readNotNullLong();
     if (data != null){
       GlobCollectionSerializer.deserialize(serializedInput, data);
@@ -80,7 +81,7 @@ public class ReadOnlyAccountDataManager {
 
   private static SnapshotInfo readVersion4(SerializedInput serializedInput,
                                            MapOfMaps<String, Integer, SerializedGlob> data) {
-    String password = serializedInput.readJavaString();
+    String password = JavaStrings.read(serializedInput);
     long version = serializedInput.readNotNullLong();
     long timestamp = serializedInput.readNotNullLong();
     if (data != null){
@@ -110,7 +111,7 @@ public class ReadOnlyAccountDataManager {
                                       char[] password, long version, long timestamp) throws IOException {
     OutputStream outputStream = new BufferedOutputStream(new FileOutputStream(file));
     SerializedOutput serializedOutput = SerializedInputOutputFactory.init(outputStream);
-    serializedOutput.writeJavaString("5");
+    serializedOutput.writeUtf8String("5");
     if (password != null) {
       serializedOutput.writeUtf8String(new String(password));
     }
