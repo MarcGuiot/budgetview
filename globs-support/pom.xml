@@ -49,7 +49,7 @@
     <dependency>
       <groupId>org.globsframework</groupId>
       <artifactId>globs</artifactId>
-      <version>5.16.0</version>
+      <version>5.17-SNAPSHOT</version>
     </dependency>
     <!-- Dépendances de la copie interne de Globs, reprises pour les classes gardées (xml, journalisation). -->
     <dependency>
