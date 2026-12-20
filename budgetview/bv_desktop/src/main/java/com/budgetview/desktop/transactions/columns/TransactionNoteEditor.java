@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.columns;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
@@ -51,7 +52,7 @@ public class TransactionNoteEditor extends DefaultCellEditor {
   }
 
   public boolean stopCellEditing() {
-    if (currentGlob.exists()){
+    if (GlobExistence.exists(currentGlob, globRepository)){
       globRepository.update(currentGlob.getKey(), Transaction.NOTE, textField.getText());
     }
     finishEditing();

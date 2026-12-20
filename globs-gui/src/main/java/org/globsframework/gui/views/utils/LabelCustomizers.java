@@ -1,10 +1,10 @@
 package org.globsframework.gui.views.utils;
 
+import org.globsframework.support.GlobExistence;
 import org.globsframework.gui.views.LabelCustomizer;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.metamodel.fields.StringField;
 
 import javax.swing.*;
 import javax.swing.border.Border;
@@ -66,7 +66,7 @@ public class LabelCustomizers {
   public static LabelCustomizer stringifier(final GlobStringifier stringifier, final GlobRepository repository) {
     return new LabelCustomizer() {
       public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
-        if (glob.exists()) {
+        if (GlobExistence.exists(glob, repository)) {
           String value = stringifier.toString(glob, repository);
           label.setText(value);
         }
@@ -124,16 +124,6 @@ public class LabelCustomizers {
     return new LabelCustomizer() {
       public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
         label.setToolTipText(label.getText());
-      }
-    };
-  }
-
-  public static LabelCustomizer fieldTooltip(final StringField field) {
-    return new LabelCustomizer() {
-      public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
-        if (glob.exists()) {
-          label.setToolTipText(glob.get(field));
-        }
       }
     };
   }

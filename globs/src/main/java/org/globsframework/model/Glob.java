@@ -18,7 +18,6 @@ public interface Glob extends FieldValues, Serializable {
 
   FieldValues getValues();
 
-  boolean exists();
 
   Glob duplicate();
 }

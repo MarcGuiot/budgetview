@@ -61,6 +61,7 @@ public class GlobSelectablePanel implements GlobSelectionListener, Disposable, C
     this.unselectedRolloverStyle = unselectedRolloverStyle;
     this.repository = repository;
     this.selectionService = directory.get(SelectionService.class);
+    this.selectionService.track(repository);
     this.colorService = directory.get(ColorService.class);
     this.selectionKey = key;
     this.keys = Utils.joinedList(key, otherKeys);

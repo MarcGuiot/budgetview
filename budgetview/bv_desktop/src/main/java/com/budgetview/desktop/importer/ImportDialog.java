@@ -85,7 +85,9 @@ public class ImportDialog implements RealAccountImporter, Disposable, ImportDisp
     }
 
     localDirectory = new DefaultDirectory(directory);
-    localDirectory.add(new SelectionService());
+    SelectionService selectionService = new SelectionService();
+    selectionService.track(localRepository);
+    localDirectory.add(selectionService);
 
     dialog = PicsouDialog.create(this, owner, directory);
     dialog.setOpenRequestIsManaged(true);

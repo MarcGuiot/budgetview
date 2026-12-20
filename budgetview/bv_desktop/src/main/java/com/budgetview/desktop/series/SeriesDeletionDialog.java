@@ -54,7 +54,9 @@ public class SeriesDeletionDialog {
     this.repository = repository;
 
     localDirectory = new DefaultDirectory(directory);
-    localDirectory.add(new SelectionService());
+    SelectionService selectionService = new SelectionService();
+    selectionService.track(repository);
+    localDirectory.add(selectionService);
 
     builder = new GlobsPanelBuilder(SeriesDeletionDialog.class, "/layout/series/seriesDeletionDialog.splits",
                                     repository, localDirectory);

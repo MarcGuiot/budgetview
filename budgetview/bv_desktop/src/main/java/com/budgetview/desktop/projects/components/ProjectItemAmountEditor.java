@@ -77,7 +77,9 @@ public class ProjectItemAmountEditor implements Disposable {
     this.validate = validate;
     this.repository = repository;
     this.localDirectory = new DefaultDirectory(directory);
-    this.localDirectory.add(new SelectionService());
+    SelectionService selectionService = new SelectionService();
+    selectionService.track(repository);
+    this.localDirectory.add(selectionService);
   }
 
   private void init() {

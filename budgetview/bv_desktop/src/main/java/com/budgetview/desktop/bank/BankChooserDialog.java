@@ -55,6 +55,7 @@ public class BankChooserDialog implements GlobSelectionListener {
 
     Directory localDirectory = new DefaultDirectory(directory);
     selectionService = new SelectionService();
+    selectionService.track(localRepository);
     localDirectory.add(SelectionService.class, selectionService);
     selectionService.addListener(this, Bank.TYPE);
 

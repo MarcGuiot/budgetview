@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.accounts.chart.SelectedAccountPositionsChartView;
 import com.budgetview.desktop.accounts.utils.AccountFilter;
@@ -288,9 +289,9 @@ public class TransactionView extends View implements Filterable {
       .addColumn(Lang.get("label"),
                  descriptionService.getStringifier(Transaction.LABEL),
                  LabelCustomizers.chain(LabelCustomizers.BOLD,
-                                        new PlannedLabelCustomizer(rendererColors),
-                                        new SplitTransactionCustomizer(directory),
-                                        new ReconciliationCustomizer(directory),
+                                        new PlannedLabelCustomizer(rendererColors, repository),
+                                        new SplitTransactionCustomizer(directory, repository),
+                                        new ReconciliationCustomizer(directory, repository),
                                         LabelCustomizers.autoTooltip())
       )
       .addColumn(Lang.get("amount"),
@@ -330,9 +331,11 @@ public class TransactionView extends View implements Filterable {
 
   private static class PlannedLabelCustomizer implements LabelCustomizer {
     private TransactionRendererColors rendererColors;
+    private GlobRepository repository;
 
-    public PlannedLabelCustomizer(TransactionRendererColors rendererColors) {
+    public PlannedLabelCustomizer(TransactionRendererColors rendererColors, GlobRepository repository) {
       this.rendererColors = rendererColors;
+      this.repository = repository;
     }
 
     public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
@@ -340,7 +343,7 @@ public class TransactionView extends View implements Filterable {
         label.setForeground(rendererColors.getTransactionSelectedTextColor());
       }
       else {
-        if (glob.exists() && glob.isTrue(Transaction.PLANNED)) {
+        if (GlobExistence.exists(glob, repository) && glob.isTrue(Transaction.PLANNED)) {
           label.setForeground(rendererColors.getTransactionPlannedTextColor());
         }
         else {

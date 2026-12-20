@@ -43,6 +43,7 @@ public class DateAndAmountPanel {
   public DateAndAmountPanel(Window dialog, GlobRepository repository, Directory parentDirectory) {
     this.dialog = dialog;
     this.repository = repository;
+    this.localSelectionService.track(repository);
     this.localDirectory = new DefaultDirectory(parentDirectory);
     this.localDirectory.add(localSelectionService);
     createPanel();

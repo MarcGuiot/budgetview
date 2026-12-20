@@ -56,11 +56,12 @@ qui donne la raison.
 
 ### Migration vers le Globs public
 
-La copie interne de Globs est répartie en trois modules :
+La copie interne de Globs est répartie en quatre modules :
 
 | Module | Artefact | Contenu | Après la bascule |
 | --- | --- | --- | --- |
 | `globs/` | `com.budgetview:globs-internal` | cœur (model, metamodel, streams, utils) et, provisoirement, `xml` | remplacé par `org.globsframework:globs` |
+| `globs-support/` | `com.budgetview:globs-support` | remplaçants des API absentes du Globs public (`org.globsframework.support`) | gardé |
 | `globs-gui/` | `com.budgetview:globs-gui` | couche Swing : gui, splits, views | gardé, porté sur le cœur public |
 | `globs-legacy/` | `com.budgetview:globs-legacy` | sqlstreams, json, remote | gardé tant que bv_server n'est pas porté |
 

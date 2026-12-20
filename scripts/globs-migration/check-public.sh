@@ -8,7 +8,7 @@
 # utils.directory -> core.directory).
 #
 # Les parties de Globs sans équivalent public sont compilées avec BudgetView, car elles resteront
-# dans le dépôt et doivent elles aussi compiler contre le cœur public : globs-gui (gui), globs-legacy
+# dans le dépôt et doivent elles aussi compiler contre le cœur public : globs-support, globs-gui (gui), globs-legacy
 # (json, remote, sqlstreams) et, en attendant le lot 5, le package xml resté dans globs/.
 #
 # Usage : scripts/globs-migration/check-public.sh [--tests] [--record] [--version X.Y.Z]
@@ -54,7 +54,7 @@ revision() {
 
 MODULES=(budgetview/bv_shared budgetview/bv_analytics budgetview/bv_server budgetview/bv_desktop)
 # Modules Globs gardés dans BudgetView (lot 2), et packages du cœur interne sans équivalent public.
-KEPT_MODULES=(globs-gui globs-legacy)
+KEPT_MODULES=(globs-support globs-gui globs-legacy)
 KEPT_CORE_PACKAGES=(xml)
 
 rm -rf "$WORK"

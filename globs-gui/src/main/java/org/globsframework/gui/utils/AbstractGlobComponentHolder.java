@@ -19,6 +19,7 @@ public abstract class AbstractGlobComponentHolder<T extends AbstractGlobComponen
     this.repository = repository;
     this.directory = directory;
     this.selectionService = directory.get(SelectionService.class);
+    this.selectionService.track(repository);
     this.descriptionService = directory.get(DescriptionService.class);
   }
 

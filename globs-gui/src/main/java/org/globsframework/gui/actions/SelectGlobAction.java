@@ -19,6 +19,7 @@ public class SelectGlobAction extends AbstractAction {
     this.key = key;
     this.repository = repository;
     this.selectionService = directory.get(SelectionService.class);
+    this.selectionService.track(repository);
   }
 
   public void actionPerformed(ActionEvent actionEvent) {

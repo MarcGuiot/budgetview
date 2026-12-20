@@ -1,5 +1,7 @@
 package com.budgetview.desktop.transactions.split;
 
+import org.globsframework.model.GlobRepository;
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.categorization.components.CompactSeriesStringifier;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.components.table.TableHeaderPainter;
@@ -91,6 +93,7 @@ public class SplitTransactionDialog {
 
     localDirectory = new DefaultDirectory(directory);
     SelectionService selectionService = new SelectionService();
+    selectionService.track(localRepository);
     localDirectory.add(selectionService);
     descriptionService = localDirectory.get(DescriptionService.class);
     rendererColors = TransactionView.createRendererColors(directory);
@@ -179,7 +182,7 @@ public class SplitTransactionDialog {
 
     DeleteSplitTransactionColumn deleteSplitColumn = new DeleteSplitTransactionColumn();
 
-    LabelCustomizer defaultCustomizer = new SplitLabelCustomizer();
+    LabelCustomizer defaultCustomizer = new SplitLabelCustomizer(localRepository);
 
     tableView
       .addColumn(Lang.get("series"),
@@ -445,13 +448,18 @@ public class SplitTransactionDialog {
 
   private static class SplitLabelCustomizer implements LabelCustomizer {
     private Color grey = Colors.toColor("888888");
+    private GlobRepository repository;
+
+    private SplitLabelCustomizer(GlobRepository repository) {
+      this.repository = repository;
+    }
 
     public void process(JLabel label, Glob transaction, boolean isSelected, boolean hasFocus, int row, int column) {
       if (isSelected) {
         label.setForeground(Color.WHITE);
       }
       else {
-        if (transaction.exists()) {
+        if (GlobExistence.exists(transaction, repository)) {
           boolean newTransaction = transaction.get(Transaction.AMOUNT) == null;
           label.setForeground(newTransaction ? grey : Color.BLACK);
         }

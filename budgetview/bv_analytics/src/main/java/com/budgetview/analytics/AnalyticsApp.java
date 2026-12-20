@@ -19,7 +19,7 @@ public class AnalyticsApp {
   public static void main(String[] args) throws Exception {
     Lang.setLocale(Locale.ENGLISH);
     GlobRepository repository = Analytics.load(args);
-    Directory directory = createDirectory();
+    Directory directory = createDirectory(repository);
 
     Experiments experiments = new Experiments(repository);
     experiments.register();
@@ -28,9 +28,11 @@ public class AnalyticsApp {
     window.show();
   }
 
-  private static Directory createDirectory() {
+  private static Directory createDirectory(GlobRepository repository) {
     Directory directory = new DefaultDirectory();
-    directory.add(new SelectionService());
+    SelectionService selectionService = new SelectionService();
+    selectionService.track(repository);
+    directory.add(selectionService);
     directory.add(DescriptionService.class, new DefaultDescriptionService());
     directory.add(new ColorService(AnalyticsApp.class, "/colors/analytics_colors.properties"));
     return directory;

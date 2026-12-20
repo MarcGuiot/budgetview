@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationNavigationPanel;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationPanel;
 import com.budgetview.desktop.description.Labels;
@@ -228,7 +229,7 @@ public class CategorizationHandler implements GlobSelectionListener, ChangeSetLi
     }
 
     Glob first = selectedTransactions.getFirst();
-    if (!first.exists()) {
+    if (!GlobExistence.exists(first, repository)) {
       selectedTransactions.clear();
       select(BudgetArea.UNCATEGORIZED, true);
       showNoSelection();

@@ -50,6 +50,7 @@ public class BankEditionDialog {
         .copy(Bank.TYPE, BankFormat.TYPE, BankEntity.TYPE)
         .get();
     this.selectionService = new SelectionService();
+    this.selectionService.track(localRepository);
     this.localDirectory = createDirectory(directory);
     createDialog(owner);
   }

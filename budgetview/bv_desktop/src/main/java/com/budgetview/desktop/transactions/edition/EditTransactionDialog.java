@@ -40,6 +40,7 @@ public class EditTransactionDialog {
   public EditTransactionDialog(GlobRepository parentRepository, Directory directory) {
     this.localRepository = LocalGlobRepositoryBuilder.init(parentRepository).get();
     this.selectionService = new SelectionService();
+    this.selectionService.track(localRepository);
     this.localDirectory = createDirectory(directory);
     createDialog(directory.get(JFrame.class));
   }

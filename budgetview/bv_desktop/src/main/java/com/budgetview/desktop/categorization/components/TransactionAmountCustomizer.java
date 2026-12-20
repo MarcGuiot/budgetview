@@ -1,5 +1,7 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.model.GlobRepository;
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.transactions.columns.TransactionRendererColors;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.views.LabelCustomizer;
@@ -9,13 +11,15 @@ import javax.swing.*;
 
 public class TransactionAmountCustomizer implements LabelCustomizer {
   private TransactionRendererColors colors;
+  private GlobRepository repository;
 
-  public TransactionAmountCustomizer(TransactionRendererColors colors) {
+  public TransactionAmountCustomizer(TransactionRendererColors colors, GlobRepository repository) {
     this.colors = colors;
+    this.repository = repository;
   }
 
   public void process(JLabel label, Glob transaction, boolean isSelected, boolean hasFocus, int row, int column) {
-    if (transaction == null || !transaction.exists()) {
+    if (!GlobExistence.exists(transaction, repository)) {
       return;
     }
     colors.setForeground(label, isSelected, transaction,

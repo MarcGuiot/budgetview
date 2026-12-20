@@ -98,6 +98,7 @@ public class MainPanel {
     this.directory = directory;
     this.windowManager = windowManager;
     this.frame = windowManager.getFrame();
+    directory.get(SelectionService.class).track(repository);
     directory.add(new UndoRedoService(repository));
     directory.add(new HelpService(repository, directory));
     directory.add(new LayoutConfigService(repository, directory));
@@ -108,7 +109,9 @@ public class MainPanel {
     directory.addFactory(SeriesEditor.class, new Directory.Factory<SeriesEditor>() {
       public SeriesEditor create() {
         Directory directorySelection = new DefaultDirectory(directory);
-        directorySelection.add(SelectionService.class, new SelectionService());
+        SelectionService selectionService = new SelectionService();
+        selectionService.track(repository);
+        directorySelection.add(SelectionService.class, selectionService);
         return new SeriesEditor(repository, directory);
       }
     });

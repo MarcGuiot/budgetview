@@ -32,14 +32,15 @@ public class AnalysisView extends View {
   private CardHandler cards;
 
   public AnalysisView(GlobRepository repository, Directory directory) {
-    super(repository, createLocalDirectory(directory));
+    super(repository, createLocalDirectory(repository, directory));
     this.parentDirectory = directory;
     this.parentSelectionService = directory.get(SelectionService.class);
   }
 
-  private static Directory createLocalDirectory(Directory parentDirectory) {
+  private static Directory createLocalDirectory(GlobRepository repository, Directory parentDirectory) {
     Directory localDirectory = new DefaultDirectory(parentDirectory);
     SelectionService localSelectionService = new SelectionService();
+    localSelectionService.track(repository);
     localDirectory.add(localSelectionService);
     return localDirectory;
   }

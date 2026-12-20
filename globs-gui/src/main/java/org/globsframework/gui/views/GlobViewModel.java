@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.support.GlobExistence;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
@@ -181,7 +182,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
   public void refresh() {
     for (Iterator<Glob> iter = globs.iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
-      if (!glob.exists()) {
+      if (!GlobExistence.exists(glob, repository)) {
         iter.remove();
       }
     }
@@ -297,7 +298,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
 
       for (Iterator<Glob> iterator = newList.iterator(); iterator.hasNext(); ) {
         Glob glob = iterator.next();
-        if ((glob != null) && !glob.exists()) {
+        if ((glob != null) && !GlobExistence.exists(glob, repository)) {
           Log.write("[Globs] Bug : " + glob.getKey() + " is deleted");
           iterator.remove();
         }

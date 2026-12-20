@@ -141,6 +141,7 @@ public class SeriesEditionDialog {
     });
 
     selectionService = new SelectionService();
+    selectionService.track(localRepository);
     localDirectory = new DefaultDirectory(directory);
     localDirectory.add(selectionService);
 

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.utils;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
 import com.budgetview.model.Series;
@@ -43,7 +44,7 @@ public class SeriesErrorsUpgrade {
 
   public static void fixInvalidTransfers(GlobRepository repository) {
     for (Glob series : repository.getAll(Series.TYPE, linkedTo(BudgetArea.TRANSFER.getKey(), Series.BUDGET_AREA))) {
-      if (series.exists() && !Series.isValid(series)) {
+      if (GlobExistence.exists(series, repository) && !Series.isValid(series)) {
         Series.delete(series, repository);
       }
     }
