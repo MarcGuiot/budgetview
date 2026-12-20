@@ -50,7 +50,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
       updateState();
       return;
     }
-    Glob series = repository.findLinkTarget(transaction, Transaction.SERIES);
+    Glob series = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
     if ((series != null) && changeSet.containsChanges(series.getKey())) {
       updateState();
     }
@@ -72,7 +72,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
       return;
     }
 
-    Glob account = repository.findLinkTarget(transaction, Transaction.ORIGINAL_ACCOUNT);
+    Glob account = repository.findLinkTarget(transaction, Transaction.ORIGINAL_ACCOUNT_LINK);
     if (!account.get(Account.CARD_TYPE).equals(AccountCardType.NOT_A_CARD.getId())) {
       setEnabled(false);
       return;
@@ -109,7 +109,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
 
     if (day < DAY_LIMIT_FOR_PREVIOUS) {
       targetMonth = Month.previous(month);
-      series = repository.findLinkTarget(transaction, Transaction.SERIES);
+      series = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
       validMonthForSeries = Series.isValidMonth(targetMonth, series);
       direction = ShiftDirection.PREVIOUS;
       setEnabled(true);
@@ -118,7 +118,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
 
     if (day > DAY_LIMIT_FOR_NEXT) {
       targetMonth = Month.next(month);
-      series = repository.findLinkTarget(transaction, Transaction.SERIES);
+      series = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
       validMonthForSeries = Series.isValidMonth(targetMonth, series);
       direction = ShiftDirection.NEXT;
       setEnabled(true);

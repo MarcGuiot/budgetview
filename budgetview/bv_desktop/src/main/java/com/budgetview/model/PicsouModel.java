@@ -9,11 +9,11 @@ import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.model.Provider;
 import org.globsframework.core.metamodel.GlobModel;
-import org.globsframework.core.metamodel.utils.GlobModelBuilder;
+import org.globsframework.support.GlobModels;
 
 public class PicsouModel {
   private static GlobModel MODEL =
-    GlobModelBuilder.init(Account.TYPE,
+    GlobModels.create(Account.TYPE,
                           AccountType.TYPE,
                           AccountCardType.TYPE,
                           AccountUpdateMode.TYPE,
@@ -72,8 +72,7 @@ public class PicsouModel {
                           CloudProviderAccount.TYPE,
                           AccountWeather.TYPE,
                           WeatherType.TYPE
-                          )
-      .get();
+                          );
 
   static {
     SerializationManager.init(MODEL);

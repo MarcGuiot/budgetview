@@ -30,7 +30,7 @@ public abstract class AbstractTransactionTypeFinalizer implements TransactionTyp
         labelRegexp = ALL;
       }
       try {
-        return Utils.replace(labelRegexp, placementRegexp, fileContentValue.replace("$", "\\$"), newLabel);
+        return replace(labelRegexp, placementRegexp, fileContentValue.replace("$", "\\$"), newLabel);
       }
       catch (RuntimeException e) {
         Log.write("[Import] Label error: " + labelRegexp + " - place:" + placementRegexp + " - file content: " + fileContentValue
@@ -92,4 +92,34 @@ public abstract class AbstractTransactionTypeFinalizer implements TransactionTyp
     return date;
   }
 
+
+  // Repris de l'ancien Utils.replace de Globs, absent du Globs public
+  static String replace(Pattern sourcePattern, Pattern placementRegexp, String sourceString, String targetString) {
+    java.util.regex.Matcher groupMatcher = sourcePattern.matcher(sourceString);
+    if (!groupMatcher.matches()) {
+      return null;
+    }
+    StringBuffer buffer = new StringBuffer();
+    java.util.regex.Matcher matcher = placementRegexp.matcher(targetString);
+    while (matcher.find()) {
+      int group;
+      try {
+        group = Integer.parseInt(matcher.group(1));
+        try {
+          matcher.appendReplacement(buffer, groupMatcher.group(group));
+        }
+        catch (IndexOutOfBoundsException e) {
+          Log.write("[Globs] Missing group '" + group + "' on " + targetString + " for pattern " +
+                    placementRegexp.toString() + " and " + groupMatcher.pattern().toString());
+          return null;
+        }
+      }
+      catch (IndexOutOfBoundsException e) {
+        Log.write("[Globs] Pattern error: " + matcher.pattern().toString() + " on " + targetString);
+        return null;
+      }
+    }
+    matcher.appendTail(buffer);
+    return buffer.toString();
+  }
 }

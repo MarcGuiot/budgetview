@@ -1,5 +1,6 @@
 package com.budgetview.desktop;
 
+import org.globsframework.core.directory.DefaultDirectory;
 import com.budgetview.client.DataAccess;
 import com.budgetview.client.exceptions.UserAlreadyExists;
 import com.budgetview.client.http.EncryptToTransportDataAccess;
@@ -33,7 +34,10 @@ public class AppCore {
     }
 
     public <T> AppCoreBuilder set(Class<T> clazz, T object) {
-      directory.replace(clazz, object);
+      // Le Directory public n'a pas de replace : un directory enfant masque le service du parent
+      Directory child = new DefaultDirectory(directory);
+      child.add(clazz, object);
+      directory = child;
       return this;
     }
 

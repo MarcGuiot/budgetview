@@ -806,7 +806,7 @@ public class PositionTrigger implements ChangeSetListener {
 
     private boolean isDeferredSeries(Key key, FieldValuesWithPrevious values) {
       if (values.contains(Transaction.SERIES)) {
-        Glob series = repository.findLinkTarget(repository.get(key), Transaction.SERIES);
+        Glob series = repository.findLinkTarget(repository.get(key), Transaction.SERIES_LINK);
         if (series.get(Series.FROM_ACCOUNT) != null && series.get(Series.TO_ACCOUNT) == null) {
           return true;
         }

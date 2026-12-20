@@ -150,7 +150,7 @@ public class NavigationService implements GlobSelectionListener {
 
   public void gotoDataForSeriesGroup(Glob group) {
     selectionService.clear(Account.TYPE);
-    Set<Integer> seriesIds = GlobList.of(repository.findLinkedTo(group, Series.GROUP)).getValueSet(Series.ID);
+    Set<Integer> seriesIds = GlobList.of(repository.findLinkedTo(group, Series.GROUP_LINK)).getValueSet(Series.ID);
     transactionView.setSeriesFilter(seriesIds);
     select(Card.DATA, false);
   }

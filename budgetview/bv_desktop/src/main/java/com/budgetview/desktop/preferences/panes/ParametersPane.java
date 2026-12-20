@@ -31,10 +31,10 @@ public class ParametersPane implements PreferencesPane {
     builder.addComboEditor("futureMonth", UserPreferences.KEY,
                            UserPreferences.FUTURE_MONTH_COUNT, items);
 
-    builder.addComboEditor("textDate", UserPreferences.TEXT_DATE_TYPE)
+    builder.addComboEditor("textDate", UserPreferences.TEXT_DATE_TYPE_LINK)
       .forceSelection(UserPreferences.KEY);
 
-    builder.addComboEditor("numericDate", UserPreferences.NUMERIC_DATE_TYPE)
+    builder.addComboEditor("numericDate", UserPreferences.NUMERIC_DATE_TYPE_LINK)
       .forceSelection(UserPreferences.KEY);
 
     builder.add("lang", createLangCombo(directory));

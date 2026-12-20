@@ -7,18 +7,19 @@ import com.budgetview.desktop.series.view.SeriesWrapperType;
 import com.budgetview.model.*;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.impl.DefaultGlobModel;
+import org.globsframework.support.GlobConstants;
+import org.globsframework.support.GlobModels;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 
 public class DesktopModel {
-  private static GlobModel MODEL =
-    new DefaultGlobModel(PicsouModel.get())
-      .add(BudgeaModel.get())
-      .add(SeriesType.TYPE,
+  // Un seul modèle avec tous les types (le DefaultGlobModel public n'a qu'un modèle interne et pas d'add(GlobModel))
+  private static GlobModel MODEL = GlobModels.create(allTypes(PicsouModel.get(), BudgeaModel.get(),
+                                                              SeriesType.TYPE,
            SeriesShape.TYPE,
            BudgetStat.TYPE,
            Card.TYPE,
@@ -29,15 +30,21 @@ public class DesktopModel {
            SeriesWrapper.TYPE,
            SeriesWrapperType.TYPE,
            MonthDay.TYPE,
-           ColorTheme.TYPE
-      );
+           ColorTheme.TYPE));
+
+  private static GlobType[] allTypes(GlobModel picsouModel, GlobModel budgeaModel, GlobType... types) {
+    List<GlobType> all = new ArrayList<GlobType>(picsouModel.getAll());
+    all.addAll(budgeaModel.getAll());
+    all.addAll(Arrays.asList(types));
+    return all.toArray(new GlobType[0]);
+  }
 
   public static GlobModel get() {
     return MODEL;
   }
 
   public static GlobType[] getUserSpecificTypes() {
-    Set<GlobType> typeNotToRemove = MODEL.getConstants().getTypes();
+    Set<GlobType> typeNotToRemove = GlobConstants.get(MODEL).getTypes();
     typeNotToRemove.addAll(Arrays.asList(PreTransactionTypeMatcher.TYPE, BankFormat.TYPE,
                                          User.TYPE, AppVersionInformation.TYPE));
 

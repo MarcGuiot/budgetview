@@ -1,5 +1,7 @@
 package com.budgetview.desktop.projects.upgrade;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.description.stringifiers.AccountComparator;
 import com.budgetview.desktop.model.SeriesStat;
@@ -14,7 +16,6 @@ import com.budgetview.shared.utils.Amounts;
 import com.budgetview.triggers.projects.ProjectItemToSeriesTrigger;
 import com.budgetview.triggers.projects.ProjectTransferToSeriesTrigger;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.GlobRepository;
@@ -63,8 +64,8 @@ public class ProjectUpgradeV40 {
   }
 
   private void createMissingGroupsForProjects(GlobRepository repository) {
-    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT, repository)) {
-      if (repository.findLinkTarget(project, Project.SERIES_GROUP) == null) {
+    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT_LINK, repository)) {
+      if (repository.findLinkTarget(project, Project.SERIES_GROUP_LINK) == null) {
         Glob group = repository.create(SeriesGroup.TYPE,
                                        value(SeriesGroup.BUDGET_AREA, BudgetArea.EXTRAS.getId()),
                                        value(SeriesGroup.NAME, project.get(Project.NAME)),
@@ -76,7 +77,7 @@ public class ProjectUpgradeV40 {
 
   private void upgradeSeriesForExpensesItems(GlobRepository repository) {
     for (Glob item : repository.getAll(ProjectItem.TYPE, isExpenses())) {
-      Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT);
+      Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT_LINK);
       Integer projectSeriesId = project.get(Project.SERIES);
 
       Integer itemSeriesId = item.get(ProjectItem.SERIES);
@@ -111,9 +112,9 @@ public class ProjectUpgradeV40 {
 
       GlobList allTransactions = new GlobList();
       Glob transfer = ProjectTransfer.getTransferFromItem(item, repository);
-      Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT);
+      Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT_LINK);
 
-      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES);
+      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES_LINK);
       if (series == null) {
         series = ProjectTransferToSeriesTrigger.createSavingsSeriesIfComplete(transfer.getKey(), repository);
         if (series != null) {
@@ -123,7 +124,7 @@ public class ProjectUpgradeV40 {
       else {
         clearActualStats(series);
         managedSeries.add(series.get(Series.ID));
-        Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+        Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
         if (mirror != null) {
           managedSeries.add(mirror.get(Series.ID));
           clearActualStats(mirror);
@@ -135,14 +136,14 @@ public class ProjectUpgradeV40 {
           continue;
         }
 
-        GlobList seriesTransactions = GlobList.of(repository.findLinkedTo(series, Transaction.SERIES));
-        GlobList mirrorTransactions = GlobList.of(repository.findLinkedTo(mirror, Transaction.SERIES));
+        GlobList seriesTransactions = GlobList.of(repository.findLinkedTo(series, Transaction.SERIES_LINK));
+        GlobList mirrorTransactions = GlobList.of(repository.findLinkedTo(mirror, Transaction.SERIES_LINK));
         allTransactions.addAll(seriesTransactions);
         allTransactions.addAll(mirrorTransactions);
       }
 
 
-      LinkField transferField;
+      IntegerField transferField;
       if (ProjectTransfer.isFromAccountAMainAccount(transfer, repository)) {
         transferField = ProjectTransfer.FROM_ACCOUNT;
       }
@@ -173,7 +174,7 @@ public class ProjectUpgradeV40 {
         }
       }
 
-      Series.delete(repository.findLinkTarget(item, ProjectItem.SERIES), repository);
+      Series.delete(repository.findLinkTarget(item, ProjectItem.SERIES_LINK), repository);
       ProjectItem.deleteAll(item, repository);
       clearTransactionSeries(allTransactions, repository);
     }
@@ -182,14 +183,14 @@ public class ProjectUpgradeV40 {
   private void fixIncoherentFromToInTransferSeries(GlobRepository repository) {
     for (Glob transfer : repository.getAll(ProjectTransfer.TYPE)) {
       Glob item = ProjectTransfer.getItemFromTransfer(transfer, repository);
-      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES);
+      Glob series = repository.findLinkTarget(item, ProjectItem.SERIES_LINK);
       if (series == null) {
         continue;
       }
       Integer from = series.get(Series.FROM_ACCOUNT);
       Integer to = series.get(Series.TO_ACCOUNT);
       Integer target = series.get(Series.TARGET_ACCOUNT);
-      for (Glob seriesBudget : repository.findLinkedTo(series, SeriesBudget.SERIES)) {
+      for (Glob seriesBudget : repository.findLinkedTo(series, SeriesBudget.SERIES_LINK)) {
         Double amount = seriesBudget.get(SeriesBudget.PLANNED_AMOUNT, 0.00);
         if (((amount < 0) && Utils.equal(target, to)) ||
             ((amount > 0) && Utils.equal(target, from))) {
@@ -199,7 +200,7 @@ public class ProjectUpgradeV40 {
     }
   }
 
-  private Glob createTransferItem(Glob item, String itemLabel, Glob project, LinkField transferField, Integer sourceAccountId, GlobList allTransactions, GlobRepository repository) {
+  private Glob createTransferItem(Glob item, String itemLabel, Glob project, IntegerField transferField, Integer sourceAccountId, GlobList allTransactions, GlobRepository repository) {
     Glob newItem = ProjectItem.duplicate(item, itemLabel, project, 0, repository);
     repository.update(newItem.getKey(),
                       value(ProjectItem.ACCOUNT, sourceAccountId),
@@ -207,7 +208,7 @@ public class ProjectUpgradeV40 {
     Glob newTransfer = ProjectTransfer.getTransferFromItem(newItem, repository);
     repository.update(newTransfer.getKey(), transferField, sourceAccountId);
 
-    LinkField targetField = transferField == ProjectTransfer.FROM_ACCOUNT ? ProjectTransfer.TO_ACCOUNT : ProjectTransfer.FROM_ACCOUNT;
+    IntegerField targetField = transferField == ProjectTransfer.FROM_ACCOUNT ? ProjectTransfer.TO_ACCOUNT : ProjectTransfer.FROM_ACCOUNT;
     Integer targetAccountId = newTransfer.get(targetField);
 
     GlobList sourceTransactions = allTransactions.filter(fieldEquals(Transaction.ACCOUNT, sourceAccountId), repository);
@@ -303,7 +304,7 @@ public class ProjectUpgradeV40 {
                         Amounts.normalize(planned / item.get(ProjectItem.MONTH_COUNT)));
     }
     else {
-      GlobList amounts = GlobList.of(repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM));
+      GlobList amounts = GlobList.of(repository.findLinkedTo(item, ProjectItemAmount.PROJECT_ITEM_LINK));
       Glob[] amountsArray = amounts.toArray();
       double[] plannedAmounts = Amounts.adjustTotal(amounts.getValues(ProjectItemAmount.PLANNED_AMOUNT), planned);
       for (int i = 0; i < amountsArray.length; i++) {
@@ -362,7 +363,7 @@ public class ProjectUpgradeV40 {
   private class UpdateSequenceNumbers implements PostProcessor.Functor {
     public void apply(GlobRepository repository) {
       for (Glob project : repository.getAll(Project.TYPE)) {
-        GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT)));
+        GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(project, ProjectItem.PROJECT_LINK)));
         if (items.containsValue(ProjectItem.SEQUENCE_NUMBER, null)) {
           items.sortSelf(new GlobFieldsComparator(ProjectItem.FIRST_MONTH, true, ProjectItem.LABEL, true));
           int index = 0;
@@ -392,7 +393,7 @@ public class ProjectUpgradeV40 {
       }
 
       Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
-      Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+      Glob mirror = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
 
       GlobList all = new GlobList();
       all.addAll(seriesTransactions);

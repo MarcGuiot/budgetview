@@ -154,7 +154,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
       monthId = Month.getMonthIdFromFullDate(firstAndLastDateGlobFunctor.first);
       day = Month.getDayFromFullDate(firstAndLastDateGlobFunctor.first);
     }
-    Glob openTransaction = repository.findLinkTarget(account, Account.OPEN_TRANSACTION);
+    Glob openTransaction = repository.findLinkTarget(account, Account.OPEN_TRANSACTION_LINK);
     if (openTransaction != null) {
       shiftTransactionTo(repository, openTransaction, monthId, day, openTransaction.get(Transaction.AMOUNT),
                          openTransaction.get(Transaction.ACCOUNT_POSITION));
@@ -173,7 +173,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
         closeMonthId = Month.getMonthIdFromFullDate(firstAndLastDateGlobFunctor.last);
         day = Month.getDayFromFullDate(firstAndLastDateGlobFunctor.last);
       }
-      Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION);
+      Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION_LINK);
       if (closeTransaction == null) {
         createCloseTransaction(repository, account.getKey(), day, closeMonthId, account.get(Account.CLOSE_POSITION));
       }
@@ -182,7 +182,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
       }
     }
     else {
-      Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION);
+      Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION_LINK);
       if (closeTransaction != null) {
         repository.delete(closeTransaction);
       }
@@ -275,7 +275,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
         if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           continue;
         }
-        Glob openTransaction = repository.findLinkTarget(account, Account.OPEN_TRANSACTION);
+        Glob openTransaction = repository.findLinkTarget(account, Account.OPEN_TRANSACTION_LINK);
         int openDate = Month.toFullDate(openTransaction.get(Transaction.POSITION_MONTH), openTransaction.get(Transaction.POSITION_DAY));
         Integer fistDate = accountAndFirstDate.getValue();
         if (openDate > fistDate) {
@@ -307,7 +307,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
         Integer lastDate = lastDates.get(accountAndFirstDate.getKey());
         if (account.get(Account.CLOSED_DATE) != null &&
             Month.toFullDate(Dates.toDate(account.get(Account.CLOSED_DATE))) < lastDate) {
-          Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION);
+          Glob closeTransaction = repository.findLinkTarget(account, Account.CLOSED_TRANSACTION_LINK);
           int monthId = Month.getMonthIdFromFullDate(lastDate);
           int day = Month.getDayFromFullDate(lastDate);
           if (closeTransaction != null) {

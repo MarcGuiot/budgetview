@@ -58,7 +58,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
           updateDay(key, repository.get(key), repository, values.getPrevious(Transaction.SERIES));
         }
         if (values.contains(Transaction.BUDGET_MONTH)) {
-          Glob account = repository.findLinkTarget(repository.get(key), Transaction.ACCOUNT);
+          Glob account = repository.findLinkTarget(repository.get(key), Transaction.ACCOUNT_LINK);
           if (!account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
             return;
           }

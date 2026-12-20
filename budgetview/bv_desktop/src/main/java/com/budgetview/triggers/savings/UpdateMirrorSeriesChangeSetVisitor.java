@@ -34,7 +34,7 @@ public class UpdateMirrorSeriesChangeSetVisitor implements FieldValuesChangeSetV
     }
 
     Glob series = localRepository.get(key);
-    final Glob mirror = localRepository.findLinkTarget(series, Series.MIRROR_SERIES);
+    final Glob mirror = localRepository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
     if (mirror != null) {
       values.safeApply(new FieldValues.Functor() {
         public void process(Field field, Object value) throws Exception {
@@ -74,7 +74,7 @@ public class UpdateMirrorSeriesChangeSetVisitor implements FieldValuesChangeSetV
       return null;
     }
 
-    Glob mirrorSeries = localRepository.findLinkTarget(series, Series.MIRROR_SERIES);
+    Glob mirrorSeries = localRepository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
     if (mirrorSeries == null) {
       mirrorSeries = Series.createMirror(series, null, localRepository);
     }

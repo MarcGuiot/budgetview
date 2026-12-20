@@ -126,7 +126,7 @@ public class ImportCloudValidationPanel extends AbstractImportStepPanel {
     errorLabel.setText(" ");
     backAction.setEnabled(false);
 
-    final String code = Strings.trim(codeField.getText());
+    final String code = codeField.getText() == null ? null : codeField.getText().trim();
     if (Strings.isNullOrEmpty(code)) {
       errorLabel.setText(Lang.get("import.cloud.validation.nocode"));
       return;

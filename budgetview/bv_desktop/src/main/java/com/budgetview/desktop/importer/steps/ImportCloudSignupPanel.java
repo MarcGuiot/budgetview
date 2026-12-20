@@ -70,7 +70,7 @@ public class ImportCloudSignupPanel extends AbstractImportStepPanel {
 
   private void processNext() {
 
-    final String email = Strings.trim(emailField.getText());
+    final String email = emailField.getText() == null ? null : emailField.getText().trim();
 
     if (Strings.isNullOrEmpty(email)) {
       errorLabel.setText(Lang.get("import.cloud.signup.missing.email"));
@@ -78,7 +78,7 @@ public class ImportCloudSignupPanel extends AbstractImportStepPanel {
       return;
     }
 
-    if (!Strings.looksLikeAnEmail(email)) {
+    if (!looksLikeAnEmail(email)) {
       errorLabel.setText(Lang.get("import.cloud.signup.invalid.email"));
       errorLabel.setVisible(true);
       return;
@@ -143,5 +143,9 @@ public class ImportCloudSignupPanel extends AbstractImportStepPanel {
       return user.get(User.EMAIL);
     }
     return null;
+  }
+
+  private static boolean looksLikeAnEmail(String email) {
+    return email.length() >= 3 && email.matches("[A-z0-9\\.@_-]+");
   }
 }

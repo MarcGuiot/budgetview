@@ -59,7 +59,7 @@ public class TransactionMatchers {
   public static Predicate<Glob> transactionsForBudgetAreas(final Set<Integer> budgetAreaIds, final GlobRepository repository) {
     return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
-        Glob series = repository.findLinkTarget(transaction, Transaction.SERIES);
+        Glob series = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
         return (series != null) && budgetAreaIds.contains(series.get(Series.BUDGET_AREA));
       }
 
@@ -130,7 +130,7 @@ public class TransactionMatchers {
         if (transaction == null) {
           return false;
         }
-        Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE);
+        Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE_LINK);
         if (source != null) {
           return !source.isTrue(Transaction.RECONCILIATION_ANNOTATION_SET) || reconciledTransactions.contains(source.getKey());
         }

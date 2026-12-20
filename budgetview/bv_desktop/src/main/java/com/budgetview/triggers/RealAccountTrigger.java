@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import com.budgetview.model.RealAccount;
@@ -17,7 +18,7 @@ public class RealAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {
     if (changeSet.containsDeletions(Account.TYPE)) {
       for (Key accountKey : changeSet.getDeleted(Account.TYPE)) {
-        for (Glob realAccount : repository.getAll(RealAccount.TYPE, linkedTo(accountKey, RealAccount.ACCOUNT))) {
+        for (Glob realAccount : repository.getAll(RealAccount.TYPE, LinkMatchers.linkedTo(accountKey, RealAccount.ACCOUNT_LINK))) {
           if (realAccount.get(RealAccount.PROVIDER_ACCOUNT_ID) != null) {
             repository.update(realAccount,
                               value(RealAccount.ACCOUNT, null),

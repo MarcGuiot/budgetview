@@ -1,5 +1,7 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.Application;
@@ -25,7 +27,6 @@ import com.budgetview.triggers.savings.UpdateMirrorSeriesChangeSetVisitor;
 import com.budgetview.utils.TransactionComparator;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.core.model.utils.GlobBuilder;
@@ -207,7 +208,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void reassignBankId(GlobRepository repository) {
     GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
     for (Glob glob : accounts) {
-      Glob bankEntity = repository.findLinkTarget(glob, Account.BANK_ENTITY);
+      Glob bankEntity = repository.findLinkTarget(glob, Account.BANK_ENTITY_LINK);
       if (bankEntity != null) {
         repository.update(glob.getKey(), Account.BANK, BankEntity.getBank(bankEntity, repository).get(Bank.ID));
       }
@@ -215,12 +216,12 @@ public class UpgradeTrigger implements ChangeSetListener {
 
     GlobList realAccounts = GlobList.of(repository.getAll(RealAccount.TYPE));
     for (Glob account : realAccounts) {
-      Glob associatedAccount = repository.findLinkTarget(account, RealAccount.ACCOUNT);
+      Glob associatedAccount = repository.findLinkTarget(account, RealAccount.ACCOUNT_LINK);
       if (associatedAccount != null) {
         repository.update(account.getKey(), RealAccount.BANK, associatedAccount.get(Account.BANK));
       }
       else {
-        Glob bankEntity = repository.findLinkTarget(account, RealAccount.BANK_ENTITY);
+        Glob bankEntity = repository.findLinkTarget(account, RealAccount.BANK_ENTITY_LINK);
         if (bankEntity != null) {
           repository.update(account.getKey(), RealAccount.BANK, bankEntity.get(BankEntity.BANK));
         }
@@ -329,7 +330,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void correctSavingMirror(GlobRepository repository) {
     GlobList savingsSeries = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     for (Glob series : savingsSeries) {
-      Glob mirrorSeries = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+      Glob mirrorSeries = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
       if (mirrorSeries.get(Series.TARGET_ACCOUNT).equals(series.get(Series.TARGET_ACCOUNT))) {
         updateSavingsSeries(repository, series);
         //finalement deux series sont identiques
@@ -434,8 +435,8 @@ public class UpgradeTrigger implements ChangeSetListener {
     }
   }
 
-  private void updateAccount(GlobRepository repository, Glob series, final LinkField accountField) {
-    Glob account = repository.findLinkTarget(series, accountField);
+  private void updateAccount(GlobRepository repository, Glob series, final IntegerField accountField) {
+    Glob account = repository.findLinkTarget(series, FieldLinks.find(accountField));
     if (Account.isMain(account)) {
       repository.update(series.getKey(), accountField, Account.MAIN_SUMMARY_ACCOUNT_ID);
       GlobList planned =
@@ -473,9 +474,9 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void migrateBankEntity(GlobRepository repository) {
     GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
     for (Glob account : accounts) {
-      Glob bankEntity = repository.findLinkTarget(account, Account.BANK_ENTITY);
+      Glob bankEntity = repository.findLinkTarget(account, Account.BANK_ENTITY_LINK);
       if (bankEntity != null) {
-        Glob bank = repository.findLinkTarget(bankEntity, BankEntity.BANK);
+        Glob bank = repository.findLinkTarget(bankEntity, BankEntity.BANK_LINK);
         repository.update(account.getKey(),
                           value(Account.BANK_ENTITY_LABEL, bankEntity.get(BankEntity.LABEL)),
                           value(Account.BANK, bank.get(Bank.ID)));
@@ -552,7 +553,7 @@ public class UpgradeTrigger implements ChangeSetListener {
       if (series == null) {
         continue;
       }
-      Glob targetAccount = repository.findLinkTarget(series, Series.TARGET_ACCOUNT);
+      Glob targetAccount = repository.findLinkTarget(series, Series.TARGET_ACCOUNT_LINK);
       boolean positive = series.get(Series.TO_ACCOUNT).equals(series.get(Series.TARGET_ACCOUNT));
       for (Key key : entry.getValue()) {
         Glob transaction = repository.find(key);
@@ -574,7 +575,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private boolean isSame(Glob targetAccount, Glob transaction, GlobRepository repository) {
-    Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+    Glob account = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
     return targetAccount.get(Account.ID).equals(transaction.get(Transaction.ACCOUNT)) ||
            (targetAccount.get(Account.ID) == Account.MAIN_SUMMARY_ACCOUNT_ID && Account.isMain(account));
   }
@@ -588,7 +589,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void fixHiddenProjectSeriesBudget(GlobRepository repository) {
     Set<Integer> seriesIds = new HashSet<Integer>();
     for (Glob project : repository.getAll(Project.TYPE)) {
-      seriesIds.addAll(GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT)).getValueSet(ProjectItem.SERIES));
+      seriesIds.addAll(GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)).getValueSet(ProjectItem.SERIES));
     }
     for (Glob seriesBudget : repository.getAll(SeriesBudget.TYPE, fieldIn(SeriesBudget.SERIES, seriesIds))) {
       if (!seriesBudget.isTrue(SeriesBudget.ACTIVE) &&

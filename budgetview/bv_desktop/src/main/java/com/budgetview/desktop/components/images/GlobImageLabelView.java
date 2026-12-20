@@ -1,5 +1,7 @@
 package com.budgetview.desktop.components.images;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.model.*;
 import com.budgetview.desktop.components.JPopupButton;
 import com.budgetview.model.Picture;
@@ -8,7 +10,6 @@ import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.directory.Directory;
 
@@ -22,7 +23,7 @@ import java.util.Set;
 
 public class GlobImageLabelView implements ChangeSetListener, GlobSelectionListener, Disposable {
 
-  private final LinkField link;
+  private final IntegerField link;
   private Key currentKey;
   private boolean autoHide;
   private boolean forcedSelection;
@@ -37,15 +38,15 @@ public class GlobImageLabelView implements ChangeSetListener, GlobSelectionListe
   private JPopupButton popupButton;
   private IconFactory defaultIconFactory = IconFactory.NULL_ICON_FACTORY;
 
-  public static GlobImageLabelView init(Key key, LinkField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
+  public static GlobImageLabelView init(Key key, IntegerField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
     return new GlobImageLabelView(key, link, maxSavedSize, repository, directory);
   }
 
-  public static GlobImageLabelView init(LinkField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
+  public static GlobImageLabelView init(IntegerField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
     return new GlobImageLabelView(null, link, maxSavedSize, repository, directory);
   }
 
-  private GlobImageLabelView(Key key, LinkField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
+  private GlobImageLabelView(Key key, IntegerField link, Dimension maxSavedSize, GlobRepository repository, Directory directory) {
     this.link = link;
     this.repository = repository;
     this.selectionService = directory.get(SelectionService.class);

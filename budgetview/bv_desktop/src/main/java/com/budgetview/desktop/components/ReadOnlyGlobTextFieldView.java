@@ -1,8 +1,9 @@
 package com.budgetview.desktop.components;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.gui.views.AbstractGlobTextView;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
@@ -18,7 +19,7 @@ public class ReadOnlyGlobTextFieldView extends AbstractGlobTextView<ReadOnlyGlob
     return new ReadOnlyGlobTextFieldView(type, repository, directory, stringifier);
   }
 
-  public static ReadOnlyGlobTextFieldView init(LinkField link, GlobRepository repository, Directory directory) {
+  public static ReadOnlyGlobTextFieldView init(IntegerField link, GlobRepository repository, Directory directory) {
     GlobListStringifier stringifier = directory.get(DescriptionService.class).getListStringifier(link);
     return new ReadOnlyGlobTextFieldView(link.getGlobType(), repository, directory, stringifier);
   }

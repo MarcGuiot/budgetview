@@ -127,14 +127,14 @@ public class SplitTransactionDialog {
 
     Glob source = initialTransaction;
     if (Transaction.isSplitPart(initialTransaction)) {
-      source = parentRepository.findLinkTarget(initialTransaction, Transaction.SPLIT_SOURCE);
+      source = parentRepository.findLinkTarget(initialTransaction, Transaction.SPLIT_SOURCE_LINK);
     }
 
     localRepository.rollback();
 
     GlobList transactions = new GlobList();
     transactions.add(source);
-    transactions.addAll(parentRepository.findLinkedTo(source, Transaction.SPLIT_SOURCE));
+    transactions.addAll(parentRepository.findLinkedTo(source, Transaction.SPLIT_SOURCE_LINK));
     localRepository.reset(transactions, Transaction.TYPE);
 
     sourceTransaction = localRepository.get(source.getKey());
@@ -424,12 +424,12 @@ public class SplitTransactionDialog {
         public void actionPerformed(ActionEvent event) {
           tableView.getComponent().requestFocus();
           selectionService.select(transaction);
-          Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE);
+          Glob source = repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE_LINK);
           repository.startChangeSet();
           try {
             repository.delete(transaction);
             repository.update(source.getKey(), Transaction.SPLIT,
-                              repository.findLinkedTo(source, Transaction.SPLIT_SOURCE).isEmpty());
+                              repository.findLinkedTo(source, Transaction.SPLIT_SOURCE_LINK).isEmpty());
           }
           finally {
             repository.completeChangeSet();

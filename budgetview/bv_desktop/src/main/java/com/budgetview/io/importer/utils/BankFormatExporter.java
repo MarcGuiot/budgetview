@@ -23,7 +23,7 @@ public class BankFormatExporter {
     for (Glob transaction : transactions) {
       switch (Transaction.getImportType(transaction)) {
         case OFX:
-          accounts.add(repository.findLinkTarget(transaction, Transaction.ACCOUNT));
+          accounts.add(repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK));
           root.createChildTag("ofxEntry")
             .addAttribute("bankId", transaction.get(Transaction.ACCOUNT))
             .addAttribute("originalLabel", transaction.get(Transaction.ORIGINAL_LABEL))
@@ -36,7 +36,7 @@ public class BankFormatExporter {
           break;
 
         case QIF:
-          accounts.add(repository.findLinkTarget(transaction, Transaction.ACCOUNT));
+          accounts.add(repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK));
           root.createChildTag("qifEntry")
             .addAttribute("bankId", transaction.get(Transaction.ACCOUNT))
             .addAttribute("originalLabel", transaction.get(Transaction.ORIGINAL_LABEL))

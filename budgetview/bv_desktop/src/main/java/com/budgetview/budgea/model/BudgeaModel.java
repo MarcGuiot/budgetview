@@ -1,11 +1,11 @@
 package com.budgetview.budgea.model;
 
 import org.globsframework.core.metamodel.GlobModel;
-import org.globsframework.core.metamodel.impl.DefaultGlobModel;
+import org.globsframework.support.GlobModels;
 
 public class BudgeaModel {
 
-  private static GlobModel MODEL = new DefaultGlobModel(
+  private static GlobModel MODEL = GlobModels.create(
     BudgeaBank.TYPE,
     BudgeaBankField.TYPE,
     BudgeaBankFieldType.TYPE,

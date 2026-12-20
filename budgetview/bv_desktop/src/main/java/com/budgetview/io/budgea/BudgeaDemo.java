@@ -93,7 +93,7 @@ public class BudgeaDemo {
   }
 
   private static void printCategory(String indent, JSONObject item) {
-    System.out.println("[" + Strings.rightAlign(Integer.toString(item.getInt("id")), 4) + "] " + indent + item.getString("name"));
+    System.out.println("[" + String.format("%4s", item.getInt("id")) + "] " + indent + item.getString("name"));
   }
 
   private static void dumpBanks(JSONObject banks) {

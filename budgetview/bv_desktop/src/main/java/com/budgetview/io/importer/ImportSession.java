@@ -277,7 +277,7 @@ public class ImportSession {
         }
         for (Map.Entry<Integer, List<Glob>> accountIdAndTransactions : transactionByAccountId.entries()) {
           Glob account = localRepository.get(KeyBuilder.create(Account.TYPE, accountIdAndTransactions.getKey()));
-          Glob bank = localRepository.findLinkTarget(account, Account.BANK);
+          Glob bank = localRepository.findLinkTarget(account, Account.BANK_LINK);
           Integer bankId = Bank.GENERIC_BANK_ID;
           if (bank != null) {
             bankId = bank.get(Bank.ID);
@@ -401,7 +401,7 @@ public class ImportSession {
 
   private Integer getSubSeriesId(Glob importedTransaction) {
     if (shouldImportThisSeries(importedTransaction)) {
-      Glob series = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES);
+      Glob series = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES_LINK);
       Integer subSeries = series.get(ImportedSeries.SUB_SERIES);
       return subSeries != null ? subSeries : ((Integer) Transaction.SUB_SERIES.getDefaultValue());
     }
@@ -412,7 +412,7 @@ public class ImportSession {
 
   private Integer getSeriesId(Glob importedTransaction) {
     if (shouldImportThisSeries(importedTransaction)) {
-      Glob imported = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES);
+      Glob imported = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES_LINK);
       Integer seriesId = imported.get(ImportedSeries.SERIES);
       return seriesId != null ? seriesId : ((Integer) Transaction.SERIES.getDefaultValue());
     }
@@ -422,7 +422,7 @@ public class ImportSession {
   }
 
   private boolean shouldImportThisSeries(Glob importedTransaction) {
-    Glob importedSeries = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES);
+    Glob importedSeries = localRepository.findLinkTarget(importedTransaction, ImportedTransaction.SERIES_LINK);
     return shouldImportSeries() && importedSeries != null && importedSeries.get(ImportedSeries.BUDGET_AREA) != null;
   }
 
@@ -472,7 +472,7 @@ public class ImportSession {
 
   private void setCurrentImport(GlobList createdTransactions, GlobRepository targetRepository) {
     for (Glob createdTransaction : createdTransactions) {
-      targetRepository.setTarget(createdTransaction.getKey(), Transaction.IMPORT, importKey);
+      targetRepository.setTarget(createdTransaction.getKey(), Transaction.IMPORT_LINK, importKey);
     }
     GlobList list = GlobList.of(targetRepository.getAll(TransactionImport.TYPE, GlobMatchers.isNotNull(TransactionImport.FILE_CONTENT)))
       .sort(TransactionImport.ID);

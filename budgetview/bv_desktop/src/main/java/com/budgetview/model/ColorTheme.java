@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
@@ -42,6 +43,7 @@ public enum ColorTheme implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("colorTheme");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   public Glob getGlob() {

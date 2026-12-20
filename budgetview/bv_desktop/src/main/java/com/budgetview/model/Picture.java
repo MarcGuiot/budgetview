@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.FieldLinks;
 import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -43,12 +44,12 @@ public class Picture {
     TYPE = builder.build();
   }
 
-  public static void setIcon(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, Image image, Dimension maxSize) throws InvalidFormat {
+  public static void setIcon(org.globsframework.core.model.Key key, IntegerField link, GlobRepository repository, Image image, Dimension maxSize) throws InvalidFormat {
     byte[] bytes = getScaledImageAsBytes(image, maxSize);
     doSetLink(key, link, repository, bytes);
   }
 
-  public static void setIcon(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, String path, Dimension maxSize) throws InvalidFormat {
+  public static void setIcon(org.globsframework.core.model.Key key, IntegerField link, GlobRepository repository, String path, Dimension maxSize) throws InvalidFormat {
     byte[] bytes = getScaledImageAsBytes(path, maxSize);
     doSetLink(key, link, repository, bytes);
   }
@@ -67,7 +68,7 @@ public class Picture {
     return new ImageIcon(bufferedImage);
   }
 
-  private static void doSetLink(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, byte[] bytes) {
+  private static void doSetLink(org.globsframework.core.model.Key key, IntegerField link, GlobRepository repository, byte[] bytes) {
     repository.startChangeSet();
     try {
       Glob picture = repository.create(Picture.TYPE, FieldValue.value(Picture.IMAGE_DATA, bytes));
@@ -78,11 +79,11 @@ public class Picture {
     }
   }
 
-  public static ImageIcon getIcon(Glob glob, LinkField link, GlobRepository repository, Dimension maxSize) {
+  public static ImageIcon getIcon(Glob glob, IntegerField link, GlobRepository repository, Dimension maxSize) {
     if ((glob == null) || (maxSize.width == 0) || (maxSize.height == 0)) {
       return null;
     }
-    Glob picture = repository.findLinkTarget(glob, link);
+    Glob picture = repository.findLinkTarget(glob, FieldLinks.find(link));
     if (picture == null) {
       Integer pictureId = glob.get(link);
       if (pictureId != null) {

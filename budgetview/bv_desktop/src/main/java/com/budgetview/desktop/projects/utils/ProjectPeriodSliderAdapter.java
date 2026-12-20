@@ -50,7 +50,7 @@ public class ProjectPeriodSliderAdapter implements MonthSliderAdapter {
     Glob project = repository.get(KeyBuilder.create(Project.TYPE, projectId));
     repository.startChangeSet();
     try {
-      for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {
+      for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)) {
         int newMonth = Month.offset(item.get(ProjectItem.FIRST_MONTH), delta);
         repository.update(item.getKey(), ProjectItem.FIRST_MONTH, newMonth);
       }

@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -45,6 +46,7 @@ public enum TextDateType implements GlobConstantContainer {
     NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
     FORMAT = builder.declareStringField("format");
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   public Glob getGlob() {

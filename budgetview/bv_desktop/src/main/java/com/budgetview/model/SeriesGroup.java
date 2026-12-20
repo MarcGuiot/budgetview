@@ -73,7 +73,7 @@ public class SeriesGroup {
     }
     repository.startChangeSet();
     try {
-      for (Glob series : repository.findLinkedTo(group, Series.GROUP)) {
+      for (Glob series : repository.findLinkedTo(group, Series.GROUP_LINK)) {
         repository.update(series.getKey(), Series.GROUP, null);
       }
       repository.delete(group);

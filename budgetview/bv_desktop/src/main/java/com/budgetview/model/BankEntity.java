@@ -38,7 +38,7 @@ public class BankEntity {
   public static StringField URL;
 
   public static Glob getBank(Glob bankEntity, GlobRepository repository) {
-    Glob bank = repository.findLinkTarget(bankEntity, BANK);
+    Glob bank = repository.findLinkTarget(bankEntity, BANK_LINK);
     if (bank == null) {
       throw new ItemNotFound("BankEntity with no bank: " + bankEntity);
     }

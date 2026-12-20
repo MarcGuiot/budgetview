@@ -4,7 +4,7 @@ import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.color.Colors;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
+import org.globsframework.support.NoObfuscation;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

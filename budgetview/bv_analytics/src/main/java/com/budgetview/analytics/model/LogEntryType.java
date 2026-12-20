@@ -1,5 +1,6 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
@@ -33,6 +34,7 @@ public enum LogEntryType implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("commandType");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   public Glob getGlob() {

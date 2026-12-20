@@ -5,14 +5,14 @@ import com.budgetview.desktop.accounts.utils.AutomaticAccountComparator;
 import com.budgetview.model.Account;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.ChangeVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
 public class AccountSequenceTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Account.TYPE)) {
-      changeSet.safeAccept(Account.TYPE, new ChangeVisitor() {
+      changeSet.safeAccept(Account.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           Integer max = GlobList.of(repository.getAll(Account.TYPE)).getMaxValue(Account.SEQUENCE);
           if (max == null) {

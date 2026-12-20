@@ -1,5 +1,6 @@
 package com.budgetview.triggers.cloud;
 
+import org.globsframework.support.GlobRepositories;
 import org.globsframework.model.*;
 import com.budgetview.model.CloudProviderAccount;
 import com.budgetview.model.CloudProviderConnection;
@@ -22,11 +23,11 @@ public class CloudAccountTrigger implements ChangeSetListener {
       changeSet.safeAccept(CloudProviderConnection.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitDeletion(Key key, FieldValues values) throws Exception {
           Integer connectionId = values.get(CloudProviderConnection.PROVIDER_CONNECTION_ID);
-          repository.updateAll(RealAccount.TYPE,
+          GlobRepositories.updateAll(repository, RealAccount.TYPE,
                                fieldEquals(RealAccount.PROVIDER_CONNECTION_ID, connectionId),
                                value(RealAccount.PROVIDER_CONNECTION_ID, null),
                                value(RealAccount.PROVIDER_ACCOUNT_ID, null));
-          repository.updateAll(Transaction.TYPE,
+          GlobRepositories.updateAll(repository, Transaction.TYPE,
                                fieldEquals(Transaction.PROVIDER_CONNECTION_ID, connectionId),
                                value(Transaction.PROVIDER_CONNECTION_ID, null),
                                value(Transaction.PROVIDER_ACCOUNT_ID, null),

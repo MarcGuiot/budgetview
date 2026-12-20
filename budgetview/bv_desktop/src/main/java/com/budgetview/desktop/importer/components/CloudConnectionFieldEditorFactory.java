@@ -10,7 +10,7 @@ import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class CloudConnectionFieldEditorFactory {
   public static CloudConnectionFieldEditor create(Glob budgeaConnectionValue, GlobRepository repository, Directory directory) {
-    Glob field = repository.findLinkTarget(budgeaConnectionValue, BudgeaConnectionValue.FIELD);
+    Glob field = repository.findLinkTarget(budgeaConnectionValue, BudgeaConnectionValue.FIELD_LINK);
     if (field == null) {
       throw new InvalidParameter("Value not linked to a field: " + budgeaConnectionValue);
     }

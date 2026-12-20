@@ -33,7 +33,7 @@ public class DeleteBankAction extends SingleSelectionAction {
   }
 
   protected void process(final Glob bank, final GlobRepository repository, Directory directory) {
-    GlobList accounts = GlobList.of(repository.findLinkedTo(bank, Account.BANK));
+    GlobList accounts = GlobList.of(repository.findLinkedTo(bank, Account.BANK_LINK));
     accounts.filterSelf(not(fieldIn(Account.ID,  excludedAccountIds)), repository);
     if (accounts.size() > 0) {
       MessageDialog.show("bank.delete.title",
@@ -47,7 +47,7 @@ public class DeleteBankAction extends SingleSelectionAction {
         protected void processOk() {
           try {
             repository.startChangeSet();
-            repository.delete(BankEntity.TYPE, linkedTo(bank, BankEntity.BANK));
+            repository.delete(BankEntity.TYPE, linkedTo(bank, BankEntity.BANK_LINK));
             repository.delete(bank);
           }
           finally {

@@ -52,7 +52,7 @@ public class ProjectItemExpensePanel extends ProjectItemEditionPanel {
       .forceSelection(itemKey);
     builder.add("urlField", urlField);
 
-    accountSelection = builder.addComboEditor("accountSelection", ProjectItem.ACCOUNT)
+    accountSelection = builder.addComboEditor("accountSelection", ProjectItem.ACCOUNT_LINK)
       .setFilter(new Account.UserOrSummaryMainMatcher())
       .setShowEmptyOption(false)
       .forceSelection(itemKey);
@@ -106,10 +106,10 @@ public class ProjectItemExpensePanel extends ProjectItemEditionPanel {
   }
 
   protected GlobList getAssignedTransactions(Glob projectItem, GlobRepository repository) {
-    Glob series = repository.findLinkTarget(projectItem, ProjectItem.SERIES);
+    Glob series = repository.findLinkTarget(projectItem, ProjectItem.SERIES_LINK);
     if (series != null) {
       return GlobList.of(repository.getAll(Transaction.TYPE,
-                               and(linkedTo(series, Transaction.SERIES),
+                               and(linkedTo(series, Transaction.SERIES_LINK),
                                    isFalse(Transaction.PLANNED))
       ));
     }

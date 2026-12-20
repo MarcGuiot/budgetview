@@ -24,7 +24,7 @@ public class SeriesCheck {
   public static void allSeriesMirrorsAreProperlySet(GlobRepository repository, DataCheckReport report) {
     for (Glob series : repository.getAll(Series.TYPE)) {
       Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
-      if (mirrorSeriesId != null && repository.findLinkTarget(series, Series.MIRROR_SERIES) == null) {
+      if (mirrorSeriesId != null && repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK) == null) {
         Integer mirrorAccountId = getMirrorAccount(series);
         if (mirrorAccountId != null) {
           report.addFix("Mirror series " + mirrorSeriesId + " does not exist - creating it", Series.toString(series));
@@ -102,7 +102,7 @@ public class SeriesCheck {
   public static void allSeriesBudgetAreProperlyAssociated(GlobRepository repository, DataCheckReport report) {
     Set<Integer> seriesId = new HashSet<Integer>();
     for (Glob budget : repository.getAll(SeriesBudget.TYPE)) {
-      Glob series = repository.findLinkTarget(budget, SeriesBudget.SERIES);
+      Glob series = repository.findLinkTarget(budget, SeriesBudget.SERIES_LINK);
       if (series == null) {
         if (seriesId.add(budget.get(SeriesBudget.SERIES))) {
           report.addError("Missing series for seriesBudget " + budget.get(SeriesBudget.SERIES) + ", deleting it");

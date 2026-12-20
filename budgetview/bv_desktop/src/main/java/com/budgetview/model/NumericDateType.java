@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -50,6 +51,7 @@ public enum NumericDateType implements GlobConstantContainer {
     FORMAT = builder.declareStringField("format");
     MESSAGE_FORMAT = builder.declareStringField("messageFormat");
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   public Glob getGlob() {

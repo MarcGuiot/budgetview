@@ -96,7 +96,7 @@ public class BankChooserPanel {
   private Country getDefaultCountry(GlobRepository repository) {
     Set<String> countries =
       GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedAccounts()))
-        .getTargets(Account.BANK, repository)
+        .getTargets(Account.BANK_LINK, repository)
         .getValueSet(Bank.COUNTRY);
     if (countries.isEmpty() && "fr".equals(Lang.getLocale().getLanguage())) {
       return Country.FRANCE;

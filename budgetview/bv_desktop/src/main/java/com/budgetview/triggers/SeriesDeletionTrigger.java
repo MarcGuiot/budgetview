@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
@@ -41,7 +42,7 @@ public class SeriesDeletionTrigger extends DefaultChangeSetListener {
 
       repository.delete(SeriesStat.TYPE, linkedToSeries(seriesKey));
 
-      repository.delete(GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX,
+      repository.deleteGlobs(GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX,
                                                SeriesBudget.SERIES, seriesId).getGlobs()));
 
       GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
@@ -55,7 +56,7 @@ public class SeriesDeletionTrigger extends DefaultChangeSetListener {
         }, repository);
 
       repository.delete(SubSeries.TYPE,
-                        linkedTo(seriesKey, SubSeries.SERIES));
+                        LinkMatchers.linkedTo(seriesKey, SubSeries.SERIES_LINK));
 
     }
     finally {

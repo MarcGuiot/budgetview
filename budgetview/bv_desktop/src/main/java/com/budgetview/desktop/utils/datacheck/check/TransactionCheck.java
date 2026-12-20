@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.datacheck.check;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.GlobList;
 import com.budgetview.desktop.utils.datacheck.DataCheckReport;
 import com.budgetview.model.Account;
@@ -25,9 +26,9 @@ public class TransactionCheck {
   }
 
   public static void savingsTransactionLinkedToProperAccount(Glob transaction, GlobRepository repository, DataCheckReport report) {
-    Glob target = repository.findLinkTarget(transaction, Transaction.ACCOUNT);
+    Glob target = repository.findLinkTarget(transaction, Transaction.ACCOUNT_LINK);
     if (Account.isSavings(target)) {
-      Glob savingsSeries = repository.findLinkTarget(transaction, Transaction.SERIES);
+      Glob savingsSeries = repository.findLinkTarget(transaction, Transaction.SERIES_LINK);
       if (transaction.get(Transaction.AMOUNT) >= 0) {
         Integer toAccount = savingsSeries.get(Series.TO_ACCOUNT);
         if (toAccount != null && !transaction.get(Transaction.ACCOUNT).equals(toAccount)) {
@@ -51,7 +52,7 @@ public class TransactionCheck {
 
   public static void allTransactionAreLinkedToSeries(GlobRepository repository, DataCheckReport report) {
     Set<Integer> series = GlobList.of(repository.getAll(Series.TYPE)).getValueSet(Series.ID);
-    for (Glob transaction : repository.getAll(Transaction.TYPE, GlobMatchers.linkTargetIsNull(Transaction.SERIES, repository))) {
+    for (Glob transaction : repository.getAll(Transaction.TYPE, LinkMatchers.linkTargetIsNull(Transaction.SERIES_LINK, repository))) {
       if (!series.contains(transaction.get(Transaction.SERIES))) {
         if (transaction.isTrue(Transaction.PLANNED)) {
           repository.delete(transaction);
@@ -66,7 +67,7 @@ public class TransactionCheck {
 
   public static void allSplitTransactionsHaveASource(GlobRepository repository, DataCheckReport report) {
     for (Glob transaction : repository.getAll(Transaction.TYPE, isNotNull(Transaction.SPLIT_SOURCE))) {
-      if (repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE) == null) {
+      if (repository.findLinkTarget(transaction, Transaction.SPLIT_SOURCE_LINK) == null) {
         report.addFix("No split source found, transaction deleted", Transaction.toString(transaction));
         repository.delete(transaction);
       }

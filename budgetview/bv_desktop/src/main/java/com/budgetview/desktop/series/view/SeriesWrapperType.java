@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
@@ -34,6 +35,7 @@ public enum SeriesWrapperType implements GlobConstantContainer {
     GlobTypeBuilder builder = GlobTypeBuilderFactory.create("SeriesWrapperType");
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 
   public Glob getGlob() {

@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
@@ -12,7 +13,7 @@ public class ProjectToItemTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(Project.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        repository.delete(ProjectItem.TYPE, linkedTo(key, ProjectItem.PROJECT));
+        repository.delete(ProjectItem.TYPE, LinkMatchers.linkedTo(key, ProjectItem.PROJECT_LINK));
       }
     });
   }

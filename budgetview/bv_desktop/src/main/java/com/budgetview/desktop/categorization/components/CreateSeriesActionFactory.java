@@ -82,7 +82,7 @@ public class CreateSeriesActionFactory {
           repository.startChangeSet();
           for (Glob transaction : categorizationSelector.getCurrentTransactions()) {
             if (!categorize(series, transaction)) {
-              Glob mirrorSeries = repository.findLinkTarget(series, Series.MIRROR_SERIES);
+              Glob mirrorSeries = repository.findLinkTarget(series, Series.MIRROR_SERIES_LINK);
               if (mirrorSeries != null) {
                 categorize(mirrorSeries, transaction);
               }

@@ -92,7 +92,7 @@ public class AutoImporter {
     controller.importAccounts(importedRealAccounts);
     while (!finished) {
       System.out.println("AutoImporter.importSilently - calling completeImportForAccount(" + currentRealAccount + ", " + Month.DATE_FORMAT_STRING);
-      controller.completeImportForAccount(parentRepository.findLinkTarget(currentRealAccount, RealAccount.ACCOUNT), Month.DATE_FORMAT_STRING);
+      controller.completeImportForAccount(parentRepository.findLinkTarget(currentRealAccount, RealAccount.ACCOUNT_LINK), Month.DATE_FORMAT_STRING);
       controller.next();
     }
     callbackResult.run();

@@ -36,7 +36,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
       }
 
       protected void addToChangedGroupsIfNeeded(Key seriesStatKey, FieldValues values) {
-        if (isSummaryForGroup(seriesStatKey)) {
+        if (isSummaryForGroup(seriesStatKey.asFieldValues())) {
           return;
         }
         Glob series = SeriesStat.findSeries(values, repository);

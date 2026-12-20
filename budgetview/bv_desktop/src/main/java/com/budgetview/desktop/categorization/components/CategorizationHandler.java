@@ -276,7 +276,7 @@ public class CategorizationHandler implements GlobSelectionListener, ChangeSetLi
   }
 
   private SortedSet<Integer> getSelectedTransactionAreas() {
-    GlobList series = GlobUtils.getUniqueTargets(selectedTransactions, Transaction.SERIES, repository);
+    GlobList series = GlobList.of(GlobUtils.getUniqueTargets(selectedTransactions, Transaction.SERIES_LINK, repository));
     return series.getSortedSet(Series.BUDGET_AREA);
   }
 

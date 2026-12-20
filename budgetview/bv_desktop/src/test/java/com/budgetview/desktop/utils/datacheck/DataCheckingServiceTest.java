@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.datacheck;
 
+import org.globsframework.support.GlobConstants;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
@@ -32,7 +33,7 @@ public class DataCheckingServiceTest extends TestCase {
     // Comme PicsouInit : le contrôle des liens (GlobCheck.linksAreAllConnected, 2017) exige les constantes
     // (BudgetArea, TransactionType…) et les MonthDay.
     repository = GlobRepositoryBuilder.init(new DefaultGlobIdGenerator())
-      .add(DesktopModel.get().getConstants())
+      .add(GlobConstants.get(DesktopModel.get()))
       .get();
     PicsouInit.createTransientDataForNewUser(repository); // MonthDay 1..31
     directory = new DefaultDirectory();

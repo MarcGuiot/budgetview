@@ -101,7 +101,7 @@ public class TransactionCreationPanel extends View implements GlobSelectionListe
       new GlobsPanelBuilder(getClass(), "/layout/transactions/transactionCreationPanel.splits",
                             repository, directory);
 
-    accountCombo = builder.addComboEditor("account", Transaction.ACCOUNT)
+    accountCombo = builder.addComboEditor("account", Transaction.ACCOUNT_LINK)
       .setShowEmptyOption(false)
       .setFilter(AccountMatchers.userCreatedAccounts())
       .forceSelection(PROTOTYPE_TRANSACTION_KEY)

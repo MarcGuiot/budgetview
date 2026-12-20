@@ -137,7 +137,7 @@ public class ImportCloudAccountsPanel extends AbstractImportStepPanel {
     backAction.setEnabled(true);
     closeAction.setEnabled(true);
     applyMessage.setVisible(false);
-    repeat.setFilter(linkedTo(cloudProviderConnection, CloudProviderAccount.CONNECTION));
+    repeat.setFilter(linkedTo(cloudProviderConnection, CloudProviderAccount.CONNECTION_LINK));
   }
 
   private void toggleAccount(Key key, boolean enabled) {

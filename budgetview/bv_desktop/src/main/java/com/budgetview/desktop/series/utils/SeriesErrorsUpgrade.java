@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.utils;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
@@ -25,7 +26,7 @@ public class SeriesErrorsUpgrade {
   }
 
   private static void fixMissingGroup(Glob series, GlobRepository repository) {
-    GlobList items = GlobList.of(repository.findLinkedTo(series, ProjectItem.SERIES));
+    GlobList items = GlobList.of(repository.findLinkedTo(series, ProjectItem.SERIES_LINK));
     if (items.isEmpty()) {
       repository.update(series.getKey(), Series.GROUP, null);
       return;
@@ -33,7 +34,7 @@ public class SeriesErrorsUpgrade {
 
     for (Glob item : items) {
       if (ProjectItem.usesExtrasSeries(item)) {
-        Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT);
+        Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT_LINK);
         repository.update(series.getKey(), Series.GROUP, project.get(Project.SERIES_GROUP));
       }
       else {
@@ -43,7 +44,7 @@ public class SeriesErrorsUpgrade {
   }
 
   public static void fixInvalidTransfers(GlobRepository repository) {
-    for (Glob series : repository.getAll(Series.TYPE, linkedTo(BudgetArea.TRANSFER.getKey(), Series.BUDGET_AREA))) {
+    for (Glob series : repository.getAll(Series.TYPE, LinkMatchers.linkedTo(BudgetArea.TRANSFER.getKey(), Series.BUDGET_AREA_LINK))) {
       if (GlobExistence.exists(series, repository) && !Series.isValid(series)) {
         Series.delete(series, repository);
       }

@@ -34,10 +34,10 @@ public class RenameSubSeriesAction extends RenameGlobAction {
 
   protected void validateName(GlobType type, StringField namingField, String name, GlobRepository repository) throws InvalidParameter {
 
-    Glob series = repository.findLinkTarget(getCurrentObject(), SubSeries.SERIES);
+    Glob series = repository.findLinkTarget(getCurrentObject(), SubSeries.SERIES_LINK);
 
     boolean nameAlreadyUsed =
-      GlobList.of(repository.findLinkedTo(series, SubSeries.SERIES))
+      GlobList.of(repository.findLinkedTo(series, SubSeries.SERIES_LINK))
         .getValueSet(SubSeries.NAME)
         .contains(name);
 

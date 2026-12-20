@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.LinkMatchers;
 import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.AccountWeather;
 import com.budgetview.desktop.model.SeriesStat;
@@ -34,23 +35,23 @@ public class AccountDeletionTrigger extends DefaultChangeSetListener {
     Set<Glob> seriesToDelete = new HashSet<Glob>();
     Set<Glob> itemsToDelete = new HashSet<Glob>();
     for (Key accountKey : deletedKeys) {
-      repository.delete(Transaction.TYPE, linkedTo(accountKey, Transaction.ACCOUNT));
-      seriesToDelete.addAll(repository.getAll(Series.TYPE, or(linkedTo(accountKey, Series.TARGET_ACCOUNT),
-                                                              linkedTo(accountKey, Series.FROM_ACCOUNT),
-                                                              linkedTo(accountKey, Series.TO_ACCOUNT))));
-      itemsToDelete.addAll(repository.findLinkedTo(accountKey, ProjectItem.ACCOUNT));
+      repository.delete(Transaction.TYPE, LinkMatchers.linkedTo(accountKey, Transaction.ACCOUNT_LINK));
+      seriesToDelete.addAll(repository.getAll(Series.TYPE, or(LinkMatchers.linkedTo(accountKey, Series.TARGET_ACCOUNT_LINK),
+                                                              LinkMatchers.linkedTo(accountKey, Series.FROM_ACCOUNT_LINK),
+                                                              LinkMatchers.linkedTo(accountKey, Series.TO_ACCOUNT_LINK))));
+      itemsToDelete.addAll(repository.findLinkedTo(accountKey, ProjectItem.ACCOUNT_LINK));
       for (Glob transfer : repository.getAll(ProjectTransfer.TYPE,
-                                             or(linkedTo(accountKey, ProjectTransfer.FROM_ACCOUNT),
-                                                linkedTo(accountKey, ProjectTransfer.TO_ACCOUNT)))) {
-        itemsToDelete.add(repository.findLinkTarget(transfer, ProjectTransfer.PROJECT_ITEM));
+                                             or(LinkMatchers.linkedTo(accountKey, ProjectTransfer.FROM_ACCOUNT_LINK),
+                                                LinkMatchers.linkedTo(accountKey, ProjectTransfer.TO_ACCOUNT_LINK)))) {
+        itemsToDelete.add(repository.findLinkTarget(transfer, ProjectTransfer.PROJECT_ITEM_LINK));
       }
-      repository.delete(AccountPositionError.TYPE, linkedTo(accountKey, AccountPositionError.ACCOUNT));
-      repository.delete(AccountWeather.TYPE, linkedTo(accountKey, AccountWeather.ACCOUNT));
-      repository.delete(AccountPositionError.TYPE, linkedTo(accountKey, AccountPositionError.ACCOUNT));
-      repository.delete(AccountStat.TYPE, linkedTo(accountKey, AccountStat.ACCOUNT));
+      repository.delete(AccountPositionError.TYPE, LinkMatchers.linkedTo(accountKey, AccountPositionError.ACCOUNT_LINK));
+      repository.delete(AccountWeather.TYPE, LinkMatchers.linkedTo(accountKey, AccountWeather.ACCOUNT_LINK));
+      repository.delete(AccountPositionError.TYPE, LinkMatchers.linkedTo(accountKey, AccountPositionError.ACCOUNT_LINK));
+      repository.delete(AccountStat.TYPE, LinkMatchers.linkedTo(accountKey, AccountStat.ACCOUNT_LINK));
       System.out.println("AccountDeletionTrigger.processAccountDeletions");
-      repository.delete(SeriesStat.TYPE, linkedTo(accountKey, SeriesStat.ACCOUNT));
-      repository.delete(DeferredCardDate.TYPE, linkedTo(accountKey, DeferredCardDate.ACCOUNT));
+      repository.delete(SeriesStat.TYPE, LinkMatchers.linkedTo(accountKey, SeriesStat.ACCOUNT_LINK));
+      repository.delete(DeferredCardDate.TYPE, LinkMatchers.linkedTo(accountKey, DeferredCardDate.ACCOUNT_LINK));
     }
 
     Set<Integer> projectIds = new HashSet<Integer>();

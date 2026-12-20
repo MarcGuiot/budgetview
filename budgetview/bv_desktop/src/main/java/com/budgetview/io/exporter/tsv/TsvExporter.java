@@ -74,7 +74,7 @@ public class TsvExporter implements Exporter {
       GlobStringifiers.get(Transaction.LABEL),
       new AmountStringifier(Transaction.AMOUNT),
       descriptionService.getStringifier(Transaction.ORIGINAL_ACCOUNT_LINK),
-      GlobStringifiers.target(Transaction.SERIES, descriptionService.getStringifier(Series.BUDGET_AREA_LINK)),
+      GlobStringifiers.target(Transaction.SERIES_LINK, descriptionService.getStringifier(Series.BUDGET_AREA_LINK)),
       descriptionService.getStringifier(Transaction.SERIES_LINK)
     );
 

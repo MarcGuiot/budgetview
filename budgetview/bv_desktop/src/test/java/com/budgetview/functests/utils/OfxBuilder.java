@@ -1,5 +1,6 @@
 package com.budgetview.functests.utils;
 
+import org.globsframework.support.GlobConstants;
 import com.budgetview.functests.checkers.ImportDialogChecker;
 import com.budgetview.functests.checkers.ImportDialogPreviewChecker;
 import com.budgetview.functests.checkers.OperationChecker;
@@ -54,7 +55,7 @@ public class OfxBuilder {
     this.operations = operations;
     this.repository =
       GlobRepositoryBuilder.init()
-        .add(TransactionType.values())
+        .add(GlobConstants.globs(TransactionType.values()))
         .get();
     repository.create(KeyBuilder.create(Bank.TYPE, Bank.GENERIC_BANK_ID));
     repository.create(KeyBuilder.create(BankEntity.TYPE, BankEntity.GENERIC_BANK_ENTITY_ID));

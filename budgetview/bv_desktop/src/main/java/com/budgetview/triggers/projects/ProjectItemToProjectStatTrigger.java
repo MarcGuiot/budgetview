@@ -57,7 +57,7 @@ public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
   private void updatePlannedAmount(Glob project, Key projectStatKey, GlobRepository repository) {
     double totalPlanned = 0.00;
     for (Glob item : repository.getAll(ProjectItem.TYPE,
-                                       and(linkedTo(project, ProjectItem.PROJECT),
+                                       and(linkedTo(project, ProjectItem.PROJECT_LINK),
                                            not(GlobMatchers.fieldEquals(ProjectItem.ITEM_TYPE, ProjectItemType.TRANSFER.getId()))))) {
       totalPlanned += ProjectItem.getTotalPlannedAmount(item, repository);
     }
@@ -67,7 +67,7 @@ public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
   private void updateFirstAndLastMonth(Glob project, Key projectStatKey, GlobRepository repository) {
     Integer firstMonth = null;
     Integer lastMonth = null;
-    for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT)) {
+    for (Glob item : repository.findLinkedTo(project, ProjectItem.PROJECT_LINK)) {
       Integer firstItemMonth = item.get(ProjectItem.FIRST_MONTH);
       if (firstItemMonth == null) {
         continue;

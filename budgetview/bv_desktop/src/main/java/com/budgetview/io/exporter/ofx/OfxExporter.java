@@ -58,8 +58,8 @@ public class OfxExporter implements Exporter {
       if (account.get(Account.CARD_TYPE).equals(AccountCardType.NOT_A_CARD.getId())) {
         String bankEntity = account.get(Account.BANK_ENTITY_LABEL);
         if (bankEntity == null) {
-          Glob bank = repository.findLinkTarget(account, Account.BANK);
-          GlobList bankEntities = GlobList.of(repository.findLinkedTo(bank, BankEntity.BANK));
+          Glob bank = repository.findLinkTarget(account, Account.BANK_LINK);
+          GlobList bankEntities = GlobList.of(repository.findLinkedTo(bank, BankEntity.BANK_LINK));
           if (!bankEntities.isEmpty()) {
             bankEntity = bankEntities.getFirst().get(BankEntity.LABEL);
           }
@@ -99,7 +99,7 @@ public class OfxExporter implements Exporter {
   }
 
   private Date writeTransactions(Glob account) {
-    GlobList transactionsToWrite = new GlobList(repository.findLinkedTo(account, Transaction.ORIGINAL_ACCOUNT));
+    GlobList transactionsToWrite = new GlobList(repository.findLinkedTo(account, Transaction.ORIGINAL_ACCOUNT_LINK));
     transactionsToWrite.filterSelf(TransactionMatchers.exportableTransactions(), repository);
     Collections.sort(transactionsToWrite, TransactionComparator.ASCENDING_SPLIT_AFTER);
     Date lastDate = new Date(0);

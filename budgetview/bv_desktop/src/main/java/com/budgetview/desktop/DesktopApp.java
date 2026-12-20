@@ -1,6 +1,6 @@
 package com.budgetview.desktop;
 
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
+import org.globsframework.support.NoObfuscation;
 
 @NoObfuscation
 public class DesktopApp {

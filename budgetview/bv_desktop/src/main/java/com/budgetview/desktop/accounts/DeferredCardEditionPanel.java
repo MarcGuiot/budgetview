@@ -58,15 +58,15 @@ public class DeferredCardEditionPanel implements Disposable {
     builder = new GlobsPanelBuilder(getClass(),
                                     "/layout/accounts/deferredCardEditionPanel.splits",
                                     repository, directory);
-    deferredDay = builder.addComboEditor("deferredDay", Account.DEFERRED_DAY);
-    deferredDebitDay = builder.addComboEditor("deferredDebitDay", Account.DEFERRED_DEBIT_DAY);
+    deferredDay = builder.addComboEditor("deferredDay", Account.DEFERRED_DAY_LINK);
+    deferredDebitDay = builder.addComboEditor("deferredDebitDay", Account.DEFERRED_DEBIT_DAY_LINK);
     deferredMonthShift =
       builder
         .addComboEditor("deferredMonthShift", Account.DEFERRED_MONTH_SHIFT, new int[]{0, 1, 2, 3})
         .setRenderer(new MonthShiftRenderer());
     accountFilter = GlobMatchers.and(AccountMatchers.userCreatedMainAccounts(),
                                      notInSelection(Account.TYPE, directory.get(SelectionService.class)));
-    deferredTargetAccount = builder.addComboEditor("deferredTargetAccount", Account.DEFERRED_TARGET_ACCOUNT)
+    deferredTargetAccount = builder.addComboEditor("deferredTargetAccount", Account.DEFERRED_TARGET_ACCOUNT_LINK)
       .setFilter(accountFilter);
     return builder.load();
   }

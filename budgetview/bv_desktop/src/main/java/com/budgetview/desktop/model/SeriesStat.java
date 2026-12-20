@@ -325,13 +325,13 @@ public class SeriesStat {
   }
 
   public static void deleteAllForSeries(Glob series, GlobRepository repository) {
-    repository.delete(
+    repository.deleteGlobs(
       GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, series.get(Series.ID)))
         .filterSelf(fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId()), repository));
   }
 
   public static void deleteAllForSeriesAndMonth(Integer seriesId, Integer monthId, GlobRepository repository) {
-    repository.delete(
+    repository.deleteGlobs(
       GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, seriesId))
         .filterSelf(and(fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId()),
                         fieldEquals(SeriesStat.MONTH, monthId)), repository));

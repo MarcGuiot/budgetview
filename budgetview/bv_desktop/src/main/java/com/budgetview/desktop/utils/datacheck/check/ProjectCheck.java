@@ -12,8 +12,8 @@ import static com.budgetview.model.ProjectItemType.isExpenses;
 
 public class ProjectCheck {
   public static void allProjectsHaveSeriesGroup(GlobRepository repository, DataCheckReport report) {
-    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT, repository)) {
-      if (repository.findLinkTarget(project, Project.SERIES_GROUP) == null) {
+    for (Glob project : GlobList.of(repository.getAll(ProjectItem.TYPE, isExpenses())).getTargets(ProjectItem.PROJECT_LINK, repository)) {
+      if (repository.findLinkTarget(project, Project.SERIES_GROUP_LINK) == null) {
         report.addFix("Missing SeriesGroup for project with expense items, creating it", Project.toString(project));
         ProjectToSeriesGroupTrigger.createGroup(project, repository);
       }

@@ -28,7 +28,7 @@ public class DeleteSeriesGroupAction extends AbstractAction {
       LocalGlobRepositoryBuilder.init(repository)
         .copy(SeriesGroup.TYPE, Series.TYPE)
         .get();
-    for (Glob series : localRepository.findLinkedTo(repository.get(seriesGroupKey), Series.GROUP)) {
+    for (Glob series : localRepository.findLinkedTo(repository.get(seriesGroupKey), Series.GROUP_LINK)) {
       localRepository.update(series.getKey(), Series.GROUP, null);
     }
     localRepository.commitChanges(true);

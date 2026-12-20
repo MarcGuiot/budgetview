@@ -1,5 +1,6 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.support.GlobConstants;
 import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
@@ -68,5 +69,6 @@ public enum BudgeaBankFieldType implements GlobConstantContainer {
     ID = builder.declareIntegerField("id", KeyField.ZERO);
     NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
     TYPE = builder.build();
+    GlobConstants.register(TYPE, values());
   }
 }

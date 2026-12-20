@@ -63,7 +63,7 @@ public class ImportSeriesDialog {
           BorderlessTextField.install(nameField);
           cellBuilder.add("name", nameField);
 
-          GlobLinkComboEditor comboView = GlobLinkComboEditor.init(ImportedSeries.BUDGET_AREA, localRepository, directory)
+          GlobLinkComboEditor comboView = GlobLinkComboEditor.init(ImportedSeries.BUDGET_AREA_LINK, localRepository, directory)
             .setEmptyOptionLabel(Lang.get("import.series.uncategorized"))
             .setFilter(fieldIn(BudgetArea.ID,
                                BudgetArea.INCOME.getId(),

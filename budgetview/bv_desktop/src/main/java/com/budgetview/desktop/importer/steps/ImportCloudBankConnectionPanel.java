@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.steps;
 
+import org.globsframework.core.metamodel.GlobType;
 import com.budgetview.budgea.model.*;
 import com.budgetview.desktop.cloud.CloudService;
 import com.budgetview.desktop.components.ProgressPanel;
@@ -79,7 +80,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
         JLabel label = cellBuilder.add("label", fieldEditor.getLabel()).getComponent();
         final JComponent editor = cellBuilder.add("editor", fieldEditor.getEditor()).getComponent();
 
-        Glob field = repository.findLinkTarget(connectionValue, BudgeaConnectionValue.FIELD);
+        Glob field = repository.findLinkTarget(connectionValue, BudgeaConnectionValue.FIELD_LINK);
         final String fieldLabel = field.get(BudgeaBankField.LABEL);
 
         label.setName("label:" + fieldLabel);
@@ -138,7 +139,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
   public void showPasswordUpdate(Glob cloudProviderConnection) {
     createPanelIfNeeded();
     connectionAction = new UpdatePasswordAction();
-    currentBank = repository.findLinkTarget(cloudProviderConnection, CloudProviderConnection.BANK);
+    currentBank = repository.findLinkTarget(cloudProviderConnection, CloudProviderConnection.BANK_LINK);
     providerConnectionId = cloudProviderConnection.get(CloudProviderConnection.PROVIDER_CONNECTION_ID);
     message.setText(Lang.get("import.cloud.bankConnection.message.updatePassword", currentBank.get(Bank.NAME)));
     updateFieldEditors();
@@ -147,7 +148,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
   public void updateFieldEditors() {
     Integer currentBudgeaBankId = currentBank.get(Bank.PROVIDER_ID);
     Glob budgeaBank = repository.findOrCreate(KeyBuilder.create(BudgeaBank.TYPE, currentBudgeaBankId));
-    GlobList fields = GlobList.of(repository.findLinkedTo(budgeaBank, BudgeaBankField.BANK));
+    GlobList fields = GlobList.of(repository.findLinkedTo(budgeaBank, BudgeaBankField.BANK_LINK));
     if (fields.isEmpty()) {
       nextAction.setEnabled(false);
       throw new UnexpectedApplicationState("No fields declared for bank: " + budgeaBank);
@@ -164,14 +165,14 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
     }
     repository.completeChangeSet();
 
-    fieldRepeat.setFilter(linkedTo(currentConnection, BudgeaConnectionValue.CONNECTION));
+    fieldRepeat.setFilter(linkedTo(currentConnection, BudgeaConnectionValue.CONNECTION_LINK));
     nextAction.setEnabled(true);
     errorMessage.setVisible(false);
   }
 
   private void processConnection() {
     for (Glob fieldValue : GlobList.of(repository.getAll(BudgeaConnectionValue.TYPE)).sort(BudgeaConnectionValue.SEQUENCE_INDEX)) {
-      Glob field = repository.findLinkTarget(fieldValue, BudgeaConnectionValue.FIELD);
+      Glob field = repository.findLinkTarget(fieldValue, BudgeaConnectionValue.FIELD_LINK);
       String value = fieldValue.get(BudgeaConnectionValue.VALUE);
       if (Strings.isNullOrEmpty(value)) {
         showErrorMessage("import.cloud.bankConnection.message.emptyField", field.get(BudgeaBankField.LABEL));
@@ -193,7 +194,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
     setAllEnabled(false);
     connectionAction.run(new CloudService.BankConnectionCallback() {
       public void processCompletion(Glob providerConnection) {
-        repository.deleteAll(BudgeaModel.get().asArray());
+        repository.deleteAll(BudgeaModel.get().getAll().toArray(new GlobType[0]));
         repository.commitChanges(false);
         if (providerConnection.isTrue(CloudProviderConnection.INITIALIZED)) {
           controller.showCloudDownload();
@@ -210,7 +211,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
       }
 
       public void processSubscriptionError(CloudSubscriptionStatus status) {
-        repository.deleteAll(BudgeaModel.get().asArray());
+        repository.deleteAll(BudgeaModel.get().getAll().toArray(new GlobType[0]));
         controller.showCloudSubscriptionError(repository.get(CloudDesktopUser.KEY).get(CloudDesktopUser.EMAIL), status);
         progressPanel.stop();
       }
@@ -222,7 +223,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
       }
 
       public void processError(Exception e) {
-        repository.deleteAll(BudgeaModel.get().asArray());
+        repository.deleteAll(BudgeaModel.get().getAll().toArray(new GlobType[0]));
         controller.showCloudError(e);
         progressPanel.stop();
       }

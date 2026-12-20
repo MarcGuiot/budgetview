@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
 import com.budgetview.desktop.analysis.SeriesAmountChartPanel;
 import com.budgetview.desktop.components.AmountEditor;
@@ -186,7 +187,7 @@ public class SeriesAmountEditionPanel {
 
     boolean noValueDefined =
       !repository.contains(SeriesBudget.TYPE,
-                           and(linkedTo(currentSeries, SeriesBudget.SERIES),
+                           and(LinkMatchers.linkedTo(currentSeries, SeriesBudget.SERIES_LINK),
                                isTrue(SeriesBudget.ACTIVE),
                                isNotNull(SeriesBudget.PLANNED_AMOUNT)));
 
@@ -249,7 +250,7 @@ public class SeriesAmountEditionPanel {
 
     if (!repository.contains(SeriesBudget.TYPE,
                              and(isNotNull(SeriesBudget.PLANNED_AMOUNT),
-                                 linkedTo(currentSeries, SeriesBudget.SERIES)))) {
+                                 LinkMatchers.linkedTo(currentSeries, SeriesBudget.SERIES_LINK)))) {
       return;
     }
 
@@ -257,7 +258,7 @@ public class SeriesAmountEditionPanel {
     try {
       for (Glob seriesBudget : repository.getAll(SeriesBudget.TYPE,
                                                  and(isNull(SeriesBudget.PLANNED_AMOUNT),
-                                                     linkedTo(currentSeries, SeriesBudget.SERIES)))) {
+                                                     LinkMatchers.linkedTo(currentSeries, SeriesBudget.SERIES_LINK)))) {
         if (seriesBudget.get(SeriesBudget.PLANNED_AMOUNT) == null) {
           repository.update(seriesBudget.getKey(), SeriesBudget.PLANNED_AMOUNT, 0.00);
         }

@@ -71,7 +71,7 @@ public class SeriesMatchers {
   public static Predicate<Glob> seriesForGlobalBudget(final GlobRepository repository) {
     return new Predicate<Glob>() {
       public boolean test(Glob series) {
-        Glob account = repository.findLinkTarget(series, Series.TARGET_ACCOUNT);
+        Glob account = repository.findLinkTarget(series, Series.TARGET_ACCOUNT_LINK);
         if (account != null && !Account.isMain(account) && !Account.isSavings(account)) {
           return false;
         }

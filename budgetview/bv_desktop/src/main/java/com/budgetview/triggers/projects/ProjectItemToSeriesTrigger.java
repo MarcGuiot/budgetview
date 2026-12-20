@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.LinkMatchers;
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Project;
@@ -34,7 +35,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
           return;
         }
         if (values.contains(ProjectItem.ACCOUNT)) {
-          Glob series = repository.findLinkTarget(repository.get(itemKey), ProjectItem.SERIES);
+          Glob series = repository.findLinkTarget(repository.get(itemKey), ProjectItem.SERIES_LINK);
           if (series != null) {
             repository.update(series.getKey(), value(Series.TARGET_ACCOUNT, values.get(ProjectItem.ACCOUNT)));
           }
@@ -44,7 +45,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
           return;
         }
         if (values.contains(ProjectItem.LABEL)) {
-          Glob series = repository.findLinkTarget(repository.get(itemKey), ProjectItem.SERIES);
+          Glob series = repository.findLinkTarget(repository.get(itemKey), ProjectItem.SERIES_LINK);
           if (series != null) {
             repository.update(series.getKey(),
                               value(Series.NAME, values.get(ProjectItem.LABEL)));
@@ -66,7 +67,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
     changeSet.safeAccept(Project.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key projectKey, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.ACTIVE)) {
-          for (Glob item : repository.getAll(ProjectItem.TYPE, linkedTo(projectKey, ProjectItem.PROJECT))) {
+          for (Glob item : repository.getAll(ProjectItem.TYPE, LinkMatchers.linkedTo(projectKey, ProjectItem.PROJECT_LINK))) {
             updateActiveStateForSeries(item, repository);
           }
         }
@@ -75,13 +76,13 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
   }
 
   public void updateActiveStateForSeries(Glob item, GlobRepository repository) {
-    Glob series = repository.findLinkTarget(item, ProjectItem.SERIES);
+    Glob series = repository.findLinkTarget(item, ProjectItem.SERIES_LINK);
     if (series == null) {
       createSeries(item.getKey(), item, repository);
       return;
     }
 
-    Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT);
+    Glob project = repository.findLinkTarget(item, ProjectItem.PROJECT_LINK);
     boolean active = project.isTrue(Project.ACTIVE) && item.isTrue(ProjectItem.ACTIVE);
     repository.update(series.getKey(), Series.ACTIVE, active);
 

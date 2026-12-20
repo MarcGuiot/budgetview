@@ -119,7 +119,7 @@ public class CardTypeChooserDialog {
 
       final Key accountKey = account.getKey();
       GlobLinkComboEditor comboEditor =
-        GlobLinkComboEditor.init(Account.CARD_TYPE, localRepository, directory)
+        GlobLinkComboEditor.init(Account.CARD_TYPE_LINK, localRepository, directory)
           .forceSelection(accountKey)
           .setName("cardType:" + accountName)
           .setEmptyOptionLabel(Lang.get("cardTypeChooser.selectType"))

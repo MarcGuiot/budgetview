@@ -211,11 +211,11 @@ public class Account {
   public static Glob findBank(Glob account, GlobRepository repository) {
     Glob bank;
     if (account.get(Account.BANK) == null) { // l'upgrade n'est pas encore passé
-      Glob bankEntity = repository.findLinkTarget(account, Account.BANK_ENTITY);
-      bank = repository.findLinkTarget(bankEntity, BankEntity.BANK);
+      Glob bankEntity = repository.findLinkTarget(account, Account.BANK_ENTITY_LINK);
+      bank = repository.findLinkTarget(bankEntity, BankEntity.BANK_LINK);
     }
     else {
-      bank = repository.findLinkTarget(account, Account.BANK);
+      bank = repository.findLinkTarget(account, Account.BANK_LINK);
     }
     return bank;
   }
@@ -326,8 +326,8 @@ public class Account {
     int startMonth = 0;
     int endMonth = Integer.MAX_VALUE;
     if (series.get(Series.BUDGET_AREA).equals(BudgetArea.TRANSFER.getId())) {
-      Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT);
-      Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT);
+      Glob fromAccount = repository.findLinkTarget(series, Series.FROM_ACCOUNT_LINK);
+      Glob toAccount = repository.findLinkTarget(series, Series.TO_ACCOUNT_LINK);
       Date fromOpenDate = fromAccount != null ? Dates.toDate(fromAccount.get(OPEN_DATE)) : null;
       if (fromOpenDate != null) {
         startMonth = Month.getMonthId(fromOpenDate);

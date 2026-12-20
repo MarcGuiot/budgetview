@@ -1,5 +1,7 @@
 package com.budgetview.desktop.importer.csv;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import com.budgetview.desktop.components.dialogs.CancelAction;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.io.importer.csv.CsvReader;
@@ -211,8 +213,8 @@ public class CsvImporterDialog {
   }
 
   private GlobType createGlobType(String firstLine, CsvSeparator separator, Ref<Boolean> ignoreLastEmptyEntry) {
-    GlobTypeBuilder typeBuilder = GlobTypeBuilder.init("CSV");
-    typeBuilder.addIntegerKey("ID");
+    GlobTypeBuilder typeBuilder = GlobTypeBuilderFactory.create("CSV");
+    typeBuilder.declareIntegerField("ID", KeyField.ZERO);
     List<String> elements = CsvReader.parseLine(firstLine, separator);
     int added = 0;
     for (int i = 0; i < elements.size(); i++) {
@@ -227,10 +229,10 @@ public class CsvImporterDialog {
       }
       else {
         added++;
-        typeBuilder.addStringField(element);
+        typeBuilder.declareStringField(element);
       }
     }
-    return typeBuilder.get();
+    return typeBuilder.build();
   }
 
   private void presetAssociations() {

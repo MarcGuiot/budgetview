@@ -25,7 +25,7 @@ public class ProjectTransferDeletionTrigger implements ChangeSetListener {
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
     if (changedTypes.contains(ProjectTransfer.TYPE)) {
       for (Glob transfer : repository.getAll(ProjectTransfer.TYPE)) {
-        if (repository.findLinkTarget(transfer, ProjectTransfer.PROJECT_ITEM) == null) {
+        if (repository.findLinkTarget(transfer, ProjectTransfer.PROJECT_ITEM_LINK) == null) {
           repository.delete(transfer);
         }
       }

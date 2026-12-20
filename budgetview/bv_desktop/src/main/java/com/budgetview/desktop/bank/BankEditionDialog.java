@@ -166,7 +166,7 @@ public class BankEditionDialog {
       }
 
       nameEditor.apply();
-      for (Glob entity : localRepository.findLinkedTo(currentBank, BankEntity.BANK)) {
+      for (Glob entity : localRepository.findLinkedTo(currentBank, BankEntity.BANK_LINK)) {
         localRepository.update(entity.getKey(),
                                value(BankEntity.LABEL, currentBank.get(Bank.NAME)),
                                value(BankEntity.URL, currentBank.get(Bank.URL)));

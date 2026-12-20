@@ -1,5 +1,7 @@
 package com.budgetview.desktop.analysis.table;
 
+import org.globsframework.support.FieldLinks;
+import org.globsframework.core.metamodel.fields.IntegerField;
 import com.budgetview.desktop.analysis.SeriesChartsColors;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.desktop.model.*;
@@ -15,7 +17,6 @@ import com.budgetview.shared.utils.Amounts;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.DoubleField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.model.Key;
@@ -92,7 +93,7 @@ public class SeriesEvolutionMonthEditor extends SeriesEvolutionEditor {
     return getButtonText(itemId, SeriesType.SERIES_GROUP, SeriesGroup.TYPE, SeriesGroup.BUDGET_AREA);
   }
 
-  private String getButtonText(Integer itemId, SeriesType seriesType, GlobType type, LinkField budgetAreaField) {
+  private String getButtonText(Integer itemId, SeriesType seriesType, GlobType type, IntegerField budgetAreaField) {
     Glob seriesStat = repository.find(KeyBuilder.init(SeriesStat.TYPE)
                                         .set(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID)
                                         .set(SeriesStat.MONTH, referenceMonthId)
