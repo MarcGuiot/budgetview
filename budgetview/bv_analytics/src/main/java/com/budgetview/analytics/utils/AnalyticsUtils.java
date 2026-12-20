@@ -6,6 +6,7 @@ import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.joda.time.DateTime;
 
 import java.util.Date;
@@ -20,7 +21,7 @@ public class AnalyticsUtils {
 
   public static Glob getWeekStat(DateTime date, GlobType type, IntegerField idField, DateField lastDayField, GlobRepository repository) {
     int weekId = Weeks.getWeekId(date);
-    Glob week = repository.find(Key.create(type, weekId));
+    Glob week = repository.find(KeyBuilder.create(type, weekId));
     if (week == null) {
       Date lastDay = Days.getLastDayOfWeek(date);
       week = repository.create(type,

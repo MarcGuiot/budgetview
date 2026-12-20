@@ -22,7 +22,7 @@ public class ProjectItemToStatTrigger implements ChangeSetListener {
     final Set<Integer> changedItemIds = new HashSet<Integer>();
     changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        repository.findOrCreate(Key.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID)),
+        repository.findOrCreate(KeyBuilder.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID)),
                                 value(ProjectItemStat.PLANNED_AMOUNT, ProjectItem.getTotalPlannedAmount(values, repository)));
       }
 
@@ -32,13 +32,13 @@ public class ProjectItemToStatTrigger implements ChangeSetListener {
             values.contains(ProjectItem.USE_SAME_AMOUNTS)) {
           changedItemIds.add(key.get(ProjectItem.ID));
           Glob item = repository.get(key);
-          repository.update(Key.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID)),
+          repository.update(KeyBuilder.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID)),
                             value(ProjectItemStat.PLANNED_AMOUNT, ProjectItem.getTotalPlannedAmount(item, repository)));
         }
       }
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        Key statKey = Key.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID));
+        Key statKey = KeyBuilder.create(ProjectItemStat.TYPE, key.get(ProjectItem.ID));
         if (repository.contains(statKey)) {
           repository.delete(statKey);
         }
@@ -50,7 +50,7 @@ public class ProjectItemToStatTrigger implements ChangeSetListener {
       changedItemIds.add(itemAmount.get(ProjectItemAmount.PROJECT_ITEM));
     }
     for (Integer itemId : changedItemIds) {
-      Glob item = repository.find(Key.create(ProjectItem.TYPE, itemId));
+      Glob item = repository.find(KeyBuilder.create(ProjectItem.TYPE, itemId));
       if (item != null) {
         updateStatForItem(item, repository);
       }
@@ -67,7 +67,7 @@ public class ProjectItemToStatTrigger implements ChangeSetListener {
   }
 
   private void updateStatForItem(Glob projectItem, GlobRepository repository) {
-    Key statKey = Key.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID));
+    Key statKey = KeyBuilder.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID));
     repository.findOrCreate(statKey);
     repository.update(statKey,
                       value(ProjectItemStat.PLANNED_AMOUNT, ProjectItem.getTotalPlannedAmount(projectItem, repository)));

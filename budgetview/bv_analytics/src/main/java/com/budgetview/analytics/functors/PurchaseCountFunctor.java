@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
 import com.budgetview.analytics.utils.Weeks;
@@ -21,7 +22,7 @@ public class PurchaseCountFunctor implements GlobFunctor {
     int purchaseWeek = Weeks.getWeekId(purchaseDate);
 
     Glob weekStat =
-      repository.findOrCreate(org.globsframework.model.Key.create(WeekStats.TYPE, purchaseWeek));
+      repository.findOrCreate(KeyBuilder.create(WeekStats.TYPE, purchaseWeek));
     repository.update(weekStat, WeekStats.NEW_PURCHASES, weekStat.get(WeekStats.NEW_PURCHASES) + 1);
   }
 }

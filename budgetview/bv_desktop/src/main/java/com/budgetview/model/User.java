@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.DefaultBoolean;
@@ -40,7 +41,7 @@ public class User {
 
   static {
     TypeLoader.init(User.class, "user");
-    KEY = org.globsframework.model.Key.create(TYPE, SINGLETON_ID);
+    KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 
   public static boolean isDemoUser(Glob user) {

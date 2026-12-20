@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.RandomStrings;
@@ -121,7 +122,7 @@ public class UserPreferences {
 
   static {
     TypeLoader.init(UserPreferences.class, "userPreferences");
-    KEY = org.globsframework.model.Key.create(TYPE, SINGLETON_ID);
+    KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 
   public static Glob get(GlobRepository repository) {

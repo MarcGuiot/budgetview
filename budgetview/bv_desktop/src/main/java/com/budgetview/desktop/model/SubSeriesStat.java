@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Month;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.util.TypeLoader;
@@ -27,7 +28,7 @@ public class SubSeriesStat {
   }
 
   public static org.globsframework.model.Key createKey(Integer subSeriesId, Integer month) {
-    return org.globsframework.model.Key.create(SUB_SERIES, subSeriesId,
+    return KeyBuilder.create(SUB_SERIES, subSeriesId,
                                                MONTH, month);
   }
 }

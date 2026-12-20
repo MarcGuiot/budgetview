@@ -270,7 +270,7 @@ public class ImportSession {
           transactionByAccountId.put(transaction.get(Transaction.ACCOUNT), transaction);
         }
         for (Map.Entry<Integer, List<Glob>> accountIdAndTransactions : transactionByAccountId.entries()) {
-          Glob account = localRepository.get(Key.create(Account.TYPE, accountIdAndTransactions.getKey()));
+          Glob account = localRepository.get(KeyBuilder.create(Account.TYPE, accountIdAndTransactions.getKey()));
           Glob bank = localRepository.findLinkTarget(account, Account.BANK);
           Integer bankId = Bank.GENERIC_BANK_ID;
           if (bank != null) {
@@ -351,7 +351,7 @@ public class ImportSession {
       }
 
       Glob transaction = localRepository.create(
-        Key.create(Transaction.TYPE, nextId),
+        KeyBuilder.create(Transaction.TYPE, nextId),
         value(Transaction.TRANSACTION_TYPE,
               importedTransaction.get(ImportedTransaction.IS_CARD, false) ? TransactionType.getId(TransactionType.CREDIT_CARD) : null),
         value(Transaction.BANK_MONTH, Month.getMonthId(bankDate)),

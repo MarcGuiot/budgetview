@@ -51,7 +51,7 @@ public class BudgetAreaStatFilter implements GlobMatcher {
     }
 
     if (PeriodSeriesStat.isForGroup(periodSeriesStat)) {
-      Glob group = repository.get(Key.create(SeriesGroup.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)));
+      Glob group = repository.get(KeyBuilder.create(SeriesGroup.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)));
       Integer budgetAreaId = group.get(SeriesGroup.BUDGET_AREA);
       if (!monthFilteringEnabled) {
         return budgetArea.getId().equals(budgetAreaId);
@@ -64,7 +64,7 @@ public class BudgetAreaStatFilter implements GlobMatcher {
       return false;
     }
 
-    Glob series = repository.find(Key.create(Series.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)));
+    Glob series = repository.find(KeyBuilder.create(Series.TYPE, periodSeriesStat.get(PeriodSeriesStat.TARGET)));
     if (series == null) {
       return false;
     }

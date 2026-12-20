@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.description.stringifiers.SeriesNameComparator;
 import com.budgetview.model.Account;
@@ -220,7 +221,7 @@ public class SeriesDeletionDialog {
       if (referenceIsMain && Utils.equal(otherTargetAccount, Account.MAIN_SUMMARY_ACCOUNT_ID)) {
         return true;
       }
-      Glob otherAccount = repository.find(org.globsframework.model.Key.create(Account.TYPE, otherTargetAccount));
+      Glob otherAccount = repository.find(KeyBuilder.create(Account.TYPE, otherTargetAccount));
       boolean otherIsMain = Account.isMain(otherAccount);
       if (referenceIsMain && otherIsMain) {
         return true;

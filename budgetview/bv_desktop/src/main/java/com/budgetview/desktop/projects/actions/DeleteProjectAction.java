@@ -11,6 +11,7 @@ import org.globsframework.gui.actions.MultiSelectionAction;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -97,7 +98,7 @@ public class DeleteProjectAction extends MultiSelectionAction {
 
     GlobList months = new GlobList();
     for (Integer monthId : Month.range(monthIds.first(), monthIds.last())) {
-      months.add(repository.get(Key.create(Month.TYPE, monthId)));
+      months.add(repository.get(KeyBuilder.create(Month.TYPE, monthId)));
     }
     selectionService.select(months, Month.TYPE);
   }

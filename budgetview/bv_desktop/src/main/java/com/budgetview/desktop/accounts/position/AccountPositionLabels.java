@@ -14,6 +14,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.utils.ChangeSetMatchers;
 import org.globsframework.utils.directory.Directory;
@@ -41,7 +42,7 @@ public abstract class AccountPositionLabels {
                                                      String positionLabelName,
                                                      String titleLabelName,
                                                      String titleLabelKey) {
-    Key summaryAccount = Key.create(Account.TYPE, accountId);
+    Key summaryAccount = KeyBuilder.create(Account.TYPE, accountId);
     builder.addLabel(positionLabelName, Account.POSITION_WITH_PENDING)
       .setAutoHideIfEmpty(true)
       .forceSelection(summaryAccount);

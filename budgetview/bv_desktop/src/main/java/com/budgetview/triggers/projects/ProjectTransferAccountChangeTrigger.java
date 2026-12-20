@@ -30,8 +30,8 @@ public class ProjectTransferAccountChangeTrigger implements ChangeSetListener {
   }
 
   private void update(Glob transfer, GlobRepository repository) {
-    Key fromAccountKey = Key.create(Account.TYPE, transfer.get(ProjectTransfer.FROM_ACCOUNT));
-    Key toAccountKey = Key.create(Account.TYPE, transfer.get(ProjectTransfer.TO_ACCOUNT));
+    Key fromAccountKey = KeyBuilder.create(Account.TYPE, transfer.get(ProjectTransfer.FROM_ACCOUNT));
+    Key toAccountKey = KeyBuilder.create(Account.TYPE, transfer.get(ProjectTransfer.TO_ACCOUNT));
 
     if (!repository.contains(fromAccountKey) || !repository.contains(toAccountKey)) {
       deleteTransfer(transfer, repository);
@@ -46,7 +46,7 @@ public class ProjectTransferAccountChangeTrigger implements ChangeSetListener {
   }
 
   private void deleteTransfer(Glob transfer, GlobRepository repository) {
-    repository.delete(Key.create(ProjectItem.TYPE, transfer.get(ProjectTransfer.PROJECT_ITEM)));
+    repository.delete(KeyBuilder.create(ProjectItem.TYPE, transfer.get(ProjectTransfer.PROJECT_ITEM)));
     repository.delete(transfer);
   }
 

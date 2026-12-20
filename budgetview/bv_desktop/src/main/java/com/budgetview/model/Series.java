@@ -168,7 +168,7 @@ public class Series {
 
   static {
     TypeLoader.init(Series.class, "series");
-    UNCATEGORIZED_SERIES = org.globsframework.model.Key.create(TYPE, UNCATEGORIZED_SERIES_ID);
+    UNCATEGORIZED_SERIES = KeyBuilder.create(TYPE, UNCATEGORIZED_SERIES_ID);
     USER_SERIES_MATCHER = org.globsframework.model.utils.GlobMatchers.fieldIn(BUDGET_AREA,
                                                                               BudgetArea.INCOME.getId(),
                                                                               BudgetArea.RECURRING.getId(),
@@ -234,7 +234,7 @@ public class Series {
   }
 
   public static BudgetArea getBudgetArea(Integer seriesId, GlobRepository repository) {
-    Glob series = repository.get(org.globsframework.model.Key.create(Series.TYPE, seriesId));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
     return getBudgetArea(series);
   }
 
@@ -263,7 +263,7 @@ public class Series {
     if (referenceAccountId == null) {
       return false;
     }
-    Glob account = repository.find(org.globsframework.model.Key.create(Account.TYPE, referenceAccountId));
+    Glob account = repository.find(KeyBuilder.create(Account.TYPE, referenceAccountId));
     if (account == null || !isTransfer(series)) {
       return false;
     }
@@ -336,7 +336,7 @@ public class Series {
       return true;
     }
     if (Utils.equal(Account.MAIN_SUMMARY_ACCOUNT_ID, targetAccount)) {
-      Glob account = repository.find(org.globsframework.model.Key.create(Account.TYPE, selectedAccountId));
+      Glob account = repository.find(KeyBuilder.create(Account.TYPE, selectedAccountId));
       if (account != null && Account.isMain(account)) {
         return true;
       }
@@ -351,7 +351,7 @@ public class Series {
     }
     if (Utils.equal(Account.MAIN_SUMMARY_ACCOUNT_ID, targetAccount)) {
       for (Integer accountId : accountIds) {
-        Glob account = repository.find(org.globsframework.model.Key.create(Account.TYPE, accountId));
+        Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
         if (account != null && Account.isMain(account)) {
           return true;
         }

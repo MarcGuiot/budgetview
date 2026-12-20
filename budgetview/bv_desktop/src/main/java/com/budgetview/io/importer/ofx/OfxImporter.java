@@ -13,6 +13,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.GlobIdGenerator;
 import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Strings;
@@ -303,7 +304,7 @@ public class OfxImporter implements AccountFileImporter {
       Integer bankId = null;
       Integer bankEntityId = BankEntity.find(bankEntityLabel, repository);
       if (bankEntityId != null) {
-        bankId = BankEntity.getBank(repository.find(Key.create(BankEntity.TYPE, bankEntityId)), repository).get(Bank.ID);
+        bankId = BankEntity.getBank(repository.find(KeyBuilder.create(BankEntity.TYPE, bankEntityId)), repository).get(Bank.ID);
       }
       else {
         for (Glob account : repository.getAll(Account.TYPE)) {

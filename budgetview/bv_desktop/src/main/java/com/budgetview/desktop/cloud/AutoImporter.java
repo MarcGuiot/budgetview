@@ -12,6 +12,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.utils.Runnables;
 import org.globsframework.utils.directory.Directory;
@@ -79,7 +80,7 @@ public class AutoImporter {
   private boolean canBeImportedSilently(GlobList importedRealAccounts) {
     for (Glob realAccount : importedRealAccounts) {
       Integer accountId = realAccount.get(RealAccount.ACCOUNT);
-      if ((accountId == null) || (!parentRepository.contains(Key.create(Account.TYPE, accountId)))) {
+      if ((accountId == null) || (!parentRepository.contains(KeyBuilder.create(Account.TYPE, accountId)))) {
         return false;
       }
     }

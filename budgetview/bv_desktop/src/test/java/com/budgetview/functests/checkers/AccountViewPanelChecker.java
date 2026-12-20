@@ -1,5 +1,6 @@
 package com.budgetview.functests.checkers;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.functests.checkers.components.HistoDailyChecker;
 import com.budgetview.functests.checkers.components.PopupButton;
 import com.budgetview.desktop.accounts.components.AccountWeatherButton;
@@ -236,7 +237,7 @@ public abstract class AccountViewPanelChecker<T extends AccountViewPanelChecker>
     HistoSelectionManager selectionManager = chart.getChart().getSelectionManager();
     int columnIndex = chart.getDataset().getIndex(monthId);
     Set<org.globsframework.model.Key> keys = new HashSet<org.globsframework.model.Key>();
-    keys.add(org.globsframework.model.Key.create(Day.MONTH, monthId, Day.DAY, day));
+    keys.add(KeyBuilder.create(Day.MONTH, monthId, Day.DAY, day));
     selectionManager.updateRollover(columnIndex >= 0 ? columnIndex : null, keys, false, false, new Point(0, 0));
     return (T) this;
   }

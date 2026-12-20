@@ -5,6 +5,7 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import static org.globsframework.model.FieldValue.value;
 
@@ -81,9 +82,9 @@ public class ActualSeriesStatTriggerTest extends PicsouTriggerTestCase {
       "          overrunAmount='-50.0' remainingAmount='0.0' target='1' targetType='0' type='seriesStat'/>\n");
 
     repository.startChangeSet();
-    repository.update(Key.create(Transaction.TYPE, 2), value(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID));
-    repository.delete(Key.create(Transaction.TYPE, 3));
-    repository.delete(Key.create(Series.TYPE, 20));
+    repository.update(KeyBuilder.create(Transaction.TYPE, 2), value(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID));
+    repository.delete(KeyBuilder.create(Transaction.TYPE, 3));
+    repository.delete(KeyBuilder.create(Series.TYPE, 20));
     repository.completeChangeSet();
 
     listener.assertLastChangesEqual(SeriesStat.TYPE,
@@ -142,7 +143,7 @@ public class ActualSeriesStatTriggerTest extends PicsouTriggerTestCase {
                   "<transaction id='1' series='10' month='200807' bankMonth='200807' bankDay='1' budgetMonth='200807' budgetDay='1' amount='10.0' account='3'/>" +
                   "<transaction id='2' series='10' month='200808' bankMonth='200808' bankDay='1' budgetMonth='200808' budgetDay='1' amount='20.0' account='3'/>");
 
-    repository.update(Key.create(Transaction.TYPE, 1), value(Transaction.BUDGET_MONTH, 200808));
+    repository.update(KeyBuilder.create(Transaction.TYPE, 1), value(Transaction.BUDGET_MONTH, 200808));
     listener.assertLastChangesEqual(SeriesStat.TYPE,
                                     "<update _actualAmount='20.0' _remainingAmount='80.0' account='-3' actualAmount='30.0'\n" +
                                     "        month='200808' remainingAmount='70.0' target='10' targetType='0' type='seriesStat'/>\n" +
@@ -161,7 +162,7 @@ public class ActualSeriesStatTriggerTest extends PicsouTriggerTestCase {
                   "<month id='200807'/>" +
                   "<transaction id='1' series='10' month='200807' bankMonth='200807' bankDay='1' budgetMonth='200807' budgetDay='1'  amount='10.0' account='3'/>");
 
-    repository.update(Key.create(Series.TYPE, 10), value(Series.INITIAL_AMOUNT, 150.0));
+    repository.update(KeyBuilder.create(Series.TYPE, 10), value(Series.INITIAL_AMOUNT, 150.0));
 
     listener.assertNoChanges(SeriesBudget.TYPE);
   }
@@ -215,15 +216,15 @@ public class ActualSeriesStatTriggerTest extends PicsouTriggerTestCase {
   }
 
   private void updateTransactionSeries(int transactionId, int seriesId) {
-    repository.update(Key.create(Transaction.TYPE, transactionId), value(Transaction.SERIES, seriesId));
+    repository.update(KeyBuilder.create(Transaction.TYPE, transactionId), value(Transaction.SERIES, seriesId));
   }
 
   private void updateTransactionAmount(int transactionId, double amount) {
-    repository.update(Key.create(Transaction.TYPE, transactionId), Transaction.AMOUNT, amount);
+    repository.update(KeyBuilder.create(Transaction.TYPE, transactionId), Transaction.AMOUNT, amount);
   }
 
   private void createTransaction(int transactionId, int seriesId, int monthId, double amount) {
-    repository.create(Key.create(Transaction.TYPE, transactionId),
+    repository.create(KeyBuilder.create(Transaction.TYPE, transactionId),
                       value(Transaction.SERIES, seriesId),
                       value(Transaction.MONTH, monthId),
                       value(Transaction.BUDGET_MONTH, monthId),

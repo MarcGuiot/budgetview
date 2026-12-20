@@ -6,6 +6,7 @@ import com.budgetview.model.Transaction;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
@@ -32,7 +33,7 @@ public class CompactSeriesStringifier extends AbstractGlobStringifier {
     builder.append(seriesStringifier.toString(transaction, repository));
     Integer subSeriesId = transaction.get(Transaction.SUB_SERIES);
     if (subSeriesId != null) {
-      Glob subSeries = repository.get(Key.create(SubSeries.TYPE, subSeriesId));
+      Glob subSeries = repository.get(KeyBuilder.create(SubSeries.TYPE, subSeriesId));
       if (subSeries != null) {
         builder.append(" / ");
         builder.append(subSeries.get(SubSeries.NAME));

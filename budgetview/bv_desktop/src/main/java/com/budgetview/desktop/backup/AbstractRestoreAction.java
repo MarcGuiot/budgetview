@@ -11,6 +11,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Log;
 import org.globsframework.utils.directory.Directory;
 
@@ -76,7 +77,7 @@ public abstract class AbstractRestoreAction extends AbstractBackupRestoreAction 
   }
 
   private void selectCurrentMonth() {
-    Glob month = repository.get(Key.create(Month.TYPE, CurrentMonth.getLastTransactionMonth(repository)));
+    Glob month = repository.get(KeyBuilder.create(Month.TYPE, CurrentMonth.getLastTransactionMonth(repository)));
     directory.get(SelectionService.class).select(month);
   }
 

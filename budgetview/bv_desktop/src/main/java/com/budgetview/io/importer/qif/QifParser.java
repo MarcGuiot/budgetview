@@ -189,7 +189,7 @@ public class QifParser {
               case '$':
                 double amount = Amounts.extractAmount(reader.readLine());
                 values.set(ImportedTransaction.AMOUNT, amount);
-                Glob glob = globRepository.get(Key.create(ImportedTransaction.TYPE, parentId));
+                Glob glob = globRepository.get(KeyBuilder.create(ImportedTransaction.TYPE, parentId));
                 globRepository.update(glob.getKey(), ImportedTransaction.AMOUNT,
                                       glob.get(ImportedTransaction.AMOUNT) - amount);
                 completeValues(values);

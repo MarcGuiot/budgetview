@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
@@ -28,7 +29,7 @@ public class Notes {
 
   static {
     TypeLoader.init(Notes.class, "notes");
-    KEY = org.globsframework.model.Key.create(TYPE, SINGLETON_ID);
+    KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 
   public static String getText(GlobRepository repository) {

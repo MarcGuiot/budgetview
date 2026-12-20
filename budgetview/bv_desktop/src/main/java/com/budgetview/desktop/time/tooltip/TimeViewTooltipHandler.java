@@ -12,6 +12,7 @@ import org.globsframework.gui.splits.color.Colors;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import java.awt.*;
 
@@ -35,7 +36,7 @@ public class TimeViewTooltipHandler implements TimeViewMouseHandler {
       return;
     }
 
-    Glob budgetStat = repository.find(Key.create(AccountStat.MONTH, monthId,
+    Glob budgetStat = repository.find(KeyBuilder.create(AccountStat.MONTH, monthId,
                                                  AccountStat.ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID));
     if (budgetStat == null) {
       return;

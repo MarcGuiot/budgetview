@@ -137,10 +137,10 @@ public class Account {
 
   static {
     TypeLoader.init(Account.class, "account");
-    MAIN_SUMMARY_KEY = org.globsframework.model.Key.create(TYPE, MAIN_SUMMARY_ACCOUNT_ID);
-    SAVINGS_SUMMARY_KEY = org.globsframework.model.Key.create(TYPE, SAVINGS_SUMMARY_ACCOUNT_ID);
-    ALL_SUMMARY_KEY = org.globsframework.model.Key.create(TYPE, ALL_SUMMARY_ACCOUNT_ID);
-    EXTERNAL_KEY = org.globsframework.model.Key.create(TYPE, EXTERNAL_ACCOUNT_ID);
+    MAIN_SUMMARY_KEY = KeyBuilder.create(TYPE, MAIN_SUMMARY_ACCOUNT_ID);
+    SAVINGS_SUMMARY_KEY = KeyBuilder.create(TYPE, SAVINGS_SUMMARY_ACCOUNT_ID);
+    ALL_SUMMARY_KEY = KeyBuilder.create(TYPE, ALL_SUMMARY_ACCOUNT_ID);
+    EXTERNAL_KEY = KeyBuilder.create(TYPE, EXTERNAL_ACCOUNT_ID);
     SUMMARY_ACCOUNT_IDS.add(MAIN_SUMMARY_ACCOUNT_ID);
     SUMMARY_ACCOUNT_IDS.add(SAVINGS_SUMMARY_ACCOUNT_ID);
     SUMMARY_ACCOUNT_IDS.add(ALL_SUMMARY_ACCOUNT_ID);
@@ -186,7 +186,7 @@ public class Account {
   }
 
   public static boolean isMain(Integer accountId, GlobRepository repository) {
-    Glob account = repository.find(org.globsframework.model.Key.create(Account.TYPE, accountId));
+    Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
     return isMain(account);
   }
 
@@ -213,7 +213,7 @@ public class Account {
   }
 
   public static boolean isSavings(Integer accountId, GlobRepository repository) {
-    Glob account = repository.find(org.globsframework.model.Key.create(Account.TYPE, accountId));
+    Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
     return isSavings(account);
   }
 

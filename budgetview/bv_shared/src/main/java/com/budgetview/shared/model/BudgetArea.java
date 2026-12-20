@@ -1,5 +1,6 @@
 package com.budgetview.shared.model;
 
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.NamingField;
@@ -109,7 +110,7 @@ public enum BudgetArea implements GlobConstantContainer {
   }
 
   public org.globsframework.model.Key getKey() {
-    return org.globsframework.model.Key.create(BudgetArea.TYPE, id);
+    return KeyBuilder.create(BudgetArea.TYPE, id);
   }
 
   public static GlobList getGlobs(ReadOnlyGlobRepository repository, BudgetArea... budgetAreas) {

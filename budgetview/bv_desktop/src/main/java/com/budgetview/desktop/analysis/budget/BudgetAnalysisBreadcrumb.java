@@ -14,6 +14,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.exceptions.UnexpectedValue;
@@ -53,7 +54,7 @@ public class BudgetAnalysisBreadcrumb implements GlobSelectionListener {
   private void processClick(String event) {
     try {
       int wrapperId = Integer.parseInt(event);
-      Glob wrapper = repository.find(Key.create(SeriesWrapper.TYPE, wrapperId));
+      Glob wrapper = repository.find(KeyBuilder.create(SeriesWrapper.TYPE, wrapperId));
       if (wrapper != null) {
         selectionService.select(wrapper);
       }

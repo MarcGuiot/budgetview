@@ -34,7 +34,7 @@ public class RealAccountTrigger implements ChangeSetListener {
     if (changedTypes.contains(Account.TYPE)) {
       for (Glob realAccount : repository.getAll(RealAccount.TYPE)) {
         Integer accountId = realAccount.get(RealAccount.ACCOUNT);
-        if (accountId == null || !repository.contains(Key.create(Account.TYPE, accountId))) {
+        if (accountId == null || !repository.contains(KeyBuilder.create(Account.TYPE, accountId))) {
           repository.delete(realAccount);
         }
       }

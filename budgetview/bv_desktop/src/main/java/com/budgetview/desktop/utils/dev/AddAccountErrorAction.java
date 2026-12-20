@@ -26,7 +26,7 @@ public class AddAccountErrorAction extends AbstractAction {
       return;
     }
     Glob account = accounts.getFirst();
-    Key key = Key.create(AccountPositionError.TYPE, account.get(Account.ID));
+    Key key = KeyBuilder.create(AccountPositionError.TYPE, account.get(Account.ID));
     repository.findOrCreate(key);
     repository.update(key,
                       value(AccountPositionError.IMPORTED_POSITION, 10.00),

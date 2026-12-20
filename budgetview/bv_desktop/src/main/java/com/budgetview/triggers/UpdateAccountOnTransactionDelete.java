@@ -14,7 +14,7 @@ public class UpdateAccountOnTransactionDelete extends AbstractChangeSetListener 
     }
     GlobList accounts = repository.getAll(Account.TYPE);
     for (Glob account : accounts) {
-      if (account.get(Account.LAST_TRANSACTION) != null && deletedTransaction.contains(Key.create(Transaction.TYPE, account.get(Account.LAST_TRANSACTION)))) {
+      if (account.get(Account.LAST_TRANSACTION) != null && deletedTransaction.contains(KeyBuilder.create(Transaction.TYPE, account.get(Account.LAST_TRANSACTION)))) {
         repository.update(account.getKey(), Account.LAST_TRANSACTION, null);
       }
     }

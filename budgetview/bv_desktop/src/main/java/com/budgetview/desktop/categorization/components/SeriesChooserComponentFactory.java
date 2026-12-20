@@ -199,7 +199,7 @@ public class SeriesChooserComponentFactory implements RepeatComponentFactory<Glo
 
   public static void updateTargetSeries(Glob transaction, Key seriesKey, final GlobRepository repository) {
     Integer targetAccountId = transaction.get(Transaction.ACCOUNT);
-    Glob target = repository.find(Key.create(Account.TYPE, targetAccountId));
+    Glob target = repository.find(KeyBuilder.create(Account.TYPE, targetAccountId));
     if (target.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
       targetAccountId = target.get(Account.DEFERRED_TARGET_ACCOUNT);
     }
@@ -224,7 +224,7 @@ public class SeriesChooserComponentFactory implements RepeatComponentFactory<Glo
 
     Integer transactionSeriesKey = transactionSeriesKeys.iterator().next();
 
-    Glob transactionSeries = repository.find(Key.create(Series.TYPE, transactionSeriesKey));
+    Glob transactionSeries = repository.find(KeyBuilder.create(Series.TYPE, transactionSeriesKey));
     if (transactionSeries.get(Series.BUDGET_AREA).equals(selectorSeries.get(Series.BUDGET_AREA)) &&
         !Series.UNCATEGORIZED_SERIES_ID.equals(transactionSeries.get(Series.ID))) {
       Integer transactionSubSeriesKey = transactionSubSeriesKeys.iterator().next();

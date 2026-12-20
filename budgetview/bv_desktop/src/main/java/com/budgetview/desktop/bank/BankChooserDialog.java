@@ -14,6 +14,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.model.utils.GlobMatcher;
@@ -75,7 +76,7 @@ public class BankChooserDialog implements GlobSelectionListener {
     bankChooser.requestFocus();
 
     if (currentBankId != null) {
-      selectionService.select(localRepository.find(Key.create(Bank.TYPE, currentBankId)));
+      selectionService.select(localRepository.find(KeyBuilder.create(Bank.TYPE, currentBankId)));
     }
 
     dialog.showCentered();

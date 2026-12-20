@@ -10,6 +10,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.GlobRepositoryBuilder;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.TestUtils;
 import org.globsframework.utils.exceptions.ResourceAccessFailed;
@@ -55,8 +56,8 @@ public class OfxBuilder {
       GlobRepositoryBuilder.init()
         .add(TransactionType.values())
         .get();
-    repository.create(Key.create(Bank.TYPE, Bank.GENERIC_BANK_ID));
-    repository.create(Key.create(BankEntity.TYPE, BankEntity.GENERIC_BANK_ENTITY_ID));
+    repository.create(KeyBuilder.create(Bank.TYPE, Bank.GENERIC_BANK_ID));
+    repository.create(KeyBuilder.create(BankEntity.TYPE, BankEntity.GENERIC_BANK_ENTITY_ID));
   }
 
   public OfxBuilder addBankAccount(String accountNumber, double position, String updateDate) {
@@ -71,11 +72,11 @@ public class OfxBuilder {
     Integer bankEntityId = BankEntity.find(bankEntity, repository);
     Integer bankId = Bank.GENERIC_BANK_ID;
     if (bankEntityId != null) {
-      bankId = BankEntity.getBank(repository.find(Key.create(BankEntity.TYPE, bankEntityId)), repository)
+      bankId = BankEntity.getBank(repository.find(KeyBuilder.create(BankEntity.TYPE, bankEntityId)), repository)
         .get(Bank.ID);
     }
     currentAccount =
-      repository.create(Key.create(Account.TYPE, repository.getIdGenerator().getNextId(Account.ID, 1)),
+      repository.create(KeyBuilder.create(Account.TYPE, repository.getIdGenerator().getNextId(Account.ID, 1)),
                         value(Account.BANK, bankId),
                         value(Account.BANK_ENTITY, bankEntityId),
                         value(Account.BANK_ENTITY_LABEL, bankEntity),
@@ -91,7 +92,7 @@ public class OfxBuilder {
     Integer bankEntityId = BankEntity.find(bankEntityLabel, repository);
     Integer bankId = Bank.GENERIC_BANK_ID;
     currentAccount =
-      repository.create(Key.create(Account.TYPE, repository.getIdGenerator().getNextId(Account.ID, 1)),
+      repository.create(KeyBuilder.create(Account.TYPE, repository.getIdGenerator().getNextId(Account.ID, 1)),
                         value(Account.NUMBER, cardId),
                         value(Account.BANK, bankId),
                         value(Account.BANK_ENTITY, bankEntityId),

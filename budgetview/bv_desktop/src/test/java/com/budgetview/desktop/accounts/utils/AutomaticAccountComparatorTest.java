@@ -45,7 +45,7 @@ public class AutomaticAccountComparatorTest extends TestCase {
   }
 
   private Glob createAccount(String id, String name, Boolean isDeferredCard, int serverId) {
-    Glob account = repository.create(Key.create(TYPE, serverId),
+    Glob account = repository.create(KeyBuilder.create(TYPE, serverId),
                                      FieldValue.value(NUMBER, id),
                                      FieldValue.value(NAME, name),
                                      FieldValue.value(CARD_TYPE, isDeferredCard == null ?
@@ -57,7 +57,7 @@ public class AutomaticAccountComparatorTest extends TestCase {
   }
 
   private Glob createClosedAccount(String id, int serverId, String closedyyyymmdd) {
-    Glob account = repository.create(Key.create(TYPE, serverId),
+    Glob account = repository.create(KeyBuilder.create(TYPE, serverId),
                                      FieldValue.value(NUMBER, id),
                                      FieldValue.value(NAME, id),
                                      FieldValue.value(CARD_TYPE, AccountCardType.NOT_A_CARD.getId()),

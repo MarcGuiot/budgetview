@@ -20,7 +20,7 @@ public class BankPluginService {
   private BankPlugin defaultPlugin = new AbstractBankPlugin() {
 
     public boolean apply(Glob importedAccount, Glob account, GlobList transactions, ReadOnlyGlobRepository referenceRepository, GlobRepository localRepository, MutableChangeSet changeSet) {
-      Glob bank = localRepository.find(Key.create(Bank.TYPE, account.get(Account.BANK)));
+      Glob bank = localRepository.find(KeyBuilder.create(Bank.TYPE, account.get(Account.BANK)));
       if (!bank.get(Bank.INVALID_POSITION)) {
         String amount = importedAccount.get(RealAccount.POSITION);
         if (Strings.isNotEmpty(amount)) {

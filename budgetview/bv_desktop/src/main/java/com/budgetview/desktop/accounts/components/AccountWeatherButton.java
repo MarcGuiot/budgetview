@@ -13,6 +13,7 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.KeyChangeListener;
 import org.globsframework.utils.directory.Directory;
 
@@ -47,7 +48,7 @@ public class AccountWeatherButton implements Disposable {
   private AccountWeatherButton(Key accountKey, final GlobRepository repository, Directory directory) {
     this.repository = repository;
     this.directory = directory;
-    this.accountWeatherKey = Key.create(AccountWeather.TYPE, accountKey.get(Account.ID));
+    this.accountWeatherKey = KeyBuilder.create(AccountWeather.TYPE, accountKey.get(Account.ID));
     this.updater = new KeyChangeListener(accountWeatherKey) {
       public void update() {
         Glob weather = repository.find(accountWeatherKey);

@@ -261,7 +261,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void updateOpenCloseAccount(GlobRepository repository) {
     repository.startChangeSet();
     try {
-      repository.findOrCreate(Key.create(Series.TYPE, Series.ACCOUNT_SERIES_ID),
+      repository.findOrCreate(KeyBuilder.create(Series.TYPE, Series.ACCOUNT_SERIES_ID),
                               value(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
                               value(Series.PROFILE_TYPE, ProfileType.IRREGULAR.getId()),
                               value(Series.IS_AUTOMATIC, false),
@@ -518,7 +518,7 @@ public class UpgradeTrigger implements ChangeSetListener {
 
     repository.delete(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, Series.OCCASIONAL_SERIES_ID));
 
-    Key occasionalSeriesKey = Key.create(Series.TYPE, Series.OCCASIONAL_SERIES_ID);
+    Key occasionalSeriesKey = KeyBuilder.create(Series.TYPE, Series.OCCASIONAL_SERIES_ID);
     if (repository.contains(occasionalSeriesKey)) {
       repository.delete(occasionalSeriesKey);
     }
@@ -546,7 +546,7 @@ public class UpgradeTrigger implements ChangeSetListener {
 
   public void postProcessing(GlobRepository repository) {
     for (Map.Entry<Integer, Key[]> entry : savingsSeriesToOp.entrySet()) {
-      Glob series = repository.find(Key.create(Series.TYPE, entry.getKey()));
+      Glob series = repository.find(KeyBuilder.create(Series.TYPE, entry.getKey()));
       if (series == null) {
         continue;
       }

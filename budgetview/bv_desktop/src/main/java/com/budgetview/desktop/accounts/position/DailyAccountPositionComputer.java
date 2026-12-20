@@ -12,6 +12,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFunctor;
 import org.globsframework.model.utils.GlobMatcher;
 
@@ -36,7 +37,7 @@ public class DailyAccountPositionComputer {
         GlobMatcher accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
         Double lastValue = getLastValue(accountMatcher, monthIdsToShow.get(0), Transaction.ACCOUNT_POSITION, repository);
         if (lastValue == null) {
-          Glob account = repository.find(Key.create(Account.TYPE, accountId));
+          Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
           if (account != null) {
             lastValue = account.get(Account.POSITION_WITH_PENDING);
           }
@@ -151,7 +152,7 @@ public class DailyAccountPositionComputer {
 
     Integer monthId = currentMonthId;
     monthId = Month.previous(monthId);
-    while (callback.transaction == null && repository.find(Key.create(Month.TYPE, monthId)) != null) {
+    while (callback.transaction == null && repository.find(KeyBuilder.create(Month.TYPE, monthId)) != null) {
       repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId).safeApply(callback, repository);
       monthId = Month.previous(monthId);
     }
@@ -161,7 +162,7 @@ public class DailyAccountPositionComputer {
 
     FirstGlobFunctor firstCallback = new FirstGlobFunctor(accountMatcher);
     monthId = currentMonthId;
-    while (firstCallback.transaction == null && repository.find(Key.create(Month.TYPE, monthId)) != null) {
+    while (firstCallback.transaction == null && repository.find(KeyBuilder.create(Month.TYPE, monthId)) != null) {
       repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId).safeApply(firstCallback, repository);
       monthId = Month.previous(monthId);
     }

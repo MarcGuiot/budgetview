@@ -79,7 +79,7 @@ public class Bank {
 
   static {
     TypeLoader.init(Bank.class, "bank");
-    GENERIC_BANK_KEY = org.globsframework.model.Key.create(TYPE, GENERIC_BANK_ID);
+    GENERIC_BANK_KEY = KeyBuilder.create(TYPE, GENERIC_BANK_ID);
   }
 
   public static Integer findIdByProviderId(int provider, int providerBankId, GlobRepository repository) {

@@ -10,6 +10,7 @@ import static org.globsframework.model.FieldValue.value;
 
 import org.globsframework.model.FieldValue;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Dates;
 
 public class FutureMonthTriggerTest extends PicsouTestCase {
@@ -24,7 +25,7 @@ public class FutureMonthTriggerTest extends PicsouTestCase {
 
   public void testMoreMonthUserPreferences() throws Exception {
     repository.addTrigger(new MonthTrigger());
-    repository.create(Key.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
+    repository.create(KeyBuilder.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
                       value(UserPreferences.FUTURE_MONTH_COUNT, 5));
     listener.assertLastChangesEqual(Month.TYPE,
                                     "<create id='200807' type='month'/>" +
@@ -38,10 +39,10 @@ public class FutureMonthTriggerTest extends PicsouTestCase {
 
   public void testLessMonthUserPreferences() throws Exception {
     repository.addTrigger(new MonthTrigger());
-    repository.create(Key.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
+    repository.create(KeyBuilder.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
                       value(UserPreferences.FUTURE_MONTH_COUNT, 5));
     listener.reset();
-    repository.update(Key.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
+    repository.update(KeyBuilder.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
                       value(UserPreferences.FUTURE_MONTH_COUNT, 2));
     listener.assertLastChangesEqual(Month.TYPE,
                                     "<delete id='200810' type='month'/>" +
@@ -51,7 +52,7 @@ public class FutureMonthTriggerTest extends PicsouTestCase {
 
   public void testNoMonth() throws Exception {
     repository.addTrigger(new MonthTrigger());
-    repository.create(Key.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
+    repository.create(KeyBuilder.create(UserPreferences.TYPE, UserPreferences.SINGLETON_ID),
                       value(UserPreferences.FUTURE_MONTH_COUNT, 0));
     listener.assertLastChangesEqual(Month.TYPE, "<create id='200807' type='month'/>");
   }

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.desktop.description.Labels;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
@@ -98,7 +99,7 @@ public class SeriesWrapper {
       throw new UnexpectedValue("Unexpected type " + wrapper.get(ITEM_TYPE) + " for: " + wrapper);
     }
     Integer id = wrapper.get(SeriesWrapper.ITEM_ID);
-    return repository.find(org.globsframework.model.Key.create(Series.TYPE, id));
+    return repository.find(KeyBuilder.create(Series.TYPE, id));
   }
 
   public static Glob getGroup(Glob wrapper, GlobRepository repository) {
@@ -106,12 +107,12 @@ public class SeriesWrapper {
       throw new UnexpectedValue("Unexpected type " + wrapper.get(ITEM_TYPE) + " for: " + wrapper);
     }
     Integer id = wrapper.get(SeriesWrapper.ITEM_ID);
-    return repository.find(org.globsframework.model.Key.create(SeriesGroup.TYPE, id));
+    return repository.find(KeyBuilder.create(SeriesGroup.TYPE, id));
   }
 
   public static Glob getSubSeries(Glob wrapper, GlobRepository repository) {
     Integer id = wrapper.get(SeriesWrapper.ITEM_ID);
-    return repository.find(org.globsframework.model.Key.create(SubSeries.TYPE, id));
+    return repository.find(KeyBuilder.create(SubSeries.TYPE, id));
   }
 
   public static BudgetArea getBudgetArea(Glob wrapper) {
@@ -143,13 +144,13 @@ public class SeriesWrapper {
     Integer itemId = wrapper.get(SeriesWrapper.ITEM_ID);
     switch (SeriesWrapperType.get(wrapper)) {
       case SERIES:
-        return org.globsframework.model.Key.create(Series.TYPE, itemId);
+        return KeyBuilder.create(Series.TYPE, itemId);
       case SERIES_GROUP:
-        return org.globsframework.model.Key.create(SeriesGroup.TYPE, itemId);
+        return KeyBuilder.create(SeriesGroup.TYPE, itemId);
       case SUB_SERIES:
-        return org.globsframework.model.Key.create(SubSeries.TYPE, itemId);
+        return KeyBuilder.create(SubSeries.TYPE, itemId);
       case BUDGET_AREA:
-        return org.globsframework.model.Key.create(BudgetArea.TYPE, itemId);
+        return KeyBuilder.create(BudgetArea.TYPE, itemId);
       case SUMMARY:
         if (BALANCE_SUMMARY_ID.equals(itemId)) {
           return BudgetArea.ALL.getKey();
@@ -274,7 +275,7 @@ public class SeriesWrapper {
   }
 
   public static org.globsframework.model.Key createSeriesStatKey(Glob wrapper, int monthId) {
-    return org.globsframework.model.Key.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+    return KeyBuilder.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                                                SeriesStat.TARGET_TYPE, getSeriesType(wrapper).getId(),
                                                SeriesStat.TARGET, wrapper.get(ITEM_ID),
                                                SeriesStat.MONTH, monthId);

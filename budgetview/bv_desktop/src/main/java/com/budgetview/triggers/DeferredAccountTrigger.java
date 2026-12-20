@@ -29,7 +29,7 @@ public class DeferredAccountTrigger implements ChangeSetListener {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           if (values.contains(Transaction.SERIES)) {
             Integer seriesId = values.get(Transaction.SERIES);
-            Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+            Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
             if (series.get(Series.BUDGET_AREA).equals(BudgetArea.OTHER.getId())
                 && series.get(Series.FROM_ACCOUNT) != null) {
               Glob target = repository.findLinkTarget(series, Series.FROM_ACCOUNT);

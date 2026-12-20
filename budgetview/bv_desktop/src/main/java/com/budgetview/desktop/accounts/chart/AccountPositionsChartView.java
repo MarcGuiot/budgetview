@@ -14,6 +14,7 @@ import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Set;
@@ -48,7 +49,7 @@ public class AccountPositionsChartView extends PositionsChartView {
   }
 
   protected void processClick(HistoSelection selection, Set<Key> objectKeys, NavigationService navigationService) {
-    selectionService.select(repository.get(Key.create(Account.TYPE, accountId)));
+    selectionService.select(repository.get(KeyBuilder.create(Account.TYPE, accountId)));
 
     if (objectKeys.size() != 1) {
       return;

@@ -232,7 +232,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
 
     public void run(Glob seriesStat, GlobRepository remote) throws Exception {
       Integer seriesId = seriesStat.get(SeriesStat.TARGET);
-      Glob series = remote.get(Key.create(Series.TYPE, seriesId));
+      Glob series = remote.get(KeyBuilder.create(Series.TYPE, seriesId));
       if (!selectedAccountSeriesMatcher.matches(series, remote)) {
         return;
       }

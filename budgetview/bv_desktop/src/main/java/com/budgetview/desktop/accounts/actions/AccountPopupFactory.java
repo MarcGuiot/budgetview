@@ -14,6 +14,7 @@ import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -54,7 +55,7 @@ public class AccountPopupFactory implements PopupMenuFactory, Disposable {
     disposables.add(moveDownAction);
 
     if (isForProjects) {
-      this.toggleShowGraph = new ToggleBooleanAction(Key.create(ProjectAccountGraph.TYPE, accountKey.get(Account.ID)),
+      this.toggleShowGraph = new ToggleBooleanAction(KeyBuilder.create(ProjectAccountGraph.TYPE, accountKey.get(Account.ID)),
                                                      ProjectAccountGraph.SHOW,
                                                      Lang.get("account.chart.hide"), Lang.get("account.chart.show"),
                                                      repository);

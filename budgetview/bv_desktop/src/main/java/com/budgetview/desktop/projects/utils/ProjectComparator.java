@@ -7,6 +7,7 @@ import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.Utils;
 
 import java.util.Comparator;
@@ -42,9 +43,9 @@ public class ProjectComparator implements Comparator<Glob> {
       return 1 * modifier;
     }
 
-    Glob stat1 = repository.find(Key.create(ProjectStat.TYPE, project1.get(Project.ID)));
+    Glob stat1 = repository.find(KeyBuilder.create(ProjectStat.TYPE, project1.get(Project.ID)));
     Integer month1 = stat1 != null ? stat1.get(field) : null;
-    Glob stat2 = repository.find(Key.create(ProjectStat.TYPE, project2.get(Project.ID)));
+    Glob stat2 = repository.find(KeyBuilder.create(ProjectStat.TYPE, project2.get(Project.ID)));
     Integer month2 = stat2 != null ? stat2.get(field) : null;
     if (month1 == null && month2 == null) {
       return 0;

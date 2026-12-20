@@ -8,6 +8,7 @@ import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.utils.directory.Directory;
 
@@ -31,7 +32,7 @@ public class SeriesEvolutionMonthColumn implements GlobTableColumn {
   }
 
   public void setReferenceMonthId(Integer monthId) {
-    if ((monthId == null) || !repository.contains(Key.create(Month.TYPE, monthId))) {
+    if ((monthId == null) || !repository.contains(KeyBuilder.create(Month.TYPE, monthId))) {
       referenceMonthId = null;
     }
     else {

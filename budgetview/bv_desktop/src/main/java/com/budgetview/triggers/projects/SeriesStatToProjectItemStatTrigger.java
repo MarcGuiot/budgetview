@@ -46,7 +46,7 @@ public class SeriesStatToProjectItemStatTrigger implements ChangeSetListener {
   private void updateTargetStat(Integer seriesId, Double delta, GlobRepository repository) {
     GlobList items = ProjectItem.getItemsForSeries(seriesId, repository);
     for (Glob projectItem : items) {
-      Glob projectItemStat = repository.findOrCreate(Key.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID)));
+      Glob projectItemStat = repository.findOrCreate(KeyBuilder.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID)));
       Double actual = projectItemStat.get(ProjectItemStat.ACTUAL_AMOUNT);
       double newValue = actual + delta;
       repository.update(projectItemStat.getKey(),

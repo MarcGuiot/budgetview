@@ -25,7 +25,7 @@ public class UpgradeService {
         Glob bank = Account.getBank(account, repository);
         Integer bankEntityId = BankEntity.find(account.get(Account.BANK_ENTITY_LABEL), repository);
         if (bankEntityId != null) {
-          Integer newBankId = BankEntity.getBank(repository.find(Key.create(BankEntity.TYPE, bankEntityId)),
+          Integer newBankId = BankEntity.getBank(repository.find(KeyBuilder.create(BankEntity.TYPE, bankEntityId)),
                                                  repository).get(Bank.ID);
           if (!newBankId.equals(bank.get(Bank.ID))) {
             repository.update(account.getKey(),

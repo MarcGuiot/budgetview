@@ -15,6 +15,7 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.model.utils.TypeChangeSetListener;
@@ -99,7 +100,7 @@ public class BankEditionDialog {
 
     Glob bank = localRepository.create(Bank.TYPE,
                                        value(Bank.USER_CREATED, true));
-    localRepository.create(Key.create(BankEntity.TYPE, getEntityId()),
+    localRepository.create(KeyBuilder.create(BankEntity.TYPE, getEntityId()),
                            value(BankEntity.BANK, bank.get(Bank.ID)));
 
     return doShow(bank);

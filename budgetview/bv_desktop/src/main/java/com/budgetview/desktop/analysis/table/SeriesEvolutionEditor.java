@@ -12,6 +12,7 @@ import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.exceptions.InvalidParameter;
@@ -78,7 +79,7 @@ public abstract class SeriesEvolutionEditor extends AbstractRolloverEditor {
     Integer itemId = wrapper.get(SeriesWrapper.ITEM_ID);
     if (edit) {
       if (SeriesWrapper.isSeries(wrapper)) {
-        currentSeries = repository.get(Key.create(Series.TYPE, itemId));
+        currentSeries = repository.get(KeyBuilder.create(Series.TYPE, itemId));
       }
       else {
         currentSeries = null;

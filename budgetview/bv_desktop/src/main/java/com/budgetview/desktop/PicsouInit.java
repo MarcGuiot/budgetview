@@ -306,7 +306,7 @@ public class PicsouInit {
     repository.startChangeSet();
     try {
       for (int i = 1; i < 32; i++) {
-        repository.findOrCreate(Key.create(MonthDay.TYPE, i));
+        repository.findOrCreate(KeyBuilder.create(MonthDay.TYPE, i));
       }
     }
     finally {

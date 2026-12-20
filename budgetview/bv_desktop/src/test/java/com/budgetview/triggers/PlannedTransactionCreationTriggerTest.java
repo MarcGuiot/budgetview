@@ -5,6 +5,7 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.util.AmountMap;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.TestUtils;
 import org.globsframework.utils.Utils;
 
@@ -45,7 +46,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
       "        series='1' day='1' type='seriesBudget'/>" +
       "<create active='true' id='" + unknownBudget[0] + "' month='200807'" +
       "        series='1' day='1' type='seriesBudget'/>");
-    Key transactionKey = Key.create(Transaction.TYPE, 10);
+    Key transactionKey = KeyBuilder.create(Transaction.TYPE, 10);
     repository.create(transactionKey,
                       value(Transaction.SERIES, FREE_SERIES_ID),
                       value(Transaction.MONTH, 200808),
@@ -172,14 +173,14 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
       "        planned='false' series='102' type='transaction' mirror='false'  createdBySeries='false'/>" +
       "<update _amount='-1000.0' amount='-700.0' id='" + enveloppePlannedTransaction[0] + "' type='transaction'/>");
     repository.startChangeSet();
-    repository.update(Key.create(Transaction.TYPE, 1),
+    repository.update(KeyBuilder.create(Transaction.TYPE, 1),
                       value(Transaction.SERIES, ENVELOPPE_SERIES_ID),
                       value(Transaction.AMOUNT, -200.),
                       value(Transaction.BUDGET_MONTH, 200808),
                       value(Transaction.BANK_MONTH, 200808),
                       value(Transaction.BANK_DAY, 1),
                       value(Transaction.LABEL, "Auchan"));
-    repository.create(Key.create(Transaction.TYPE, 2),
+    repository.create(KeyBuilder.create(Transaction.TYPE, 2),
                       value(Transaction.AMOUNT, -100.),
                       value(Transaction.BUDGET_MONTH, 200808),
                       value(Transaction.BANK_MONTH, 200808),
@@ -225,7 +226,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update _actualAmount='-900.0' id='" + budget[1] + "' actualAmount='-1500.0' type='seriesBudget'/>");
-    repository.update(Key.create(Transaction.TYPE, 3), Transaction.AMOUNT, -30.);
+    repository.update(KeyBuilder.create(Transaction.TYPE, 3), Transaction.AMOUNT, -30.);
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update _actualAmount='-1500.0' id='" + budget[1] + "' actualAmount='-930.0' type='seriesBudget'/>");
@@ -236,7 +237,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
       "          positionMonth='200808' positionDay='18'" +
       "          day='18' id='102' label='courses' month='200808'" +
       "          planned='true' series='101' transactionType='5' type='transaction' createdBySeries='false'/>");
-    repository.update(Key.create(Transaction.TYPE, 3), Transaction.AMOUNT, -200.);
+    repository.update(KeyBuilder.create(Transaction.TYPE, 3), Transaction.AMOUNT, -200.);
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update _actualAmount='-930.0' id='" + budget[1] + "' actualAmount='-1100.0' type='seriesBudget'/>");
@@ -267,7 +268,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
       SeriesBudget.TYPE,
       "<update _actualAmount='(null)' id='" + budget[1] + "' actualAmount='2200.0' type='seriesBudget'/>");
 
-    repository.update(Key.create(Transaction.TYPE, 103), Transaction.AMOUNT, 1900.);
+    repository.update(KeyBuilder.create(Transaction.TYPE, 103), Transaction.AMOUNT, 1900.);
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update _actualAmount='2200.0' id='" + budget[1] + "' actualAmount='1900.0' type='seriesBudget'/>");
@@ -281,7 +282,7 @@ public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase
       "          planned='true' series='102' transactionType='1' type='transaction' createdBySeries='false'/>");
 
     transaction = getPlannedTransactions(INCOME_SERIES_ID);
-    repository.update(Key.create(Transaction.TYPE, 103), Transaction.AMOUNT, 2300.);
+    repository.update(KeyBuilder.create(Transaction.TYPE, 103), Transaction.AMOUNT, 2300.);
     listener.assertLastChangesEqual(
       SeriesBudget.TYPE,
       "<update actualAmount='2300.0' id='" + budget[1] + "' _actualAmount='1900.0' type='seriesBudget'/>");

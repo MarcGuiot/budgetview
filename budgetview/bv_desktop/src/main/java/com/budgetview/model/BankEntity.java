@@ -76,7 +76,7 @@ public class BankEntity {
     }
 
     public boolean shouldBeSaved(GlobRepository repository, FieldValues fieldValues) {
-      Glob glob = repository.find(org.globsframework.model.Key.create(Bank.TYPE, fieldValues.get(BANK)));
+      Glob glob = repository.find(KeyBuilder.create(Bank.TYPE, fieldValues.get(BANK)));
       if (glob != null){
         return glob.isTrue(Bank.USER_CREATED);
       }

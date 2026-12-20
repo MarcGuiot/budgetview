@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.metamodel.GlobType;
@@ -81,6 +82,6 @@ public enum AccountCardType implements GlobConstantContainer {
   }
 
   public org.globsframework.model.Key getKey() {
-    return org.globsframework.model.Key.create(AccountCardType.TYPE, id);
+    return KeyBuilder.create(AccountCardType.TYPE, id);
   }
 }

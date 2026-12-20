@@ -20,6 +20,7 @@ import org.globsframework.gui.views.GlobLabelView;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFieldsComparator;
 import org.globsframework.utils.directory.Directory;
 
@@ -67,7 +68,7 @@ public class ProjectListView extends View {
   private class ProjectComponentFactory implements RepeatComponentFactory<Glob> {
     public void registerComponents(PanelBuilder builder, final Glob projectStat) {
 
-      final Key projectKey = Key.create(Project.TYPE, projectStat.get(ProjectStat.PROJECT));
+      final Key projectKey = KeyBuilder.create(Project.TYPE, projectStat.get(ProjectStat.PROJECT));
 
       PopupMenuFactory menuFactory = createPopupFactory(projectKey, builder);
 

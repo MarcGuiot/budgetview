@@ -354,7 +354,7 @@ public class CloudService {
     budgeaRepository.delete(fields);
     budgeaRepository.delete(BudgeaConnection.TYPE, fieldEquals(BudgeaConnection.BANK, budgeaBankId));
     budgeaRepository.delete(BudgeaConnectionValue.TYPE, fieldEquals(BudgeaConnectionValue.CONNECTION, budgeaBankId));
-    budgeaRepository.findOrCreate(Key.create(BudgeaBank.TYPE, budgeaBankId),
+    budgeaRepository.findOrCreate(KeyBuilder.create(BudgeaBank.TYPE, budgeaBankId),
                                   value(BudgeaBank.BANK, bank.get(Bank.ID)));
 
     JsonGlobParser jsonParser = createBankParser(budgeaRepository);

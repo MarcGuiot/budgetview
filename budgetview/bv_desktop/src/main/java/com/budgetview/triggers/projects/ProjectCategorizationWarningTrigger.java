@@ -32,7 +32,7 @@ public class ProjectCategorizationWarningTrigger implements ChangeSetListener {
       modifiedProjectItemIds.add(key.get(ProjectItem.ID));
     }
     for (Integer projectItemId : modifiedProjectItemIds) {
-      checkCategorizationWarning(repository.get(Key.create(ProjectItem.TYPE, projectItemId)), repository);
+      checkCategorizationWarning(repository.get(KeyBuilder.create(ProjectItem.TYPE, projectItemId)), repository);
     }
   }
 
@@ -70,7 +70,7 @@ public class ProjectCategorizationWarningTrigger implements ChangeSetListener {
       }
     }
 
-    repository.update(Key.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID)),
+    repository.update(KeyBuilder.create(ProjectItemStat.TYPE, projectItem.get(ProjectItem.ID)),
                       ProjectItemStat.CATEGORIZATION_WARNING,
                       warning);
   }

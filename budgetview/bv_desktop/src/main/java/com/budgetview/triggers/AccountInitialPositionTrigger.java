@@ -268,7 +268,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
 
     public void updateAccountDates() {
       for (Map.Entry<Integer, Integer> accountAndFirstDate : firstDates.entrySet()) {
-        Glob account = repository.get(Key.create(Account.TYPE, accountAndFirstDate.getKey()));
+        Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountAndFirstDate.getKey()));
         if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           continue;
         }

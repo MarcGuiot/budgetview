@@ -16,6 +16,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -108,7 +109,7 @@ public class AnalyticsWindow {
       }
 
       private void selectStat(int weekId, GlobType type) {
-        Glob stat = repository.find(Key.create(type, weekId));
+        Glob stat = repository.find(KeyBuilder.create(type, weekId));
         if (stat != null) {
           selectionService.select(stat);
         }

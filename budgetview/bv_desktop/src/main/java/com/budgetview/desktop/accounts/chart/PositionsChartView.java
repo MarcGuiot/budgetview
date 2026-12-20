@@ -23,6 +23,7 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Set;
@@ -121,7 +122,7 @@ public abstract class PositionsChartView
   public static void showTransactions(GlobList transactions, Integer monthId, SelectionService selectionService, GlobRepository repository, Directory directory) {
     Set<Integer> selectedMonthIds = selectionService.getSelection(Month.TYPE).getValueSet(Month.ID);
     if (!selectedMonthIds.contains(monthId)) {
-      selectionService.select(repository.get(Key.create(Month.TYPE, monthId)));
+      selectionService.select(repository.get(KeyBuilder.create(Month.TYPE, monthId)));
     }
 
     selectionService.select(transactions, Transaction.TYPE);

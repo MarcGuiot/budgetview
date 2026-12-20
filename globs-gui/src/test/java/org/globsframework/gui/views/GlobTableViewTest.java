@@ -15,6 +15,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.GlobStringifiers;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
@@ -556,9 +557,9 @@ public class GlobTableViewTest extends GuiComponentTestCase {
 
     DummySelectionListener listener = DummySelectionListener.register(directory, TYPE);
     repository.startChangeSet();
-    repository.update(Key.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
-    repository.update(Key.create(DummyObject.TYPE, 2), DummyObject.NAME, "newName");
-    repository.update(Key.create(DummyObject.TYPE, 3), DummyObject.NAME, "newName");
+    repository.update(KeyBuilder.create(DummyObject.TYPE, 1), DummyObject.NAME, "newName");
+    repository.update(KeyBuilder.create(DummyObject.TYPE, 2), DummyObject.NAME, "newName");
+    repository.update(KeyBuilder.create(DummyObject.TYPE, 3), DummyObject.NAME, "newName");
     repository.completeChangeSet();
 
     listener.assertEquals("<log>" +

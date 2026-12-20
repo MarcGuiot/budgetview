@@ -6,6 +6,7 @@ import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -44,10 +45,10 @@ public abstract class AbstractMonthSelectionAction extends AbstractAction implem
   }
 
   protected boolean containsMonth(int month) {
-    return repository.contains(Key.create(Month.TYPE, month));
+    return repository.contains(KeyBuilder.create(Month.TYPE, month));
   }
 
   public void actionPerformed(ActionEvent e) {
-    selectionService.select(repository.find(Key.create(Month.TYPE, getTargetMonth())));
+    selectionService.select(repository.find(KeyBuilder.create(Month.TYPE, getTargetMonth())));
   }
 }

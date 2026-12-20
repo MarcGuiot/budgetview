@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
@@ -26,7 +27,7 @@ public class ActiveUsersCountFunctor implements GlobFunctor {
     int purchaseWeek = getPurchaseWeek(user);
     for (int week = firstWeek; week <= lastWeek; week = Weeks.next(week)) {
       Glob weekStat =
-        repository.findOrCreate(org.globsframework.model.Key.create(WeekStats.TYPE, week));
+        repository.findOrCreate(KeyBuilder.create(WeekStats.TYPE, week));
 
       int total = increment(weekStat, WeekStats.TOTAL_ACTIVE_USERS, user.isTrue(User.ACTIVATED));
       int paid = increment(weekStat, WeekStats.TOTAL_PAID_ACTIVE_USERS, week > purchaseWeek);

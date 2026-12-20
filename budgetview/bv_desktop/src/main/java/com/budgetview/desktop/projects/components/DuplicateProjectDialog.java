@@ -21,6 +21,7 @@ import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.directory.Directory;
@@ -56,7 +57,7 @@ public class DuplicateProjectDialog {
     builder = new GlobsPanelBuilder(getClass(), "/layout/projects/components/duplicateProjectDialog.splits",
                                     repository, directory);
 
-    Glob projectStat = repository.get(Key.create(ProjectStat.TYPE, project.get(Project.ID)));
+    Glob projectStat = repository.get(KeyBuilder.create(ProjectStat.TYPE, project.get(Project.ID)));
 
     ProjectPeriodSliderAdapter adapter = new ProjectPeriodSliderAdapter();
     builder.add("message",

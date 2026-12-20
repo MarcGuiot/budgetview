@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.util.TypeLoader;
@@ -90,7 +91,7 @@ public class PeriodSeriesStat {
       return null;
     }
     SeriesType statType = getSeriesType(periodStat);
-    return repository.find(org.globsframework.model.Key.create(statType.getTargetType(), periodStat.get(TARGET)));
+    return repository.find(KeyBuilder.create(statType.getTargetType(), periodStat.get(TARGET)));
   }
 
   public static BudgetArea getBudgetArea(Glob periodStat, GlobRepository repository) {
@@ -139,7 +140,7 @@ public class PeriodSeriesStat {
     if (targetId == null) {
       return null;
     }
-    return repository.find(org.globsframework.model.Key.create(TARGET, targetId,
+    return repository.find(KeyBuilder.create(TARGET, targetId,
                                                                TARGET_TYPE, targetType.getId()));
   }
 

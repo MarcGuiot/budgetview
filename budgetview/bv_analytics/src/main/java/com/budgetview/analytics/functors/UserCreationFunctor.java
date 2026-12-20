@@ -6,6 +6,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFunctor;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
@@ -31,8 +32,8 @@ public class UserCreationFunctor implements GlobFunctor {
       for (Glob previousEntry : previousEntriesWithRepo) {
         repository.update(previousEntry.getKey(), LogEntry.USER, userIdFromEmail);
       }
-      repository.delete(Key.create(User.TYPE, userIdFromRepo));
-      repository.update(Key.create(User.TYPE, userIdFromEmail), User.EMAIL, email);
+      repository.delete(KeyBuilder.create(User.TYPE, userIdFromRepo));
+      repository.update(KeyBuilder.create(User.TYPE, userIdFromEmail), User.EMAIL, email);
     }
     
     Integer userId = userIdFromEmail != null ? userIdFromEmail : userIdFromRepo;

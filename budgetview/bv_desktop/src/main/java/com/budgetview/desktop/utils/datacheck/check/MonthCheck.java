@@ -9,6 +9,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.collections.Range;
 
@@ -76,7 +77,7 @@ public class MonthCheck {
       Collections.sort(monthsToCreate);
       report.addFix("Creating months:" + monthsToCreate);
       for (Integer monthId : monthsToCreate) {
-        repository.create(Key.create(Month.TYPE, monthId));
+        repository.create(KeyBuilder.create(Month.TYPE, monthId));
       }
     }
 

@@ -19,7 +19,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        Glob project = repository.find(Key.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
+        Glob project = repository.find(KeyBuilder.create(Project.TYPE, values.get(ProjectItem.PROJECT)));
         boolean active = project.isTrue(Project.ACTIVE) && values.isTrue(ProjectItem.ACTIVE);
         if (active && ProjectItem.usesExtrasSeries(values) && values.get(ProjectItem.SERIES) == null) {
           createSeries(key, values, repository);
@@ -55,7 +55,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
         if (seriesId == null) {
           return;
         }
-        Key seriesKey = Key.create(Series.TYPE, seriesId);
+        Key seriesKey = KeyBuilder.create(Series.TYPE, seriesId);
         if (repository.contains(seriesKey)) {
           repository.delete(seriesKey);
         }
@@ -85,7 +85,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
 
     Integer mirrorId = series.get(Series.MIRROR_SERIES);
     if (mirrorId != null) {
-      repository.update(Key.create(Series.TYPE, mirrorId), Series.ACTIVE, active);
+      repository.update(KeyBuilder.create(Series.TYPE, mirrorId), Series.ACTIVE, active);
     }
   }
 
@@ -98,7 +98,7 @@ public class ProjectItemToSeriesTrigger implements ChangeSetListener {
       return null;
     }
     Integer projectId = projectItemValues.get(ProjectItem.PROJECT);
-    Glob project = repository.get(Key.create(Project.TYPE, projectId));
+    Glob project = repository.get(KeyBuilder.create(Project.TYPE, projectId));
     Integer firstMonth = projectItemValues.get(ProjectItem.FIRST_MONTH);
     Integer lastMonth = ProjectItem.getLastMonth(projectItemValues);
     Glob series =

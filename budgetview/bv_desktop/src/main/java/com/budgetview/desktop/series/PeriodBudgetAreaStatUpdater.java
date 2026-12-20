@@ -63,7 +63,7 @@ public class PeriodBudgetAreaStatUpdater implements ChangeSetListener {
           futureOverrun += stat.get(PeriodSeriesStat.FUTURE_OVERRUN, 0.00);
         }
 
-        Glob budgetAreaStat = repository.findOrCreate(Key.create(PeriodBudgetAreaStat.TYPE, area.getId()));
+        Glob budgetAreaStat = repository.findOrCreate(KeyBuilder.create(PeriodBudgetAreaStat.TYPE, area.getId()));
         repository.update(budgetAreaStat.getKey(),
                           value(PeriodBudgetAreaStat.ABS_SUM_AMOUNT, absSumAmount),
                           value(PeriodBudgetAreaStat.AMOUNT, amount),

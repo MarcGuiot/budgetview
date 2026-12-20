@@ -13,7 +13,7 @@ public class LaPoste extends AbstractBankPlugin {
 
   public LaPoste(GlobRepository repository, Directory directory) {
     BankPluginService bankPluginService = directory.get(BankPluginService.class);
-    Glob bankEntity = repository.get(Key.create(BankEntity.TYPE, 20041));
+    Glob bankEntity = repository.get(KeyBuilder.create(BankEntity.TYPE, 20041));
     bankPluginService.add(bankEntity.get(BankEntity.BANK), this);
   }
 

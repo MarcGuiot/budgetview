@@ -44,7 +44,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
     }
     changeSet.safeAccept(ProjectItemAmount.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        Glob projectItem = repository.find(Key.create(ProjectItem.TYPE, values.get(ProjectItemAmount.PROJECT_ITEM)));
+        Glob projectItem = repository.find(KeyBuilder.create(ProjectItem.TYPE, values.get(ProjectItemAmount.PROJECT_ITEM)));
         if (projectItem != null) {
           projectIds.add(projectItem.get(ProjectItem.PROJECT));
         }
@@ -52,14 +52,14 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
 
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         Glob projectItemAmount = repository.get(key);
-        Glob projectItem = repository.find(Key.create(ProjectItem.TYPE, projectItemAmount.get(ProjectItemAmount.PROJECT_ITEM)));
+        Glob projectItem = repository.find(KeyBuilder.create(ProjectItem.TYPE, projectItemAmount.get(ProjectItemAmount.PROJECT_ITEM)));
         if (projectItem != null) {
           projectIds.add(projectItem.get(ProjectItem.PROJECT));
         }
       }
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        Glob projectItem = repository.find(Key.create(ProjectItem.TYPE, previousValues.get(ProjectItemAmount.PROJECT_ITEM)));
+        Glob projectItem = repository.find(KeyBuilder.create(ProjectItem.TYPE, previousValues.get(ProjectItemAmount.PROJECT_ITEM)));
         if (projectItem != null) {
           projectIds.add(projectItem.get(ProjectItem.PROJECT));
         }
@@ -69,7 +69,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
   }
 
   private void updateProject(Integer projectId, GlobRepository repository) {
-    Glob project = repository.find(Key.create(Project.TYPE, projectId));
+    Glob project = repository.find(KeyBuilder.create(Project.TYPE, projectId));
     if (project == null) {
       return;
     }
@@ -86,7 +86,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
       return;
     }
 
-    Key seriesKey = Key.create(Series.TYPE, seriesId);
+    Key seriesKey = KeyBuilder.create(Series.TYPE, seriesId);
 
     if (repository.find(seriesKey) == null) {
       return;

@@ -7,6 +7,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -33,7 +34,7 @@ public abstract class AbstractMonthSelectionAction extends AbstractAction {
   protected GlobList getMonths(Iterable<Integer> monthIds) {
     GlobList result = new GlobList();
     for (Integer monthId : monthIds) {
-      Glob month = repository.find(Key.create(Month.TYPE, monthId));
+      Glob month = repository.find(KeyBuilder.create(Month.TYPE, monthId));
       if (month != null) {
         result.add(month);
       }

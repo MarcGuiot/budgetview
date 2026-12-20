@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -42,7 +43,7 @@ public enum SeriesWrapperType implements GlobConstantContainer {
   }
 
   public org.globsframework.model.Key getKey() {
-    return org.globsframework.model.Key.create(SeriesWrapperType.TYPE, id);
+    return KeyBuilder.create(SeriesWrapperType.TYPE, id);
   }
 
   public static SeriesWrapperType get(Glob wrapper) {

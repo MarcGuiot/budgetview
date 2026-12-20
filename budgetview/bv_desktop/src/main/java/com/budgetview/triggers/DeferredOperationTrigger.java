@@ -23,7 +23,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
         Integer accountId = values.get(Transaction.ACCOUNT);
         if (deferredAccount.contains(accountId)) {
           shiftTransaction(key, values, accountId, repository);
-          Key accountKey = Key.create(Account.TYPE, accountId);
+          Key accountKey = KeyBuilder.create(Account.TYPE, accountId);
           Glob account = repository.get(accountKey);
           Integer mainAccountId = account.get(Account.DEFERRED_TARGET_ACCOUNT);
           if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId()) && mainAccountId != null) {
@@ -35,7 +35,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Transaction.SERIES)) {
           Integer seriesId = values.get(Transaction.SERIES);
-          Glob series = repository.get(Key.create(Series.TYPE, seriesId));
+          Glob series = repository.get(KeyBuilder.create(Series.TYPE, seriesId));
           if (series.get(Series.BUDGET_AREA).equals(BudgetArea.OTHER.getId())
               && series.get(Series.FROM_ACCOUNT) != null) {
             int accountId = series.get(Series.FROM_ACCOUNT);
@@ -116,7 +116,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
       monthId = values.get(Transaction.MONTH);
       day = values.get(Transaction.DAY);
     }
-    Glob account = repository.get(Key.create(Account.TYPE, accountId));
+    Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
     Integer startDay = Month.getDay(account.get(Account.DEFERRED_DAY), monthId);
     Integer monthShift = account.get(Account.DEFERRED_MONTH_SHIFT);
     int deferredMonthId = monthId;
@@ -142,7 +142,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
   }
 
   private void updateDay(Key key, FieldValues values, GlobRepository repository, final Integer previousSeriesId) {
-    Glob previousSeries = repository.find(Key.create(Series.TYPE, previousSeriesId));
+    Glob previousSeries = repository.find(KeyBuilder.create(Series.TYPE, previousSeriesId));
     if (previousSeries != null
         && previousSeries.get(Series.BUDGET_AREA).equals(BudgetArea.OTHER.getId())
         && previousSeries.get(Series.FROM_ACCOUNT) != null) {
@@ -153,7 +153,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
       // a la Serie.
       Glob operation = repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, previousSeriesId)
         .findByIndex(Transaction.POSITION_MONTH, month).getGlobs().sort(Transaction.BANK_DAY).getFirst();
-      Glob account = repository.get(Key.create(Account.TYPE, accountId));
+      Glob account = repository.get(KeyBuilder.create(Account.TYPE, accountId));
       if (!account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
         return;
       }

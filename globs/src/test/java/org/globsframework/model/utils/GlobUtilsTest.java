@@ -5,16 +5,17 @@ import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.DefaultGlobRepository;
 import org.globsframework.utils.TestUtils;
 
 public class GlobUtilsTest extends TestCase {
 
   public void testDiff() throws Exception {
-    Key k1 = Key.create(DummyObject.TYPE, 1);
-    Key k2 = Key.create(DummyObject.TYPE, 2);
-    Key k3 = Key.create(DummyObject.TYPE, 3);
-    Key k4 = Key.create(DummyObject.TYPE, 4);
+    Key k1 = KeyBuilder.create(DummyObject.TYPE, 1);
+    Key k2 = KeyBuilder.create(DummyObject.TYPE, 2);
+    Key k3 = KeyBuilder.create(DummyObject.TYPE, 3);
+    Key k4 = KeyBuilder.create(DummyObject.TYPE, 4);
 
     DefaultGlobRepository repository = new DefaultGlobRepository();
     Glob g1 = repository.create(k1);
@@ -34,9 +35,9 @@ public class GlobUtilsTest extends TestCase {
   }
 
   public void testDiffWithNull() throws Exception {
-    Key k1 = Key.create(DummyObject.TYPE, 1);
-    Key k2 = Key.create(DummyObject.TYPE, 2);
-    Key k3 = Key.create(DummyObject.TYPE, 3);
+    Key k1 = KeyBuilder.create(DummyObject.TYPE, 1);
+    Key k2 = KeyBuilder.create(DummyObject.TYPE, 2);
+    Key k3 = KeyBuilder.create(DummyObject.TYPE, 3);
 
     DefaultGlobRepository repository = new DefaultGlobRepository();
     Glob g1 = repository.create(k1);
@@ -71,8 +72,8 @@ public class GlobUtilsTest extends TestCase {
   }
 
   public void testCopy() throws Exception {
-    Key k1 = Key.create(DummyObject.TYPE, 1);
-    Key k2 = Key.create(DummyObject.TYPE, 2);
+    Key k1 = KeyBuilder.create(DummyObject.TYPE, 1);
+    Key k2 = KeyBuilder.create(DummyObject.TYPE, 2);
 
     DefaultGlobRepository repository = new DefaultGlobRepository();
     Glob g1 = repository.create(k1);

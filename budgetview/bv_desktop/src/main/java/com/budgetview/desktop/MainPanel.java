@@ -56,6 +56,7 @@ import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.ReplicationGlobRepository;
 import org.globsframework.utils.directory.DefaultDirectory;
 import org.globsframework.utils.directory.Directory;
@@ -196,7 +197,7 @@ public class MainPanel {
       return;
     }
     Integer lastMonth = transactions.getSortedSet(Transaction.MONTH).last();
-    directory.get(SelectionService.class).select(repository.get(Key.create(Month.TYPE, lastMonth)));
+    directory.get(SelectionService.class).select(repository.get(KeyBuilder.create(Month.TYPE, lastMonth)));
   }
 
   private void createPanel(View... views) {

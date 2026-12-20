@@ -1,5 +1,6 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
@@ -45,7 +46,7 @@ public class Category {
   }
 
   public static String getName(Integer categoryId, GlobRepository repository) {
-    Glob category = repository.get(org.globsframework.model.Key.create(TYPE, categoryId));
+    Glob category = repository.get(KeyBuilder.create(TYPE, categoryId));
     String name = category.get(NAME);
     if (name != null) {
       return name;

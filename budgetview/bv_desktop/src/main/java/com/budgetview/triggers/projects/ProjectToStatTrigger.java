@@ -19,7 +19,7 @@ public class ProjectToStatTrigger implements ChangeSetListener {
       }
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        Key projectStatKey = Key.create(ProjectStat.TYPE, previousValues.get(Project.ID));
+        Key projectStatKey = KeyBuilder.create(ProjectStat.TYPE, previousValues.get(Project.ID));
         repository.delete(projectStatKey);
       }
     });

@@ -7,6 +7,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -43,7 +44,7 @@ public class SeriesWrapperSelection {
     if (seriesIds.size() != 1) {
       return null;
     }
-    return repository.find(Key.create(Series.TYPE, seriesIds.iterator().next()));
+    return repository.find(KeyBuilder.create(Series.TYPE, seriesIds.iterator().next()));
   }
 
   public boolean isSingleSeriesInGroup() {

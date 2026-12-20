@@ -11,6 +11,7 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
+import org.globsframework.model.KeyBuilder;
 import org.globsframework.utils.exceptions.InvalidParameter;
 import org.globsframework.utils.exceptions.UnexpectedValue;
 
@@ -47,10 +48,10 @@ public class SeriesOrGroup {
   public String getName(GlobRepository repository) {
     switch (type) {
       case SERIES:
-        Glob series = repository.get(Key.create(Series.TYPE, id));
+        Glob series = repository.get(KeyBuilder.create(Series.TYPE, id));
         return series.get(Series.NAME);
       case SERIES_GROUP:
-        Glob group = repository.get(Key.create(SeriesGroup.TYPE, id));
+        Glob group = repository.get(KeyBuilder.create(SeriesGroup.TYPE, id));
         return group.get(SeriesGroup.NAME);
     }
     throw new UnexpectedValue("Unexpected type " + type);
@@ -59,10 +60,10 @@ public class SeriesOrGroup {
   public BudgetArea getBudgetArea(GlobRepository repository) {
     switch (type) {
       case SERIES:
-        Glob series = repository.get(Key.create(Series.TYPE, id));
+        Glob series = repository.get(KeyBuilder.create(Series.TYPE, id));
         return BudgetArea.get(series.get(Series.BUDGET_AREA));
       case SERIES_GROUP:
-        Glob group = repository.get(Key.create(SeriesGroup.TYPE, id));
+        Glob group = repository.get(KeyBuilder.create(SeriesGroup.TYPE, id));
         return BudgetArea.get(group.get(SeriesGroup.BUDGET_AREA));
     }
     throw new UnexpectedValue("Unexpected type " + type);
@@ -71,7 +72,7 @@ public class SeriesOrGroup {
   public boolean shouldCreateWrapper(GlobRepository repository) {
     switch (type) {
       case SERIES:
-        Glob series = repository.get(Key.create(Series.TYPE, id));
+        Glob series = repository.get(KeyBuilder.create(Series.TYPE, id));
         return SeriesWrapper.shouldCreateWrapperForSeries(series);
       case SERIES_GROUP:
         return true;
@@ -80,7 +81,7 @@ public class SeriesOrGroup {
   }
 
   public Key createSeriesStatKey(Integer monthId) {
-    return Key.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
+    return KeyBuilder.create(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID,
                       SeriesStat.TARGET, id,
                       SeriesStat.TARGET_TYPE, type.getId(),
                       SeriesStat.MONTH, monthId);
@@ -105,9 +106,9 @@ public class SeriesOrGroup {
   public Key getKey() {
     switch (type) {
       case SERIES:
-        return Key.create(Series.TYPE, id);
+        return KeyBuilder.create(Series.TYPE, id);
       case SERIES_GROUP:
-        return Key.create(SeriesGroup.TYPE, id);
+        return KeyBuilder.create(SeriesGroup.TYPE, id);
     }
     throw new UnexpectedValue("Unexpected type " + type);
   }
@@ -159,7 +160,7 @@ public class SeriesOrGroup {
       return false;
     }
 
-    Glob series = repository.get(Key.create(Series.TYPE, id));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, id));
     return series.get(Series.GROUP) != null;
   }
 
@@ -167,7 +168,7 @@ public class SeriesOrGroup {
     if (!isSeries()) {
       return null;
     }
-    Glob series = repository.get(Key.create(Series.TYPE, id));
+    Glob series = repository.get(KeyBuilder.create(Series.TYPE, id));
     if (series.get(Series.GROUP) == null) {
       return null;
     }
