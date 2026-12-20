@@ -5,6 +5,12 @@
   <version>1.0</version>
   <packaging>pom</packaging>
 
+  <properties>
+    <!-- Globs public (Maven Central), cible de la migration : voir scripts/globs-migration.
+         Le BOM org.globsframework:globs-bom s'arrête à 5.1.0 sur Central, d'où une version explicite. -->
+    <globs.public.version>5.16.0</globs.public.version>
+  </properties>
+
   <modules>
     <module>globs</module>
     <module>budgetview</module>

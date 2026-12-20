@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+# Jauge de la migration vers le Globs public (lot 1 de l'étude de migration).
+#
+# Compile, dans un répertoire de travail, les sources de BudgetView contre org.globsframework:globs
+# (Maven Central) au lieu de la copie interne, et résume les erreurs restantes. Rien n'est modifié
+# dans les sources : elles sont copiées, puis les packages du cœur sont renommés comme le fera la
+# bascule (org.globsframework.{model,metamodel,streams,utils} -> org.globsframework.core.…,
+# utils.directory -> core.directory).
+#
+# Les parties de la copie interne sans équivalent public (gui, json, remote, sqlstreams, xml) sont
+# compilées avec BudgetView : elles resteront dans le dépôt (lot 2) et doivent elles aussi
+# compiler contre le cœur public.
+#
+# Usage : scripts/globs-migration/check-public.sh [--tests] [--record] [--version X.Y.Z]
+#   --tests    ajoute les sources de test (BudgetView et tests de la copie interne)
+#   --record   ajoute une ligne à scripts/globs-migration/history.tsv
+#   --version  version publique (défaut : propriété globs.public.version du pom racine)
+#
+# Prérequis : `mvn install -DskipTests` déjà passé (les classpaths des modules sont lus dans ~/.m2).
+# Sortie : target/globs-migration/ (javac.log, summary.txt).
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+WORK="$ROOT/target/globs-migration"
+WITH_TESTS=0
+RECORD=0
+VERSION=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --tests) WITH_TESTS=1 ;;
+    --record) RECORD=1 ;;
+    --version) VERSION="$2"; shift ;;
+    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Option inconnue : $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+if [ -z "$VERSION" ]; then
+  VERSION="$(sed -n 's:.*<globs.public.version>\(.*\)</globs.public.version>.*:\1:p' "$ROOT/pom.xml")"
+fi
+
+MODULES=(budgetview/bv_shared budgetview/bv_analytics budgetview/bv_server budgetview/bv_desktop)
+# Packages de la copie interne qui n'existent pas dans le cœur public : compilés avec BudgetView.
+KEPT_PACKAGES=(gui json remote sqlstreams xml)
+
+rm -rf "$WORK"
+mkdir -p "$WORK/src" "$WORK/classes" "$WORK/lib" "$WORK/cp"
+
+echo "Globs public $VERSION"
+mvn -q dependency:copy -Dartifact="org.globsframework:globs:$VERSION" -DoutputDirectory="$WORK/lib" \
+  -Dmdep.stripVersion=false >/dev/null
+
+# --- Classpath : dépendances des modules, sans la copie interne ni les modules BudgetView eux-mêmes.
+SCOPE=compile
+[ "$WITH_TESTS" = 1 ] && SCOPE=test
+for m in "${MODULES[@]}"; do
+  (cd "$ROOT/$m" && mvn -q dependency:build-classpath -Dmdep.includeScope="$SCOPE" \
+     -Dmdep.outputFile="$WORK/cp/$(basename "$m").cp" >/dev/null)
+done
+CLASSPATH_ENTRIES="$(cat "$WORK"/cp/*.cp | tr ':' '\n' | sort -u \
+  | grep -v '/com/budgetview/' \
+  | grep -v '/org/globsframework/globs/' || true)"
+CP="$(printf '%s\n' "$WORK"/lib/*.jar $CLASSPATH_ENTRIES | paste -sd: -)"
+
+# --- Sources
+copy_tree() { # $1 = répertoire source java, $2 = étiquette
+  [ -d "$1" ] || return 0
+  mkdir -p "$WORK/src/$2"
+  cp -r "$1/." "$WORK/src/$2/"
+}
+
+for p in "${KEPT_PACKAGES[@]}"; do
+  copy_tree "$ROOT/globs/src/main/java/org/globsframework/$p" "globs-kept/org/globsframework/$p"
+done
+for m in "${MODULES[@]}"; do
+  copy_tree "$ROOT/$m/src/main/java" "$(basename "$m")"
+done
+if [ "$WITH_TESTS" = 1 ]; then
+  copy_tree "$ROOT/globs/src/test/java" "globs-tests"
+  for m in "${MODULES[@]}"; do
+    copy_tree "$ROOT/$m/src/test/java" "$(basename "$m")-tests"
+  done
+fi
+
+# Renommage des packages du cœur, comme à la bascule. Les packages conservés (gui, sqlstreams…)
+# gardent leur nom.
+find "$WORK/src" -name '*.java' -print0 | xargs -0 perl -pi -e '
+  s/\borg\.globsframework\.utils\.directory\b/org.globsframework.core.directory/g;
+  s/\borg\.globsframework\.(model|metamodel|streams|utils)\b/org.globsframework.core.$1/g;
+'
+
+# Classes du cœur interne, sous leur nom après renommage des packages, comparées au jar public :
+#  - même nom complet                 -> rien à faire ;
+#  - absente, mais un seul homonyme   -> classe déménagée (relocations.tsv), imports réécrits ;
+#  - absente sans homonyme unique     -> écart d'API réel (missing-classes.txt).
+# Les annotations sont exclues des déménagements : leurs homonymes publics ne sont pas des annotations
+# Java (ex. annotations.Key -> model.Key).
+unzip -Z1 "$WORK"/lib/globs-*.jar | grep -E '\.class$' | grep -v '\$' | sed 's/\.class$//; s|/|.|g' \
+  | sort > "$WORK/public-classes.txt"
+(cd "$ROOT/globs/src/main/java" && find org/globsframework/{model,metamodel,streams,utils} -name '*.java') \
+  | sed 's/\.java$//; s|/|.|g' \
+  | sed -E 's/^org\.globsframework\.utils\.directory/org.globsframework.core.directory/; t; s/^org\.globsframework\./org.globsframework.core./' \
+  | sort > "$WORK/internal-classes.txt"
+: > "$WORK/relocations.tsv"
+: > "$WORK/missing-classes.txt"
+comm -23 "$WORK/internal-classes.txt" "$WORK/public-classes.txt" | while read -r fqn; do
+  simple="${fqn##*.}"
+  matches="$(grep -E "\.${simple}\$" "$WORK/public-classes.txt" || true)"
+  if [ -n "$matches" ] && [ "$(printf '%s\n' "$matches" | wc -l)" = 1 ] \
+     && [[ "$fqn" != *.metamodel.annotations.* ]]; then
+    printf '%s\t%s\n' "$fqn" "$matches" >> "$WORK/relocations.tsv"
+  else
+    echo "$fqn" >> "$WORK/missing-classes.txt"
+  fi
+done
+
+# Réécriture des déménagements : nom complet partout, et import explicite ajouté derrière chaque
+# import « .* » de l'ancien package.
+find "$WORK/src" -name '*.java' -print0 | RELOCATIONS="$WORK/relocations.tsv" xargs -0 perl -pi -e '
+  BEGIN {
+    open(my $fh, "<", $ENV{RELOCATIONS}) or die $!;
+    while (<$fh>) { chomp; my ($o, $n) = split /\t/; push @r, [$o, $n]; }
+  }
+  for my $p (@r) {
+    my ($o, $n) = @$p;
+    (my $pkg = $o) =~ s/\.[^.]+$//;
+    s/\b\Q$o\E\b/$n/g;
+    s/^(import\s+\Q$pkg\E\.\*;)/$1 import $n;/;
+  }
+'
+find "$WORK/src" -name '*.java' > "$WORK/sources.txt"
+
+# --- Compilation
+echo "Compilation de $(wc -l < "$WORK/sources.txt") fichiers…"
+set +e
+javac --release 21 -encoding UTF-8 -nowarn -proc:none -Xmaxerrs 1000000 -Xlint:none \
+  -cp "$CP" -d "$WORK/classes" @"$WORK/sources.txt" > "$WORK/javac.log" 2>&1
+set -e
+
+# --- Résumé
+set +o pipefail
+ERRORS="$(grep -cE '^/.*\.java:[0-9]+: error:' "$WORK/javac.log" || true)"
+{
+  echo "Globs public $VERSION — $(git -C "$ROOT" rev-parse --short HEAD) — $(date '+%Y-%m-%d %H:%M')"
+  echo "Erreurs de compilation : $ERRORS"
+  echo
+  echo "== Par partie"
+  grep -oE "^$WORK/src/[^/]+" "$WORK/javac.log" | sed "s|$WORK/src/||" | sort | uniq -c | sort -rn
+  echo
+  echo "== Fichiers en erreur par partie"
+  grep -oE "^$WORK/src/[^:]+\.java" "$WORK/javac.log" | sort -u | sed -E "s|$WORK/src/([^/]+)/.*|\1|" \
+    | sort | uniq -c | sort -rn
+  echo
+  echo "== Par type d'erreur"
+  grep -E '\.java:[0-9]+: error:' "$WORK/javac.log" | sed -E 's/.*error: //' \
+    | sed -E "s/'[^']*'/'…'/g; s/[A-Za-z_][A-Za-z0-9_.$]*\([^)]*\)/…()/g" \
+    | sort | uniq -c | sort -rn | head -25
+  echo
+  echo "== Symboles introuvables (40 premiers)"
+  grep -E '^\s+symbol:' "$WORK/javac.log" | sed -E 's/^\s+symbol:\s+//' | sort | uniq -c | sort -rn | head -40
+  echo
+  echo "== Packages introuvables"
+  grep -oE 'package [a-z][A-Za-z0-9_.]* does not exist' "$WORK/javac.log" | sort | uniq -c | sort -rn | head -40
+  echo
+  echo "== Classes du cœur interne : $(wc -l < "$WORK/internal-classes.txt"), dont $(wc -l < "$WORK/relocations.tsv") déménagées (relocations.tsv) et $(wc -l < "$WORK/missing-classes.txt") sans équivalent (missing-classes.txt)"
+} > "$WORK/summary.txt"
+
+cat "$WORK/summary.txt"
+
+if [ "$RECORD" = 1 ]; then
+  HISTORY="$ROOT/scripts/globs-migration/history.tsv"
+  [ -f "$HISTORY" ] || printf 'date\tcommit\tglobs\ttests\terreurs\n' > "$HISTORY"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d')" "$(git -C "$ROOT" rev-parse --short HEAD)" \
+    "$VERSION" "$WITH_TESTS" "$ERRORS" >> "$HISTORY"
+  echo "Ligne ajoutée à $HISTORY"
+fi

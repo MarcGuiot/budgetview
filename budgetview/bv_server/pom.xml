@@ -136,8 +136,8 @@
       <version>4.5.2</version>
     </dependency>
     <dependency>
-      <groupId>org.globsframework</groupId>
-      <artifactId>globs</artifactId>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-internal</artifactId>
       <version>1.0</version>
     </dependency>
     <dependency>
@@ -175,8 +175,8 @@
     <!-- For tests only-->
 
     <dependency>
-      <groupId>org.globsframework</groupId>
-      <artifactId>globs</artifactId>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-internal</artifactId>
       <version>1.0</version>
       <type>test-jar</type>
       <scope>test</scope>
