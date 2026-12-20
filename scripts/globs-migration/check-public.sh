@@ -102,12 +102,21 @@ if [ "$WITH_TESTS" = 1 ]; then
   done
 fi
 
+# Classes gardées (kept-classes.txt) : leur source est compilée avec BudgetView, sous leur nom d'origine.
+KEPT_LIST="$ROOT/scripts/globs-migration/kept-classes.txt"
+KEPT_SOURCES=()
+while read -r fqn; do
+  fqn="${fqn%%#*}"; fqn="$(echo "$fqn" | tr -d '[:space:]')"
+  [ -n "$fqn" ] || continue
+  rel="$(echo "$fqn" | tr . /).java"
+  mkdir -p "$WORK/src/globs-kept/$(dirname "$rel")"
+  cp "$ROOT/globs/src/main/java/$rel" "$WORK/src/globs-kept/$rel"
+  KEPT_SOURCES+=("$WORK/src/globs-kept/$rel")
+done < "$KEPT_LIST"
+
 # Renommage des packages du cœur, comme à la bascule. Les packages conservés (gui, sqlstreams, xml…)
-# gardent leur nom.
-find "$WORK/src" -name '*.java' -print0 | xargs -0 perl -pi -e '
-  s/\borg\.globsframework\.utils\.directory\b/org.globsframework.core.directory/g;
-  s/\borg\.globsframework\.(model|metamodel|streams|utils)\b/org.globsframework.core.$1/g;
-'
+# et les classes gardées gardent leur nom.
+python3 -I "$ROOT/scripts/globs-migration/rename_packages.py" "$WORK/src" "$KEPT_LIST" "${KEPT_SOURCES[@]}"
 
 # Classes du cœur interne, sous leur nom après renommage des packages, comparées au jar public :
 #  - même nom complet                 -> rien à faire ;
@@ -123,7 +132,10 @@ unzip -Z1 "$WORK"/lib/globs-*.jar | grep -E '\.class$' | grep -v '\$' | sed 's/\
   | sort > "$WORK/internal-classes.txt"
 : > "$WORK/relocations.tsv"
 : > "$WORK/missing-classes.txt"
-comm -23 "$WORK/internal-classes.txt" "$WORK/public-classes.txt" | while read -r fqn; do
+grep -vE '^\s*(#|$)' "$KEPT_LIST" | sed 's/[[:space:]]*#.*//' \
+  | sed -E 's/^org\.globsframework\.utils\.directory/org.globsframework.core.directory/; t; s/^org\.globsframework\./org.globsframework.core./' \
+  | sort > "$WORK/kept-classes.txt"
+comm -23 "$WORK/internal-classes.txt" "$WORK/public-classes.txt" | comm -23 - "$WORK/kept-classes.txt" | while read -r fqn; do
   simple="${fqn##*.}"
   matches="$(grep -E "\.${simple}\$" "$WORK/public-classes.txt" || true)"
   if [ -n "$matches" ] && [ "$(printf '%s\n' "$matches" | wc -l)" = 1 ] \
@@ -182,7 +194,7 @@ ERRORS="$(grep -cE '^/.*\.java:[0-9]+: error:' "$WORK/javac.log" || true)"
   echo "== Packages introuvables"
   grep -oE 'package [a-z][A-Za-z0-9_.]* does not exist' "$WORK/javac.log" | sort | uniq -c | sort -rn | head -40
   echo
-  echo "== Classes du cœur interne : $(wc -l < "$WORK/internal-classes.txt"), dont $(wc -l < "$WORK/relocations.tsv") déménagées (relocations.tsv) et $(wc -l < "$WORK/missing-classes.txt") sans équivalent (missing-classes.txt)"
+  echo "== Classes du cœur interne : $(wc -l < "$WORK/internal-classes.txt"), dont $(wc -l < "$WORK/relocations.tsv") déménagées (relocations.tsv), $(wc -l < "$WORK/kept-classes.txt") gardées (kept-classes.txt) et $(wc -l < "$WORK/missing-classes.txt") sans équivalent (missing-classes.txt)"
 } > "$WORK/summary.txt"
 
 cat "$WORK/summary.txt"

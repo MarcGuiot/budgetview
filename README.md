@@ -77,7 +77,10 @@ scripts/globs-migration/check-public.sh --tests    # + sources de test
 scripts/globs-migration/check-public.sh --record   # + une ligne dans scripts/globs-migration/history.tsv
 ```
 
-Le nombre d'erreurs est un plancher : javac ne signale pas tout tant que des symboles manquent.
+Le nombre d'erreurs est un plancher : javac ne signale pas tout tant que des symboles manquent. Les classes
+du cœur interne que BudgetView garde (par exemple `GlobList`) sont listées dans
+`scripts/globs-migration/kept-classes.txt` : la jauge les compile avec BudgetView sous leur nom d'origine ;
+elles passeront dans `globs-support` à la bascule.
 
 ## Licence
 

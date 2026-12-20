@@ -94,7 +94,7 @@ public class GlobList extends ArrayList<Glob> {
     GlobList result = new GlobList();
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
-      if (repository.contains(glob)) {
+      if (repository.contains(glob.getKey())) {
         result.add(glob);
       }
     }
