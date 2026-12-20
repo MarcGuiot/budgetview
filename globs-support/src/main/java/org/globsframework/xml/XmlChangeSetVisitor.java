@@ -1,5 +1,6 @@
 package org.globsframework.xml;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.ChangeSetVisitor;
 import org.globsframework.core.model.FieldValues;
@@ -12,7 +13,7 @@ import org.saxstack.writer.XmlTag;
 import java.io.IOException;
 import java.io.Writer;
 
-public class XmlChangeSetVisitor implements ChangeSetVisitor {
+public class XmlChangeSetVisitor implements FieldValuesChangeSetVisitor {
   private final XmlTag changesTag;
   private final FieldConverter converter = new FieldConverter();
 
@@ -55,7 +56,7 @@ public class XmlChangeSetVisitor implements ChangeSetVisitor {
   private void dumpChanges(String change, Key key, FieldValues values, boolean previousValues) throws IOException {
     XmlTag tag = changesTag.createChildTag(change);
     tag.addAttribute("type", key.getGlobType().getName());
-    dumpFieldValues(tag, key, false);
+    dumpFieldValues(tag, key.asFieldValues(), false);
     dumpFieldValues(tag, values, previousValues);
     tag.end();
   }
@@ -63,7 +64,7 @@ public class XmlChangeSetVisitor implements ChangeSetVisitor {
   private void dumpChanges(String change, Key key, FieldValuesWithPrevious values) throws IOException {
     XmlTag tag = changesTag.createChildTag(change);
     tag.addAttribute("type", key.getGlobType().getName());
-    dumpFieldValues(tag, key, false);
+    dumpFieldValues(tag, key.asFieldValues(), false);
     dumpFieldValues(tag, values);
     tag.end();
   }
@@ -80,7 +81,7 @@ public class XmlChangeSetVisitor implements ChangeSetVisitor {
   }
 
   private void dumpFieldValues(final XmlTag tag, FieldValuesWithPrevious values) throws IOException {
-    values.safeApply(new FieldValuesWithPrevious.Functor() {
+    values.safeApplyWithPrevious(new FieldValuesWithPrevious.FunctorWithPrevious() {
       public void process(Field field, Object value, Object previousValue) throws IOException {
         if ((value != null) || (previousValue != null)) {
           tag.addAttribute(field.getName(), converter.toString(field, value));

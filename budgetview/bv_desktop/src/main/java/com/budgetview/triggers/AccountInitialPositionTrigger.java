@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
@@ -17,7 +18,7 @@ import static org.globsframework.core.model.FieldValue.value;
 
 public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!Account.isUserCreatedAccount(key.get(Account.ID))) {
           return;
@@ -71,7 +72,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
     final FistLastDateChangeSetVisitor visitor = new FistLastDateChangeSetVisitor(repository);
     changeSet.safeAccept(Transaction.TYPE, visitor);
     visitor.updateAccountDates();
-    changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Month.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Glob account : repository.getAll(Account.TYPE)) {
           if (Account.isUserCreatedAccount(account)) {
@@ -224,7 +225,7 @@ public class AccountInitialPositionTrigger extends AbstractChangeSetListener {
     }
   }
 
-  private static class FistLastDateChangeSetVisitor implements ChangeSetVisitor {
+  private static class FistLastDateChangeSetVisitor implements FieldValuesChangeSetVisitor {
     Map<Integer, Integer> firstDates;
     Map<Integer, Integer> lastDates;
     private final GlobRepository repository;

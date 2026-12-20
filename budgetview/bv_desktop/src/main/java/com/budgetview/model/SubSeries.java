@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.NamingField;
@@ -38,7 +39,7 @@ public class SubSeries {
     NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
     SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", SERIES);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish());
     });
     TYPE = builder.build();
   }

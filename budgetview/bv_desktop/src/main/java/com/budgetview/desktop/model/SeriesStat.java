@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultDouble;
@@ -78,9 +79,9 @@ public class SeriesStat {
     MONTH_INDEX = builder.addNotUniqueIndex("MONTH_INDEX", MONTH);
     SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", TARGET);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        TARGET_TYPE_LINK = TARGET_TYPE_LINK != null ? TARGET_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish();
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+        TARGET_TYPE_LINK = Links.first(TARGET_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish());
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
   }

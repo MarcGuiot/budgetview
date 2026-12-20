@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
@@ -19,7 +20,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
       GlobList.of(repository.getAll(Account.TYPE, fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())))
         .getValueSet(Account.ID);
 
-    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer accountId = values.get(Transaction.ACCOUNT);
         if (deferredAccount.contains(accountId)) {
@@ -78,7 +79,7 @@ public class DeferredOperationTrigger extends DefaultChangeSetListener {
         updateDay(key, previousValues, repository, previousValues.get(Transaction.SERIES));
       }
     });
-    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

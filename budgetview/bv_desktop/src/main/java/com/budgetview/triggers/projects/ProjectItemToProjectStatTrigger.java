@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.Project;
@@ -18,7 +19,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.*;
 public class ProjectItemToProjectStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     final Set<Integer> projectIds = new HashSet<Integer>();
-    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         projectIds.add(values.get(ProjectItem.PROJECT));
       }

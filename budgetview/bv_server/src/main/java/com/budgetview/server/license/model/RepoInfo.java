@@ -1,5 +1,6 @@
 package com.budgetview.server.license.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
@@ -34,7 +35,7 @@ public class RepoInfo {
     JAR_VERSION = builder.declareLongField("jarVersion");
     LICENSE_ID = builder.declareIntegerField("licenseId");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        LICENSE_ID_LINK = LICENSE_ID_LINK != null ? LICENSE_ID_LINK : linkModel.getDirectLinkBuilder(null, "licenseId", false).add(LICENSE_ID, License.ID).publish();
+        LICENSE_ID_LINK = Links.first(LICENSE_ID_LINK, linkModel.getDirectLinkBuilder(null, "licenseId", false).add(LICENSE_ID, License.ID).publish());
     });
     TYPE = builder.build();
   }

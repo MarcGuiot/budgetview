@@ -6,7 +6,7 @@ import com.budgetview.model.ProjectItemAmount;
 import com.budgetview.model.util.ClosedMonthRange;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -14,7 +14,7 @@ import static org.globsframework.core.model.FieldValue.value;
 
 public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!values.isTrue(ProjectItem.USE_SAME_AMOUNTS)) {
           createAmounts(key, values, repository);

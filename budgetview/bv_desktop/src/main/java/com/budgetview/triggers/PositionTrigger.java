@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
@@ -710,7 +711,7 @@ public class PositionTrigger implements ChangeSetListener {
     return isWithDrawBySeriesByMonth;
   }
 
-  public static abstract class AbstractAccountChangeSetVisitor implements ChangeSetVisitor {
+  public static abstract class AbstractAccountChangeSetVisitor implements FieldValuesChangeSetVisitor {
     protected final Set<Integer> accountIds;
     protected final Set<Integer> deferredAccountIds;
     protected final GlobRepository repository;
@@ -820,7 +821,7 @@ public class PositionTrigger implements ChangeSetListener {
     }
   }
 
-  private class ExtractDate implements ChangeSetVisitor {
+  private class ExtractDate implements FieldValuesChangeSetVisitor {
     private int accountId;
     private int lastMonthId = 0;
     private int day = 0;

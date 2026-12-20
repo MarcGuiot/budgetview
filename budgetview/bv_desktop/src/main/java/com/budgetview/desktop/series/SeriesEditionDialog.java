@@ -1,5 +1,7 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.model.utils.*;
 import java.util.function.Predicate;
@@ -171,7 +173,7 @@ public class SeriesEditionDialog {
     builder.add("targetAccountCombo", targetAccountCombo);
     targetAccountCombo.setVisible(false);
 
-    targetAccountLabel = GlobLabelView.init(Series.TARGET_ACCOUNT, localRepository, localDirectory)
+    targetAccountLabel = GlobLabelView.init(Series.TARGET_ACCOUNT_LINK, localRepository, localDirectory)
       .getComponent();
     builder.add("targetAccountLabel", targetAccountLabel);
     targetAccountLabel.setVisible(false);
@@ -813,7 +815,7 @@ public class SeriesEditionDialog {
 
   private class ProfileTypeChangeListener extends DefaultChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           Glob series = repository.get(key);
           if (!values.contains(Series.PROFILE_TYPE)) {
@@ -850,7 +852,7 @@ public class SeriesEditionDialog {
 
   private class SingleMonthProfileTypeUpdater extends DefaultChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitUpdate(Key seriesKey, FieldValuesWithPrevious values) throws Exception {
           Glob series = repository.get(seriesKey);
           if (values.contains(Series.PROFILE_TYPE) &&
@@ -872,7 +874,7 @@ public class SeriesEditionDialog {
 
   private class ResetAllBudgetIfInAutomaticAndNoneAccountAreImported extends AbstractChangeSetListener {
     public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-      changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Series.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
         }
 

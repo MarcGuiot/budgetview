@@ -3,8 +3,8 @@ package org.globsframework.xml;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.ContainmentLink;
-import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.links.DirectSingleLink;
+import org.globsframework.support.FieldLinks;
 import org.globsframework.core.metamodel.utils.GlobTypeUtils;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
@@ -87,10 +87,10 @@ public class XmlGlobWriter {
   }
 
   private static List<Glob> getChildren(final Glob target, final GlobRepository repository) {
-    Link[] inLinks = target.getType().getInboundLinks();
+    Link[] inLinks = FieldLinks.getInboundLinks(target.getType());
     GlobList children = new GlobList();
     for (Link link : inLinks) {
-      if (link.hasAnnotation(ContainmentLink.class)) {
+      if (link.isContainment()) {
         GlobList list = GlobList.of(repository.findLinkedTo(target, link));
         children.addAll(list);
       }
@@ -123,7 +123,7 @@ public class XmlGlobWriter {
   }
 
   private static void writeLinks(final Glob glob, final GlobRepository repository, final Writer writer) throws IOException {
-    for (Link link : glob.getType().getOutboundLinks()) {
+    for (Link link : FieldLinks.getOutboundLinks(glob.getType())) {
       Glob target = repository.findLinkTarget(glob, link);
       if (target != null) {
         Field namingField = GlobTypeUtils.findNamingField(link.getTargetType());
@@ -146,8 +146,8 @@ public class XmlGlobWriter {
   }
 
   private static String getLinkName(Link link, Field targetNamingField) {
-    if (link instanceof LinkField) {
-      return link.getName() + Strings.capitalize(targetNamingField.getName());
+    if (link instanceof DirectSingleLink) {
+      return ((DirectSingleLink)link).getSourceField().getName() + Strings.capitalize(targetNamingField.getName());
     }
     return link.getName();
   }

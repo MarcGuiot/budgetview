@@ -19,7 +19,7 @@ import org.globsframework.core.model.*;
 import org.globsframework.core.model.repository.LocalGlobRepository;
 import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.model.utils.DefaultChangeSetListener;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
@@ -173,7 +173,7 @@ public class AccountEditionDialog extends AbstractAccountPanel<LocalGlobReposito
         return;
       }
       try {
-        localRepository.getCurrentChanges().safeAccept(Account.TYPE, new DefaultChangeSetVisitor() {
+        localRepository.getCurrentChanges().safeAccept(Account.TYPE, new DefaultFieldValuesChangeSetVisitor() {
           public void visitCreation(Key key, FieldValues values) throws Exception {
             localRepository.update(key, value(Account.POSITION_DATE, Dates.toLocalDate(TimeService.getToday())),
                                    value(Account.SHOW_CHART, Account.isMain(localRepository.get(key))));

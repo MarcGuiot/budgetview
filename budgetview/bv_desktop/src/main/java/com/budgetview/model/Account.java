@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -158,17 +159,17 @@ public class Account {
     SHOW_CHART = builder.declareBooleanField("showChart", DefaultBoolean.create(false));
     SEQUENCE = builder.declareIntegerField("sequence");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BANK_ENTITY_LINK = BANK_ENTITY_LINK != null ? BANK_ENTITY_LINK : linkModel.getDirectLinkBuilder(null, "bankEntity", false).add(BANK_ENTITY, BankEntity.ID).publish();
-        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
-        LAST_TRANSACTION_LINK = LAST_TRANSACTION_LINK != null ? LAST_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "lastTransaction", false).add(LAST_TRANSACTION, Transaction.ID).publish();
-        DEFERRED_DAY_LINK = DEFERRED_DAY_LINK != null ? DEFERRED_DAY_LINK : linkModel.getDirectLinkBuilder(null, "deferredDay", false).add(DEFERRED_DAY, MonthDay.ID).publish();
-        DEFERRED_DEBIT_DAY_LINK = DEFERRED_DEBIT_DAY_LINK != null ? DEFERRED_DEBIT_DAY_LINK : linkModel.getDirectLinkBuilder(null, "deferredDebitDay", false).add(DEFERRED_DEBIT_DAY, MonthDay.ID).publish();
-        DEFERRED_TARGET_ACCOUNT_LINK = DEFERRED_TARGET_ACCOUNT_LINK != null ? DEFERRED_TARGET_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "deferredTargetAccount", false).add(DEFERRED_TARGET_ACCOUNT, Account.ID).publish();
-        CARD_TYPE_LINK = CARD_TYPE_LINK != null ? CARD_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "cardType", false).add(CARD_TYPE, AccountCardType.ID).publish();
-        ACCOUNT_TYPE_LINK = ACCOUNT_TYPE_LINK != null ? ACCOUNT_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "accountType", false).add(ACCOUNT_TYPE, AccountType.ID).publish();
-        UPDATE_MODE_LINK = UPDATE_MODE_LINK != null ? UPDATE_MODE_LINK : linkModel.getDirectLinkBuilder(null, "updateMode", true).add(UPDATE_MODE, AccountUpdateMode.ID).publish();
-        OPEN_TRANSACTION_LINK = OPEN_TRANSACTION_LINK != null ? OPEN_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "openTransaction", false).add(OPEN_TRANSACTION, Transaction.ID).publish();
-        CLOSED_TRANSACTION_LINK = CLOSED_TRANSACTION_LINK != null ? CLOSED_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "closedTransaction", false).add(CLOSED_TRANSACTION, Transaction.ID).publish();
+        BANK_ENTITY_LINK = Links.first(BANK_ENTITY_LINK, linkModel.getDirectLinkBuilder(null, "bankEntity", false).add(BANK_ENTITY, BankEntity.ID).publish());
+        BANK_LINK = Links.first(BANK_LINK, linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish());
+        LAST_TRANSACTION_LINK = Links.first(LAST_TRANSACTION_LINK, linkModel.getDirectLinkBuilder(null, "lastTransaction", false).add(LAST_TRANSACTION, Transaction.ID).publish());
+        DEFERRED_DAY_LINK = Links.first(DEFERRED_DAY_LINK, linkModel.getDirectLinkBuilder(null, "deferredDay", false).add(DEFERRED_DAY, MonthDay.ID).publish());
+        DEFERRED_DEBIT_DAY_LINK = Links.first(DEFERRED_DEBIT_DAY_LINK, linkModel.getDirectLinkBuilder(null, "deferredDebitDay", false).add(DEFERRED_DEBIT_DAY, MonthDay.ID).publish());
+        DEFERRED_TARGET_ACCOUNT_LINK = Links.first(DEFERRED_TARGET_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "deferredTargetAccount", false).add(DEFERRED_TARGET_ACCOUNT, Account.ID).publish());
+        CARD_TYPE_LINK = Links.first(CARD_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "cardType", false).add(CARD_TYPE, AccountCardType.ID).publish());
+        ACCOUNT_TYPE_LINK = Links.first(ACCOUNT_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "accountType", false).add(ACCOUNT_TYPE, AccountType.ID).publish());
+        UPDATE_MODE_LINK = Links.first(UPDATE_MODE_LINK, linkModel.getDirectLinkBuilder(null, "updateMode", true).add(UPDATE_MODE, AccountUpdateMode.ID).publish());
+        OPEN_TRANSACTION_LINK = Links.first(OPEN_TRANSACTION_LINK, linkModel.getDirectLinkBuilder(null, "openTransaction", false).add(OPEN_TRANSACTION, Transaction.ID).publish());
+        CLOSED_TRANSACTION_LINK = Links.first(CLOSED_TRANSACTION_LINK, linkModel.getDirectLinkBuilder(null, "closedTransaction", false).add(CLOSED_TRANSACTION, Transaction.ID).publish());
     });
     TYPE = builder.build();
     MAIN_SUMMARY_KEY = KeyBuilder.create(TYPE, MAIN_SUMMARY_ACCOUNT_ID);

@@ -1,5 +1,7 @@
 package org.globsframework.gui.actions;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.core.metamodel.GlobType;
@@ -27,7 +29,9 @@ public class CreateGlobActionTest extends GuiComponentTestCase {
   }
 
   public void testNoNameRequestedForTypesWithNoNamingField() throws Exception {
-    initAction(GlobTypeBuilder.init("type").addIntegerKey("id").get());
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("type");
+    builder.declareIntegerField("id", KeyField.ZERO);
+    initAction(builder.build());
 
     action.actionPerformed(null);
 

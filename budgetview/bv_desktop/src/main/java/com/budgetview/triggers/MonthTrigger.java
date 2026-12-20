@@ -7,7 +7,7 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.UserPreferences;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.List;
 import java.util.Set;
@@ -19,7 +19,7 @@ public class MonthTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(UserPreferences.TYPE)) {
-      changeSet.safeAccept(UserPreferences.TYPE, new DefaultChangeSetVisitor() {
+      changeSet.safeAccept(UserPreferences.TYPE, new DefaultFieldValuesChangeSetVisitor() {
         public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
           if (values.contains(UserPreferences.FUTURE_MONTH_COUNT)) {
             updateMonth(repository, values.get(UserPreferences.FUTURE_MONTH_COUNT));

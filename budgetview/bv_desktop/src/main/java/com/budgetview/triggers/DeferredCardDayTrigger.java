@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.model.*;
@@ -17,7 +18,7 @@ import static org.globsframework.core.model.FieldValue.value;
 public class DeferredCardDayTrigger extends DefaultChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Month.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         GlobList deferredAccount = GlobList.of(repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
         for (Glob account : deferredAccount) {
@@ -36,7 +37,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(Account.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Account.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (values.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           updateDeferredCarDayOnAccountChange(repository, repository.find(key));

@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -60,7 +61,7 @@ public class ProviderAccount {
     ACCOUNT_TYPE = builder.declareStringField("accountType");
     DELETED = builder.declareBooleanField("deleted");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+        PROVIDER_LINK = Links.first(PROVIDER_LINK, linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish());
     });
     TYPE = builder.build();
   }

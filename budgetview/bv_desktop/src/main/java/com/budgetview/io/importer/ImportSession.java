@@ -1,5 +1,7 @@
 package com.budgetview.io.importer;
 
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.model.utils.*;
 import org.globsframework.utils.Dates;
@@ -123,7 +125,7 @@ public class ImportSession {
     importService.run(typedInputStream, referenceRepository, importRepository, directory, parentWindow);
     importRepository.completeChangeSet();
     changes = importRepository.getCurrentChanges();
-    changes.safeAccept(RealAccount.TYPE, new DefaultChangeSetVisitor() {
+    changes.safeAccept(RealAccount.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         tmpAccountIds.add(key.get(RealAccount.ID));
       }
@@ -132,7 +134,7 @@ public class ImportSession {
         tmpAccountIds.add(key.get(RealAccount.ID));
       }
     });
-    changes.safeAccept(ImportedTransaction.TYPE, new DefaultChangeSetVisitor() {
+    changes.safeAccept(ImportedTransaction.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         tmpAccountIds.add(values.get(ImportedTransaction.ACCOUNT));
       }
@@ -498,7 +500,7 @@ public class ImportSession {
     }
   }
 
-  private class ForwardChanges implements ChangeSetVisitor {
+  private class ForwardChanges implements FieldValuesChangeSetVisitor {
     private final Integer currentAccountId;
 
     public ForwardChanges(Integer currentAccountId) {
@@ -524,7 +526,7 @@ public class ImportSession {
     }
   }
 
-  private class RevertChanges implements ChangeSetVisitor {
+  private class RevertChanges implements FieldValuesChangeSetVisitor {
     public void visitCreation(Key key, FieldValues values) throws Exception {
       localRepository.delete(key);
     }

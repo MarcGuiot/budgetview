@@ -1,5 +1,6 @@
 package com.budgetview.client.serialization;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.session.serialization.SerializationManager;
 import com.budgetview.session.serialization.SerializedDelta;
@@ -12,7 +13,7 @@ import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.collections.MultiMap;
 
-public class ChangeSetSerializerVisitor implements ChangeSetVisitor {
+public class ChangeSetSerializerVisitor implements FieldValuesChangeSetVisitor {
   private PasswordBasedEncryptor passwordBasedEncryptor;
   private GlobRepository repository;
   private MultiMap<String, SerializedDelta> deltaGlobMap;

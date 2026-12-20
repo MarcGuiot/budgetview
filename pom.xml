@@ -14,7 +14,9 @@
   <modules>
     <module>globs-support</module>
     <module>globs-gui</module>
-    <module>globs-legacy</module>
+    <!-- globs-legacy (sqlstreams, remote) ne sert qu'à bv_server, hors build comme bv_analytics : ils restent sur
+         l'ancienne API de Globs, non portés sur le Globs public. -->
+    <!-- <module>globs-legacy</module> -->
     <module>budgetview</module>
 <!--    <module>uispec4j</module>-->
     <module>saxstack</module>

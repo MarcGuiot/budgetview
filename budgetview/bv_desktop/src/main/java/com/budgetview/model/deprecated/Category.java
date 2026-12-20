@@ -1,5 +1,6 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.NamingField;
@@ -49,7 +50,7 @@ public class Category {
     MASTER = builder.declareIntegerField("master");
     SYSTEM = builder.declareBooleanField("system");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        MASTER_LINK = MASTER_LINK != null ? MASTER_LINK : linkModel.getDirectLinkBuilder(null, "master", false).add(MASTER, Category.ID).publish();
+        MASTER_LINK = Links.first(MASTER_LINK, linkModel.getDirectLinkBuilder(null, "master", false).add(MASTER, Category.ID).publish());
     });
     TYPE = builder.build();
   }

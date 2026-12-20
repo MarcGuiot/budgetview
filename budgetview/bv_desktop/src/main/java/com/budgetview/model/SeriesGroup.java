@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
@@ -45,7 +46,7 @@ public class SeriesGroup {
     BUDGET_AREA = builder.declareIntegerField("budgetArea");
     EXPANDED = builder.declareBooleanField("expanded", DefaultBoolean.create(true));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+        BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish());
     });
     TYPE = builder.build();
   }

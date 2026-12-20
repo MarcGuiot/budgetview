@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultInteger;
@@ -78,7 +79,7 @@ public class SignpostStatus {
     AMOUNT_SERIES = builder.declareIntegerField("amountSeries");
     PERIODICITY_SERIES = builder.declareIntegerField("periodicitySeries");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        CURRENT_SECTION_LINK = CURRENT_SECTION_LINK != null ? CURRENT_SECTION_LINK : linkModel.getDirectLinkBuilder(null, "currentSection", false).add(CURRENT_SECTION, SignpostSectionType.ID).publish();
+        CURRENT_SECTION_LINK = Links.first(CURRENT_SECTION_LINK, linkModel.getDirectLinkBuilder(null, "currentSection", false).add(CURRENT_SECTION, SignpostSectionType.ID).publish());
     });
     TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);

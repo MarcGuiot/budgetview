@@ -9,7 +9,7 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.triggers.DeleteUnusedSeriesGroupTrigger;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.utils.Utils;
 
 import java.util.Set;
@@ -20,7 +20,7 @@ import static org.globsframework.core.model.FieldValue.value;
 public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitCreation(Key itemKey, FieldValues values) throws Exception {
 
         Glob item = repository.find(itemKey);
@@ -41,7 +41,7 @@ public class ProjectToSeriesGroupTrigger extends AbstractChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(Project.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Project.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Project.NAME)) {
           Glob project = repository.get(key);

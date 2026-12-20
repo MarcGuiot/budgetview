@@ -57,7 +57,7 @@ public class ProjectItemExpensePanel extends ProjectItemEditionPanel {
       .setShowEmptyOption(false)
       .forceSelection(itemKey);
 
-    accountLabel = builder.addLabel("accountLabel", ProjectItem.ACCOUNT)
+    accountLabel = builder.addLabel("accountLabel", ProjectItem.ACCOUNT_LINK)
       .forceSelection(itemKey);
     builder.addDisposable(new Disposable() {
       public void dispose() {

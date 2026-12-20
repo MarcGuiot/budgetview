@@ -1,5 +1,6 @@
 package org.globsframework.metamodel;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
 import org.globsframework.core.metamodel.annotations.NamingField;
@@ -46,8 +47,8 @@ public class DummyObject {
     LINK2 = builder.declareIntegerField("link2");
     DATE_INDEX = builder.addNotUniqueIndex("DATE_INDEX", DATE);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        LINK_LINK = LINK_LINK != null ? LINK_LINK : linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish();
-        LINK2_LINK = LINK2_LINK != null ? LINK2_LINK : linkModel.getDirectLinkBuilder(null, "link2", false).add(LINK2, DummyObject2.ID).publish();
+        LINK_LINK = Links.first(LINK_LINK, linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish());
+        LINK2_LINK = Links.first(LINK2_LINK, linkModel.getDirectLinkBuilder(null, "link2", false).add(LINK2, DummyObject2.ID).publish());
     });
     TYPE = builder.build();
   }

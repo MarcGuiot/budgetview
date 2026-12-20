@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.SeriesStat;
@@ -18,7 +19,7 @@ import static org.globsframework.core.model.FieldValue.value;
 
 public class PlannedSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Integer accountId : GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userOrAllAccounts())).getValues(Account.ID)) {
           Key seriesStatKey = SeriesStat.createKeyForSeries(accountId, values.get(SeriesBudget.SERIES), values.get(SeriesBudget.MONTH));
@@ -45,7 +46,7 @@ public class PlannedSeriesStatTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 

@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
@@ -14,7 +15,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectTransferToSeriesTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectTransfer.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectTransfer.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key projectTransferKey, FieldValues values) throws Exception {
         Glob item = ProjectTransfer.getItemFromTransfer(projectTransferKey, repository);
         if (Utils.equal(ProjectItemType.get(item), ProjectItemType.TRANSFER) &&

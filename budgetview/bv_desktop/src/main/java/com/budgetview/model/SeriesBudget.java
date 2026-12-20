@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -57,8 +58,8 @@ public class SeriesBudget {
     ACTIVE = builder.declareBooleanField("active", Required.UNIQUE_GLOB);
     SERIES_INDEX = builder.addMultiFieldUniqueIndex("SERIES_INDEX", SERIES, MONTH);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish();
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish());
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
   }

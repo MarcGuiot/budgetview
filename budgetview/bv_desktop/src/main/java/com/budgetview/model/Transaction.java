@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -187,19 +188,19 @@ public class Transaction {
     SERIES_INDEX = builder.addMultiFieldNotUniqueIndex("SERIES_INDEX", SERIES, POSITION_MONTH);
     POSITION_MONTH_INDEX = builder.addNotUniqueIndex("POSITION_MONTH_INDEX", POSITION_MONTH);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        POSITION_MONTH_LINK = POSITION_MONTH_LINK != null ? POSITION_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "positionMonth", true).add(POSITION_MONTH, Month.ID).publish();
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish();
-        BUDGET_MONTH_LINK = BUDGET_MONTH_LINK != null ? BUDGET_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "budgetMonth", true).add(BUDGET_MONTH, Month.ID).publish();
-        BANK_MONTH_LINK = BANK_MONTH_LINK != null ? BANK_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "bankMonth", true).add(BANK_MONTH, Month.ID).publish();
-        TRANSACTION_TYPE_LINK = TRANSACTION_TYPE_LINK != null ? TRANSACTION_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "transactionType", true).add(TRANSACTION_TYPE, TransactionType.ID).publish();
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        ORIGINAL_ACCOUNT_LINK = ORIGINAL_ACCOUNT_LINK != null ? ORIGINAL_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "originalAccount", false).add(ORIGINAL_ACCOUNT, Account.ID).publish();
-        IMPORT_LINK = IMPORT_LINK != null ? IMPORT_LINK : linkModel.getDirectLinkBuilder(null, "import", false).add(IMPORT, TransactionImport.ID).publish();
-        SPLIT_SOURCE_LINK = SPLIT_SOURCE_LINK != null ? SPLIT_SOURCE_LINK : linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, Transaction.ID).publish();
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
-        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
-        NOT_IMPORTED_TRANSACTION_LINK = NOT_IMPORTED_TRANSACTION_LINK != null ? NOT_IMPORTED_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "notImportedTransaction", false).add(NOT_IMPORTED_TRANSACTION, Transaction.ID).publish();
-        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+        POSITION_MONTH_LINK = Links.first(POSITION_MONTH_LINK, linkModel.getDirectLinkBuilder(null, "positionMonth", true).add(POSITION_MONTH, Month.ID).publish());
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish());
+        BUDGET_MONTH_LINK = Links.first(BUDGET_MONTH_LINK, linkModel.getDirectLinkBuilder(null, "budgetMonth", true).add(BUDGET_MONTH, Month.ID).publish());
+        BANK_MONTH_LINK = Links.first(BANK_MONTH_LINK, linkModel.getDirectLinkBuilder(null, "bankMonth", true).add(BANK_MONTH, Month.ID).publish());
+        TRANSACTION_TYPE_LINK = Links.first(TRANSACTION_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "transactionType", true).add(TRANSACTION_TYPE, TransactionType.ID).publish());
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        ORIGINAL_ACCOUNT_LINK = Links.first(ORIGINAL_ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "originalAccount", false).add(ORIGINAL_ACCOUNT, Account.ID).publish());
+        IMPORT_LINK = Links.first(IMPORT_LINK, linkModel.getDirectLinkBuilder(null, "import", false).add(IMPORT, TransactionImport.ID).publish());
+        SPLIT_SOURCE_LINK = Links.first(SPLIT_SOURCE_LINK, linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, Transaction.ID).publish());
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish());
+        SUB_SERIES_LINK = Links.first(SUB_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish());
+        NOT_IMPORTED_TRANSACTION_LINK = Links.first(NOT_IMPORTED_TRANSACTION_LINK, linkModel.getDirectLinkBuilder(null, "notImportedTransaction", false).add(NOT_IMPORTED_TRANSACTION, Transaction.ID).publish());
+        PROVIDER_LINK = Links.first(PROVIDER_LINK, linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish());
     });
     TYPE = builder.build();
   }

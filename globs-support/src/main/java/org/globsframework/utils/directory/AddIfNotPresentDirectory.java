@@ -43,4 +43,10 @@ public class AddIfNotPresentDirectory implements Directory {
   public <T, D extends T> void replace(Class<T> serviceClass, D service) {
     directory.add(serviceClass, service);
   }
+  public void clean() {
+    directory.clean();
+  }
+  public void registerCleaner(Cleanable cleanable) {
+    directory.registerCleaner(cleanable);
+  }
 }

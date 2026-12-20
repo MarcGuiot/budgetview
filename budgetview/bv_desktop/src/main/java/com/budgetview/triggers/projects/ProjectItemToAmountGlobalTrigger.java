@@ -5,7 +5,7 @@ import com.budgetview.model.ProjectItem;
 import com.budgetview.model.ProjectItemAmount;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -13,7 +13,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class ProjectItemToAmountGlobalTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectItem.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         Glob item = repository.get(key);
         Integer projectItemId = item.get(ProjectItem.ID);

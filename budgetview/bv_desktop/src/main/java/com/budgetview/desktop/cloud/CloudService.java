@@ -1,6 +1,7 @@
 package com.budgetview.desktop.cloud;
 
 import com.budgetview.desktop.Application;
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.budgea.model.*;
@@ -873,7 +874,7 @@ public class CloudService {
 
   public void updateAccounts(ChangeSet changeSet, final GlobRepository repository, Callback callback) {
     final CloudAccountUpdates.Builder updates = CloudAccountUpdates.build();
-    changeSet.safeAccept(RealAccount.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(RealAccount.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer providerConnectionId = values.get(RealAccount.PROVIDER_CONNECTION_ID);
         Integer providerAccountId = values.get(RealAccount.PROVIDER_ACCOUNT_ID);

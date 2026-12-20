@@ -1,5 +1,6 @@
 package org.globsframework.gui;
 
+import org.globsframework.support.GlobKeys;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.directory.Directory;
@@ -40,7 +41,7 @@ public class DummySelectionListener extends XmlTestLogger implements GlobSelecti
     List<String> keys = new ArrayList<String>();
     for (GlobType type : selection.getRelevantTypes()) {
       for (Glob glob : selection.getAll(type)) {
-        keys.add(glob.getKey().toString());
+        keys.add(GlobKeys.toString(glob.getKey()));
       }
     }
     Collections.sort(keys);

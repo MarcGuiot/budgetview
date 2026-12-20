@@ -1,5 +1,6 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -35,8 +36,8 @@ public class SeriesToCategory {
     SERIES = builder.declareIntegerField("series");
     CATEGORY = builder.declareIntegerField("category");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
-        CATEGORY_LINK = CATEGORY_LINK != null ? CATEGORY_LINK : linkModel.getDirectLinkBuilder(null, "category", false).add(CATEGORY, Category.ID).publish();
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish());
+        CATEGORY_LINK = Links.first(CATEGORY_LINK, linkModel.getDirectLinkBuilder(null, "category", false).add(CATEGORY, Category.ID).publish());
     });
     TYPE = builder.build();
   }

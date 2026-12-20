@@ -5,7 +5,7 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
@@ -13,7 +13,7 @@ import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class DeleteUnusedSeriesGroupTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Series.GROUP)) {
           deleteGroupIfNeeded(values.getPrevious(Series.GROUP), repository);

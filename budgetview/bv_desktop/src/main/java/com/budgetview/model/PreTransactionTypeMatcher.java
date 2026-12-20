@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -61,8 +62,8 @@ public class PreTransactionTypeMatcher {
     TRANSACTION_TYPE = builder.declareIntegerField("transactionType");
     BANK_FORMAT = builder.declareIntegerField("bankFormat");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        TRANSACTION_TYPE_LINK = TRANSACTION_TYPE_LINK != null ? TRANSACTION_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "transactionType", false).add(TRANSACTION_TYPE, TransactionType.ID).publish();
-        BANK_FORMAT_LINK = BANK_FORMAT_LINK != null ? BANK_FORMAT_LINK : linkModel.getDirectLinkBuilder(null, "bankFormat", false).add(BANK_FORMAT, BankFormat.ID).publish();
+        TRANSACTION_TYPE_LINK = Links.first(TRANSACTION_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "transactionType", false).add(TRANSACTION_TYPE, TransactionType.ID).publish());
+        BANK_FORMAT_LINK = Links.first(BANK_FORMAT_LINK, linkModel.getDirectLinkBuilder(null, "bankFormat", false).add(BANK_FORMAT, BankFormat.ID).publish());
     });
     TYPE = builder.build();
   }

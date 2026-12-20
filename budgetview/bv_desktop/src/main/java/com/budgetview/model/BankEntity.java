@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.NamingField;
@@ -51,7 +52,7 @@ public class BankEntity {
     BANK = builder.declareIntegerField("bank");
     URL = builder.declareStringField("url");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+        BANK_LINK = Links.first(BANK_LINK, linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish());
     });
     TYPE = builder.build();
   }

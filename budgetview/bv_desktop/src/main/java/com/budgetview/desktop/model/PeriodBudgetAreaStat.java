@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -47,7 +48,7 @@ public class PeriodBudgetAreaStat {
     ABS_SUM_AMOUNT = builder.declareDoubleField("absSumAmount", DefaultDouble.create(0.0));
     ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+        BUDGET_AREA_LINK = Links.first(BUDGET_AREA_LINK, linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish());
     });
     TYPE = builder.build();
   }

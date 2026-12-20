@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import org.globsframework.support.GlobKeys;
 import org.globsframework.model.utils.*;
 import org.globsframework.core.model.*;
 import java.time.LocalDate;
@@ -66,7 +67,7 @@ public class GlobList extends ArrayList<Glob> {
         strings.add("null");
       }
       else {
-        strings.add(glob.toString());
+        strings.add(GlobKeys.toString(glob));
       }
     }
     Collections.sort(strings);

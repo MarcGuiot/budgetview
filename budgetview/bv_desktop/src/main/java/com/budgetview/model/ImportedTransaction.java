@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -89,10 +90,10 @@ public class ImportedTransaction {
     PROVIDER_TRANSACTION_ID = builder.declareIntegerField("providerTransactionId");
     DELETED = builder.declareBooleanField("deleted");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, RealAccount.ID).publish();
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, ImportedSeries.ID).publish();
-        SPLIT_SOURCE_LINK = SPLIT_SOURCE_LINK != null ? SPLIT_SOURCE_LINK : linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, ImportedTransaction.ID).publish();
-        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, RealAccount.ID).publish());
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, ImportedSeries.ID).publish());
+        SPLIT_SOURCE_LINK = Links.first(SPLIT_SOURCE_LINK, linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, ImportedTransaction.ID).publish());
+        PROVIDER_LINK = Links.first(PROVIDER_LINK, linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish());
     });
     TYPE = builder.build();
   }

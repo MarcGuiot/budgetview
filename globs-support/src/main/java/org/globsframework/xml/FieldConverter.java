@@ -38,14 +38,14 @@ public class FieldConverter {
       return "(null)";
     }
     fieldStringifierVisitor.setValue(value);
-    field.safeVisit(fieldStringifierVisitor);
+    field.safeAccept(fieldStringifierVisitor);
     return fieldStringifierVisitor.getStringValue();
   }
 
   public Object toObject(Field field, String stringValue) {
     try {
       xmlStringifierVisitor.setStringValue(stringValue);
-      field.safeVisit(xmlStringifierVisitor);
+      field.safeAccept(xmlStringifierVisitor);
       return xmlStringifierVisitor.getValue();
     }
     catch (Exception e) {
@@ -89,7 +89,7 @@ public class FieldConverter {
     }
   }
 
-  private class XmlStringifierVisitor implements FieldVisitor {
+  private class XmlStringifierVisitor extends FieldVisitor.AbstractWithErrorVisitor {
     private String stringValue;
     private Object value;
 
@@ -137,16 +137,12 @@ public class FieldConverter {
       value = Long.parseLong(stringValue);
     }
 
-    public void visitLink(LinkField field) throws Exception {
-      visitInteger(field);
-    }
-
     public Object getValue() {
       return value;
     }
   }
 
-  private class FieldStringifierVisitor implements FieldVisitor {
+  private class FieldStringifierVisitor extends FieldVisitor.AbstractWithErrorVisitor {
     private Object value;
     private String stringValue;
 
@@ -202,8 +198,5 @@ public class FieldConverter {
       stringValue = Long.toString(((Long)value));
     }
 
-    public void visitLink(LinkField field) throws Exception {
-      visitInteger(field);
-    }
   }
 }

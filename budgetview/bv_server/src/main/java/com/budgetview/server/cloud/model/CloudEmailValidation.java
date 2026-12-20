@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
@@ -38,7 +39,7 @@ public class CloudEmailValidation {
     EXPIRATION_DATE = builder.declareDateTimeField("expirationDate");
     VALIDATED = builder.declareBooleanField("validated", DefaultBoolean.create(false));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        USER_LINK = USER_LINK != null ? USER_LINK : linkModel.getDirectLinkBuilder(null, "user", false).add(USER, CloudUser.ID).publish();
+        USER_LINK = Links.first(USER_LINK, linkModel.getDirectLinkBuilder(null, "user", false).add(USER, CloudUser.ID).publish());
     });
     TYPE = builder.build();
   }

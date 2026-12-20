@@ -1,5 +1,6 @@
 package org.globsframework.model.format;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import org.globsframework.core.model.format.*;
 import org.globsframework.core.model.*;
@@ -18,7 +19,7 @@ public class ChangeSetPrinter {
 
   public static void printStats(ChangeSet changeSet, Writer writer, String indent) {
     final Map<String, Stat> stats = new HashMap<String, Stat>();
-    changeSet.safeAccept(new ChangeSetVisitor() {
+    changeSet.safeAccept(new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         getStat(key).create();
       }
@@ -46,7 +47,13 @@ public class ChangeSetPrinter {
     for (Stat stat : stats.values()) {
       rows.add(stat.toArray());
     }
-    TablePrinter.print(Stat.getHeaderRow(), rows, true, new PrintWriter(writer), indent);
+    java.io.StringWriter table = new java.io.StringWriter();
+    TablePrinter.print(Stat.getHeaderRow(), rows, true, new PrintWriter(table));
+    PrintWriter printer = new PrintWriter(writer);
+    for (String line : table.toString().split("\\R")) {
+      printer.println(indent + line);
+    }
+    printer.flush();
   }
 
   private static class Stat {

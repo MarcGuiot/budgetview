@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Day;
 import com.budgetview.model.Month;
@@ -12,7 +13,7 @@ import java.util.Set;
 public class DayTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     if (changeSet.containsChanges(Month.TYPE)) {
-      changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
+      changeSet.safeAccept(Month.TYPE, new FieldValuesChangeSetVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
           createDays(key, repository);
         }

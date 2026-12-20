@@ -1,5 +1,6 @@
 package org.globsframework.metamodel;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.DefaultLong;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
@@ -45,7 +46,7 @@ public class DummyObjectWithDefaultValues {
     LINK = builder.declareIntegerField("link", DefaultInteger.create(1));
     STRING = builder.declareStringField("string", DefaultString.create("Hello"));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        LINK_LINK = LINK_LINK != null ? LINK_LINK : linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish();
+        LINK_LINK = Links.first(LINK_LINK, linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish());
     });
     TYPE = builder.build();
   }

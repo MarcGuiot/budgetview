@@ -1,5 +1,7 @@
 package org.globsframework.model.format.utils;
 
+import org.globsframework.support.GlobKeys;
+import org.globsframework.support.FieldLinks;
 import org.globsframework.model.format.*;
 import java.time.ZonedDateTime;
 import java.time.LocalDate;
@@ -88,7 +90,7 @@ public class DefaultDescriptionService implements DescriptionService {
         if (glob == null) {
           return "";
         }
-        return glob.getKey().toString();
+        return GlobKeys.toString(glob.getKey());
       }
     };
   }
@@ -100,17 +102,14 @@ public class DefaultDescriptionService implements DescriptionService {
 
   public GlobStringifier getStringifier(Field targetField) {
     final Ref<GlobStringifier> result = new Ref<GlobStringifier>();
-    targetField.safeVisit(new FieldVisitor() {
+    targetField.safeAccept(new FieldVisitor.AbstractWithErrorVisitor() {
       public void visitLong(LongField field) throws Exception {
         result.set(GlobStringifiers.get(field));
       }
 
       public void visitInteger(final IntegerField field) throws Exception {
-        result.set(GlobStringifiers.get(field));
-      }
-
-      public void visitLink(final LinkField field) throws Exception {
-        result.set(getStringifier((Link)field));
+        Link link = FieldLinks.find(field);
+        result.set(link != null ? getStringifier(link) : GlobStringifiers.get(field));
       }
 
       public void visitDouble(final DoubleField field) throws Exception {
@@ -177,14 +176,6 @@ public class DefaultDescriptionService implements DescriptionService {
   public GlobListStringifier getListStringifier(Link link, String textForEmptySelection, String textForMultipleValues) {
     GlobStringifier stringifier = getStringifier(link);
     return new CompositeGlobListStringifier(stringifier, textForEmptySelection, textForMultipleValues);
-  }
-
-  public GlobStringifier getStringifier(LinkField link) {
-    return getStringifier((Link)link);
-  }
-
-  public GlobListStringifier getListStringifier(LinkField link) {
-    return getListStringifier((Link)link);
   }
 
   private static class CompositeGlobListStringifier implements GlobListStringifier {

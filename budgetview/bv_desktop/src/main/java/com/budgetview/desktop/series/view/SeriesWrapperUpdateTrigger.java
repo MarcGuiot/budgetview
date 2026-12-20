@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
@@ -9,7 +10,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.format.GlobPrinter;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.utils.Log;
 
 import java.util.HashMap;
@@ -23,7 +24,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
 
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
 
-    changeSet.safeAccept(SeriesGroup.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob budgetAreaWrapper =
           SeriesWrapper.getWrapperForBudgetArea(values.get(SeriesGroup.BUDGET_AREA), repository);
@@ -54,7 +55,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         if (!SeriesWrapper.shouldCreateWrapperForSeries(repository.find(key))) {
           return;
@@ -133,7 +134,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SubSeries.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SubSeries.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob parentSeriesWrapper =
           SeriesWrapper.getWrapperForSeries(values.get(SubSeries.SERIES), repository);
@@ -160,7 +161,7 @@ public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues values) throws Exception {
         Integer groupId = key.get(SeriesGroup.ID);
         repository.delete(SeriesWrapper.TYPE,

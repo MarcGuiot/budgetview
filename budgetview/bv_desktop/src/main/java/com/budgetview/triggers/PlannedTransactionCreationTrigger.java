@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.SeriesShape;
@@ -38,7 +39,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     }
 
-    changeSet.safeAccept(Series.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
       }
 
@@ -57,7 +58,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(Transaction.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(Transaction.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Integer seriesId = values.get(Transaction.SERIES);
         Integer monthId = values.get(Transaction.BUDGET_MONTH);
@@ -125,7 +126,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesBudget.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesBudget.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         seriesAndMonths.add(values.get(SeriesBudget.SERIES), values.get(SeriesBudget.MONTH));
       }
@@ -143,7 +144,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesShape.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesShape.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         for (Glob month : repository.getAll(Month.TYPE)) {
           seriesAndMonths.add(key.get(SeriesShape.SERIES_ID), month.get(Month.ID));

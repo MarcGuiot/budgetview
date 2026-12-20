@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -64,8 +65,8 @@ public class SeriesWrapper {
     PARENT = builder.declareIntegerField("parent");
     INDEX = builder.addMultiFieldUniqueIndex("INDEX", ITEM_TYPE, ITEM_ID, PARENT);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        ITEM_TYPE_LINK = ITEM_TYPE_LINK != null ? ITEM_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "itemType", false).add(ITEM_TYPE, SeriesWrapperType.ID).publish();
-        PARENT_LINK = PARENT_LINK != null ? PARENT_LINK : linkModel.getDirectLinkBuilder(null, "parent", false).add(PARENT, SeriesWrapper.ID).publish();
+        ITEM_TYPE_LINK = Links.first(ITEM_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "itemType", false).add(ITEM_TYPE, SeriesWrapperType.ID).publish());
+        PARENT_LINK = Links.first(PARENT_LINK, linkModel.getDirectLinkBuilder(null, "parent", false).add(PARENT, SeriesWrapper.ID).publish());
     });
     TYPE = builder.build();
   }

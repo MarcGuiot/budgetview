@@ -5,13 +5,13 @@ import com.budgetview.model.ProjectItem;
 import com.budgetview.model.ProjectTransfer;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.Set;
 
 public class ProjectTransferDeletionTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
-    changeSet.safeAccept(ProjectItem.TYPE,  new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE,  new DefaultFieldValuesChangeSetVisitor() {
       public void visitDeletion(Key projectItemKey, FieldValues values) throws Exception {
         Key projectTransferKey = KeyBuilder.create(ProjectTransfer.TYPE, projectItemKey.get(ProjectItem.ID));
         Glob transfer = repository.find(projectTransferKey);

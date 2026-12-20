@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -30,8 +31,8 @@ public class SubSeriesStat {
     MONTH = builder.declareIntegerField("month", KeyField.ONE);
     ACTUAL_AMOUNT = builder.declareDoubleField("actualAmount", DefaultDouble.create(0.00));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
-        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+        SUB_SERIES_LINK = Links.first(SUB_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish());
+        MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -1,6 +1,7 @@
 package com.budgetview.model.deprecated;
 
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.KeyField;
@@ -36,7 +37,7 @@ public class Synchro {
     BANK = builder.declareIntegerField("bank");
     CODE = builder.declareStringField("code");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+        BANK_LINK = Links.first(BANK_LINK, linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish());
     });
     TYPE = builder.build();
   }

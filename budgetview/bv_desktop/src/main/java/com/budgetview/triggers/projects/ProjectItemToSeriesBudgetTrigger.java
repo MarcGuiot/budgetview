@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.model.util.ClosedMonthRange;
@@ -27,7 +28,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
 
   private Set<Integer> getProjectsForChangedItems(ChangeSet changeSet, final GlobRepository repository) {
     final Set<Integer> projectIds = new HashSet<Integer>();
-    changeSet.safeAccept(ProjectItem.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItem.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         projectIds.add(values.get(ProjectItem.PROJECT));
       }
@@ -43,7 +44,7 @@ public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener 
     for (Key projectKey : changeSet.getUpdated(Project.ACTIVE)) {
       projectIds.add(projectKey.get(Project.ID));
     }
-    changeSet.safeAccept(ProjectItemAmount.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(ProjectItemAmount.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         Glob projectItem = repository.find(KeyBuilder.create(ProjectItem.TYPE, values.get(ProjectItemAmount.PROJECT_ITEM)));
         if (projectItem != null) {

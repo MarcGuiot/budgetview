@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -33,7 +34,7 @@ public class ProjectItemStat {
     PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
     CATEGORIZATION_WARNING = builder.declareBooleanField("categorizationWarning", DefaultBoolean.create(false));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        PROJECT_ITEM_LINK = PROJECT_ITEM_LINK != null ? PROJECT_ITEM_LINK : linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish();
+        PROJECT_ITEM_LINK = Links.first(PROJECT_ITEM_LINK, linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish());
     });
     TYPE = builder.build();
   }

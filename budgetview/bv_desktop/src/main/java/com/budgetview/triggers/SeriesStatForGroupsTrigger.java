@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
@@ -7,7 +8,7 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,7 +22,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
 
     final Set<Integer> groupIds = new HashSet<Integer>();
 
-    changeSet.safeAccept(SeriesStat.TYPE, new ChangeSetVisitor() {
+    changeSet.safeAccept(SeriesStat.TYPE, new FieldValuesChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
         addToChangedGroupsIfNeeded(key, values);
       }
@@ -46,7 +47,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(Series.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(Series.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
         if (values.contains(Series.GROUP)) {
           Integer groupId = values.get(Series.GROUP);
@@ -67,7 +68,7 @@ public class SeriesStatForGroupsTrigger implements ChangeSetListener {
       }
     });
 
-    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultChangeSetVisitor() {
+    changeSet.safeAccept(SeriesGroup.TYPE, new DefaultFieldValuesChangeSetVisitor() {
       public void visitDeletion(Key key, FieldValues values) throws Exception {
         Integer groupId = key.get(SeriesGroup.ID);
         groupIds.remove(groupId);

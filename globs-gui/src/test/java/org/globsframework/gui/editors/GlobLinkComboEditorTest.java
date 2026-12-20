@@ -33,7 +33,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
 
     assertTrue(combo.contentEquals("", "name1", "name2", "name3"));
@@ -69,7 +69,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
 
     selectionService.select(Arrays.asList(glob1, glob2), DummyObject.TYPE);
@@ -130,7 +130,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
     assertFalse(combo.isEnabled());
 
@@ -165,7 +165,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     selectionService.select(glob1);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     editor.setShowEmptyOption(false);
     editor.setComparator(new ReverseGlobFieldComparator(DummyObject.NAME));
 
@@ -184,7 +184,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     repository.addChangeListener(changeListener);
     Glob glob1 = repository.get(key1);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
 
     selectionService.select(glob1);
@@ -217,7 +217,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
     editor.setEnabled(false);
 
@@ -259,7 +259,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     repository.addChangeListener(changeListener);
     Glob glob1 = repository.get(key1);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory)
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory)
       .setShowEmptyOption(false);
     ComboBox combo = new ComboBox(editor.getComponent());
 
@@ -282,7 +282,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
     Glob glob2 = repository.get(key2);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory)
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory)
       .forceSelection(glob2.getKey());
     ComboBox combo = new ComboBox(editor.getComponent());
 
@@ -324,7 +324,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     Glob glob1 = repository.get(key1);
 
     GlobLinkComboEditor editor =
-      GlobLinkComboEditor.init(DummyObject.LINK, repository, directory)
+      GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory)
         .setShowEmptyOption(false)
         .setFilter(fieldIn(DummyObject.ID, 1, 3));
     ComboBox combo = new ComboBox(editor.getComponent());
@@ -340,7 +340,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
                     "<dummyObject id='3' name='name3'/>");
     repository.addChangeListener(changeListener);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, repository, directory);
     editor.setName("combo");
     editor.setShowEmptyOption(false);
     editor.setComparator(new ReverseGlobFieldComparator(DummyObject.NAME));
@@ -360,7 +360,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
     repository.addChangeListener(changeListener);
     Glob glob1 = repository.get(key1);
 
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK2, repository, directory);
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK2_LINK, repository, directory);
     ComboBox combo = new ComboBox(editor.getComponent());
 
     assertTrue(combo.contentEquals("", "dummyObject2[id=1]", "dummyObject2[id=2]"));
@@ -386,7 +386,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
 
     LocalGlobRepository localGlobRepository = LocalGlobRepositoryBuilder.init(repository)
       .copy(DummyObject.TYPE).get();
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK, localGlobRepository, directory)
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK_LINK, localGlobRepository, directory)
       .forceSelection(glob2.getKey());
     ComboBox combo = new ComboBox(editor.getComponent());
 
@@ -403,7 +403,7 @@ public class GlobLinkComboEditorTest extends GuiComponentTestCase {
 
     LocalGlobRepository localGlobRepository = LocalGlobRepositoryBuilder.init(repository)
       .copy(DummyObject.TYPE, DummyObject2.TYPE).get();
-    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK2, localGlobRepository, directory)
+    GlobLinkComboEditor editor = GlobLinkComboEditor.init(DummyObject.LINK2_LINK, localGlobRepository, directory)
       .forceSelection(KeyBuilder.create(DummyObject.TYPE, 1));
     ComboBox combo = new ComboBox(editor.getComponent());
 

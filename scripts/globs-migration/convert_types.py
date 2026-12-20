@@ -190,8 +190,9 @@ def convert(path, keys):
             link = name + "_LINK"
             new_links.append(link)
             decl += "\n%s%sDirectLink %s;" % (m.group("indent"), m.group("mods").replace("final ", ""), link)
-            link_lines.append('%s    %s = %s != null ? %s : linkModel.getDirectLinkBuilder(null, "%s", %s)'
-                              '.add(%s, %s.%s).publish();' % (indent, link, link, link, fname, required, name, tcls, tkeys[0]))
+            # chaque modèle contenant le type publie ses propres liens ; X_LINK garde le premier (cf. Links)
+            link_lines.append('%s    %s = Links.first(%s, linkModel.getDirectLinkBuilder(null, "%s", %s)'
+                              '.add(%s, %s.%s).publish());' % (indent, link, link, fname, required, name, tcls, tkeys[0]))
         removals.append((m.start("annots"), m.end(), decl))
     # index déclarés par le loader
     if loader_var:
@@ -226,7 +227,7 @@ def convert(path, keys):
         if re.search(r'\b%s\.(\w+)' % g, "\n".join(code)):
             needed.append("org.globsframework.core.metamodel.annotations." + g)
     if link_lines:
-        needed += ["org.globsframework.core.metamodel.MutableGlobLinkModel", "org.globsframework.core.metamodel.links.DirectLink"]
+        needed += ["org.globsframework.core.metamodel.MutableGlobLinkModel", "org.globsframework.core.metamodel.links.DirectLink", "org.globsframework.support.Links"]
     if re.search(r'\bIntegerField\b', s):
         needed.append("org.globsframework.core.metamodel.fields.IntegerField")
     for imp in needed:

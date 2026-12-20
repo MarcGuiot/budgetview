@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DoublePrecision;
@@ -98,12 +99,12 @@ public class ProjectItem {
     SEQUENCE_NUMBER = builder.declareIntegerField("sequenceNumber");
     SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", SERIES);
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        PROJECT_LINK = PROJECT_LINK != null ? PROJECT_LINK : linkModel.getDirectLinkBuilder(null, "project", true).add(PROJECT, Project.ID).publish();
-        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
-        ITEM_TYPE_LINK = ITEM_TYPE_LINK != null ? ITEM_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "itemType", true).add(ITEM_TYPE, ProjectItemType.ID).publish();
-        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
-        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
-        PICTURE_LINK = PICTURE_LINK != null ? PICTURE_LINK : linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish();
+        PROJECT_LINK = Links.first(PROJECT_LINK, linkModel.getDirectLinkBuilder(null, "project", true).add(PROJECT, Project.ID).publish());
+        ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
+        ITEM_TYPE_LINK = Links.first(ITEM_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "itemType", true).add(ITEM_TYPE, ProjectItemType.ID).publish());
+        SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish());
+        SUB_SERIES_LINK = Links.first(SUB_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish());
+        PICTURE_LINK = Links.first(PICTURE_LINK, linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish());
     });
     TYPE = builder.build();
   }

@@ -78,7 +78,7 @@ public class TransactionDetailsView extends View {
 
     CompositeGlobListStringifier detailsStringifier = new CompositeGlobListStringifier(" - ");
     detailsStringifier.add(new TransactionTypeStringifier());
-    detailsStringifier.add(descriptionService.getListStringifier(Transaction.ACCOUNT,
+    detailsStringifier.add(descriptionService.getListStringifier(Transaction.ACCOUNT_LINK,
                                                                  "", Lang.get("transaction.details.account.multi")));
     detailsStringifier.add(new DateVisibilityMatcher(Transaction.POSITION_DAY, Transaction.POSITION_MONTH),
                            new TransactionDateListStringifier("transaction.details.bankDate",

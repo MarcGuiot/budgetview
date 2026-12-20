@@ -1,5 +1,6 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.NamingField;
@@ -30,7 +31,7 @@ public class BudgeaBankFieldValue {
     LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB);
     VALUE = builder.declareStringField("value");
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
-        FIELD_LINK = FIELD_LINK != null ? FIELD_LINK : linkModel.getDirectLinkBuilder(null, "field", false).add(FIELD, BudgeaBankField.ID).publish();
+        FIELD_LINK = Links.first(FIELD_LINK, linkModel.getDirectLinkBuilder(null, "field", false).add(FIELD, BudgeaBankField.ID).publish());
     });
     TYPE = builder.build();
   }
