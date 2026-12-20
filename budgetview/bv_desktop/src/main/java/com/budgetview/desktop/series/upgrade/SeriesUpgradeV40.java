@@ -40,7 +40,7 @@ public class SeriesUpgradeV40 {
   private SeriesUpgradeV40(GlobRepository repository, PostProcessor postProcessor) {
     this.repository = repository;
     this.postProcessor = postProcessor;
-    GlobList accounts = repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts()).sortSelf(new AccountComparator());
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.userCreatedMainAccounts())).sortSelf(new AccountComparator());
     this.defaultMainAccount = accounts.isEmpty() ? null : accounts.getFirst();
     this.singleMainAccount = accounts.size() == 1;
   }
@@ -51,17 +51,17 @@ public class SeriesUpgradeV40 {
   }
 
   private void upgradeStandardSeries(GlobRepository repository) {
-    GlobList allSeries = repository.getAll(Series.TYPE,
+    GlobList allSeries = GlobList.of(repository.getAll(Series.TYPE,
                                            and(not(fieldEquals(Series.BUDGET_AREA, BudgetArea.UNCATEGORIZED.getId())),
                                                not(fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())),
-                                               not(fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()))));
+                                               not(fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId())))));
     for (Glob series : allSeries) {
       repository.update(series, Series.TARGET_ACCOUNT, Account.MAIN_SUMMARY_ACCOUNT_ID);
     }
   }
 
   private void upgradeSavingsSeries(GlobRepository repository) {
-    GlobList allSavingsSeries = repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()));
+    GlobList allSavingsSeries = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     Map<Key, Key> savings = new HashMap<Key, Key>();
     for (Glob series : allSavingsSeries) {
       if (!savings.containsKey(series.getKey())) {
@@ -242,8 +242,8 @@ public class SeriesUpgradeV40 {
   }
 
   private GlobList getTransactions(Glob series, GlobRepository repository) {
-    return repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID))
-      .getGlobs().filter(GlobMatchers.isFalse(Transaction.PLANNED), repository);
+    return GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID))
+      .getGlobs()).filter(GlobMatchers.isFalse(Transaction.PLANNED), repository);
   }
 
   private class CreateTransferSeries implements PostProcessor.Functor {

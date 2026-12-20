@@ -44,9 +44,9 @@ public class TransactionFilter {
     }
     GlobList newTransactions = new GlobList(importedTransactions.size());
     for (Integer transactionAccountId : accountsByTransaction.keySet()) {
-      GlobList actualTransactions = referenceRepository
+      GlobList actualTransactions = GlobList.of(referenceRepository
         .getAll(Transaction.TYPE, and(fieldEquals(Transaction.ORIGINAL_ACCOUNT, transactionAccountId),
-                                      isNotNull(Transaction.IMPORT)))
+                                      isNotNull(Transaction.IMPORT))))
         .sortSelf(TransactionComparator.ASCENDING_BANK_SPLIT_AFTER);
       if (actualTransactions.isEmpty()) {
         return importedTransactions;

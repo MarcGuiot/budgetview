@@ -1,5 +1,6 @@
 package com.budgetview.desktop.printing.dialog;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.components.dialogs.CancelAction;
 import com.budgetview.desktop.components.dialogs.MessageDialog;
 import com.budgetview.desktop.components.dialogs.MessageType;
@@ -114,7 +115,7 @@ public class PrintBudgetDialog {
     protected abstract ClosedMonthRange getTargetRange(int currentMonthId);
 
     protected ClosedMonthRange getExistingRange(GlobRepository repository) {
-      SortedSet<Integer> months = repository.getAll(Month.TYPE).getSortedSet(Month.ID);
+      SortedSet<Integer> months = GlobList.of(repository.getAll(Month.TYPE)).getSortedSet(Month.ID);
       return new ClosedMonthRange(months.first(), months.last());
     }
 

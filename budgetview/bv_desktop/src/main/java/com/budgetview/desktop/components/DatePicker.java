@@ -34,7 +34,7 @@ public class DatePicker {
     service.addListener(new GlobSelectionListener() {
       public void selectionUpdated(GlobSelection selection) {
         if (selection.isRelevantForType(dateField.getGlobType())) {
-          Glob selected = selection.getAll(dateField.getGlobType()).getFirst();
+          Glob selected = GlobList.of(selection.getAll(dateField.getGlobType())).getFirst();
           if (selected != null) {
             selectedKey = selected.getKey();
             datePicker.setDate(repository.get(selectedKey).get(dateField));

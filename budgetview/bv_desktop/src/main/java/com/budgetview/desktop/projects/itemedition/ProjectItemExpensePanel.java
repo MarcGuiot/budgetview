@@ -108,10 +108,10 @@ public class ProjectItemExpensePanel extends ProjectItemEditionPanel {
   protected GlobList getAssignedTransactions(Glob projectItem, GlobRepository repository) {
     Glob series = repository.findLinkTarget(projectItem, ProjectItem.SERIES);
     if (series != null) {
-      return repository.getAll(Transaction.TYPE,
+      return GlobList.of(repository.getAll(Transaction.TYPE,
                                and(linkedTo(series, Transaction.SERIES),
                                    isFalse(Transaction.PLANNED))
-      );
+      ));
     }
     return GlobList.EMPTY;
   }

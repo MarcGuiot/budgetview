@@ -66,7 +66,7 @@ public interface GlobRepository extends ReadOnlyGlobRepository {
    * A {@link ChangeSetListener#globsReset(GlobRepository,java.util.Set)} notification
    * is sent after the reset is performed.
    */
-  void reset(GlobList newGlobs, GlobType... changedTypes);
+  void reset(Collection<Glob> newGlobs, GlobType... changedTypes);
 
   void apply(ChangeSet changeSet) throws InvalidParameter;
 

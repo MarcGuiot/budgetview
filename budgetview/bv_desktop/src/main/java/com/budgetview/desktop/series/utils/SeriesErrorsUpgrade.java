@@ -25,7 +25,7 @@ public class SeriesErrorsUpgrade {
   }
 
   private static void fixMissingGroup(Glob series, GlobRepository repository) {
-    GlobList items = repository.findLinkedTo(series, ProjectItem.SERIES);
+    GlobList items = GlobList.of(repository.findLinkedTo(series, ProjectItem.SERIES));
     if (items.isEmpty()) {
       repository.update(series.getKey(), Series.GROUP, null);
       return;

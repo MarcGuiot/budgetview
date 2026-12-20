@@ -22,11 +22,11 @@ public class GlobTestUtils {
   public static void assertEquals(GlobRepository repository,
                                   String expectedOutput,
                                   XmlComparisonMode comparisonMode) {
-    assertListEquals(repository.getAll(), repository, expectedOutput, comparisonMode);
+    assertListEquals(GlobList.of(repository.getAll()), repository, expectedOutput, comparisonMode);
   }
 
   public static void assertEquals(GlobRepository repository, GlobType type, String expectedOutput) {
-    assertListEquals(repository.getAll(type), repository, expectedOutput,
+    assertListEquals(GlobList.of(repository.getAll(type)), repository, expectedOutput,
                      XmlComparisonMode.EXPECTED_ATTRIBUTES_ONLY);
   }
 

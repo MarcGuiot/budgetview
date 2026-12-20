@@ -41,9 +41,9 @@ public class DeleteProjectAction extends MultiSelectionAction {
     final Key currentProjectKey = selection.getFirst().getKey();
     Set<Integer> seriesIds = Project.getSeriesIds(selection.getAll(Project.TYPE), repository);
     final List<Key> transactionKeys =
-      repository.getAll(Transaction.TYPE,
+      GlobList.of(repository.getAll(Transaction.TYPE,
                         and(fieldIn(Transaction.SERIES, seriesIds),
-                            isFalse(Transaction.PLANNED)))
+                            isFalse(Transaction.PLANNED))))
         .getKeyList();
     if (!transactionKeys.isEmpty()) {
       ConfirmationDialog confirm = new ConfirmationDialog("projectEdition.deleteConfirmation.title",

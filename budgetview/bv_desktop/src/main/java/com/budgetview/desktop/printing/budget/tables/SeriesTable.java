@@ -36,12 +36,12 @@ public class SeriesTable {
     for (BudgetArea budgetArea : BudgetReportUtils.BUDGET_AREAS) {
       List<SeriesRow> rows = new ArrayList<SeriesRow>();
       GlobList seriesStatList =
-        repository.getAll(SeriesStat.TYPE,
+        GlobList.of(repository.getAll(SeriesStat.TYPE,
                           and(isSummaryForBudgetArea(budgetArea, repository),
                               fieldIn(SeriesStat.MONTH, months),
                               isTrue(SeriesStat.ACTIVE),
                               isNotNull(SeriesStat.SUMMARY_AMOUNT),
-                              not(fieldEquals(SeriesStat.SUMMARY_AMOUNT, 0.00))));
+                              not(fieldEquals(SeriesStat.SUMMARY_AMOUNT, 0.00)))));
 
       GlobList targetList = SeriesStat.getTargets(seriesStatList, repository);
       Collections.sort(targetList, new SeriesAndGroupsComparator(repository));

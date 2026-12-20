@@ -22,8 +22,8 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
           return;
         }
         Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
-        Glob budgetForMirror = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
-          .findByIndex(SeriesBudget.MONTH, values.get(SeriesBudget.MONTH)).getGlobs().getFirst();
+        Glob budgetForMirror = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
+          .findByIndex(SeriesBudget.MONTH, values.get(SeriesBudget.MONTH)).getGlobs()).getFirst();
         if (budgetForMirror != null) {
           return;
         }
@@ -58,8 +58,8 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
         }
         Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
         if (mirrorSeriesId != null) {
-          final Glob mirrorBudget = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
-            .findByIndex(SeriesBudget.MONTH, budget.get(SeriesBudget.MONTH)).getGlobs().getFirst();
+          final Glob mirrorBudget = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
+            .findByIndex(SeriesBudget.MONTH, budget.get(SeriesBudget.MONTH)).getGlobs()).getFirst();
           values.safeApply(new FieldValues.Functor() {
             public void process(Field field, Object value) throws Exception {
               if (field.equals(SeriesBudget.PLANNED_AMOUNT)) {
@@ -84,8 +84,8 @@ public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {
         }
         Integer mirrorSeriesId = series.get(Series.MIRROR_SERIES);
         if (mirrorSeriesId != null) {
-          Glob budget = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
-            .findByIndex(SeriesBudget.MONTH, previousValues.get(SeriesBudget.MONTH)).getGlobs().getFirst();
+          Glob budget = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeriesId)
+            .findByIndex(SeriesBudget.MONTH, previousValues.get(SeriesBudget.MONTH)).getGlobs()).getFirst();
           if (budget != null) {
             repository.delete(budget);
           }

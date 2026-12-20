@@ -1,5 +1,6 @@
 package com.budgetview.desktop.analysis.histobuilders.range;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import org.globsframework.model.GlobRepository;
@@ -46,7 +47,7 @@ public class ScrollableHistoChartRange extends AbstractHistoChartRange {
   }
 
   private void updateBounds() {
-    SortedSet<Integer> monthIds = repository.getAll(Month.TYPE).getSortedSet(Month.ID);
+    SortedSet<Integer> monthIds = GlobList.of(repository.getAll(Month.TYPE)).getSortedSet(Month.ID);
     if (monthIds.isEmpty()) {
       return;
     }

@@ -65,10 +65,10 @@ public class ProjectItemAmount {
   }
 
   public static GlobList getAll(Integer projectItemId, Integer monthId, GlobRepository repository) {
-    return repository
+    return GlobList.of(repository
       .findByIndex(PROJECT_ITEM_INDEX, PROJECT_ITEM, projectItemId)
       .findByIndex(MONTH, monthId)
-      .getGlobs();
+      .getGlobs());
   }
 
   public static class Serializer implements GlobSerializer {

@@ -40,11 +40,11 @@ public class SeriesDeletionTrigger extends DefaultChangeSetListener {
 
       repository.delete(SeriesStat.TYPE, linkedToSeries(seriesKey));
 
-      repository.delete(repository.findByIndex(SeriesBudget.SERIES_INDEX,
-                                               SeriesBudget.SERIES, seriesId).getGlobs());
+      repository.delete(GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX,
+                                               SeriesBudget.SERIES, seriesId).getGlobs()));
 
-      repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
-        .getGlobs()
+      GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId)
+        .getGlobs())
         .safeApply(new GlobFunctor() {
           public void run(Glob transaction, GlobRepository repository) throws Exception {
             repository.update(transaction.getKey(),

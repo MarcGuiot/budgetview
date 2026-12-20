@@ -78,10 +78,10 @@ public class RealAccount {
   }
 
   public static Glob findFromProvider(Integer providerId, Integer providerConnectionId, Integer providerAccountId, GlobRepository repository) {
-    GlobList accounts = repository.getAll(RealAccount.TYPE,
+    GlobList accounts = GlobList.of(repository.getAll(RealAccount.TYPE,
                                           and(fieldEquals(RealAccount.PROVIDER, providerId),
                                               fieldEquals(RealAccount.PROVIDER_CONNECTION_ID, providerConnectionId),
-                                              fieldEquals(RealAccount.PROVIDER_ACCOUNT_ID, providerAccountId)));
+                                              fieldEquals(RealAccount.PROVIDER_ACCOUNT_ID, providerAccountId))));
     if (accounts.isEmpty()) {
       return null;
     }
@@ -89,8 +89,8 @@ public class RealAccount {
   }
 
   public static Glob findByAccountNumber(String number, Integer bankId, GlobRepository repository) {
-    GlobList accounts = repository.getAll(RealAccount.TYPE, and(fieldEquals(RealAccount.BANK, bankId),
-                                                                fieldEquals(RealAccount.NUMBER, number)));
+    GlobList accounts = GlobList.of(repository.getAll(RealAccount.TYPE, and(fieldEquals(RealAccount.BANK, bankId),
+                                                                fieldEquals(RealAccount.NUMBER, number))));
     if (accounts.isEmpty()) {
       return null;
     }
@@ -98,10 +98,10 @@ public class RealAccount {
   }
 
   public static Glob findOrCreate(String name, String number, Integer bankId, GlobRepository repository) {
-    GlobList accounts = repository.getAll(RealAccount.TYPE,
+    GlobList accounts = GlobList.of(repository.getAll(RealAccount.TYPE,
                                           and(fieldEquals(RealAccount.NAME, name),
                                               fieldEquals(RealAccount.NUMBER, number),
-                                              fieldEquals(RealAccount.BANK, bankId)));
+                                              fieldEquals(RealAccount.BANK, bankId))));
     if (accounts.size() > 0) {
       return accounts.getFirst();
     }
@@ -165,7 +165,7 @@ public class RealAccount {
 
   public static Glob deduplicate(Glob account, GlobRepository repository) {
     GlobList results = new GlobList();
-    GlobList allRealAccounts = repository.getAll(TYPE);
+    GlobList allRealAccounts = GlobList.of(repository.getAll(TYPE));
     for (Glob realAccount : allRealAccounts) {
       if (areStrictlyEquivalent(account, realAccount)) {
         results.add(realAccount);

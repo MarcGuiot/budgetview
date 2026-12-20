@@ -54,7 +54,7 @@ public enum CategorizationFilteringMode {
       }
 
       case LAST_IMPORT:
-        GlobList imports = repository.getAll(TransactionImport.TYPE)
+        GlobList imports = GlobList.of(repository.getAll(TransactionImport.TYPE))
           .sortSelf(new GlobFieldsComparator(TransactionImport.IMPORT_DATE, true, TransactionImport.ID, true));
         if (imports.isEmpty()) {
           return GlobMatchers.NONE;

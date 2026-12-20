@@ -43,7 +43,7 @@ public class SeriesBudgetTrigger extends AbstractChangeSetListener {
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
         GlobList seriesToBudget =
-          repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, key.get(Series.ID)).getGlobs();
+          GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, key.get(Series.ID)).getGlobs());
         repository.delete(seriesToBudget);
       }
     });
@@ -52,10 +52,10 @@ public class SeriesBudgetTrigger extends AbstractChangeSetListener {
   public void updateSeriesBudget(Glob series, GlobRepository repository) {
     Integer seriesId = series.get(Series.ID);
     Map<Integer, Glob> monthWithBudget =
-      toMap(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId).getGlobs(),
+      toMap(GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId).getGlobs()),
             SeriesBudget.MONTH);
 
-    Integer[] monthIds = repository.getAll(Month.TYPE).getSortedArray(Month.ID);
+    Integer[] monthIds = GlobList.of(repository.getAll(Month.TYPE)).getSortedArray(Month.ID);
     if (monthIds.length == 0) {
       return;
     }
@@ -82,8 +82,8 @@ public class SeriesBudgetTrigger extends AbstractChangeSetListener {
         Glob seriesBudget = monthWithBudget.remove(monthId);
         if (seriesBudget == null) {
           Glob existingSeriesBudget =
-            parentRepository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
-              .findByIndex(SeriesBudget.MONTH, monthId).getGlobs().getFirst();
+            GlobList.of(parentRepository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
+              .findByIndex(SeriesBudget.MONTH, monthId).getGlobs()).getFirst();
 
           FieldValue[] values = new FieldValue[]{
             value(SeriesBudget.SERIES, seriesId),

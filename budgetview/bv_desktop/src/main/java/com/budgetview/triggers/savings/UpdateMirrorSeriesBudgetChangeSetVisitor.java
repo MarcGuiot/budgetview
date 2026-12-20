@@ -38,8 +38,8 @@ public class UpdateMirrorSeriesBudgetChangeSetVisitor implements ChangeSetVisito
 //      }
       Integer mirrorSeries = series.get(Series.MIRROR_SERIES);
       final Glob mirrorBudget =
-        localRepository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeries)
-          .findByIndex(SeriesBudget.MONTH, budget.get(SeriesBudget.MONTH)).getGlobs().getFirst();
+        GlobList.of(localRepository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, mirrorSeries)
+          .findByIndex(SeriesBudget.MONTH, budget.get(SeriesBudget.MONTH)).getGlobs()).getFirst();
       if (mirrorBudget == null){
         Log.write("[Triggers] Missing mirror budget for " + mirrorSeries);
         return ;

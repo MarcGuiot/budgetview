@@ -35,8 +35,8 @@ public class AutoCategorizationFunctor implements GlobFunctor {
         !Transaction.isUncategorized(transaction)) {
       return;
     }
-    GlobList index = referenceRepository.findByIndex(Transaction.LABEL_FOR_CATEGORISATION_INDEX,
-                                                     transaction.get(Transaction.LABEL_FOR_CATEGORISATION))
+    GlobList index = GlobList.of(referenceRepository.findByIndex(Transaction.LABEL_FOR_CATEGORISATION_INDEX,
+                                                     transaction.get(Transaction.LABEL_FOR_CATEGORISATION)))
       .sortSelf(TransactionComparator.ASCENDING);
     if (index.size() == 0) {
       return;

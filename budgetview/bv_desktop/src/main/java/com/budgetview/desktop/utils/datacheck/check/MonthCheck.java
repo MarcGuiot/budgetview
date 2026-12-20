@@ -19,7 +19,7 @@ import java.util.Iterator;
 
 public class MonthCheck {
   public static Range<Integer> allMonthsPresent(GlobRepository repository, DataCheckReport report) {
-    GlobList months = repository.getAll(Month.TYPE).sort(Month.ID);
+    GlobList months = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
     if (months.size() == 0) {
       report.addFix("No month found - adding current month");
       months.add(repository.get(CurrentMonth.KEY));

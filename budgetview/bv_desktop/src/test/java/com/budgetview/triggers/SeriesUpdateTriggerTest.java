@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.SeriesBudget;
 
@@ -25,7 +26,7 @@ public class SeriesUpdateTriggerTest extends PicsouTriggerTestCase {
       "          month='200807' series='100' type='seriesBudget' />");
 
     Integer[] ids =
-      repository.getAll(Transaction.TYPE, isTrue(Transaction.PLANNED))
+      GlobList.of(repository.getAll(Transaction.TYPE, isTrue(Transaction.PLANNED)))
         .sort(Transaction.BUDGET_MONTH)
         .getValues(Transaction.ID);
     listener.assertLastChangesEqual(

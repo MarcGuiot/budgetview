@@ -203,7 +203,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void reassignBankId(GlobRepository repository) {
-    GlobList accounts = repository.getAll(Account.TYPE);
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
     for (Glob glob : accounts) {
       Glob bankEntity = repository.findLinkTarget(glob, Account.BANK_ENTITY);
       if (bankEntity != null) {
@@ -211,7 +211,7 @@ public class UpgradeTrigger implements ChangeSetListener {
       }
     }
 
-    GlobList realAccounts = repository.getAll(RealAccount.TYPE);
+    GlobList realAccounts = GlobList.of(repository.getAll(RealAccount.TYPE));
     for (Glob account : realAccounts) {
       Glob associatedAccount = repository.findLinkTarget(account, RealAccount.ACCOUNT);
       if (associatedAccount != null) {
@@ -227,13 +227,13 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void updateDeferredAccount(GlobRepository repository) {
-    GlobList all = repository.getAll(Account.TYPE,
-                                     fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()));
+    GlobList all = GlobList.of(repository.getAll(Account.TYPE,
+                                     fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
     Glob currentMonth = repository.get(CurrentMonth.KEY);
     for (Glob glob : all) {
-      GlobList globs = repository.findByIndex(DeferredCardDate.ACCOUNT_AND_DATE,
+      GlobList globs = GlobList.of(repository.findByIndex(DeferredCardDate.ACCOUNT_AND_DATE,
                                               DeferredCardDate.ACCOUNT, glob.get(Account.ID))
-        .getGlobs().sort(DeferredCardDate.MONTH);
+        .getGlobs()).sort(DeferredCardDate.MONTH);
 
       int day = -1;
       for (Glob deferredCard : globs) {
@@ -268,8 +268,8 @@ public class UpgradeTrigger implements ChangeSetListener {
                               value(Series.DAY, 1),
                               value(Series.NAME, Series.getAccountSeriesName()));
 
-      GlobList accounts = repository.getAll(Account.TYPE,
-                                            GlobMatchers.not(fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
+      GlobList accounts = GlobList.of(repository.getAll(Account.TYPE,
+                                            GlobMatchers.not(fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()))));
 
       for (Glob account : accounts) {
         if (!Account.isUserCreatedAccount(account)) {
@@ -325,7 +325,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void correctSavingMirror(GlobRepository repository) {
-    GlobList savingsSeries = repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()));
+    GlobList savingsSeries = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     for (Glob series : savingsSeries) {
       Glob mirrorSeries = repository.findLinkTarget(series, Series.MIRROR_SERIES);
       if (mirrorSeries.get(Series.TARGET_ACCOUNT).equals(series.get(Series.TARGET_ACCOUNT))) {
@@ -344,7 +344,7 @@ public class UpgradeTrigger implements ChangeSetListener {
     repository.findOrCreate(Account.EXTERNAL_KEY,
                             value(Account.IS_IMPORTED_ACCOUNT, Boolean.FALSE)
     );
-    GlobList savingsSeries = repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()));
+    GlobList savingsSeries = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     for (Glob series : savingsSeries) {
       updateSavingsSeries(repository, series);
     }
@@ -352,7 +352,7 @@ public class UpgradeTrigger implements ChangeSetListener {
 
   private void updateSavingsSeries(GlobRepository repository, Glob series) {
     Boolean positive = null;
-    GlobList budgets = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID)).getGlobs();
+    GlobList budgets = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID)).getGlobs());
     for (Glob budget : budgets) {
       if (budget.get(SeriesBudget.PLANNED_AMOUNT) == null) {
         continue;
@@ -389,12 +389,12 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void createMirrorSeries(GlobRepository repository, HashMap<Integer, Key[]> seriesToOp) {
-    GlobList savingsSeries = repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()));
+    GlobList savingsSeries = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     for (Glob series : savingsSeries) {
       Integer mirrorSeries = series.get(Series.MIRROR_SERIES);
       if (mirrorSeries == null) {
         Integer mirorSeriesId = UpdateMirrorSeriesChangeSetVisitor.createMirrorSeries(series.getKey(), repository);
-        GlobList seriesBudgets = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID)).getGlobs();
+        GlobList seriesBudgets = GlobList.of(repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID)).getGlobs());
         for (Glob budget : seriesBudgets) {
           GlobBuilder builder = GlobBuilder.init(SeriesBudget.TYPE);
           for (Field field : SeriesBudget.TYPE.getFields()) {
@@ -413,10 +413,10 @@ public class UpgradeTrigger implements ChangeSetListener {
       }
       else {
         seriesToOp.put(mirrorSeries,
-                       repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, mirrorSeries).getGlobs().getKeys());
+                       GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, mirrorSeries).getGlobs()).getKeys());
       }
       seriesToOp.put(series.get(Series.ID),
-                     repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID)).getGlobs().getKeys());
+                     GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID)).getGlobs()).getKeys());
     }
   }
 
@@ -425,7 +425,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void updateSavings(GlobRepository repository) {
-    GlobList series = repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()));
+    GlobList series = GlobList.of(repository.getAll(Series.TYPE, fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId())));
     for (Glob oneSeries : series) {
       updateAccount(repository, oneSeries, Series.FROM_ACCOUNT);
       updateAccount(repository, oneSeries, Series.TO_ACCOUNT);
@@ -437,11 +437,11 @@ public class UpgradeTrigger implements ChangeSetListener {
     if (Account.isMain(account)) {
       repository.update(series.getKey(), accountField, Account.MAIN_SUMMARY_ACCOUNT_ID);
       GlobList planned =
-        repository.getAll(Transaction.TYPE,
+        GlobList.of(repository.getAll(Transaction.TYPE,
                           and(fieldEquals(Transaction.SERIES, series.get(Series.ID)),
                               fieldEquals(Transaction.ACCOUNT, account.get(Account.ID)),
                               isTrue(Transaction.PLANNED))
-        );
+        ));
       for (Glob glob : planned) {
         repository.update(glob.getKey(),
                           value(Transaction.ACCOUNT_POSITION, null),
@@ -469,7 +469,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   }
 
   private void migrateBankEntity(GlobRepository repository) {
-    GlobList accounts = repository.getAll(Account.TYPE);
+    GlobList accounts = GlobList.of(repository.getAll(Account.TYPE));
     for (Glob account : accounts) {
       Glob bankEntity = repository.findLinkTarget(account, Account.BANK_ENTITY);
       if (bankEntity != null) {
@@ -586,7 +586,7 @@ public class UpgradeTrigger implements ChangeSetListener {
   private void fixHiddenProjectSeriesBudget(GlobRepository repository) {
     Set<Integer> seriesIds = new HashSet<Integer>();
     for (Glob project : repository.getAll(Project.TYPE)) {
-      seriesIds.addAll(repository.findLinkedTo(project, ProjectItem.PROJECT).getValueSet(ProjectItem.SERIES));
+      seriesIds.addAll(GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT)).getValueSet(ProjectItem.SERIES));
     }
     for (Glob seriesBudget : repository.getAll(SeriesBudget.TYPE, fieldIn(SeriesBudget.SERIES, seriesIds))) {
       if (!seriesBudget.isTrue(SeriesBudget.ACTIVE) &&

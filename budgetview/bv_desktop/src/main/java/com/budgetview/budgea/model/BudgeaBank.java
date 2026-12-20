@@ -29,8 +29,8 @@ public class BudgeaBank {
   }
 
   public static Glob findBudgetViewBank(int budgeaId, GlobRepository repository) {
-    GlobList banks = repository.getAll(Bank.TYPE, and(fieldEquals(Bank.PROVIDER, Provider.BUDGEA.getId()),
-                                                      fieldEquals(Bank.PROVIDER_ID, budgeaId)));
+    GlobList banks = GlobList.of(repository.getAll(Bank.TYPE, and(fieldEquals(Bank.PROVIDER, Provider.BUDGEA.getId()),
+                                                      fieldEquals(Bank.PROVIDER_ID, budgeaId))));
     return banks.isEmpty() ? null : banks.getFirst();
   }
 }

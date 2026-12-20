@@ -132,9 +132,9 @@ public class DefaultGlobRepositoryIndexingTest extends DefaultGlobRepositoryTest
     LocalGlobRepository localGlobRepository = LocalGlobRepositoryBuilder
       .init(repository).copy(DummyObjectIndex.TYPE).get();
     localGlobRepository.startChangeSet();
-    localGlobRepository.delete(localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "e"));
-    localGlobRepository.delete(localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "b"));
-    Key a = localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "a").getFirst().getKey();
+    localGlobRepository.delete(GlobList.of(localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "e")));
+    localGlobRepository.delete(GlobList.of(localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "b")));
+    Key a = GlobList.of(localGlobRepository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "a")).getFirst().getKey();
     localGlobRepository.update(a,
                       FieldValue.value(DummyObjectIndex.UNIQUE_NAME, "b"));
     localGlobRepository.create(DummyObjectIndex.TYPE, FieldValue.value(DummyObjectIndex.UNIQUE_NAME, "a"),
@@ -198,7 +198,7 @@ public class DefaultGlobRepositoryIndexingTest extends DefaultGlobRepositoryTest
     }
 
     private void checkIds(GlobRepository.MultiFieldIndexed result) {
-      GlobList globs = result.getGlobs();
+      GlobList globs = GlobList.of(result.getGlobs());
       assertEquals(ids.size(), globs.size());
       TestUtils.assertSetEquals(ids, globs.getValueSet(DummyObjectIndex.ID));
     }
@@ -237,7 +237,7 @@ public class DefaultGlobRepositoryIndexingTest extends DefaultGlobRepositoryTest
     }
 
     private void checkIds(GlobRepository.MultiFieldIndexed result) {
-      GlobList globs = result.getGlobs();
+      GlobList globs = GlobList.of(result.getGlobs());
       assertEquals(ids.size(), globs.size());
       TestUtils.assertSetEquals(ids, globs.getValueSet(DummyObjectIndex.ID));
       final List<Integer> actual = new ArrayList<Integer>();
@@ -276,7 +276,7 @@ public class DefaultGlobRepositoryIndexingTest extends DefaultGlobRepositoryTest
   }
 
   private GlobList findGlobByDateIndex(String value) {
-    return repository.findByIndex(DummyObjectIndex.DATE_INDEX, Dates.parse(value));
+    return GlobList.of(repository.findByIndex(DummyObjectIndex.DATE_INDEX, Dates.parse(value)));
   }
 
 }

@@ -316,7 +316,7 @@ public class OfxImporter implements AccountFileImporter {
       }
 
       String accountName = Strings.isNotEmpty(accountNumber) ? Account.getName(accountNumber, isCreditCard) : "";
-      GlobList similarAccounts = repository.getAll(RealAccount.TYPE, new RealAccountMatcher(accountNumber, bankId));
+      GlobList similarAccounts = GlobList.of(repository.getAll(RealAccount.TYPE, new RealAccountMatcher(accountNumber, bankId)));
       if (similarAccounts.size() == 1) {
         accountName = similarAccounts.get(0).get(RealAccount.NAME);
       }

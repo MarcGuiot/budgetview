@@ -34,15 +34,15 @@ public class SeriesImporter {
         if (budgetArea != null) {
           Glob subSeries = null;
           Glob series =
-            localRepository.getAll(Series.TYPE,
+            GlobList.of(localRepository.getAll(Series.TYPE,
                                    and(fieldEquals(Series.BUDGET_AREA, budgetArea),
-                                       fieldEquals(Series.NAME, seriesName))).getFirst();
+                                       fieldEquals(Series.NAME, seriesName)))).getFirst();
           if (series != null) {
             if (subSeriesName != null) {
               subSeries =
-                localRepository.getAll(SubSeries.TYPE, and(fieldEquals(SubSeries.SERIES, series.get(Series.ID)),
+                GlobList.of(localRepository.getAll(SubSeries.TYPE, and(fieldEquals(SubSeries.SERIES, series.get(Series.ID)),
                                                            fieldEquals(SubSeries.NAME, subSeriesName)
-                )).getFirst();
+                ))).getFirst();
               if (subSeries == null) {
                 subSeries = localRepository.create(SubSeries.TYPE,
                                                    value(SubSeries.NAME, subSeriesName),
@@ -96,8 +96,8 @@ public class SeriesImporter {
       boolean duplicate = false;
 
       if (splitted.length == 1) {
-        GlobList seriesList = localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
-                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository)));
+        GlobList seriesList = GlobList.of(localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
+                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository))));
         for (Glob series : seriesList) {
           if (seriesId != null) {
             duplicate = true;
@@ -108,10 +108,10 @@ public class SeriesImporter {
         }
       }
       else if (splitted.length == 2) {
-        GlobList seriesList = localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
-                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository)));
+        GlobList seriesList = GlobList.of(localRepository.getAll(Series.TYPE, and(fieldEquals(Series.NAME, splitted[0]),
+                                                                      SeriesMatchers.seriesForAccount(targetAccount, localRepository))));
         for (Glob series : seriesList) {
-          GlobList subSeriesList = localRepository.findLinkedTo(series, SubSeries.SERIES);
+          GlobList subSeriesList = GlobList.of(localRepository.findLinkedTo(series, SubSeries.SERIES));
           for (Glob subSeries : subSeriesList) {
             if (subSeries.get(SubSeries.NAME).equals(splitted[1])) {
               if (seriesId != null) {

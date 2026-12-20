@@ -52,7 +52,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return globs.values(globType);
   }
 
-  public GlobList getAll(GlobType... types) {
+  public List<Glob> getAll(GlobType... types) {
     if (types.length == 0) {
       return new GlobList(globs.values());
     }
@@ -74,7 +74,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return find(targetKey);
   }
 
-  public GlobList findLinkedTo(Key target, Link link) {
+  public List<Glob> findLinkedTo(Key target, Link link) {
     if (target == null) {
       return GlobList.EMPTY;
     }
@@ -96,7 +96,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return result;
   }
 
-  public GlobList findLinkedTo(Glob target, Link link) {
+  public List<Glob> findLinkedTo(Glob target, Link link) {
     if (target == null) {
       return GlobList.EMPTY;
     }
@@ -147,7 +147,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return result;
   }
 
-  public GlobList getAll(GlobType type, Predicate<Glob> matcher) {
+  public List<Glob> getAll(GlobType type, Predicate<Glob> matcher) {
     if (GlobMatchers.NONE.equals(matcher)) {
       return new GlobList();
     }
@@ -391,7 +391,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
   }
 
   public void updateAll(GlobType type, Predicate<Glob> matcher, FieldValue... values) throws ItemNotFound {
-    GlobList all = getAll(type, matcher);
+    GlobList all = GlobList.of(getAll(type, matcher));
     if (all.isEmpty()) {
       return;
     }
@@ -433,7 +433,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return true;
   }
 
-  public GlobList findByIndex(Index index, Object value) {
+  public List<Glob> findByIndex(Index index, Object value) {
     return indexManager.getAssociatedTable(index).findByIndex(value);
   }
 
@@ -539,7 +539,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
   }
 
   public void delete(GlobType type, Predicate<Glob> matcher) throws OperationDenied {
-    delete(getAll(type, matcher));
+    delete(GlobList.of(getAll(type, matcher)));
   }
 
   public void deleteAll(GlobType... types) throws OperationDenied {
@@ -648,7 +648,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
   }
 
-  public void reset(GlobList newGlobs, GlobType... changedTypes) {
+  public void reset(Collection<Glob> newGlobs, GlobType... changedTypes) {
     startChangeSet();
     try {
       Set<GlobType> typesList = new HashSet<GlobType>(Arrays.asList(changedTypes));

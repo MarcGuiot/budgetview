@@ -75,9 +75,9 @@ public class LayoutConfig {
   }
 
   public static Glob find(FrameSize frameSize, GlobRepository repository, boolean createIfNeeded) {
-    GlobList all = repository.getAll(LayoutConfig.TYPE,
+    GlobList all = GlobList.of(repository.getAll(LayoutConfig.TYPE,
                                      and(fieldEquals(SCREEN_WIDTH, frameSize.screenSize.width),
-                                         fieldEquals(SCREEN_HEIGHT, frameSize.screenSize.height)));
+                                         fieldEquals(SCREEN_HEIGHT, frameSize.screenSize.height))));
     if (!all.isEmpty()) {
       return all.getFirst();
     }

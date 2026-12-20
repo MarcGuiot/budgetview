@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.GlobList;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.util.TypeLoader;
@@ -58,7 +59,7 @@ public class CurrentMonth {
       month = repository.find(KeyBuilder.create(Month.TYPE, currentMonth.get(CURRENT_MONTH)));
     }
     if (month == null) {
-      month = repository.getAll(Month.TYPE).getFirst();
+      month = GlobList.of(repository.getAll(Month.TYPE)).getFirst();
     }
     return month.get(Month.ID);
   }
@@ -90,11 +91,11 @@ public class CurrentMonth {
   }
 
   public static Integer getFirstMonth(GlobRepository repository) {
-    return repository.getAll(Month.TYPE).getSortedSet(Month.ID).first();
+    return GlobList.of(repository.getAll(Month.TYPE)).getSortedSet(Month.ID).first();
   }
 
   public static Integer getLastMonth(GlobRepository repository) {
-    return repository.getAll(Month.TYPE).getSortedSet(Month.ID).last();
+    return GlobList.of(repository.getAll(Month.TYPE)).getSortedSet(Month.ID).last();
   }
 
   public static Date getAsDate(GlobRepository repository) {

@@ -147,7 +147,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
   public void updateFieldEditors() {
     Integer currentBudgeaBankId = currentBank.get(Bank.PROVIDER_ID);
     Glob budgeaBank = repository.findOrCreate(KeyBuilder.create(BudgeaBank.TYPE, currentBudgeaBankId));
-    GlobList fields = repository.findLinkedTo(budgeaBank, BudgeaBankField.BANK);
+    GlobList fields = GlobList.of(repository.findLinkedTo(budgeaBank, BudgeaBankField.BANK));
     if (fields.isEmpty()) {
       nextAction.setEnabled(false);
       throw new UnexpectedApplicationState("No fields declared for bank: " + budgeaBank);
@@ -170,7 +170,7 @@ public class ImportCloudBankConnectionPanel extends AbstractImportStepPanel {
   }
 
   private void processConnection() {
-    for (Glob fieldValue : repository.getAll(BudgeaConnectionValue.TYPE).sort(BudgeaConnectionValue.SEQUENCE_INDEX)) {
+    for (Glob fieldValue : GlobList.of(repository.getAll(BudgeaConnectionValue.TYPE)).sort(BudgeaConnectionValue.SEQUENCE_INDEX)) {
       Glob field = repository.findLinkTarget(fieldValue, BudgeaConnectionValue.FIELD);
       String value = fieldValue.get(BudgeaConnectionValue.VALUE);
       if (Strings.isNullOrEmpty(value)) {

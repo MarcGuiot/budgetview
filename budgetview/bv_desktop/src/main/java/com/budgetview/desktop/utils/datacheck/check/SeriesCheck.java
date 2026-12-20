@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.datacheck.check;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.utils.datacheck.DataCheckReport;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
@@ -65,12 +66,12 @@ public class SeriesCheck {
     java.util.List<Integer> budgetToCreate = new ArrayList<Integer>();
 
     Set<Integer> budgets =
-      repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, series.get(Series.ID)))
+      GlobList.of(repository.getAll(SeriesBudget.TYPE, fieldEquals(SeriesBudget.SERIES, series.get(Series.ID))))
         .getValueSet(SeriesBudget.ID);
     ReadOnlyGlobRepository.MultiFieldIndexed index =
       repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID));
     while (currentMonth <= lastMonthForSeries) {
-      Glob budget = index.findByIndex(SeriesBudget.MONTH, currentMonth).getGlobs().getFirst();
+      Glob budget = GlobList.of(index.findByIndex(SeriesBudget.MONTH, currentMonth).getGlobs()).getFirst();
       if (budget == null) {
         budgetToCreate.add(currentMonth);
       }

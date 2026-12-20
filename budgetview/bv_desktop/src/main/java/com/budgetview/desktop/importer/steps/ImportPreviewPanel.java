@@ -179,7 +179,7 @@ public class ImportPreviewPanel extends AbstractImportStepPanel implements Messa
     accountEditionPanel.setAccount(newAccount);
     localDirectory.get(SelectionService.class).select(newAccount);
 
-    GlobList importedTransactions = sessionRepository.getAll(ImportedTransaction.TYPE);
+    GlobList importedTransactions = GlobList.of(sessionRepository.getAll(ImportedTransaction.TYPE));
 
     updateFileAndAccountMessage(absolutePath, accountNumber, accountCount);
 

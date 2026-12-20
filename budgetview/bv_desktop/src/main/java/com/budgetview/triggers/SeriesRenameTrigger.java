@@ -17,7 +17,7 @@ public class SeriesRenameTrigger extends AbstractChangeSetListener {
           Integer seriesId = key.get(Series.ID);
           if (values.contains(Series.NAME)) {
             GlobList globs =
-              repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId).getGlobs()
+              GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, seriesId).getGlobs())
                 .filterSelf(isTrue(Transaction.PLANNED), repository);
             for (Glob transaction : globs) {
               repository.update(transaction.getKey(), Transaction.LABEL,

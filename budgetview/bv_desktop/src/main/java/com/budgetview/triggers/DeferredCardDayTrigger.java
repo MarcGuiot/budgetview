@@ -17,7 +17,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {
     changeSet.safeAccept(Month.TYPE, new ChangeSetVisitor() {
       public void visitCreation(Key key, FieldValues values) throws Exception {
-        GlobList deferredAccount = repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()));
+        GlobList deferredAccount = GlobList.of(repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
         for (Glob account : deferredAccount) {
           updateDeferredCarDayOnAccountChange(repository, account);
         }
@@ -27,7 +27,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
       }
 
       public void visitDeletion(Key key, FieldValues previousValues) throws Exception {
-        GlobList deferredAccount = repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()));
+        GlobList deferredAccount = GlobList.of(repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
         for (Glob account : deferredAccount) {
           updateDeferredCarDayOnAccountChange(repository, account);
         }
@@ -56,7 +56,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
 
   public void globsReset(GlobRepository repository, Set<GlobType> changedTypes) {
     if (changedTypes.contains(Account.TYPE)) {
-      GlobList deferredAccount = repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()));
+      GlobList deferredAccount = GlobList.of(repository.getAll(Account.TYPE, GlobMatchers.fieldEquals(Account.CARD_TYPE, AccountCardType.DEFERRED.getId())));
       for (Glob account : deferredAccount) {
         updateDeferredCarDayOnAccountChange(repository, account);
       }
@@ -65,19 +65,19 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
 
   private void updateDeferredCarDayOnAccountChange(GlobRepository repository, final Glob account) {
 
-    Glob series = repository.getAll(Series.TYPE, GlobMatchers.and(GlobMatchers.fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
-                                                                  GlobMatchers.fieldEquals(Series.FROM_ACCOUNT, account.get(Account.ID))))
+    Glob series = GlobList.of(repository.getAll(Series.TYPE, GlobMatchers.and(GlobMatchers.fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
+                                                                  GlobMatchers.fieldEquals(Series.FROM_ACCOUNT, account.get(Account.ID)))))
       .getFirst();
     Integer accountId = account.get(Account.ID);
 
     ReadOnlyGlobRepository.MultiFieldIndexed indexOnDeferredCardDay =
       repository.findByIndex(DeferredCardDate.ACCOUNT_AND_DATE, DeferredCardDate.ACCOUNT, accountId);
 
-    GlobList deferredCardDays = indexOnDeferredCardDay.getGlobs();
+    GlobList deferredCardDays = GlobList.of(indexOnDeferredCardDay.getGlobs());
 
     // on creer/detruit des DeferredCardDay suivant les changements sur les mois ou sur
     // l'overture/fermeture du compte
-    GlobList months = repository.getAll(Month.TYPE).sort(Month.ID);
+    GlobList months = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
 
     int startMonth = months.getFirst().get(Month.ID);
     Date openDate = account.get(Account.OPEN_DATE);
@@ -92,7 +92,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
     }
 
     while (startMonth <= endMonth) {
-      GlobList globs = indexOnDeferredCardDay.findByIndex(DeferredCardDate.MONTH, startMonth).getGlobs();
+      GlobList globs = GlobList.of(indexOnDeferredCardDay.findByIndex(DeferredCardDate.MONTH, startMonth).getGlobs());
       if (globs.isEmpty()) {
         repository.create(DeferredCardDate.TYPE,
                           value(DeferredCardDate.ACCOUNT, accountId),
@@ -107,7 +107,7 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
 
     repository.delete(deferredCardDays);
 
-    GlobList newDeferredCardDays = indexOnDeferredCardDay.getGlobs();
+    GlobList newDeferredCardDays = GlobList.of(indexOnDeferredCardDay.getGlobs());
 
     // on met a jour le jour de chaque mois
     ReadOnlyGlobRepository.MultiFieldIndexed seriesIndex = null;
@@ -116,8 +116,8 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
     }
     for (Glob deferredCardDay : newDeferredCardDays) {
       if (seriesIndex != null) {
-        Glob transaction = seriesIndex.findByIndex(Transaction.POSITION_MONTH,
-                                                   deferredCardDay.get(DeferredCardDate.MONTH)).getGlobs().getFirst();
+        Glob transaction = GlobList.of(seriesIndex.findByIndex(Transaction.POSITION_MONTH,
+                                                   deferredCardDay.get(DeferredCardDate.MONTH)).getGlobs()).getFirst();
         if (transaction != null) {
           repository.update(deferredCardDay.getKey(), DeferredCardDate.DAY, transaction.get(Transaction.BANK_DAY));
         }

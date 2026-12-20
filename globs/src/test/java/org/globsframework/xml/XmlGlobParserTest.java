@@ -23,7 +23,7 @@ public class XmlGlobParserTest extends TestCase {
 
   public void testStandardCase() throws Exception {
     parse("<dummyObject id='1' name='foo'/>");
-    GlobList objects = repository.getAll(DummyObject.TYPE);
+    GlobList objects = GlobList.of(repository.getAll(DummyObject.TYPE));
     assertEquals(1, objects.size());
     Glob object = objects.get(0);
     assertEquals(1, object.get(DummyObject.ID).intValue());
@@ -43,7 +43,7 @@ public class XmlGlobParserTest extends TestCase {
 
   public void testGeneratesIntegerIdsIfNeeded() throws Exception {
     parse("<dummyObject name='foo'/>");
-    GlobList objects = repository.getAll(DummyObject.TYPE);
+    GlobList objects = GlobList.of(repository.getAll(DummyObject.TYPE));
     assertEquals(1, objects.size());
     Glob object = objects.get(0);
     assertEquals(100, object.get(DummyObject.ID).intValue());
@@ -168,7 +168,7 @@ public class XmlGlobParserTest extends TestCase {
             "<dummyObject id='2' undefined='toto'/>" +
             "");
 
-      GlobList objects = repository.getAll(DummyObject.TYPE);
+      GlobList objects = GlobList.of(repository.getAll(DummyObject.TYPE));
       assertEquals(2, objects.size());
     repository.get(KeyBuilder.newKey(DummyObject.TYPE, 1));
     repository.get(KeyBuilder.newKey(DummyObject.TYPE, 2));

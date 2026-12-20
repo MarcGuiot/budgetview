@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.actions;
 
+import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import org.globsframework.model.Glob;
 import com.budgetview.desktop.card.NavigationService;
@@ -20,7 +21,7 @@ public class ShowAccountTransactionsInAccountViewAction extends AbstractAction {
 
   public ShowAccountTransactionsInAccountViewAction(Predicate<Glob> matcher, GlobRepository repository, Directory directory) {
     super(Lang.get("showTransactionsInAccountViewAction.text"));
-    this.accounts = repository.getAll(Account.TYPE, matcher).getKeySet();
+    this.accounts = GlobList.of(repository.getAll(Account.TYPE, matcher)).getKeySet();
     this.directory = directory;
   }
 

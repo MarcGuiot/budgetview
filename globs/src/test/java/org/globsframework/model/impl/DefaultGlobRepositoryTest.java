@@ -133,7 +133,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
          "<dummyObject id='3' linkName='obj1'/>");
 
     Glob glob1 = repository.get(getKey(1));
-    GlobTestUtils.assertListEquals(repository.findLinkedTo(glob1, DummyObject.LINK),
+    GlobTestUtils.assertListEquals(GlobList.of(repository.findLinkedTo(glob1, DummyObject.LINK)),
                                    repository,
                                    "<dummyObject id='2'/>" +
                                    "<dummyObject id='3'/>");
@@ -876,7 +876,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     changeListener.assertResetListEquals(DummyObject.TYPE);
     trigger.assertResetListEquals(DummyObject.TYPE);
 
-    GlobList actualObjects = repository.getAll(DummyObject.TYPE);
+    GlobList actualObjects = GlobList.of(repository.getAll(DummyObject.TYPE));
     assertTrue(Arrays.equals(dummyObject3.toArray(), actualObjects.get(0).toArray()));
   }
 
@@ -891,7 +891,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     changeListener.assertResetListEquals(DummyObject.TYPE);
     trigger.assertResetListEquals(DummyObject.TYPE);
 
-    GlobList actualObjects = repository.getAll(DummyObject.TYPE);
+    GlobList actualObjects = GlobList.of(repository.getAll(DummyObject.TYPE));
     TestUtils.assertEquals(Collections.EMPTY_LIST, actualObjects);
   }
 
@@ -1108,16 +1108,16 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
          "<dummyObjectIndex id='1' name='b' uniqueName='name1' value='1.1'/>" +
          "<dummyObjectIndex id='2' name='c' uniqueName='name2' value='2.2'/>");
 
-    GlobList listForName1 = repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name1");
+    GlobList listForName1 = GlobList.of(repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name1"));
     assertEquals(1, listForName1.size());
     Glob dummyObject3 =
       GlobBuilder.init(DummyObjectIndex.TYPE).set(DummyObjectIndex.ID, 3)
         .set(DummyObjectIndex.UNIQUE_NAME, "name3").get();
     repository.reset(new GlobList(dummyObject3), DummyObjectIndex.TYPE);
     assertEquals(1, repository.getAll(DummyObjectIndex.TYPE).size());
-    GlobList shouldBeEmpty = repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name1");
+    GlobList shouldBeEmpty = GlobList.of(repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name1"));
     assertTrue(shouldBeEmpty.isEmpty());
-    GlobList listForName3 = repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name3");
+    GlobList listForName3 = GlobList.of(repository.findByIndex(DummyObjectIndex.UNIQUE_NAME_INDEX, "name3"));
     assertEquals(1, listForName3.size());
   }
 

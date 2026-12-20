@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import java.util.List;
 import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
@@ -29,9 +30,9 @@ public interface ReadOnlyGlobRepository {
   Glob get(Key key)
     throws ItemNotFound;
 
-  GlobList getAll(GlobType... type);
+  List<Glob> getAll(GlobType... type);
 
-  GlobList getAll(GlobType type, Predicate<Glob> matcher);
+  List<Glob> getAll(GlobType type, Predicate<Glob> matcher);
 
   void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception;
 
@@ -45,7 +46,7 @@ public interface ReadOnlyGlobRepository {
 
   Glob[] getSorted(GlobType type, Comparator<Glob> comparator, Predicate<Glob> matcher);
 
-  GlobList findByIndex(Index index, Object value);
+  List<Glob> findByIndex(Index index, Object value);
 
   MultiFieldIndexed findByIndex(MultiFieldIndex uniqueIndex, Field field, Object value);
 
@@ -53,14 +54,14 @@ public interface ReadOnlyGlobRepository {
 
   Glob findLinkTarget(Glob source, Link link);
 
-  GlobList findLinkedTo(Key target, Link link);
+  List<Glob> findLinkedTo(Key target, Link link);
 
-  GlobList findLinkedTo(Glob target, Link link);
+  List<Glob> findLinkedTo(Glob target, Link link);
 
   interface MultiFieldIndexed {
-    GlobList getGlobs();
+    List<Glob> getGlobs();
 
-    GlobList findByIndex(Object value);
+    List<Glob> findByIndex(Object value);
 
     MultiFieldIndexed findByIndex(Field field, Object value);
 

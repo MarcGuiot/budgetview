@@ -29,8 +29,8 @@ public class AccountPositionNotificationHandler implements NotificationHandler {
   public List<Notification> getNotifications(GlobRepository repository, Directory directory) {
     List<Notification> notifications = new ArrayList<Notification>();
     GlobList errors =
-      repository
-        .getAll(AccountPositionError.TYPE, isFalse(AccountPositionError.CLEARED))
+      GlobList.of(repository
+        .getAll(AccountPositionError.TYPE, isFalse(AccountPositionError.CLEARED)))
         .sortSelf(new GlobFieldsComparator(AccountPositionError.UPDATE_DATE, false,
                                            AccountPositionError.ACCOUNT, true));
     for (Glob error : errors) {

@@ -26,8 +26,8 @@ public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
 
         if (values.contains(ProjectItem.USE_SAME_AMOUNTS)) {
           if (item.isTrue(ProjectItem.USE_SAME_AMOUNTS)) {
-            GlobList itemAmounts = repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItemId)
-              .getGlobs()
+            GlobList itemAmounts = GlobList.of(repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItemId)
+              .getGlobs())
               .sort(ProjectItemAmount.MONTH);
             repository.update(key, ProjectItem.PLANNED_AMOUNT,
                               itemAmounts.isEmpty() ? 0.00 : itemAmounts.getFirst().get(ProjectItemAmount.PLANNED_AMOUNT));
@@ -49,8 +49,8 @@ public class ProjectItemToAmountLocalTrigger implements ChangeSetListener {
   }
 
   public static void updateAmountsForPeriod(Glob item, Integer projectItemId, GlobRepository repository) {
-    GlobList itemAmounts = repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItemId)
-      .getGlobs()
+    GlobList itemAmounts = GlobList.of(repository.findByIndex(ProjectItemAmount.PROJECT_ITEM_INDEX, ProjectItemAmount.PROJECT_ITEM, projectItemId)
+      .getGlobs())
       .sort(ProjectItemAmount.MONTH);
     Double[] amounts  = itemAmounts.getValues(ProjectItemAmount.PLANNED_AMOUNT);
     repository.delete(itemAmounts);

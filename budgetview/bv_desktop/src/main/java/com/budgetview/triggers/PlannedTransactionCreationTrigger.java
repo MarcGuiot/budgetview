@@ -26,8 +26,8 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     if (changeSet.containsChanges(UserPreferences.KEY, UserPreferences.MULTIPLE_PLANNED,
                                   UserPreferences.MONTH_FOR_PLANNED, UserPreferences.PERIOD_COUNT_FOR_PLANNED)) {
       Glob currentMonth = repository.get(CurrentMonth.KEY);
-      SortedSet<Integer> seriesIds = repository.getAll(Series.TYPE).getSortedSet(Series.ID);
-      GlobList months = repository.getAll(Month.TYPE);
+      SortedSet<Integer> seriesIds = GlobList.of(repository.getAll(Series.TYPE)).getSortedSet(Series.ID);
+      GlobList months = GlobList.of(repository.getAll(Month.TYPE));
       for (Integer seriesId : seriesIds) {
         for (Glob month : months) {
           if (month.get(Month.ID) >= currentMonth.get(CurrentMonth.LAST_TRANSACTION_MONTH)) {
@@ -279,9 +279,9 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
   }
 
   private static GlobList getPlannedTransactions(Integer series, Integer month, GlobRepository repository) {
-    return repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series)
+    return GlobList.of(repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series)
       .findByIndex(Transaction.POSITION_MONTH, month)
-      .getGlobs()
+      .getGlobs())
       .filter(and(isTrue(Transaction.PLANNED),
                   isNotTrue(Transaction.MIRROR)), repository)
       .sort(Transaction.DAY);
@@ -352,7 +352,7 @@ public class PlannedTransactionCreationTrigger implements ChangeSetListener {
     }
 
     if (Account.MAIN_SUMMARY_ACCOUNT_ID == targetAccount) {
-      Integer[] accountIds = repository.getAll(Account.TYPE, AccountMatchers.activeMainAccountsForPlannedTransactions(monthId)).getSortedArray(Account.ID);
+      Integer[] accountIds = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeMainAccountsForPlannedTransactions(monthId))).getSortedArray(Account.ID);
       AmountMap actualAmounts = getActualsForTargetMonth(series, monthId, repository);
       double[] plannedAmounts = splitAmountBetweenAccounts(amount, accountIds, series.get(Series.ID), currentMonth, repository);
       levelPlannedWhenExceeded(accountIds, plannedAmounts, actualAmounts);

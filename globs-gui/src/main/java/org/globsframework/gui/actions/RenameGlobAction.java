@@ -86,7 +86,7 @@ public class RenameGlobAction extends AbstractAction implements GlobSelectionLis
    */
   protected void validateName(GlobType type, StringField namingField, String name, GlobRepository repository)
     throws InvalidParameter {
-    GlobList objectsWithSameName = repository.getAll(type, GlobMatchers.fieldEquals(namingField, name));
+    GlobList objectsWithSameName = GlobList.of(repository.getAll(type, GlobMatchers.fieldEquals(namingField, name)));
     objectsWithSameName.remove(currentObject);
     if (objectsWithSameName.size() > 0) {
       throw new InvalidParameter(getNameAlreadyExistsMessage(name));

@@ -72,7 +72,7 @@ public class ImportSession {
     this.importService = directory.get(ImportService.class);
     this.localRepository =
       GlobRepositoryBuilder.init(referenceRepository.getIdGenerator())
-        .add(referenceRepository.getAll(AccountUpdateMode.TYPE))
+        .add(GlobList.of(referenceRepository.getAll(AccountUpdateMode.TYPE)))
         .get();
   }
 
@@ -135,7 +135,7 @@ public class ImportSession {
       }
     });
     realAccounts =
-      importRepository.getAll(RealAccount.TYPE, contained(RealAccount.ID, tmpAccountIds))
+      GlobList.of(importRepository.getAll(RealAccount.TYPE, contained(RealAccount.ID, tmpAccountIds)))
         //=>compte carte (debit differé) en premier pour qu'on puisse choisir le compte en target.
         .sort(RealAccount.CARD_TYPE, RealAccount.NAME, RealAccount.NUMBER);
 
@@ -167,7 +167,7 @@ public class ImportSession {
         }
         importRepository.delete(account);
         realAccounts.add(currentRealAccount);
-        importRepository.getAll(ImportedTransaction.TYPE)
+        GlobList.of(importRepository.getAll(ImportedTransaction.TYPE))
           .safeApply(new GlobFunctor() {
             public void run(Glob glob, GlobRepository repository) throws Exception {
               repository.update(glob.getKey(), ImportedTransaction.ACCOUNT, currentRealAccount.get(RealAccount.ID));
@@ -200,7 +200,7 @@ public class ImportSession {
       localRepository.completeChangeSet();
     }
 
-    GlobList importedTransactions = localRepository.getAll(ImportedTransaction.TYPE);
+    GlobList importedTransactions = GlobList.of(localRepository.getAll(ImportedTransaction.TYPE));
 
     if (realAccount == null) {
       currentImportedAccount = RealAccount.deduplicate(currentImportedAccount, localRepository);
@@ -223,7 +223,7 @@ public class ImportSession {
   }
 
   private List<String> getImportedTransactionFormat(final GlobRepository repository) {
-    Set<String> valueSet = repository.getAll(ImportedTransaction.TYPE)
+    Set<String> valueSet = GlobList.of(repository.getAll(ImportedTransaction.TYPE))
       .getValueSet(ImportedTransaction.BANK_DATE);
     DateFormatAnalyzer dateFormatAnalyzer = new DateFormatAnalyzer(TimeService.getToday());
     return dateFormatAnalyzer.parse(valueSet);
@@ -242,7 +242,7 @@ public class ImportSession {
       // Report du solde du fichier sur le compte (LAST_IMPORT_POSITION) et regles propres a chaque
       // banque (La Poste, cartes a debit differe...). Appel retire par erreur en 2016 (a05fe274b).
       BankPluginService bankPluginService = directory.get(BankPluginService.class);
-      GlobList transactions = localRepository.getAll(ImportedTransaction.TYPE);
+      GlobList transactions = GlobList.of(localRepository.getAll(ImportedTransaction.TYPE));
       bankPluginService.apply(currentlySelectedAccount, currentImportedAccount, transactions, referenceRepository,
                               localRepository, importChangeSet);
 
@@ -317,7 +317,7 @@ public class ImportSession {
 
   private GlobList convertImportedTransaction(String selectedDateFormat, Integer accountId) {
     DateFormat dateFormat = new SimpleDateFormat(selectedDateFormat);
-    GlobList importedTransactions = localRepository.getAll(ImportedTransaction.TYPE).sort(ImportedTransaction.ID);
+    GlobList importedTransactions = GlobList.of(localRepository.getAll(ImportedTransaction.TYPE)).sort(ImportedTransaction.ID);
     if (importedTransactions.isEmpty()) {
       return GlobList.EMPTY;
     }
@@ -469,7 +469,7 @@ public class ImportSession {
     for (Glob createdTransaction : createdTransactions) {
       targetRepository.setTarget(createdTransaction.getKey(), Transaction.IMPORT, importKey);
     }
-    GlobList list = targetRepository.getAll(TransactionImport.TYPE, GlobMatchers.isNotNull(TransactionImport.FILE_CONTENT))
+    GlobList list = GlobList.of(targetRepository.getAll(TransactionImport.TYPE, GlobMatchers.isNotNull(TransactionImport.FILE_CONTENT)))
       .sort(TransactionImport.ID);
     int count = 5;
     while (!list.isEmpty() && count != 0) {

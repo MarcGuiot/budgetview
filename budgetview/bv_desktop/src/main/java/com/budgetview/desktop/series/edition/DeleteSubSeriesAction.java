@@ -26,9 +26,9 @@ public class DeleteSubSeriesAction extends MultiSelectionAction {
 
   protected void processClick(GlobList subSeriesList, GlobRepository repository, Directory directory) {
     GlobList transactions =
-      repository.getAll(Transaction.TYPE,
+      GlobList.of(repository.getAll(Transaction.TYPE,
                         fieldIn(Transaction.SUB_SERIES,
-                                subSeriesList.getValueSet(SubSeries.ID)));
+                                subSeriesList.getValueSet(SubSeries.ID))));
     if (!transactions.isEmpty()) {
       DeleteSubSeriesDialog dialog = new DeleteSubSeriesDialog(subSeriesList,
                                                                repository, directory,

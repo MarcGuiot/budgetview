@@ -20,10 +20,10 @@ public class UpdateActiveBudgetTrigger extends DefaultChangeSetListener {
             Integer seriesId = values.get(Transaction.SERIES);
             if (!seriesId.equals(Series.UNCATEGORIZED_SERIES_ID)) {
               Glob transaction = repository.get(key);
-              Glob budget = repository
+              Glob budget = GlobList.of(repository
                 .findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, seriesId)
                 .findByIndex(SeriesBudget.MONTH, transaction.get(Transaction.BUDGET_MONTH))
-                .getGlobs().getFirst();
+                .getGlobs()).getFirst();
               if (budget != null) {
                 if (!budget.isTrue(SeriesBudget.ACTIVE)) {
                   repository.update(budget.getKey(),

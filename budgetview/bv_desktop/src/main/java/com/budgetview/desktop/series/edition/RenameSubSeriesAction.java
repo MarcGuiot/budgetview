@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.edition;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.model.SubSeries;
 import com.budgetview.utils.Lang;
@@ -36,7 +37,7 @@ public class RenameSubSeriesAction extends RenameGlobAction {
     Glob series = repository.findLinkTarget(getCurrentObject(), SubSeries.SERIES);
 
     boolean nameAlreadyUsed =
-      repository.findLinkedTo(series, SubSeries.SERIES)
+      GlobList.of(repository.findLinkedTo(series, SubSeries.SERIES))
         .getValueSet(SubSeries.NAME)
         .contains(name);
 

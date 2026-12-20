@@ -152,7 +152,7 @@ public class SeriesChooserComponentFactory implements RepeatComponentFactory<Glo
     Set<Integer> months = currentTransactions.getValueSet(Transaction.BUDGET_MONTH);
     for (Integer month : months) {
       Glob seriesBudget =
-        seriesBudgets.findByIndex(SeriesBudget.MONTH, month).getGlobs().getFirst();
+        GlobList.of(seriesBudgets.findByIndex(SeriesBudget.MONTH, month).getGlobs()).getFirst();
       if (seriesBudget != null && seriesBudget.isTrue(SeriesBudget.ACTIVE)) {
         atLeastOneIsActivated = true;
         break;

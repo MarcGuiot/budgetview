@@ -100,7 +100,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
   }
 
   private Date getLastImportDate(Set<Integer> selectedAccounts) {
-    GlobList imports = repository.getAll(TransactionImport.TYPE).reverseSort(TransactionImport.IMPORT_DATE);
+    GlobList imports = GlobList.of(repository.getAll(TransactionImport.TYPE)).reverseSort(TransactionImport.IMPORT_DATE);
     if (selectedAccounts.isEmpty()) {
       if (!imports.isEmpty()) {
         return imports.getFirst().get(TransactionImport.IMPORT_DATE);
@@ -129,7 +129,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
 
   private Date getLastTransactionDate(Set<Integer> selectedAccounts) {
     if (selectedAccounts.isEmpty()) {
-      selectedAccounts = repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(getCurrentMonthAsASet())).getValueSet(Account.ID);
+      selectedAccounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(getCurrentMonthAsASet()))).getValueSet(Account.ID);
     }
     for (Integer accountId : selectedAccounts) {
       Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
@@ -193,8 +193,8 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     double savingsAmount = savingsSummary.get(Account.POSITION_WITH_PENDING, 0.00);
     Date savingsAmountDate = savingsSummary.get(Account.POSITION_DATE, TimeService.getToday());
     SortedSet<Integer> months = getCurrentMonthAsASet();
-    GlobList mainAccounts = repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(months));
-    GlobList savingsAccounts = repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedSavingsAccounts(months));
+    GlobList mainAccounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedAccounts(months)));
+    GlobList savingsAccounts = GlobList.of(repository.getAll(Account.TYPE, AccountMatchers.activeUserCreatedSavingsAccounts(months)));
     double totalMainAccounts = 0;
     Date totalMainAccountsDate = TimeService.getToday();
     boolean singleMainAccount;

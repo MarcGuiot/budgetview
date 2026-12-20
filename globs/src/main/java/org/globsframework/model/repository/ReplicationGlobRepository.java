@@ -83,13 +83,13 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public GlobList getAll(GlobType... type) {
-    GlobList globs = super.getAll(type);
+  public List<Glob> getAll(GlobType... type) {
+    GlobList globs = GlobList.of(super.getAll(type));
     globs.addAll(originalRepository.getAll(type));
     return globs;
   }
 
-  public GlobList getAll(GlobType type, final Predicate<Glob> matcher) {
+  public List<Glob> getAll(GlobType type, final Predicate<Glob> matcher) {
     Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
     if (managedTypes.contains(type)) {
       return super.getAll(type, globMatcher);
@@ -140,7 +140,7 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public GlobList findByIndex(Index index, Object value) {
+  public List<Glob> findByIndex(Index index, Object value) {
     if (managedTypes.contains(index.getField().getGlobType())) {
       return super.findByIndex(index, value);
     }
@@ -174,7 +174,7 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public GlobList findLinkedTo(Key target, Link link) {
+  public List<Glob> findLinkedTo(Key target, Link link) {
     if (managedTypes.contains(link.getSourceType())) {
       return super.findLinkedTo(target, link);
     }
@@ -183,7 +183,7 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public GlobList findLinkedTo(Glob target, Link link) {
+  public List<Glob> findLinkedTo(Glob target, Link link) {
     if (managedTypes.contains(link.getSourceType())) {
       return super.findLinkedTo(target, link);
     }
@@ -379,7 +379,7 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
 //    orgRepository.removeChangeListener(listener);
   }
 
-  public void reset(GlobList newGlobs, GlobType... changedTypes) {
+  public void reset(Collection<Glob> newGlobs, GlobType... changedTypes) {
     GlobList localList = new GlobList();
     GlobList remoteList = new GlobList();
     for (Glob glob : newGlobs) {

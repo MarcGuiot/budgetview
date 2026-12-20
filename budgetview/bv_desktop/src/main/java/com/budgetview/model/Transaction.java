@@ -161,10 +161,10 @@ public class Transaction {
                                                   TransactionComparator comparator) {
     Glob[] transactions = new Glob[0];
     int total = 0;
-    GlobList orderedMonth = repository.getAll(Month.TYPE).sort(Month.ID);
+    GlobList orderedMonth = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
     int pendingMonthCount = orderedMonth.size();
     for (Glob month : orderedMonth) {
-      GlobList globs = repository.findByIndex(POSITION_MONTH_INDEX, month.get(Month.ID))
+      GlobList globs = GlobList.of(repository.findByIndex(POSITION_MONTH_INDEX, month.get(Month.ID)))
         .filterSelf(filter, repository);
       if (total + globs.size() > transactions.length) {
         transactions = Utils.copyOf(transactions, total + globs.size() * pendingMonthCount);
@@ -304,12 +304,12 @@ public class Transaction {
   }
 
   public static GlobList getAllForSeries(Integer seriesId, GlobRepository repository) {
-    return repository.findByIndex(SERIES_INDEX, SERIES, seriesId).getGlobs();
+    return GlobList.of(repository.findByIndex(SERIES_INDEX, SERIES, seriesId).getGlobs());
   }
 
   public static GlobList getAllForSeriesAndMonth(Integer seriesId, Integer monthId, GlobRepository repository) {
-    return repository.findByIndex(SERIES_INDEX, SERIES, seriesId)
-      .findByIndex(POSITION_MONTH, monthId).getGlobs();
+    return GlobList.of(repository.findByIndex(SERIES_INDEX, SERIES, seriesId)
+      .findByIndex(POSITION_MONTH, monthId).getGlobs());
   }
 
   public static ImportType getImportType(Glob transaction) {

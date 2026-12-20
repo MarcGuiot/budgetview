@@ -13,7 +13,7 @@ public class AccountSequenceTrigger implements ChangeSetListener {
     if (changeSet.containsChanges(Account.TYPE)) {
       changeSet.safeAccept(Account.TYPE, new ChangeVisitor() {
         public void visitCreation(Key key, FieldValues values) throws Exception {
-          Integer max = repository.getAll(Account.TYPE).getMaxValue(Account.SEQUENCE);
+          Integer max = GlobList.of(repository.getAll(Account.TYPE)).getMaxValue(Account.SEQUENCE);
           if (max == null) {
             max = 0;
           }
@@ -40,7 +40,7 @@ public class AccountSequenceTrigger implements ChangeSetListener {
 
   public static void resetSequence(GlobRepository repository) {
     int sequence = 0;
-    for (Glob account : repository.getAll(Account.TYPE).sortSelf(new AutomaticAccountComparator())) {
+    for (Glob account : GlobList.of(repository.getAll(Account.TYPE)).sortSelf(new AutomaticAccountComparator())) {
       repository.update(account.getKey(), Account.SEQUENCE, sequence++);
     }
   }

@@ -80,7 +80,7 @@ public class ReconciliationWarningPanel {
     if (repository.contains(Transaction.TYPE, TransactionMatchers.transactionsToReconcile())) {
       panel.setVisible(true);
       GlobList transactions =
-        repository.getAll(Transaction.TYPE, TransactionMatchers.transactionsToReconcile());
+        GlobList.of(repository.getAll(Transaction.TYPE, TransactionMatchers.transactionsToReconcile()));
       message.setText(transactions.size() == 1 ?
                       Lang.get("reconciliation.warning.single") :
                       Lang.get("reconciliation.warning.multi", transactions.size()));

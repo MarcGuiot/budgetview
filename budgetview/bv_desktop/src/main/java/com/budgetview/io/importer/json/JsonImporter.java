@@ -111,14 +111,14 @@ public class JsonImporter implements AccountFileImporter {
     String defaultSeriesLabel = Labels.get(defaultSeries);
     GlobList importedSeriesList = new GlobList();
     if (defaultSeries != null) {
-      importedSeriesList = targetRepository.getAll(ImportedSeries.TYPE, fieldEqualsIgnoreCase(ImportedSeries.NAME, defaultSeriesLabel));
+      importedSeriesList = GlobList.of(targetRepository.getAll(ImportedSeries.TYPE, fieldEqualsIgnoreCase(ImportedSeries.NAME, defaultSeriesLabel)));
     }
     Glob series = null;
     if (importedSeriesList.isEmpty()) {
       GlobList seriesList =
-        targetRepository.getAll(Series.TYPE,
+        GlobList.of(targetRepository.getAll(Series.TYPE,
                                 and(fieldEqualsIgnoreCase(Series.NAME, defaultSeriesLabel),
-                                    SeriesMatchers.activeInMonth(Month.getMonthId(Dates.parse(bankDate)))));
+                                    SeriesMatchers.activeInMonth(Month.getMonthId(Dates.parse(bankDate))))));
       if (!seriesList.isEmpty()) {
         series = seriesList.getFirst();
       }

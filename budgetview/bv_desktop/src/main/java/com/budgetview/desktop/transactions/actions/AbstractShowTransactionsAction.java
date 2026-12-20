@@ -36,11 +36,11 @@ public abstract class AbstractShowTransactionsAction extends AbstractAction {
 
   public final void actionPerformed(ActionEvent actionEvent) {
 
-    GlobList months = repository.getAll(Month.TYPE, fieldIn(Month.ID, monthIds));
+    GlobList months = GlobList.of(repository.getAll(Month.TYPE, fieldIn(Month.ID, monthIds)));
     directory.get(SelectionService.class).select(months, Month.TYPE);
 
-    GlobList transactions = repository.getAll(Transaction.TYPE,
-                                              and(fieldIn(Transaction.MONTH, monthIds), matcher));
+    GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE,
+                                              and(fieldIn(Transaction.MONTH, monthIds), matcher)));
     doShow(transactions, directory.get(NavigationService.class));
   }
 

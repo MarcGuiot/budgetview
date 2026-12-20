@@ -1,5 +1,6 @@
 package org.globsframework.model.repository;
 
+import java.util.List;
 import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
@@ -33,11 +34,11 @@ public class GlobRepositoryDecorator implements GlobRepository {
     return getRepository().findUnique(type, values);
   }
 
-  public GlobList getAll(GlobType... type) {
+  public List<Glob> getAll(GlobType... type) {
     return getRepository().getAll(type);
   }
 
-  public GlobList getAll(GlobType type, Predicate<Glob> matcher) {
+  public List<Glob> getAll(GlobType type, Predicate<Glob> matcher) {
     return getRepository().getAll(type, matcher);
   }
 
@@ -57,7 +58,7 @@ public class GlobRepositoryDecorator implements GlobRepository {
     return getRepository().getSorted(type, comparator, matcher);
   }
 
-  public GlobList findByIndex(Index index, Object value) {
+  public List<Glob> findByIndex(Index index, Object value) {
     return getRepository().findByIndex(index, value);
   }
 
@@ -73,11 +74,11 @@ public class GlobRepositoryDecorator implements GlobRepository {
     return getRepository().findLinkTarget(source, link);
   }
 
-  public GlobList findLinkedTo(Key target, Link link) {
+  public List<Glob> findLinkedTo(Key target, Link link) {
     return getRepository().findLinkedTo(target, link);
   }
 
-  public GlobList findLinkedTo(Glob target, Link link) {
+  public List<Glob> findLinkedTo(Glob target, Link link) {
     return getRepository().findLinkedTo(target, link);
   }
 
@@ -197,7 +198,7 @@ public class GlobRepositoryDecorator implements GlobRepository {
     getRepository().completeChangeSetWithoutTriggers();
   }
 
-  public void reset(GlobList newGlobs, GlobType... changedTypes) {
+  public void reset(Collection<Glob> newGlobs, GlobType... changedTypes) {
     getRepository().reset(newGlobs, changedTypes);
   }
 

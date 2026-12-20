@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.actions;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.model.Account;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleGlobAction;
@@ -13,7 +14,7 @@ public class MoveAccountDown extends SingleGlobAction {
   }
 
   protected void processClick(Glob account, GlobRepository repository) {
-    Integer max = repository.getAll(Account.TYPE).getMaxValue(Account.SEQUENCE);
+    Integer max = GlobList.of(repository.getAll(Account.TYPE)).getMaxValue(Account.SEQUENCE);
     if (max == null) {
       max = 0;
     }

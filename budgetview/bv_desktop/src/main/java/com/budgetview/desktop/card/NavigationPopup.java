@@ -1,5 +1,6 @@
 package com.budgetview.desktop.card;
 
+import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.categorization.actions.EditSeriesAction;
@@ -144,7 +145,7 @@ public class NavigationPopup {
     Set<Integer> seriesIds = new HashSet<Integer>();
     for (Key groupKey : objectKeys) {
       Glob group = repository.get(groupKey);
-      seriesIds.addAll(repository.findLinkedTo(group, Series.GROUP).getValueSet(Series.ID));
+      seriesIds.addAll(GlobList.of(repository.findLinkedTo(group, Series.GROUP)).getValueSet(Series.ID));
     }
     GlobUtils.getValues(objectKeys, SeriesGroup.ID);
     Predicate<Glob> matcher = TransactionMatchers.transactionsForSeries(seriesIds);

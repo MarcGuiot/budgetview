@@ -228,8 +228,8 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
     if (mirror != null) {
       seriesIds.add(mirror);
     }
-    return repository.getAll(Transaction.TYPE,
+    return GlobList.of(repository.getAll(Transaction.TYPE,
                              and(fieldIn(Transaction.SERIES, seriesIds),
-                                 isFalse(Transaction.PLANNED)));
+                                 isFalse(Transaction.PLANNED))));
   }
 }

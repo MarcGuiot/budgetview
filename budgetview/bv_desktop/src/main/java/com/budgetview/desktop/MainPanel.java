@@ -195,7 +195,7 @@ public class MainPanel {
   }
 
   private void selectLastMonthWithATransaction(GlobRepository repository, Directory directory) {
-    GlobList transactions = repository.getAll(Transaction.TYPE, isFalse(Transaction.PLANNED));
+    GlobList transactions = GlobList.of(repository.getAll(Transaction.TYPE, isFalse(Transaction.PLANNED)));
     if (transactions.isEmpty()) {
       return;
     }

@@ -262,7 +262,7 @@ public class ProjectEditionView extends View implements GlobSelectionListener {
   }
 
   private Integer getNewItemMonth() {
-    GlobList items = repository.findLinkedTo(repository.find(currentProjectKey), ProjectItem.PROJECT);
+    GlobList items = GlobList.of(repository.findLinkedTo(repository.find(currentProjectKey), ProjectItem.PROJECT));
     if (items.isEmpty()) {
       GlobList selection = selectionService.getSelection(Month.TYPE);
       if (selection.isEmpty()) {

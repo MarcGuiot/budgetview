@@ -65,7 +65,7 @@ public class DeleteSubSeriesDialog {
     functors.add(DeleteSubSeriesFunctors.moveToSeries(series));
 
     Set<Integer> subSeriesIds = subSeriesList.getValueSet(SubSeries.ID);
-    for (Glob subSeries : repository.findLinkedTo(series, SubSeries.SERIES).sort(SubSeries.NAME)) {
+    for (Glob subSeries : GlobList.of(repository.findLinkedTo(series, SubSeries.SERIES)).sort(SubSeries.NAME)) {
       if (!subSeriesIds.contains(subSeries.get(SubSeries.ID))) {
         functors.add(DeleteSubSeriesFunctors.moveToSubSeries(subSeries));
       }
@@ -86,8 +86,8 @@ public class DeleteSubSeriesDialog {
       GlobFunctor functor = (GlobFunctor)combo.getSelectedItem();
       repository.startChangeSet();
       try {
-        repository.getAll(Transaction.TYPE,
-                          fieldIn(Transaction.SUB_SERIES, subSeriesList.getValueSet(SubSeries.ID)))
+        GlobList.of(repository.getAll(Transaction.TYPE,
+                          fieldIn(Transaction.SUB_SERIES, subSeriesList.getValueSet(SubSeries.ID))))
           .safeApply(functor, repository);
         repository.delete(subSeriesList);
       }

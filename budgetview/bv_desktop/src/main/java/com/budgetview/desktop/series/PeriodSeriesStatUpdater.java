@@ -147,7 +147,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
 
   private void initEvolutionFields(int previousMonth, int newMonth) {
     GlobList stats =
-      repository.findByIndex(SeriesStat.MONTH_INDEX, newMonth)
+      GlobList.of(repository.findByIndex(SeriesStat.MONTH_INDEX, newMonth))
         .filterSelf(fieldEquals(SeriesStat.ACCOUNT, selectedAccountId == null ? Account.ALL_SUMMARY_ACCOUNT_ID : selectedAccountId), repository);
     for (Glob stat : stats) {
       SeriesOrGroup seriesOrGroup = SeriesOrGroup.getFromStat(stat);
@@ -307,7 +307,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
     boolean hasActualAmount = false;
     boolean hasPlannedAmountToSet = false;
     GlobList activeStats =
-      repository.findByIndex(SeriesStat.SERIES_INDEX, seriesId);
+      GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, seriesId));
     if (!selectedMonths.isEmpty()) {
       activeStats.filterSelf(fieldContained(SeriesStat.MONTH, selectedMonths.getValueSet(Month.ID)), repository);
     }

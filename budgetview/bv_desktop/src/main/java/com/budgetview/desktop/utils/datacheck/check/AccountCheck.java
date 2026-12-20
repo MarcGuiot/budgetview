@@ -19,10 +19,10 @@ import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
 
 public class AccountCheck {
   public static void accountTotalAlignedWithTransactions(GlobRepository repository, DataCheckReport report) {
-    Glob mainSummaryAccount = repository.getAll(Account.TYPE, fieldEquals(Account.ID, Account.MAIN_SUMMARY_ACCOUNT_ID)).getFirst();
+    Glob mainSummaryAccount = GlobList.of(repository.getAll(Account.TYPE, fieldEquals(Account.ID, Account.MAIN_SUMMARY_ACCOUNT_ID))).getFirst();
 
     Date mainPosDate = mainSummaryAccount.get(Account.POSITION_DATE);
-    GlobList allMainAcounts = repository.getAll(Account.TYPE, fieldEquals(Account.ACCOUNT_TYPE, AccountType.MAIN.getId()));
+    GlobList allMainAcounts = GlobList.of(repository.getAll(Account.TYPE, fieldEquals(Account.ACCOUNT_TYPE, AccountType.MAIN.getId())));
     for (Glob mainAccount : allMainAcounts) {
       Date date = mainAccount.get(Account.POSITION_DATE);
       if (date != null && mainPosDate.before(date)) {

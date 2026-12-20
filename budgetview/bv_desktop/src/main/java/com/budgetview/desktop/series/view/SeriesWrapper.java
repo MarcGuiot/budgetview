@@ -66,8 +66,8 @@ public class SeriesWrapper {
   }
 
   public static GlobList findAll(GlobRepository repository, SeriesWrapperType type, Integer itemId) {
-    return repository.findByIndex(INDEX, SeriesWrapper.ITEM_TYPE, type.getId())
-      .findByIndex(SeriesWrapper.ITEM_ID, itemId).getGlobs();
+    return GlobList.of(repository.findByIndex(INDEX, SeriesWrapper.ITEM_TYPE, type.getId())
+      .findByIndex(SeriesWrapper.ITEM_ID, itemId).getGlobs());
   }
 
   public static boolean isAll(Glob wrapper) {
@@ -198,8 +198,8 @@ public class SeriesWrapper {
   }
 
   private static Glob findUnique(Integer itemId, GlobRepository repository, Integer id) {
-    GlobList globs = repository.findByIndex(INDEX, SeriesWrapper.ITEM_TYPE, id)
-      .findByIndex(SeriesWrapper.ITEM_ID, itemId).getGlobs();
+    GlobList globs = GlobList.of(repository.findByIndex(INDEX, SeriesWrapper.ITEM_TYPE, id)
+      .findByIndex(SeriesWrapper.ITEM_ID, itemId).getGlobs());
     if (globs.size() > 1) {
       throw new ItemAmbiguity("Several elements " + globs);
     }

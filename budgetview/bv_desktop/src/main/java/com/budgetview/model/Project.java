@@ -65,7 +65,7 @@ public class Project {
     if (series == null) {
       return null;
     }
-    GlobList items = repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES));
+    GlobList items = GlobList.of(repository.getAll(ProjectItem.TYPE, linkedTo(series, ProjectItem.SERIES)));
     if (items.isEmpty()) {
       return null;
     }
@@ -89,7 +89,7 @@ public class Project {
   }
 
   public static void sortItems(Glob project, GlobRepository repository) {
-    GlobList items = repository.findLinkedTo(project, ProjectItem.PROJECT)
+    GlobList items = GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT))
       .sortSelf(new GlobFieldsComparator(ProjectItem.FIRST_MONTH, true,
                                          ProjectItem.ID, true));
     int sequenceNumber = 0;
@@ -107,7 +107,7 @@ public class Project {
   }
 
   public static Set<Integer> getSeriesIds(Glob project, GlobRepository repository) {
-    return repository.findLinkedTo(project, ProjectItem.PROJECT).getValueSet(ProjectItem.SERIES);
+    return GlobList.of(repository.findLinkedTo(project, ProjectItem.PROJECT)).getValueSet(ProjectItem.SERIES);
   }
 
   public static void duplicate(Glob project, String newProjectName, int offset, GlobRepository repository) {

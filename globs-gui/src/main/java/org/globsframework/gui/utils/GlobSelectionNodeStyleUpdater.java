@@ -1,5 +1,6 @@
 package org.globsframework.gui.utils;
 
+import org.globsframework.model.GlobList;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
@@ -32,7 +33,7 @@ public class GlobSelectionNodeStyleUpdater<T extends JComponent> implements Glob
   }
 
   public void selectionUpdated(GlobSelection selection) {
-    boolean selected = selection.getAll(key.getGlobType()).contains(key);
+    boolean selected = GlobList.of(selection.getAll(key.getGlobType())).contains(key);
     node.applyStyle(selected ? styleForSelected : styleForUnselected);
   }
 

@@ -1,5 +1,6 @@
 package com.budgetview.functests.accounts;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.functests.utils.LoggedInFunctionalTestCase;
 import com.budgetview.functests.utils.OfxBuilder;
@@ -184,7 +185,7 @@ public class AccountDeletionTest extends LoggedInFunctionalTestCase {
     savingsAccounts.checkNoAccountsSelected();
 
     GlobPrinter.print(repository, Account.TYPE, Series.TYPE);
-    GlobPrinter.print(repository.getAll(SeriesStat.TYPE, fieldEquals(SeriesStat.ACCOUNT, 101)));
+    GlobPrinter.print(GlobList.of(repository.getAll(SeriesStat.TYPE, fieldEquals(SeriesStat.ACCOUNT, 101))));
 
     operations.checkDataIsOk();
   }

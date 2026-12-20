@@ -1,5 +1,6 @@
 package org.globsframework.model.format;
 
+import org.globsframework.model.GlobList;
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
@@ -127,7 +128,7 @@ public class GlobPrinterTest extends TestCase {
 
   private void checkOutput(String expected, GlobType... types) {
     checkRepositoryOutput(expected, types);
-    assertEquals(expected, GlobPrinter.init(repository.getAll()).showOnly(types).toString());
+    assertEquals(expected, GlobPrinter.init(GlobList.of(repository.getAll())).showOnly(types).toString());
   }
 
   private void checkRepositoryOutput(String expected, GlobType... types) {

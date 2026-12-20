@@ -1,5 +1,6 @@
 package org.globsframework.model.indexing.indices;
 
+import java.util.List;
 import org.globsframework.metamodel.Field;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
@@ -66,7 +67,7 @@ public class MiddleLevelIndex implements UpdatableMultiFieldIndex, GlobRepositor
     return downLevels.isEmpty();
   }
 
-  public GlobList getGlobs() {
+  public List<Glob> getGlobs() {
     GlobList globs = new GlobList();
     for (GlobRepository.MultiFieldIndexed multiFieldIndexed : downLevels.values()) {
       globs.addAll(multiFieldIndexed.getGlobs());
@@ -80,7 +81,7 @@ public class MiddleLevelIndex implements UpdatableMultiFieldIndex, GlobRepositor
     }
   }
 
-  public GlobList findByIndex(Object value) {
+  public List<Glob> findByIndex(Object value) {
     GlobRepository.MultiFieldIndexed multiFieldIndexed = downLevels.get(value);
     if (multiFieldIndexed != null) {
       return multiFieldIndexed.getGlobs();

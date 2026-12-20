@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.subseries;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.desktop.series.SeriesEditionDialog;
 import com.budgetview.desktop.series.edition.DeleteSubSeriesAction;
 import com.budgetview.desktop.series.edition.RenameSubSeriesAction;
@@ -94,7 +95,7 @@ public class SubSeriesEditionPanel {
       String name = nameField.getText();
 
       boolean nameAlreadyUsed =
-        repository.findLinkedTo(currentSeries, SubSeries.SERIES)
+        GlobList.of(repository.findLinkedTo(currentSeries, SubSeries.SERIES))
           .getValueSet(SubSeries.NAME)
           .contains(name);
       errorMessage.setVisible(nameAlreadyUsed);

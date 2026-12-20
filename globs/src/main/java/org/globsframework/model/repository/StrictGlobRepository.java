@@ -142,7 +142,7 @@ public class StrictGlobRepository extends GlobRepositoryDecorator {
     }
   }
 
-  public void reset(GlobList newGlobs, GlobType... changedTypes) {
+  public void reset(Collection<Glob> newGlobs, GlobType... changedTypes) {
     try {
       super.reset(newGlobs, changedTypes);
     }

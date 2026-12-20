@@ -50,7 +50,7 @@ public class LocalGlobRepository extends GlobRepositoryDecorator {
 
   public void rollback() {
     aggregator.dispose();
-    GlobList list = reference.getAll(globTypes.toArray(new GlobType[globTypes.size()]));
+    GlobList list = GlobList.of(reference.getAll(globTypes.toArray(new GlobType[globTypes.size()])));
     list.addAll(globs);
     Set<GlobType> globTypes = new HashSet<GlobType>(this.globTypes);
     globTypes.addAll(list.getTypes());

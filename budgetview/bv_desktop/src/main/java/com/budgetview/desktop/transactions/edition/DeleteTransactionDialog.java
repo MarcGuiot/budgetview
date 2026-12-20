@@ -115,7 +115,7 @@ public class DeleteTransactionDialog {
         Glob toDelete = transactions.remove(0);
 
         if (Transaction.isSplitSource(toDelete)) {
-          GlobList parts = repository.findLinkedTo(toDelete, Transaction.SPLIT_SOURCE);
+          GlobList parts = GlobList.of(repository.findLinkedTo(toDelete, Transaction.SPLIT_SOURCE));
           repository.delete(parts);
           transactions.removeAll(parts);
         }

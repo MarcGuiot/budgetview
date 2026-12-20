@@ -89,7 +89,7 @@ public class ShiftTransactionAction extends SingleSelectionAction implements Cha
 //      Integer month = transaction.get(Transaction.BUDGET_MONTH);
 //      Glob deferredCard = repository
 //        .findByIndex(DeferredCardDate.ACCOUNT_AND_DATE, DeferredCardDate.ACCOUNT, account.get(Account.ID))
-//        .findByIndex(DeferredCardDate.MONTH, month).getGlobs().getFirst();
+//GlobList.of(        .findByIndex(DeferredCardDate.MONTH, month).getGlobs()).getFirst();
 //
 //      if (deferredCard != null){
 //        Integer day = deferredCard.get(DeferredCardDate.DAY);

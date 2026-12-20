@@ -1,5 +1,6 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.model.Picture;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
@@ -29,8 +30,8 @@ public class ProjectPicturesDelectionTrigger implements ChangeSetListener {
 
   private void deleteUnusedPictures(GlobRepository repository) {
     Set<Integer> usedPictureIds = new HashSet<Integer>();
-    usedPictureIds.addAll(repository.getAll(Project.TYPE).getValueSet(Project.PICTURE));
-    usedPictureIds.addAll(repository.getAll(ProjectItem.TYPE).getValueSet(ProjectItem.PICTURE));
+    usedPictureIds.addAll(GlobList.of(repository.getAll(Project.TYPE)).getValueSet(Project.PICTURE));
+    usedPictureIds.addAll(GlobList.of(repository.getAll(ProjectItem.TYPE)).getValueSet(ProjectItem.PICTURE));
     usedPictureIds.remove(null);
     repository.delete(Picture.TYPE, not(fieldIn(Picture.ID, usedPictureIds)));
   }

@@ -34,14 +34,14 @@ public class SavingsDateActiveBudgetTrigger extends DefaultChangeSetListener {
     if (!AccountType.SAVINGS.getId().equals(account.get(Account.ACCOUNT_TYPE))){
       return;
     }
-    GlobList list = repository.getAll(Series.TYPE,
+    GlobList list = GlobList.of(repository.getAll(Series.TYPE,
                                       and(fieldEquals(Series.BUDGET_AREA, BudgetArea.TRANSFER.getId()),
                                           or(fieldEquals(Series.FROM_ACCOUNT, account.get(Account.ID)),
-                                             fieldEquals(Series.TO_ACCOUNT, account.get(Account.ID)))));
+                                             fieldEquals(Series.TO_ACCOUNT, account.get(Account.ID))))));
     for (Glob series : list) {
       Pair<Integer,Integer> month = Account.getValidMonth(series, repository);
       ReadOnlyGlobRepository.MultiFieldIndexed index = repository.findByIndex(SeriesBudget.SERIES_INDEX, SeriesBudget.SERIES, series.get(Series.ID));
-      GlobList seriesBudget = index.getGlobs();
+      GlobList seriesBudget = GlobList.of(index.getGlobs());
       for (Glob budget : seriesBudget) {
         int monthId = budget.get(SeriesBudget.MONTH);
         boolean isActive = budget.get(SeriesBudget.ACTIVE);

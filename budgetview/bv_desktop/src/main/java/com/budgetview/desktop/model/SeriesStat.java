@@ -226,7 +226,7 @@ public class SeriesStat {
   }
 
   public static GlobList getAllSummarySeriesForMonth(Integer monthId, GlobRepository repository) {
-    return repository.findByIndex(SeriesStat.MONTH_INDEX, monthId)
+    return GlobList.of(repository.findByIndex(SeriesStat.MONTH_INDEX, monthId))
       .filter(GlobMatchers.and(fieldEquals(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID),
                                fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId())),
               repository);
@@ -254,10 +254,10 @@ public class SeriesStat {
   }
 
   public static GlobList getAllSummariesForSeries(Integer[] selectedMonths, GlobRepository sourceRepository) {
-    return sourceRepository.getAll(SeriesStat.TYPE,
+    return GlobList.of(sourceRepository.getAll(SeriesStat.TYPE,
                                    and(fieldEquals(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID),
                                        fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId()),
-                                       fieldIn(SeriesStat.MONTH, selectedMonths)));
+                                       fieldIn(SeriesStat.MONTH, selectedMonths))));
   }
 
 
@@ -266,7 +266,7 @@ public class SeriesStat {
   }
 
   public static GlobList getAllSummaryMonths(Integer targetId, SeriesType type, GlobRepository repository) {
-    return repository.findByIndex(SeriesStat.SERIES_INDEX, targetId)
+    return GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, targetId))
       .filterSelf(and(fieldEquals(SeriesStat.ACCOUNT, Account.ALL_SUMMARY_ACCOUNT_ID),
                       fieldEquals(SeriesStat.TARGET_TYPE, type.getId())),
                   repository);
@@ -316,13 +316,13 @@ public class SeriesStat {
 
   public static void deleteAllForSeries(Glob series, GlobRepository repository) {
     repository.delete(
-      repository.findByIndex(SeriesStat.SERIES_INDEX, series.get(Series.ID))
+      GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, series.get(Series.ID)))
         .filterSelf(fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId()), repository));
   }
 
   public static void deleteAllForSeriesAndMonth(Integer seriesId, Integer monthId, GlobRepository repository) {
     repository.delete(
-      repository.findByIndex(SeriesStat.SERIES_INDEX, seriesId)
+      GlobList.of(repository.findByIndex(SeriesStat.SERIES_INDEX, seriesId))
         .filterSelf(and(fieldEquals(SeriesStat.TARGET_TYPE, SeriesType.SERIES.getId()),
                         fieldEquals(SeriesStat.MONTH, monthId)), repository));
   }

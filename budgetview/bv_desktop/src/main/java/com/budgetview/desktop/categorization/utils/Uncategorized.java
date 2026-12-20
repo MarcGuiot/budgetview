@@ -35,7 +35,7 @@ public class Uncategorized {
 
   private static GlobList getTransactions(Integer monthId, GlobRepository repository) {
     ReadOnlyGlobRepository.MultiFieldIndexed index = repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID);
-    GlobList prefiltered = index.findByIndex(Transaction.POSITION_MONTH, Month.previous(monthId)).getGlobs();
+    GlobList prefiltered = GlobList.of(index.findByIndex(Transaction.POSITION_MONTH, Month.previous(monthId)).getGlobs());
     prefiltered.addAll(index.findByIndex(Transaction.POSITION_MONTH, monthId).getGlobs());
     prefiltered.addAll(index.findByIndex(Transaction.POSITION_MONTH, Month.next(monthId)).getGlobs());
     return prefiltered
@@ -44,23 +44,23 @@ public class Uncategorized {
   }
 
   public static GlobList getTransactions(Set<Integer> selectedMonthIds, GlobRepository repository) {
-    return repository.getAll(Transaction.TYPE,
+    return GlobList.of(repository.getAll(Transaction.TYPE,
                              and(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID),
                                  TransactionMatchers.userCreated(),
-                                 fieldIn(Transaction.MONTH, selectedMonthIds)));
+                                 fieldIn(Transaction.MONTH, selectedMonthIds))));
   }
 
   public static GlobList getTransactions(GlobRepository repository) {
-    return repository.getAll(Transaction.TYPE,
+    return GlobList.of(repository.getAll(Transaction.TYPE,
                              and(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID),
-                                 TransactionMatchers.userCreated()));
+                                 TransactionMatchers.userCreated())));
   }
 
   public static Level getLevel(Set<Integer> selectedMonths, boolean filterOnCurrentMonth, GlobRepository repository) {
     Predicate<Glob> monthFilter =
       filterOnCurrentMonth ? GlobMatchers.fieldIn(Transaction.MONTH, selectedMonths) : GlobMatchers.ALL;
     GlobList transactions =
-      repository.getAll(Transaction.TYPE, and(TransactionMatchers.realTransactions(), monthFilter));
+      GlobList.of(repository.getAll(Transaction.TYPE, and(TransactionMatchers.realTransactions(), monthFilter)));
 
 //    GlobList transactions =
 //      filterOnCurrentMonth ? getTransactions(selectedMonths, repository) : getTransactions(repository);
