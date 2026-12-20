@@ -1,12 +1,13 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.model.utils.GlobConstantContainer;
@@ -23,10 +24,8 @@ public enum NumericDateType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   public static StringField FORMAT;
@@ -45,7 +44,12 @@ public enum NumericDateType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(NumericDateType.class, "numericDateType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("numericDateType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    FORMAT = builder.declareStringField("format");
+    MESSAGE_FORMAT = builder.declareStringField("messageFormat");
+    TYPE = builder.build();
   }
 
   public Glob getGlob() {

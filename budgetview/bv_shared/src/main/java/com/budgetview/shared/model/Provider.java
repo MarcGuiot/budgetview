@@ -1,13 +1,14 @@
 package com.budgetview.shared.model;
 
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.core.utils.exceptions.ItemNotFound;
 
@@ -20,10 +21,8 @@ public enum Provider implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   private final int id;
@@ -35,7 +34,10 @@ public enum Provider implements GlobConstantContainer {
   }
 
   static {
-    GlobTypeLoader.init(Provider.class, "provider");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("provider");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    TYPE = builder.build();
   }
 
   public Glob getGlob() {

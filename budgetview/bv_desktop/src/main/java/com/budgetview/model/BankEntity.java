@@ -1,15 +1,15 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.exceptions.ItemAmbiguity;
@@ -27,17 +27,12 @@ public class BankEntity {
 
   public static GlobType TYPE;
 
-  @Key
-  @NoObfuscation
   public static IntegerField ID;
 
-  @NamingField
-  @NoObfuscation
   public static StringField LABEL;
 
-  @Target(Bank.class)
-  @NoObfuscation
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   public static StringField URL;
 
@@ -50,7 +45,15 @@ public class BankEntity {
   }
 
   static {
-    TypeLoader.init(BankEntity.class, "bankEntity");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("bankEntity");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB);
+    BANK = builder.declareIntegerField("bank");
+    URL = builder.declareStringField("url");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Integer find(String bankEntityLabel, GlobRepository repository) throws ItemAmbiguity {

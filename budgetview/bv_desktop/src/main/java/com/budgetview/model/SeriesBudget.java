@@ -1,15 +1,19 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.GlobMatchers;
@@ -24,35 +28,39 @@ import static org.globsframework.core.model.FieldValue.value;
 public class SeriesBudget {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Series.class)
-  @Required
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
-  @Target(Month.class)
-  @Required
-  public static LinkField MONTH;
+  public static IntegerField MONTH;
+  public static DirectLink MONTH_LINK;
 
-  @DoublePrecision(4)
   public static DoubleField PLANNED_AMOUNT;
 
-  @DoublePrecision(4)
   public static DoubleField ACTUAL_AMOUNT;
 
-  @DefaultInteger(1)
-  @Required
   public static IntegerField DAY;
 
-  @Required
   public static BooleanField ACTIVE;
 
   public static MultiFieldUniqueIndex SERIES_INDEX;
 
   static {
-    TypeLoader loader = TypeLoader.init(SeriesBudget.class, "seriesBudget");
-    loader.defineMultiFieldUniqueIndex(SERIES_INDEX, SERIES, MONTH);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesBudget");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    SERIES = builder.declareIntegerField("series", Required.UNIQUE_GLOB);
+    MONTH = builder.declareIntegerField("month", Required.UNIQUE_GLOB);
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DoublePrecision.create(4));
+    ACTUAL_AMOUNT = builder.declareDoubleField("actualAmount", DoublePrecision.create(4));
+    DAY = builder.declareIntegerField("day", Required.UNIQUE_GLOB, DefaultInteger.create(1));
+    ACTIVE = builder.declareBooleanField("active", Required.UNIQUE_GLOB);
+    SERIES_INDEX = builder.addMultiFieldUniqueIndex("SERIES_INDEX", SERIES, MONTH);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
+        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static GlobList getAll(Glob series, GlobRepository repository) {

@@ -1,5 +1,10 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.desktop.description.Labels;
 import com.budgetview.desktop.model.SeriesStat;
@@ -8,13 +13,9 @@ import com.budgetview.model.Account;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.SubSeries;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
@@ -32,16 +33,15 @@ import java.util.List;
 public class SeriesWrapper {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(SeriesWrapperType.class)
-  public static LinkField ITEM_TYPE;
+  public static IntegerField ITEM_TYPE;
+  public static DirectLink ITEM_TYPE_LINK;
 
   public static IntegerField ITEM_ID;
 
-  @Target(SeriesWrapper.class)
-  public static LinkField PARENT;
+  public static IntegerField PARENT;
+  public static DirectLink PARENT_LINK;
 
   public static MultiFieldUniqueIndex INDEX;
 
@@ -57,8 +57,17 @@ public class SeriesWrapper {
                                                SAVINGS_POSITION_SUMMARY_ID};
 
   static {
-    TypeLoader loader = TypeLoader.init(SeriesWrapper.class, "seriesWrapper");
-    loader.defineMultiFieldUniqueIndex(INDEX, ITEM_TYPE, ITEM_ID, PARENT);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesWrapper");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    ITEM_TYPE = builder.declareIntegerField("itemType");
+    ITEM_ID = builder.declareIntegerField("itemId");
+    PARENT = builder.declareIntegerField("parent");
+    INDEX = builder.addMultiFieldUniqueIndex("INDEX", ITEM_TYPE, ITEM_ID, PARENT);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ITEM_TYPE_LINK = ITEM_TYPE_LINK != null ? ITEM_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "itemType", false).add(ITEM_TYPE, SeriesWrapperType.ID).publish();
+        PARENT_LINK = PARENT_LINK != null ? PARENT_LINK : linkModel.getDirectLinkBuilder(null, "parent", false).add(PARENT, SeriesWrapper.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob find(GlobRepository repository, SeriesWrapperType type, Integer itemId) {

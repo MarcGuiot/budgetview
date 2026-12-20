@@ -1,44 +1,52 @@
 package org.globsframework.metamodel;
 
-import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.metamodel.annotations.DefaultLong;
+import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
+import org.globsframework.core.metamodel.annotations.DefaultString;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.*;
 
 public class DummyObjectWithDefaultValues {
   public static GlobType TYPE;
 
-  @Key
-  @AutoIncrement
   public static IntegerField ID;
 
-  @DefaultInteger(7)
   public static IntegerField INTEGER;
 
-  @DefaultLong(5l)
   public static LongField LONG;
 
-  @DefaultDouble(3.14159265)
   public static DoubleField DOUBLE;
 
-  @DefaultBoolean(true)
   public static BooleanField BOOLEAN;
 
-  @DefaultDate()
   public static DateField DATE;
 
-  @DefaultDate()
   public static DateTimeField TIMESTAMP;
 
-  @Target(DummyObject.class)
-  @DefaultInteger(1)
-  public static LinkField LINK;
+  public static IntegerField LINK;
+  public static DirectLink LINK_LINK;
 
-  @DefaultString("Hello")
   public static StringField STRING;
 
   static {
-    GlobTypeLoader.init(DummyObjectWithDefaultValues.class);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("dummyObjectWithDefaultValues");
+    ID = builder.declareIntegerField("id", KeyField.ZERO, AutoIncrement.INSTANCE);
+    INTEGER = builder.declareIntegerField("integer", DefaultInteger.create(7));
+    LONG = builder.declareLongField("long", DefaultLong.create(5L));
+    DOUBLE = builder.declareDoubleField("double", DefaultDouble.create(3.14159265));
+    BOOLEAN = builder.declareBooleanField("boolean", DefaultBoolean.create(true));
+    DATE = builder.declareDateField("date"); // @DefaultDate (aujourd'hui) : pas d'équivalent dans le Globs public
+    TIMESTAMP = builder.declareDateTimeField("timestamp");
+    LINK = builder.declareIntegerField("link", DefaultInteger.create(1));
+    STRING = builder.declareStringField("string", DefaultString.create("Hello"));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        LINK_LINK = LINK_LINK != null ? LINK_LINK : linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

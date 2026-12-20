@@ -1,14 +1,15 @@
 package com.budgetview.model.deprecated;
 
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.model.Bank;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -22,16 +23,22 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class Synchro {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Bank.class)
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   public static StringField CODE;
 
   static {
-    TypeLoader.init(Synchro.class, "synchro");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("synchro");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    BANK = builder.declareIntegerField("bank");
+    CODE = builder.declareStringField("code");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

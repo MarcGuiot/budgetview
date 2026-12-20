@@ -1,17 +1,17 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultInteger;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.Glob;
@@ -30,24 +30,17 @@ public class SignpostStatus {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static BooleanField INIT_STARTED;
   public static BooleanField WELCOME_SHOWN;
 
-  @NoObfuscation
   public static BooleanField IMPORT_STARTED;
   public static BooleanField GOTO_CATEGORIZATION_DONE;
-  @NoObfuscation
   public static BooleanField CATEGORIZATION_SELECTION_DONE;
-  @NoObfuscation
   public static BooleanField CATEGORIZATION_AREA_SELECTION_DONE;
-  @NoObfuscation
   public static BooleanField FIRST_CATEGORIZATION_DONE;
-  @NoObfuscation
   public static BooleanField CATEGORIZATION_SKIPPED;
-  @NoObfuscation
   public static BooleanField GOTO_BUDGET_SHOWN;
   public static BooleanField GOTO_BUDGET_DONE;
   public static BooleanField SERIES_AMOUNT_SHOWN;
@@ -56,16 +49,38 @@ public class SignpostStatus {
   public static BooleanField FIRST_RECONCILIATION_DONE;
   public static BooleanField CREATED_TRANSACTIONS_MANUALLY;
 
-  @Target(SignpostSectionType.class)
-  @DefaultInteger(0)
-  public static LinkField CURRENT_SECTION;
+  public static IntegerField CURRENT_SECTION;
+  public static DirectLink CURRENT_SECTION_LINK;
 
   // Reference series for "edit amount" and "edit periodicity" steps
   public static IntegerField AMOUNT_SERIES;
   public static IntegerField PERIODICITY_SERIES;
 
   static {
-    TypeLoader.init(SignpostStatus.class, "signpostStatus");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("signpostStatus");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    INIT_STARTED = builder.declareBooleanField("initStarted");
+    WELCOME_SHOWN = builder.declareBooleanField("welcomeShown");
+    IMPORT_STARTED = builder.declareBooleanField("importStarted");
+    GOTO_CATEGORIZATION_DONE = builder.declareBooleanField("gotoCategorizationDone");
+    CATEGORIZATION_SELECTION_DONE = builder.declareBooleanField("categorizationSelectionDone");
+    CATEGORIZATION_AREA_SELECTION_DONE = builder.declareBooleanField("categorizationAreaSelectionDone");
+    FIRST_CATEGORIZATION_DONE = builder.declareBooleanField("firstCategorizationDone");
+    CATEGORIZATION_SKIPPED = builder.declareBooleanField("categorizationSkipped");
+    GOTO_BUDGET_SHOWN = builder.declareBooleanField("gotoBudgetShown");
+    GOTO_BUDGET_DONE = builder.declareBooleanField("gotoBudgetDone");
+    SERIES_AMOUNT_SHOWN = builder.declareBooleanField("seriesAmountShown");
+    SERIES_AMOUNT_DONE = builder.declareBooleanField("seriesAmountDone");
+    FIRST_RECONCILIATION_SHOWN = builder.declareBooleanField("firstReconciliationShown");
+    FIRST_RECONCILIATION_DONE = builder.declareBooleanField("firstReconciliationDone");
+    CREATED_TRANSACTIONS_MANUALLY = builder.declareBooleanField("createdTransactionsManually");
+    CURRENT_SECTION = builder.declareIntegerField("currentSection", DefaultInteger.create(0));
+    AMOUNT_SERIES = builder.declareIntegerField("amountSeries");
+    PERIODICITY_SERIES = builder.declareIntegerField("periodicitySeries");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        CURRENT_SECTION_LINK = CURRENT_SECTION_LINK != null ? CURRENT_SECTION_LINK : linkModel.getDirectLinkBuilder(null, "currentSection", false).add(CURRENT_SECTION, SignpostSectionType.ID).publish();
+    });
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

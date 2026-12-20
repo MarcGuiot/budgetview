@@ -1,9 +1,10 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.LongField;
 import org.globsframework.core.metamodel.fields.StringField;
@@ -15,7 +16,6 @@ public class AppVersionInformation {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField LATEST_AVALAIBLE_SOFTWARE_VERSION;
@@ -23,7 +23,12 @@ public class AppVersionInformation {
   public static LongField LATEST_BANK_CONFIG_SOFTWARE_VERSION;
 
   static {
-    TypeLoader.init(AppVersionInformation.class, "appVersionInformation");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("appVersionInformation");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    LATEST_AVALAIBLE_SOFTWARE_VERSION = builder.declareStringField("latestAvalaibleSoftwareVersion");
+    LATEST_AVALAIBLE_JAR_VERSION = builder.declareLongField("latestAvalaibleJarVersion");
+    LATEST_BANK_CONFIG_SOFTWARE_VERSION = builder.declareLongField("latestBankConfigSoftwareVersion");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 }

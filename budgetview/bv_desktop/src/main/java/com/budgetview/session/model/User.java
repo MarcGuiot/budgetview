@@ -1,9 +1,10 @@
 package com.budgetview.session.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.JavaStrings;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BytesField;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.StringField;
@@ -17,7 +18,6 @@ public class User {
 
   public static GlobType TYPE;
 
-  @Key
   public static StringField NAME;
   public static BooleanField AUTO_LOG;
   public static BytesField ENCRYPTED_PASSWORD;   // Chiffrement PBE a partir du mot de passe de l'utilisateur.
@@ -26,7 +26,13 @@ public class User {
   public final static byte LASTEST_VERSION = 4;
 
   static {
-    TypeLoader.init(User.class, "user");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("user");
+    NAME = builder.declareStringField("name", KeyField.ZERO);
+    AUTO_LOG = builder.declareBooleanField("autoLog");
+    ENCRYPTED_PASSWORD = builder.declareBytesField("encryptedPassword");
+    LINK_INFO = builder.declareBytesField("linkInfo");
+    IS_REGISTERED_USER = builder.declareBooleanField("isRegisteredUser");
+    TYPE = builder.build();
   }
 
   public static Glob read(SerializedInput input) {

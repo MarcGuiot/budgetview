@@ -1,21 +1,22 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import java.util.function.Predicate;
 import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.index.NotUniqueIndex;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.Glob;
@@ -36,31 +37,23 @@ import static org.globsframework.core.utils.Utils.equal;
 public class SeriesStat {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField TARGET;
 
-  @Key
-  @Target(SeriesType.class)
-  public static LinkField TARGET_TYPE;
+  public static IntegerField TARGET_TYPE;
+  public static DirectLink TARGET_TYPE_LINK;
 
-  @Key
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @Key
-  @Target(Month.class)
-  public static LinkField MONTH;
+  public static IntegerField MONTH;
+  public static DirectLink MONTH_LINK;
 
-  @DefaultDouble(0.0)
   public static DoubleField ACTUAL_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField PLANNED_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField REMAINING_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField OVERRUN_AMOUNT;
 
   public static DoubleField SUMMARY_AMOUNT;
@@ -71,9 +64,25 @@ public class SeriesStat {
   public static NotUniqueIndex SERIES_INDEX;
 
   static {
-    TypeLoader loader = TypeLoader.init(SeriesStat.class, "seriesStat");
-    loader.defineNonUniqueIndex(MONTH_INDEX, MONTH);
-    loader.defineNonUniqueIndex(SERIES_INDEX, TARGET);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesStat");
+    TARGET = builder.declareIntegerField("target", KeyField.ZERO);
+    TARGET_TYPE = builder.declareIntegerField("targetType", KeyField.ONE);
+    ACCOUNT = builder.declareIntegerField("account", KeyField.TWO);
+    MONTH = builder.declareIntegerField("month", KeyField.THREE);
+    ACTUAL_AMOUNT = builder.declareDoubleField("actualAmount", DefaultDouble.create(0.0));
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.0));
+    REMAINING_AMOUNT = builder.declareDoubleField("remainingAmount", DefaultDouble.create(0.0));
+    OVERRUN_AMOUNT = builder.declareDoubleField("overrunAmount", DefaultDouble.create(0.0));
+    SUMMARY_AMOUNT = builder.declareDoubleField("summaryAmount");
+    ACTIVE = builder.declareBooleanField("active");
+    MONTH_INDEX = builder.addNotUniqueIndex("MONTH_INDEX", MONTH);
+    SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", TARGET);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        TARGET_TYPE_LINK = TARGET_TYPE_LINK != null ? TARGET_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish();
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static BudgetArea getBudgetArea(org.globsframework.core.model.Key seriesStatKey, GlobRepository repository) {

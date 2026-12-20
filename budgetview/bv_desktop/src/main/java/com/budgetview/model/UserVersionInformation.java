@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.LongField;
 import org.globsframework.core.metamodel.fields.StringField;
@@ -23,7 +24,6 @@ public class UserVersionInformation {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField CURRENT_SOFTWARE_VERSION;
@@ -31,7 +31,12 @@ public class UserVersionInformation {
   public static LongField CURRENT_BANK_CONFIG_VERSION;
 
   static {
-    TypeLoader.init(UserVersionInformation.class, "versionInformation");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("versionInformation");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    CURRENT_SOFTWARE_VERSION = builder.declareStringField("currentSoftwareVersion");
+    CURRENT_JAR_VERSION = builder.declareLongField("currentJarVersion");
+    CURRENT_BANK_CONFIG_VERSION = builder.declareLongField("currentBankConfigVersion");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
   public static class Serializer implements GlobSerializer {

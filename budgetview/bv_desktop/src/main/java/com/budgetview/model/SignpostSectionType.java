@@ -1,11 +1,12 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.core.utils.exceptions.ItemNotFound;
@@ -21,13 +22,14 @@ public enum SignpostSectionType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
   int id;
   private int nextId;
 
   static {
-    TypeLoader.init(SignpostSectionType.class, "signpostSectionType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("signpostSectionType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   SignpostSectionType(int id, int nextId) {

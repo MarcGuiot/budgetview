@@ -1,13 +1,15 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.utils.GlobBuilder;
@@ -17,9 +19,8 @@ import static org.globsframework.core.model.FieldValue.value;
 public class SeriesShape {
   public static GlobType TYPE;
 
-  @Target(Series.class)
-  @org.globsframework.core.metamodel.annotations.Key
-  public static LinkField SERIES_ID;
+  public static IntegerField SERIES_ID;
+  public static DirectLink SERIES_ID_LINK;
   //attention PERCENT_1 doit etre le field numero 1...
   public static IntegerField PERCENT_1; // 1->4     1->5    1->6
   public static IntegerField PERCENT_2; // 5->8     6->10   7->12
@@ -36,7 +37,25 @@ public class SeriesShape {
   public static IntegerField FIXED_DATE;
 
   static {
-    TypeLoader.init(SeriesShape.class, "seriesShape");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesShape");
+    SERIES_ID = builder.declareIntegerField("seriesId", KeyField.ZERO);
+    PERCENT_1 = builder.declareIntegerField("percent1");
+    PERCENT_2 = builder.declareIntegerField("percent2");
+    PERCENT_3 = builder.declareIntegerField("percent3");
+    PERCENT_4 = builder.declareIntegerField("percent4");
+    PERCENT_5 = builder.declareIntegerField("percent5");
+    PERCENT_6 = builder.declareIntegerField("percent6");
+    PERCENT_7 = builder.declareIntegerField("percent7");
+    PERCENT_8 = builder.declareIntegerField("percent8");
+    PERCENT_9 = builder.declareIntegerField("percent9");
+    PERCENT_10 = builder.declareIntegerField("percent10");
+    TOTAL = builder.declareDoubleField("total");
+    LAST_MONTH = builder.declareIntegerField("lastMonth");
+    FIXED_DATE = builder.declareIntegerField("fixedDate");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        SERIES_ID_LINK = SERIES_ID_LINK != null ? SERIES_ID_LINK : linkModel.getDirectLinkBuilder(null, "seriesId", false).add(SERIES_ID, Series.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static IntegerField getField(int period) {

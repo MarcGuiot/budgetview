@@ -1,14 +1,14 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.fields.BytesField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.exceptions.InvalidFormat;
 import org.globsframework.core.utils.exceptions.ItemNotFound;
@@ -32,14 +32,15 @@ public class Picture {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Required
   public static BytesField IMAGE_DATA;
 
   static {
-    TypeLoader.init(Picture.class, "picture");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("picture");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    IMAGE_DATA = builder.declareBytesField("imageData", Required.UNIQUE_GLOB);
+    TYPE = builder.build();
   }
 
   public static void setIcon(org.globsframework.core.model.Key key, LinkField link, GlobRepository repository, Image image, Dimension maxSize) throws InvalidFormat {

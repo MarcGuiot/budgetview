@@ -1,13 +1,14 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.desktop.accounts.utils.MonthDay;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -20,23 +21,32 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class DeferredCardDate {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @Target(Month.class)
-  public static LinkField MONTH;
+  public static IntegerField MONTH;
+  public static DirectLink MONTH_LINK;
 
-  @Target(MonthDay.class)
-  public static LinkField DAY;
+  public static IntegerField DAY;
+  public static DirectLink DAY_LINK;
 
   public static MultiFieldUniqueIndex ACCOUNT_AND_DATE;
 
   static {
-    TypeLoader loader = TypeLoader.init(DeferredCardDate.class, "DeferredCardDate");
-    loader.defineMultiFieldUniqueIndex(ACCOUNT_AND_DATE, ACCOUNT, MONTH);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("DeferredCardDate");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    ACCOUNT = builder.declareIntegerField("account");
+    MONTH = builder.declareIntegerField("month");
+    DAY = builder.declareIntegerField("day");
+    ACCOUNT_AND_DATE = builder.addMultiFieldUniqueIndex("ACCOUNT_AND_DATE", ACCOUNT, MONTH);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+        DAY_LINK = DAY_LINK != null ? DAY_LINK : linkModel.getDirectLinkBuilder(null, "day", false).add(DAY, MonthDay.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

@@ -1,12 +1,13 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.utils.Dates;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
 
@@ -18,14 +19,17 @@ public class LogPeriod {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static DateField FIRST_DATE;
   public static DateField LAST_DATE;
 
   static {
-    GlobTypeLoader.init(LogPeriod.class);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("logPeriod");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    FIRST_DATE = builder.declareDateField("firstDate");
+    LAST_DATE = builder.declareDateField("lastDate");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(LogPeriod.TYPE, 1);
   }
 

@@ -1,32 +1,38 @@
 package com.budgetview.desktop.model;
 
-import com.budgetview.model.Account;
-import com.budgetview.model.util.TypeLoader;
-import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
 import org.globsframework.core.metamodel.annotations.DefaultInteger;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import com.budgetview.model.Account;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 
 public class PeriodAccountStat {
   public static GlobType TYPE;
 
-  @Key
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @DefaultBoolean(true)
   public static BooleanField OK;
 
-  @DefaultInteger(0)
   public static IntegerField UNCATEGORIZED_COUNT;
 
   public static IntegerField SEQUENCE;
 
   static {
-    TypeLoader.init(PeriodAccountStat.class, "periodAccountStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("periodAccountStat");
+    ACCOUNT = builder.declareIntegerField("account", KeyField.ZERO);
+    OK = builder.declareBooleanField("ok", DefaultBoolean.create(true));
+    UNCATEGORIZED_COUNT = builder.declareIntegerField("uncategorizedCount", DefaultInteger.create(0));
+    SEQUENCE = builder.declareIntegerField("sequence");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

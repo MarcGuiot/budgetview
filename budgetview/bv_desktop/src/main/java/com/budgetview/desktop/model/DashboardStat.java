@@ -1,10 +1,10 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.DoubleField;
@@ -18,12 +18,10 @@ public class DashboardStat {
   public static final Integer SINGLETON_ID = 0;
   public static org.globsframework.core.model.Key KEY;
 
-  @Key
   public static IntegerField ID;
 
   public static IntegerField DAYS_SINCE_LAST_IMPORT;
 
-  @Target(WeatherType.class)
   public static IntegerField WEATHER;
 
   public static IntegerField LAST_FORECAST_MONTH;
@@ -40,7 +38,20 @@ public class DashboardStat {
   public static BooleanField SHOW_ALL_ACCOUNTS;
 
   static {
-    TypeLoader.init(DashboardStat.class, "dashboardStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("dashboardStat");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    DAYS_SINCE_LAST_IMPORT = builder.declareIntegerField("daysSinceLastImport");
+    WEATHER = builder.declareIntegerField("weather");
+    LAST_FORECAST_MONTH = builder.declareIntegerField("lastForecastMonth");
+    UNCATEGORIZED_COUNT = builder.declareIntegerField("uncategorizedCount");
+    REMAINDER = builder.declareDoubleField("remainder");
+    TOTAL_MAIN_ACCOUNTS = builder.declareDoubleField("totalMainAccounts");
+    SINGLE_MAIN_ACCOUNT = builder.declareBooleanField("singleMainAccount");
+    TOTAL_MAIN_ACCOUNTS_DATE = builder.declareDateField("totalMainAccountsDate");
+    TOTAL_ALL_ACCOUNTS = builder.declareDoubleField("totalAllAccounts");
+    TOTAL_ALL_ACCOUNTS_DATE = builder.declareDateField("totalAllAccountsDate");
+    SHOW_ALL_ACCOUNTS = builder.declareBooleanField("showAllAccounts");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

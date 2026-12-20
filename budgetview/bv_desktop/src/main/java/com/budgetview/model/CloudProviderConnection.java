@@ -1,15 +1,16 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -23,30 +24,39 @@ public class CloudProviderConnection {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Provider.class)
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
   public static IntegerField PROVIDER_CONNECTION_ID;
 
-  @Target(Bank.class)
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   public static StringField BANK_NAME;
 
-  @DefaultBoolean(false)
   public static BooleanField INITIALIZED;
 
-  @DefaultBoolean(false)
   public static BooleanField PASSWORD_ERROR;
 
-  @DefaultBoolean(false)
   public static BooleanField ACTION_NEEDED;
 
   static {
-    TypeLoader.init(CloudProviderConnection.class, "cloudProviderConnection");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("cloudProviderConnection");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_CONNECTION_ID = builder.declareIntegerField("providerConnectionId");
+    BANK = builder.declareIntegerField("bank");
+    BANK_NAME = builder.declareStringField("bankName");
+    INITIALIZED = builder.declareBooleanField("initialized", DefaultBoolean.create(false));
+    PASSWORD_ERROR = builder.declareBooleanField("passwordError", DefaultBoolean.create(false));
+    ACTION_NEEDED = builder.declareBooleanField("actionNeeded", DefaultBoolean.create(false));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

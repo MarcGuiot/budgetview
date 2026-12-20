@@ -1,12 +1,13 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
@@ -24,10 +25,8 @@ public enum AccountCardType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   private String name;
@@ -39,7 +38,10 @@ public enum AccountCardType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(AccountCardType.class, "accountCardType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("accountCardType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    TYPE = builder.build();
   }
 
   public Glob getGlob() {

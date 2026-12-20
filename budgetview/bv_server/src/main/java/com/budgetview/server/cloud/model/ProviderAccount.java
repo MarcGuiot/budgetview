@@ -1,12 +1,14 @@
 package com.budgetview.server.cloud.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.GlobRepository;
@@ -18,11 +20,10 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class ProviderAccount {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Provider.class)
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
   public static IntegerField PROVIDER_CONNECTION;
 
@@ -45,7 +46,23 @@ public class ProviderAccount {
   public static BooleanField DELETED;
 
   static {
-    GlobTypeLoader.init(ProviderAccount.class, "providerAccount");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("providerAccount");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_CONNECTION = builder.declareIntegerField("providerConnection");
+    PROVIDER_BANK_ID = builder.declareIntegerField("providerBankId");
+    PROVIDER_BANK_NAME = builder.declareStringField("providerBankName");
+    NAME = builder.declareStringField("name");
+    NUMBER = builder.declareStringField("number");
+    POSITION = builder.declareDoubleField("position");
+    POSITION_MONTH = builder.declareIntegerField("positionMonth");
+    POSITION_DAY = builder.declareIntegerField("positionDay");
+    ACCOUNT_TYPE = builder.declareStringField("accountType");
+    DELETED = builder.declareBooleanField("deleted");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

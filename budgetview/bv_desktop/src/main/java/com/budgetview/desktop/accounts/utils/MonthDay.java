@@ -1,17 +1,19 @@
 package com.budgetview.desktop.accounts.utils;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 
 public class MonthDay {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   static {
-    TypeLoader.init(MonthDay.class, "monthDay");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("monthDay");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 }

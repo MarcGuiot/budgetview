@@ -1,10 +1,11 @@
 package com.budgetview.session.model;
 
-import org.globsframework.support.JavaStrings;
-import com.budgetview.model.util.TypeLoader;
-import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.annotations.MaxSize;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import org.globsframework.support.JavaStrings;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
@@ -16,15 +17,16 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class HiddenUser {
   public static GlobType TYPE;
-  @Key
-  @MaxSize(256)
   public static StringField ENCRYPTED_LINK_INFO; // encodage base64 du LINK_INFO du User retourné par le client
   public static IntegerField USER_ID;
   private static final byte V1 = 1;
   private static final byte V2 = 2;
 
   static {
-    TypeLoader.init(HiddenUser.class, "hiddenUser");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("hiddenUser");
+    ENCRYPTED_LINK_INFO = builder.declareStringField("encryptedLinkInfo", KeyField.ZERO, MaxSize.create(256));
+    USER_ID = builder.declareIntegerField("userId");
+    TYPE = builder.build();
   }
 
   public static Glob read(SerializedInput input) {

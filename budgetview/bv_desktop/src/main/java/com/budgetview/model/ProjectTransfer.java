@@ -1,14 +1,16 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Required;
-import org.globsframework.core.metamodel.annotations.Target;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.Glob;
@@ -21,20 +23,26 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class ProjectTransfer {
   public static GlobType TYPE;
 
-  @Key
-  @Target(ProjectItem.class)
-  public static LinkField PROJECT_ITEM;
+  public static IntegerField PROJECT_ITEM;
+  public static DirectLink PROJECT_ITEM_LINK;
 
-  @Target(Account.class)
-  @Required
-  public static LinkField FROM_ACCOUNT;
+  public static IntegerField FROM_ACCOUNT;
+  public static DirectLink FROM_ACCOUNT_LINK;
 
-  @Target(Account.class)
-  @Required
-  public static LinkField TO_ACCOUNT;
+  public static IntegerField TO_ACCOUNT;
+  public static DirectLink TO_ACCOUNT_LINK;
 
   static {
-    TypeLoader.init(ProjectTransfer.class, "projectTransfer");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("projectTransfer");
+    PROJECT_ITEM = builder.declareIntegerField("projectItem", KeyField.ZERO);
+    FROM_ACCOUNT = builder.declareIntegerField("fromAccount", Required.UNIQUE_GLOB);
+    TO_ACCOUNT = builder.declareIntegerField("toAccount", Required.UNIQUE_GLOB);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROJECT_ITEM_LINK = PROJECT_ITEM_LINK != null ? PROJECT_ITEM_LINK : linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish();
+        FROM_ACCOUNT_LINK = FROM_ACCOUNT_LINK != null ? FROM_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "fromAccount", true).add(FROM_ACCOUNT, Account.ID).publish();
+        TO_ACCOUNT_LINK = TO_ACCOUNT_LINK != null ? TO_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "toAccount", true).add(TO_ACCOUNT, Account.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob getTransferFromItem(FieldValues itemValues, GlobRepository repository) {

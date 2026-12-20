@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -23,11 +24,12 @@ public class Month {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   static {
-    TypeLoader.init(Month.class, "month");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("month");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   public static final String DATE_FORMAT_STRING = "yyyy/MM/dd";

@@ -1,17 +1,18 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.model.Provider;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.Glob;
 
 public class ImportedTransaction {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField DATE;
@@ -38,22 +39,21 @@ public class ImportedTransaction {
 
   public static BooleanField IS_CARD;
 
-  @Target(ImportType.class)
   public static IntegerField IMPORT_TYPE;
 
-  @Target(RealAccount.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @Target(ImportedSeries.class)
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
   public static BooleanField SPLIT;
 
-  @Target(ImportedTransaction.class)
-  public static LinkField SPLIT_SOURCE;
+  public static IntegerField SPLIT_SOURCE;
+  public static DirectLink SPLIT_SOURCE_LINK;
 
-  @Target(Provider.class)
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
   public static IntegerField PROVIDER_ACCOUNT_ID;
 
@@ -64,7 +64,37 @@ public class ImportedTransaction {
   public static BooleanField DELETED;
 
   static {
-    TypeLoader.init(ImportedTransaction.class, "importedTransaction");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("importedTransaction");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    DATE = builder.declareStringField("date");
+    BANK_DATE = builder.declareStringField("bankDate");
+    AMOUNT = builder.declareDoubleField("amount");
+    NOTE = builder.declareStringField("note");
+    SIMPLE_LABEL = builder.declareStringField("simpleLabel");
+    OFX_CHECK_NUM = builder.declareStringField("ofxCheckNum");
+    OFX_NAME = builder.declareStringField("ofxName");
+    OFX_MEMO = builder.declareStringField("ofxMemo");
+    QIF_M = builder.declareStringField("qifM");
+    QIF_P = builder.declareStringField("qifP");
+    BANK_TRANSACTION_TYPE = builder.declareStringField("bankTransactionType");
+    IS_CARD = builder.declareBooleanField("isCard");
+    IMPORT_TYPE = builder.declareIntegerField("importType");
+    ACCOUNT = builder.declareIntegerField("account");
+    SERIES = builder.declareIntegerField("series");
+    SPLIT = builder.declareBooleanField("split");
+    SPLIT_SOURCE = builder.declareIntegerField("splitSource");
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_ACCOUNT_ID = builder.declareIntegerField("providerAccountId");
+    PROVIDER_CONNECTION_ID = builder.declareIntegerField("providerConnectionId");
+    PROVIDER_TRANSACTION_ID = builder.declareIntegerField("providerTransactionId");
+    DELETED = builder.declareBooleanField("deleted");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, RealAccount.ID).publish();
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, ImportedSeries.ID).publish();
+        SPLIT_SOURCE_LINK = SPLIT_SOURCE_LINK != null ? SPLIT_SOURCE_LINK : linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, ImportedTransaction.ID).publish();
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static ImportType getImportType(Glob transaction) {

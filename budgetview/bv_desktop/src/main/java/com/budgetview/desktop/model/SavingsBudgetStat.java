@@ -1,17 +1,18 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
@@ -19,51 +20,60 @@ import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 public class SavingsBudgetStat {
   public static GlobType TYPE;
 
-  @Key @Target(Month.class)
-  public static LinkField MONTH;
+  public static IntegerField MONTH;
+  public static DirectLink MONTH_LINK;
 
-  @Key @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @DefaultDouble(0.0)
   public static DoubleField BEGIN_OF_MONTH_POSITION;
 
-  @DefaultDouble(0.0)
   public static DoubleField END_OF_MONTH_POSITION;
 
-  @DefaultDouble(0.0)
   public static DoubleField BALANCE;
 
   public static DoubleField LAST_KNOWN_ACCOUNT_POSITION;
 
   public static IntegerField LAST_KNOWN_POSITION_DAY;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_IN;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_IN_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_IN_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_IN_PLANNED;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_OUT;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_OUT_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_OUT_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField SAVINGS_OUT_PLANNED;
 
   static {
-    TypeLoader.init(SavingsBudgetStat.class, "savingsBudgetStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("savingsBudgetStat");
+    MONTH = builder.declareIntegerField("month", KeyField.ZERO);
+    ACCOUNT = builder.declareIntegerField("account", KeyField.ONE);
+    BEGIN_OF_MONTH_POSITION = builder.declareDoubleField("beginOfMonthPosition", DefaultDouble.create(0.0));
+    END_OF_MONTH_POSITION = builder.declareDoubleField("endOfMonthPosition", DefaultDouble.create(0.0));
+    BALANCE = builder.declareDoubleField("balance", DefaultDouble.create(0.0));
+    LAST_KNOWN_ACCOUNT_POSITION = builder.declareDoubleField("lastKnownAccountPosition");
+    LAST_KNOWN_POSITION_DAY = builder.declareIntegerField("lastKnownPositionDay");
+    SAVINGS_IN = builder.declareDoubleField("savingsIn", DefaultDouble.create(0.0));
+    SAVINGS_IN_REMAINING = builder.declareDoubleField("savingsInRemaining", DefaultDouble.create(0.0));
+    SAVINGS_IN_OVERRUN = builder.declareDoubleField("savingsInOverrun", DefaultDouble.create(0.0));
+    SAVINGS_IN_PLANNED = builder.declareDoubleField("savingsInPlanned", DefaultDouble.create(0.0));
+    SAVINGS_OUT = builder.declareDoubleField("savingsOut", DefaultDouble.create(0.0));
+    SAVINGS_OUT_REMAINING = builder.declareDoubleField("savingsOutRemaining", DefaultDouble.create(0.0));
+    SAVINGS_OUT_OVERRUN = builder.declareDoubleField("savingsOutOverrun", DefaultDouble.create(0.0));
+    SAVINGS_OUT_PLANNED = builder.declareDoubleField("savingsOutPlanned", DefaultDouble.create(0.0));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish();
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static DoubleField getObserved(BudgetArea budgetArea) {

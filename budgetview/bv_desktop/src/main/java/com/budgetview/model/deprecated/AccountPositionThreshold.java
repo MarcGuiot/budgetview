@@ -1,11 +1,12 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.FieldSetter;
@@ -24,17 +25,18 @@ public class AccountPositionThreshold {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @DefaultDouble(0.0)
   public static DoubleField THRESHOLD;
 
-  @DefaultDouble(50.0)
   public static DoubleField THRESHOLD_FOR_WARN;
 
   static {
-    TypeLoader.init(AccountPositionThreshold.class, "accountBalanceLimit");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("accountBalanceLimit");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    THRESHOLD = builder.declareDoubleField("threshold", DefaultDouble.create(0.0));
+    THRESHOLD_FOR_WARN = builder.declareDoubleField("thresholdForWarn", DefaultDouble.create(50.0));
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

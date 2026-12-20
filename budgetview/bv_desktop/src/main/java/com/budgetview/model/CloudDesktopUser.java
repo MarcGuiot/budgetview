@@ -1,11 +1,12 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.IntegerField;
@@ -25,7 +26,6 @@ public class CloudDesktopUser {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField EMAIL;
@@ -50,7 +50,17 @@ public class CloudDesktopUser {
   }
 
   static {
-    TypeLoader.init(CloudDesktopUser.class, "cloudDesktopUser");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("cloudDesktopUser");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    EMAIL = builder.declareStringField("email");
+    CLOUD_USER_ID = builder.declareIntegerField("cloudUserId");
+    DEVICE_ID = builder.declareIntegerField("deviceId");
+    DEVICE_TOKEN = builder.declareStringField("deviceToken");
+    REGISTERED = builder.declareBooleanField("registered");
+    SYNCHRO_ENABLED = builder.declareBooleanField("synchroEnabled");
+    LAST_UPDATE = builder.declareIntegerField("lastUpdate");
+    SUBSCRIPTION_END_DATE = builder.declareDateField("subscriptionEndDate");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

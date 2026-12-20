@@ -1,31 +1,41 @@
 package com.budgetview.budgea.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 
 public class BudgeaConnectionValue {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(BudgeaConnection.class)
-  public static LinkField CONNECTION;
+  public static IntegerField CONNECTION;
+  public static DirectLink CONNECTION_LINK;
 
-  @Target(BudgeaBankField.class)
-  public static LinkField FIELD;
+  public static IntegerField FIELD;
+  public static DirectLink FIELD_LINK;
 
   public static StringField VALUE;
 
   public static IntegerField SEQUENCE_INDEX;
 
   static {
-    TypeLoader.init(BudgeaConnectionValue.class, "budgeaConnectionValue");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaConnectionValue");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    CONNECTION = builder.declareIntegerField("connection");
+    FIELD = builder.declareIntegerField("field");
+    VALUE = builder.declareStringField("value");
+    SEQUENCE_INDEX = builder.declareIntegerField("sequenceIndex");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        CONNECTION_LINK = CONNECTION_LINK != null ? CONNECTION_LINK : linkModel.getDirectLinkBuilder(null, "connection", false).add(CONNECTION, BudgeaConnection.BANK).publish();
+        FIELD_LINK = FIELD_LINK != null ? FIELD_LINK : linkModel.getDirectLinkBuilder(null, "field", false).add(FIELD, BudgeaBankField.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

@@ -1,13 +1,14 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.model.Bank;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.GlobRepository;
@@ -18,14 +19,19 @@ import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 public class BudgeaBank {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Bank.class)
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   static {
-    TypeLoader.init(BudgeaBank.class, "budgeaBank");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaBank");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    BANK = builder.declareIntegerField("bank");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob findBudgetViewBank(int budgeaId, GlobRepository repository) {

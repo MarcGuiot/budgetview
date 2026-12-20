@@ -1,20 +1,21 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import java.util.function.Predicate;
 import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
@@ -26,56 +27,65 @@ import static org.globsframework.core.model.FieldValue.value;
 public class PeriodSeriesStat {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField TARGET;
 
-  @Key
-  @Target(SeriesType.class)
-  public static LinkField TARGET_TYPE;
+  public static IntegerField TARGET_TYPE;
+  public static DirectLink TARGET_TYPE_LINK;
 
-  @Target(BudgetArea.class)
-  public static LinkField BUDGET_AREA;
+  public static IntegerField BUDGET_AREA;
+  public static DirectLink BUDGET_AREA_LINK;
 
-  @DefaultDouble(0.0)
   public static DoubleField AMOUNT;
 
   public static DoubleField PLANNED_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField PAST_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField FUTURE_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField PAST_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField FUTURE_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField ABS_SUM_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField PREVIOUS_SUMMARY_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField NEW_SUMMARY_AMOUNT;
 
   public static IntegerField PREVIOUS_SUMMARY_MONTH;
   public static IntegerField NEW_SUMMARY_MONTH;
 
-  @DefaultBoolean(false)
   public static BooleanField ACTIVE;
 
-  @DefaultBoolean(true)
   public static BooleanField VISIBLE;
 
-  @DefaultBoolean(false)
   public static BooleanField TO_SET;
 
   static {
-    TypeLoader.init(PeriodSeriesStat.class, "periodSeriesStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("periodSeriesStat");
+    TARGET = builder.declareIntegerField("target", KeyField.ZERO);
+    TARGET_TYPE = builder.declareIntegerField("targetType", KeyField.ONE);
+    BUDGET_AREA = builder.declareIntegerField("budgetArea");
+    AMOUNT = builder.declareDoubleField("amount", DefaultDouble.create(0.0));
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount");
+    PAST_REMAINING = builder.declareDoubleField("pastRemaining", DefaultDouble.create(0.0));
+    FUTURE_REMAINING = builder.declareDoubleField("futureRemaining", DefaultDouble.create(0.0));
+    PAST_OVERRUN = builder.declareDoubleField("pastOverrun", DefaultDouble.create(0.0));
+    FUTURE_OVERRUN = builder.declareDoubleField("futureOverrun", DefaultDouble.create(0.0));
+    ABS_SUM_AMOUNT = builder.declareDoubleField("absSumAmount", DefaultDouble.create(0.0));
+    PREVIOUS_SUMMARY_AMOUNT = builder.declareDoubleField("previousSummaryAmount", DefaultDouble.create(0.0));
+    NEW_SUMMARY_AMOUNT = builder.declareDoubleField("newSummaryAmount", DefaultDouble.create(0.0));
+    PREVIOUS_SUMMARY_MONTH = builder.declareIntegerField("previousSummaryMonth");
+    NEW_SUMMARY_MONTH = builder.declareIntegerField("newSummaryMonth");
+    ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(false));
+    VISIBLE = builder.declareBooleanField("visible", DefaultBoolean.create(true));
+    TO_SET = builder.declareBooleanField("toSet", DefaultBoolean.create(false));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        TARGET_TYPE_LINK = TARGET_TYPE_LINK != null ? TARGET_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "targetType", false).add(TARGET_TYPE, SeriesType.ID).publish();
+        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static boolean isForSeries(Glob periodSeriesStat) {

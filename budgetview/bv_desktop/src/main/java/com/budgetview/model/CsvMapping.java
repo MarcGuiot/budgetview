@@ -1,9 +1,10 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
@@ -17,7 +18,6 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class CsvMapping {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
   
   public static StringField FIELD_NAME;
@@ -25,7 +25,11 @@ public class CsvMapping {
   public static StringField CSV_TYPE_NAME;
 
   static {
-    TypeLoader.init(CsvMapping.class, "csvMapping");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("csvMapping");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    FIELD_NAME = builder.declareStringField("fieldName");
+    CSV_TYPE_NAME = builder.declareStringField("csvTypeName");
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

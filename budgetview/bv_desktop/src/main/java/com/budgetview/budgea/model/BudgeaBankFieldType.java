@@ -1,11 +1,12 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.model.utils.GlobConstantContainer;
@@ -22,10 +23,8 @@ public enum BudgeaBankFieldType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   private String name;
@@ -65,6 +64,9 @@ public enum BudgeaBankFieldType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(BudgeaBankFieldType.class, "budgeaBankFieldType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaBankFieldType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    TYPE = builder.build();
   }
 }

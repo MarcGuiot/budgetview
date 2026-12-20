@@ -1,16 +1,15 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.desktop.time.TimeService;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultInteger;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.Glob;
@@ -26,25 +25,26 @@ public class CurrentMonth {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @DefaultInteger(0)
   public static IntegerField LAST_TRANSACTION_MONTH;
 
-  @DefaultInteger(1)
   public static IntegerField LAST_TRANSACTION_DAY;
 
-  @DefaultInteger(0)
   public static IntegerField CURRENT_MONTH;
 
-  @DefaultInteger(0)
   public static IntegerField CURRENT_DAY;
 
   public static org.globsframework.core.model.Key KEY;
 
   static {
-    TypeLoader.init(CurrentMonth.class, "currentMonth");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("currentMonth");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    LAST_TRANSACTION_MONTH = builder.declareIntegerField("lastTransactionMonth", DefaultInteger.create(0));
+    LAST_TRANSACTION_DAY = builder.declareIntegerField("lastTransactionDay", DefaultInteger.create(1));
+    CURRENT_MONTH = builder.declareIntegerField("currentMonth", DefaultInteger.create(0));
+    CURRENT_DAY = builder.declareIntegerField("currentDay", DefaultInteger.create(0));
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, 0);
   }
 

@@ -1,13 +1,15 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.GlobRepository;
@@ -19,15 +21,19 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class ProjectAccountGraph {
   public static GlobType TYPE;
 
-  @Key
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @DefaultBoolean(true)
   public static BooleanField SHOW;
 
   static {
-    TypeLoader.init(ProjectAccountGraph.class, "projectAccountGraph");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("projectAccountGraph");
+    ACCOUNT = builder.declareIntegerField("account", KeyField.ZERO);
+    SHOW = builder.declareBooleanField("show", DefaultBoolean.create(true));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

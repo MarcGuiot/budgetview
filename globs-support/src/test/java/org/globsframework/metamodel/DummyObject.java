@@ -1,24 +1,20 @@
 package org.globsframework.metamodel;
 
-import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
-import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.annotations.AutoIncrement;
 import org.globsframework.core.metamodel.annotations.NamingField;
-import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.metamodel.index.NotUniqueIndex;
 import org.globsframework.core.metamodel.index.UniqueIndex;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
-import org.globsframework.core.metamodel.annotations.AutoIncrement;
 
 public class DummyObject {
 
   public static GlobType TYPE;
 
-  @Key
-  @AutoIncrement
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   public static DoubleField VALUE;
@@ -28,16 +24,31 @@ public class DummyObject {
   public static DateTimeField TIMESTAMP;
   public static BytesField PASSWORD;
 
-  @Target(DummyObject.class)
-  public static LinkField LINK;
+  public static IntegerField LINK;
+  public static DirectLink LINK_LINK;
 
-  @Target(DummyObject2.class)
-  public static LinkField LINK2;
+  public static IntegerField LINK2;
+  public static DirectLink LINK2_LINK;
 
   public static NotUniqueIndex DATE_INDEX;
 
   static {
-    GlobTypeLoader loader = GlobTypeLoader.init(DummyObject.class);
-    loader.defineNonUniqueIndex(DATE_INDEX, DATE);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("dummyObject");
+    ID = builder.declareIntegerField("id", KeyField.ZERO, AutoIncrement.INSTANCE);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    VALUE = builder.declareDoubleField("value");
+    COUNTER = builder.declareIntegerField("counter");
+    PRESENT = builder.declareBooleanField("present");
+    DATE = builder.declareDateField("date");
+    TIMESTAMP = builder.declareDateTimeField("timestamp");
+    PASSWORD = builder.declareBytesField("password");
+    LINK = builder.declareIntegerField("link");
+    LINK2 = builder.declareIntegerField("link2");
+    DATE_INDEX = builder.addNotUniqueIndex("DATE_INDEX", DATE);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        LINK_LINK = LINK_LINK != null ? LINK_LINK : linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish();
+        LINK2_LINK = LINK2_LINK != null ? LINK2_LINK : linkModel.getDirectLinkBuilder(null, "link2", false).add(LINK2, DummyObject2.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

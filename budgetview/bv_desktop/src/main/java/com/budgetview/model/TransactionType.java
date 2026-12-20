@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
-import org.globsframework.support.ConstantGlobs;
-import com.budgetview.model.util.TypeLoader;
-import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
@@ -32,10 +33,8 @@ public enum TransactionType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
   public static boolean isOfType(Glob transaction, TransactionType type) {
@@ -95,6 +94,9 @@ public enum TransactionType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(TransactionType.class, "transactionType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("transactionType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    TYPE = builder.build();
   }
 }

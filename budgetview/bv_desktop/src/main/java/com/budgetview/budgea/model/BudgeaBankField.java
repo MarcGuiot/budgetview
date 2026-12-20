@@ -1,10 +1,13 @@
 package com.budgetview.budgea.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
 
@@ -12,32 +15,36 @@ public class BudgeaBankField {
 
   public static GlobType TYPE;
 
-  @Key
-  @NoObfuscation
   public static IntegerField ID;
 
-  @Target(BudgeaBank.class)
-  @NoObfuscation
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
-  @NoObfuscation
   public static StringField REGEX;
 
-  @NoObfuscation
   public static StringField NAME;
 
-  @NamingField
-  @NoObfuscation
   public static StringField LABEL;
 
-  @NoObfuscation
-  @Target(BudgeaBankFieldType.class) @Name("type")
-  public static LinkField FIELD_TYPE;
+  public static IntegerField FIELD_TYPE;
+  public static DirectLink FIELD_TYPE_LINK;
 
   public static IntegerField SEQUENCE_INDEX;
 
   static {
-    TypeLoader.init(BudgeaBankField.class, "budgeaBankField");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaBankField");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    BANK = builder.declareIntegerField("bank");
+    REGEX = builder.declareStringField("regex");
+    NAME = builder.declareStringField("name");
+    LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB);
+    FIELD_TYPE = builder.declareIntegerField("type");
+    SEQUENCE_INDEX = builder.declareIntegerField("sequenceIndex");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, BudgeaBank.ID).publish();
+        FIELD_TYPE_LINK = FIELD_TYPE_LINK != null ? FIELD_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "type", false).add(FIELD_TYPE, BudgeaBankFieldType.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static BudgeaBankFieldType getFieldType(Glob field) {
