@@ -27,7 +27,7 @@ public class ColorServiceEditorTest extends UISpecTestCase {
     JPanel panel = editor.getBuilder().load();
     this.panel = new Panel(panel);
     list = this.panel.getListBox();
-    text = this.panel.getInputTextBox("color");
+    text = this.panel.getInputTextBox("colorName");
     colorSetCombo = this.panel.getComboBox();
   }
 

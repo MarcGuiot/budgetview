@@ -194,6 +194,8 @@ public class TestUtils {
   }
 
   public static String getFileName(TestCase test, String extension) {
+    // Le répertoire n'existe pas forcément : il est relatif au module qui lance le test.
+    new File(TMP_DIR).mkdirs();
     int index = 0;
     while (true) {
       String fileName = test.getClass().getSimpleName() + "_" + test.getName().replace(".", "_") + "_" + index;
