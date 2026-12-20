@@ -9,6 +9,7 @@ import org.globsframework.utils.exceptions.UnexpectedApplicationState;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVisitor {
@@ -129,12 +130,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
   }
 
   public void writeJavaString(String value) {
-    if (value == null) {
-      writeBytes(null);
-    }
-    else {
-      writeBytes(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-    }
+    writeUtf8String(value);
   }
 
   public void writeUtf8String(String value) {
@@ -142,12 +138,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeBytes(null);
     }
     else {
-      try {
-        writeBytes(value.getBytes("UTF-8"));
-      }
-      catch (UnsupportedEncodingException e) {
-        throw new InvalidFormat(e);
-      }
+      writeBytes(value.getBytes(StandardCharsets.UTF_8));
     }
   }
 
