@@ -17,7 +17,6 @@ public interface SerializedInput {
 
   double readNotNullDouble();
 
-  String readJavaString();
 
   String readUtf8String();
 

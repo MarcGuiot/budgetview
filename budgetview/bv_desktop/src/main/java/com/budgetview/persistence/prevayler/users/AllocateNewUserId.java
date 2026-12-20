@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler.users;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.CustomSerializable;
 import com.budgetview.persistence.prevayler.CustomSerializableFactory;
 import org.globsframework.utils.directory.Directory;
@@ -43,7 +44,7 @@ public class AllocateNewUserId implements TransactionWithQuery, CustomSerializab
   }
 
   private void readV1(SerializedInput input) {
-    name = input.readJavaString();
+    name = JavaStrings.read(input);
    }
 
   public void write(SerializedOutput output, Directory directory) {

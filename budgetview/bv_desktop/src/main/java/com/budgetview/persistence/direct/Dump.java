@@ -1,5 +1,6 @@
 package com.budgetview.persistence.direct;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.users.PRootDataManager;
 import com.budgetview.session.serialization.SerializedDeltaState;
 import org.globsframework.utils.exceptions.EOFIOFailure;
@@ -38,7 +39,7 @@ public class Dump {
   private void dumpSnapshot(File file) throws FileNotFoundException {
     InputStream inputStream = new YANBuffereInputStream(new FileInputStream(file));
     SerializedInput serializedInput = SerializedInputOutputFactory.init(inputStream);
-    String version = serializedInput.readJavaString();
+    String version = JavaStrings.read(serializedInput);
     if ("2".equals(version)) {
       deserializeSnapshot(serializedInput);
     }
@@ -68,7 +69,7 @@ public class Dump {
   }
 
   private long readJournalVersion(SerializedInput serializedInput) {
-    String s = serializedInput.readJavaString();
+    String s = JavaStrings.read(serializedInput);
     if (!s.equals("Tr")) {
       System.err.println("Missing expected 'Tr'");
       throw new RuntimeException("Missing expected 'Tr'");
@@ -79,7 +80,7 @@ public class Dump {
   public void deserializeJournal(SerializedInput serializedInput) {
     int globTypeCount = serializedInput.readNotNullInt();
     while (globTypeCount > 0) {
-      String globTypeName = serializedInput.readJavaString();
+      String globTypeName = JavaStrings.read(serializedInput);
       int deltaGlobCount = serializedInput.readNotNullInt();
       while (deltaGlobCount > 0) {
         int state = serializedInput.readNotNullInt();
@@ -99,7 +100,7 @@ public class Dump {
   public static void deserializeSnapshot(SerializedInput serializedInput) {
     int globTypeCount = serializedInput.readNotNullInt();
     while (globTypeCount > 0) {
-      String globTypeName = serializedInput.readJavaString();
+      String globTypeName = JavaStrings.read(serializedInput);
       int deltaGlobCount = serializedInput.readNotNullInt();
       while (deltaGlobCount > 0) {
         int id = serializedInput.readNotNullInt();

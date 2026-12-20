@@ -1,5 +1,6 @@
 package com.budgetview.persistence.prevayler;
 
+import org.globsframework.support.JavaStrings;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.serialization.SerializedInput;
 import org.globsframework.utils.serialization.SerializedOutput;
@@ -21,7 +22,7 @@ public class CustomSerializablePolicy implements CustomSerializationPolicy {
   }
 
   public CustomSerializable read(SerializedInput input) throws IOException, ClassNotFoundException {
-    String serializationName = input.readJavaString();
+    String serializationName = JavaStrings.read(input);
     CustomSerializable object = create(serializationName);
     object.read(input, directory);
     return object;
@@ -36,7 +37,7 @@ public class CustomSerializablePolicy implements CustomSerializationPolicy {
   }
 
   public void write(SerializedOutput output, CustomSerializable object) throws IOException {
-    output.writeJavaString(object.getSerializationName());
+    output.writeUtf8String(object.getSerializationName());
     object.write(output, directory);
   }
 

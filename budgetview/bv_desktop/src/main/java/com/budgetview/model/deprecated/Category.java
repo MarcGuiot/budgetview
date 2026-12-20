@@ -1,5 +1,6 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.support.JavaStrings;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -84,8 +85,8 @@ public class Category {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(NAME, input.readJavaString());
-      fieldSetter.set(INNER_NAME, input.readJavaString());
+      fieldSetter.set(NAME, JavaStrings.read(input));
+      fieldSetter.set(INNER_NAME, JavaStrings.read(input));
       fieldSetter.set(MASTER, input.readInteger());
       fieldSetter.set(SYSTEM, input.readBoolean());
     }

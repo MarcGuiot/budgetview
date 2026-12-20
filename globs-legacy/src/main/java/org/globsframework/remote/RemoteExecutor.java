@@ -1,5 +1,6 @@
 package org.globsframework.remote;
 
+import org.globsframework.support.JavaStrings;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobModel;
 import org.globsframework.metamodel.GlobType;
@@ -61,7 +62,7 @@ public class RemoteExecutor {
   public void execute(SerializedInput input) {
     byte type = input.readByte();
     while (type != TAG.NO_MORE.getId()) {
-      GlobType globType = model.getType(input.readJavaString());
+      GlobType globType = model.getType(JavaStrings.read(input));
       if (TAG.CREATE.getId() == type) {
         FieldValues fieldValues = readConstraintValues(globType, input);
         CreateRequest createCreateRequest = requestBuilder.getCreate(globType, fieldValues);
@@ -127,7 +128,7 @@ public class RemoteExecutor {
     }
 
     public void visitString(StringField field) throws Exception {
-      request.update(field, input.readJavaString());
+      request.update(field, JavaStrings.read(input));
     }
 
     public void visitDate(DateField field) throws Exception {

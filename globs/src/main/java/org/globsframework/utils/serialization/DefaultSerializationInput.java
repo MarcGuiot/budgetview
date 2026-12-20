@@ -266,6 +266,10 @@ public class DefaultSerializationInput implements SerializedInput {
     return Double.longBitsToDouble(readNotNullLong());
   }
 
+  /**
+   * Lecture interne des chaînes écrites par l'ancien writeJavaString (UTF-8, ou cp1252 sous Windows).
+   * Hors de l'interface SerializedInput, comme dans le Globs public : ailleurs, JavaStrings.read (globs-support).
+   */
   public String readJavaString() {
     byte[] bytes = readBytes();
     if (bytes == null) {

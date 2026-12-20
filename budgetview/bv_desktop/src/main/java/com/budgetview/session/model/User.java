@@ -1,5 +1,6 @@
 package com.budgetview.session.model;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -56,7 +57,7 @@ public class User {
 
   private static Glob readV1(SerializedInput input) {
     GlobBuilder builder = GlobBuilder.init(TYPE);
-    builder.set(NAME, input.readJavaString());
+    builder.set(NAME, JavaStrings.read(input));
     builder.set(ENCRYPTED_PASSWORD, input.readBytes());
     builder.set(LINK_INFO, input.readBytes());
     builder.set(IS_REGISTERED_USER, input.readBoolean());
@@ -66,7 +67,7 @@ public class User {
 
   private static Glob readV2(SerializedInput input) {
     GlobBuilder builder = GlobBuilder.init(TYPE);
-    builder.set(NAME, input.readJavaString());
+    builder.set(NAME, JavaStrings.read(input));
     builder.set(ENCRYPTED_PASSWORD, input.readBytes());
     builder.set(LINK_INFO, input.readBytes());
     builder.set(IS_REGISTERED_USER, input.readBoolean());
@@ -77,7 +78,7 @@ public class User {
 
   private static Glob readV3(SerializedInput input) {
     GlobBuilder builder = GlobBuilder.init(TYPE);
-    builder.set(NAME, input.readJavaString());
+    builder.set(NAME, JavaStrings.read(input));
     builder.set(AUTO_LOG, input.readBoolean());
     builder.set(ENCRYPTED_PASSWORD, input.readBytes());
     builder.set(LINK_INFO, input.readBytes());

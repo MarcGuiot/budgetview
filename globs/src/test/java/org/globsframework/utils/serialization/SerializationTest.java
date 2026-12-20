@@ -54,7 +54,7 @@ public class SerializationTest extends TestCase {
 
   public void testObjects() throws Exception {
 
-    output.writeJavaString("blah");
+    output.writeUtf8String("blah");
     output.writeBoolean(Boolean.TRUE);
     output.writeDouble(6.33);
     output.writeDate(currentDate);
@@ -62,19 +62,12 @@ public class SerializationTest extends TestCase {
     output.writeLong(666L);
     outputStream.close();
 
-    assertEquals("blah", input.readJavaString());
+    assertEquals("blah", input.readUtf8String());
     assertEquals(Boolean.TRUE, input.readBoolean());
     assertEquals(6.33, input.readDouble().doubleValue());
     assertEquals(currentDate, input.readDate());
     assertEquals(4, input.readInteger().intValue());
     assertEquals(666L, input.readLong().longValue());
-    inputStream.close();
-  }
-
-  public void testJavaStringAccents() throws Exception {
-    output.writeJavaString("Épargne, crédit, dépôt €");
-    outputStream.close();
-    assertEquals("Épargne, crédit, dépôt €", input.readJavaString());
     inputStream.close();
   }
 
@@ -89,7 +82,7 @@ public class SerializationTest extends TestCase {
     Glob glob = GlobBuilder.init(DummyObject.TYPE, createSampleValues()).get();
 
     output.writeGlob(glob);
-    output.writeJavaString("end");
+    output.writeUtf8String("end");
     outputStream.close();
 
     Glob newGlob = input.readGlob(DummyModel.get());
@@ -97,7 +90,7 @@ public class SerializationTest extends TestCase {
 
     assertEquals(glob.getValues(), newGlob.getValues());
     assertEquals(glob.getKey(), newGlob.getKey());
-    assertEquals("end", input.readJavaString());
+    assertEquals("end", input.readUtf8String());
     inputStream.close();
   }
 
@@ -128,7 +121,7 @@ public class SerializationTest extends TestCase {
 
 //  public void testBigWrite() throws Exception {
 //    for (int i = 0; i < 550000; i++){
-//      output.writeJavaString("blah");
+//      output.writeUtf8String("blah");
 //      output.writeBoolean(Boolean.TRUE);
 //      output.writeDouble(6.33);
 //      output.writeDate(currentDate);

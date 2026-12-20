@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -221,8 +222,8 @@ public class Bank {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(NAME, input.readJavaString());
-      fieldSetter.set(URL, input.readJavaString());
+      fieldSetter.set(NAME, JavaStrings.read(input));
+      fieldSetter.set(URL, JavaStrings.read(input));
       fieldSetter.set(USER_CREATED, false);
     }
   }

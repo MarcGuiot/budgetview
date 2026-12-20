@@ -30,7 +30,6 @@ public interface SerializedOutput {
 
   void writeBytes(byte[] value);
 
-  void writeJavaString(String value);
 
   void writeUtf8String(String value);
 

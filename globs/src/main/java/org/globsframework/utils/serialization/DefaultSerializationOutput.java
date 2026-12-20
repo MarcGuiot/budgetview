@@ -22,7 +22,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
   }
 
   public void writeGlob(Glob glob) {
-    writeJavaString(glob.getType().getName());
+    writeUtf8String(glob.getType().getName());
     for (Field field : glob.getType().getFields()) {
       field.safeVisit(new OutputStreamFieldVisitor(glob));
     }
@@ -129,10 +129,6 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
     }
   }
 
-  public void writeJavaString(String value) {
-    writeUtf8String(value);
-  }
-
   public void writeUtf8String(String value) {
     if (value == null) {
       writeBytes(null);
@@ -189,21 +185,21 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
   }
 
   public void visitCreation(Key key, FieldValues values) throws Exception {
-    writeJavaString(key.getGlobType().getName());
+    writeUtf8String(key.getGlobType().getName());
     writeValues(key);
     writeByte(1);
     writeValues(values);
   }
 
   public void visitUpdate(Key key, FieldValuesWithPrevious values) throws Exception {
-    writeJavaString(key.getGlobType().getName());
+    writeUtf8String(key.getGlobType().getName());
     writeValues(key);
     writeByte(2);
     writeValues(values);
   }
 
   public void visitDeletion(Key key, FieldValues values) throws Exception {
-    writeJavaString(key.getGlobType().getName());
+    writeUtf8String(key.getGlobType().getName());
     writeValues(key);
     writeByte(3);
     writeValues(values);
@@ -229,7 +225,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
     }
 
     public void visitString(StringField field, String value) throws Exception {
-      writeJavaString(value);
+      writeUtf8String(value);
     }
 
     public void visitDate(DateField field, Date value) throws Exception {
@@ -279,7 +275,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
     }
 
     public void visitString(StringField field, String value) throws Exception {
-      writeJavaString(value);
+      writeUtf8String(value);
     }
 
     public void visitDate(DateField field, Date value) throws Exception {
@@ -324,7 +320,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
     }
 
     public void visitString(StringField field) throws Exception {
-      writeJavaString(glob.get(field));
+      writeUtf8String(glob.get(field));
     }
 
     public void visitDate(DateField field) throws Exception {

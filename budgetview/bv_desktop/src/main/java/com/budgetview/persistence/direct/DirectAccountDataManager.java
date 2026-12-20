@@ -1,5 +1,6 @@
 package com.budgetview.persistence.direct;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.client.serialization.SerializableDeltaGlobSerializer;
 import com.budgetview.desktop.Application;
@@ -184,7 +185,7 @@ public class DirectAccountDataManager implements AccountDataManager {
   }
 
   private TransactionInfo readJournalVersion(SerializedInput serializedInput) {
-    String s = serializedInput.readJavaString();
+    String s = JavaStrings.read(serializedInput);
     if (s.equals("Tr")) {
       return new TransactionInfo(serializedInput.readNotNullLong(), -1, false);
     }

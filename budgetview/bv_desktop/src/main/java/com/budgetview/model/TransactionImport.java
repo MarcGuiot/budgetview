@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
@@ -110,7 +111,7 @@ public class TransactionImport {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(TransactionImport.SOURCE, input.readJavaString());
+      fieldSetter.set(TransactionImport.SOURCE, JavaStrings.read(input));
       fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
       fieldSetter.set(TransactionImport.REPLACE_SERIES, false);
     }

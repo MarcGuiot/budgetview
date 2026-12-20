@@ -48,7 +48,7 @@ public class DefaultConnectedState extends AbstractSessionState implements Conne
       output.write(info.timestamp);
       output.write(info.version);
       output.writeUtf8String(info.fileName);
-      output.writeJavaString(info.password == null ? null : new String(info.password));
+      output.writeUtf8String(info.password == null ? null : new String(info.password));
     }
   }
 

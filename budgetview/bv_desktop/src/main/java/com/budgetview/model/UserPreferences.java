@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.JavaStrings;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -887,7 +888,7 @@ public class UserPreferences {
 
     private void deserializeDataV2(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(LAST_IMPORT_DIRECTORY, input.readJavaString());
+      fieldSetter.set(LAST_IMPORT_DIRECTORY, JavaStrings.read(input));
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       fieldSetter.set(CATEGORIZATION_FILTERING_MODE, input.readInteger());
@@ -905,7 +906,7 @@ public class UserPreferences {
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
-      fieldSetter.set(LAST_IMPORT_DIRECTORY, input.readJavaString());
+      fieldSetter.set(LAST_IMPORT_DIRECTORY, JavaStrings.read(input));
       fieldSetter.set(FUTURE_MONTH_COUNT, input.readInteger());
       fieldSetter.set(REGISTERED_USER, input.readBoolean());
       input.readDate(); // LAST_VALID_DAY

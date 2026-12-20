@@ -1,5 +1,6 @@
 package com.budgetview.client.http;
 
+import org.globsframework.support.JavaStrings;
 import com.budgetview.client.DataAccess;
 import com.budgetview.client.DataTransport;
 import com.budgetview.client.exceptions.BadConnection;
@@ -230,7 +231,7 @@ public class EncryptToTransportDataAccess implements DataAccess {
       long timestamp = input.readNotNullLong();
       long version = input.readNotNullLong();
       String fileName = input.readUtf8String();
-      String password = input.readJavaString();
+      String password = JavaStrings.read(input);
       snapshotInfos.add(new SnapshotInfo(timestamp, fileName, password));
     }
     input.close();

@@ -44,7 +44,7 @@ class DurableOutputStream {
         outputStream = new BufferedOutputStream(stream);
       }
       SerializedOutput serializedOutput = SerializedInputOutputFactory.init(outputStream);
-      serializedOutput.writeJavaString(DirectAccountDataManager.LATEST_VERSION);
+      serializedOutput.writeUtf8String(DirectAccountDataManager.LATEST_VERSION);
       serializedOutput.write(nextTransactionVersion);
       serializedOutput.write(timestamp);
       SerializableDeltaGlobSerializer.serialize(serializedOutput, data);
