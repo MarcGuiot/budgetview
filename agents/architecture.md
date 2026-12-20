@@ -14,7 +14,7 @@ Réacteur Maven racine `pom.xml` :
 | `siteweaver/` | Générateur de l'ancien site web | oui |
 | `budgetview/bv_shared` | Code commun client/serveur | oui |
 | `budgetview/bv_desktop` | **L'application** (~1 100 classes, ~350 classes de test) | oui |
-| `budgetview/bv_server` | Serveur (licences, cloud, mobile ; Jetty, MySQL, Stripe) | **commenté** |
+| `budgetview/bv_server` | Serveur (licences, cloud, mobile ; Jetty, MySQL, Stripe), plus utilisé par l'application | **commenté** |
 | `budgetview/bv_analytics` | Analyse de logs | **commenté** |
 | `budgetview/bv_website` | Contenu du site (fr/en), voir « Comportement attendu » | hors Maven |
 | `uispec4j/` | Framework de tests d'IHM Swing (fork), à installer à part (voir [build.md](build.md)) | **commenté** |
@@ -38,11 +38,12 @@ Le projet a d'abord été versionné sous Mercurial (`.hgignore`, `howto/livrais
   - `triggers/` : logique réactive recalculée à chaque changement du repository globs ;
   - `io/importer` (OFX, QIF, CSV, JSON) et `io/exporter` ;
   - `persistence/` : Prevayler, et `direct/` (dont `Dump`, outil de lecture d'un dossier de données) ;
-  - `bank/`, `budgea/`, `io/budgea` : synchronisation bancaire par l'agrégateur Budgea ;
-  - `client/`, `mobile/`, `session/` : dialogue avec le serveur.
+  - `bank/`, `budgea/`, `io/budgea` : synchronisation bancaire par l'agrégateur Budgea, désactivée ;
+  - `client/`, `session/` : dialogue avec le serveur (usage local seulement : voir
+    [perimetre-local.md](perimetre-local.md)).
 - Ressources (`src/main/resources`) : écrans en `layout/**/*.splits`, textes en `i18n/lang_fr.properties` et
   `lang_en.properties`, banques par pays dans `banks/`, thèmes de couleurs dans `colors/`.
-- Depuis la 6.00, toutes les extensions sont activées au démarrage, sans licence.
+- Plus de licence ni d'extensions : toutes les fonctions sont disponibles.
 
 ## Données utilisateur
 
