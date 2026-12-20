@@ -234,7 +234,7 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
       }
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
     }
 
     public void visitLong(LongField field) throws Exception {
@@ -293,7 +293,7 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
       }
     }
 
-    public void visitBlob(BlobField field, byte[] value) throws Exception {
+    public void visitBytes(BytesField field, byte[] value) throws Exception {
     }
 
     public void visitLong(LongField field, Long value) throws Exception {

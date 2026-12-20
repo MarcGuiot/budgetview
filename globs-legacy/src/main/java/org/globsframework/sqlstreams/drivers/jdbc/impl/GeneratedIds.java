@@ -71,7 +71,7 @@ public class GeneratedIds {
       value = resultSet.getInt(index);
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       value = resultSet.getBlob(index);
     }
   }

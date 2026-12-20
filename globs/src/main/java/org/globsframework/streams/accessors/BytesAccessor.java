@@ -1,5 +1,5 @@
 package org.globsframework.streams.accessors;
 
-public interface BlobAccessor extends Accessor {
+public interface BytesAccessor extends Accessor {
   byte[] getValue();
 }

@@ -17,7 +17,7 @@ public interface MutableGlob extends Glob {
 
   void set(BooleanField field, Boolean value);
 
-  void set(BlobField field, byte[] value);
+  void set(BytesField field, byte[] value);
 
   Object setObject(Field field, Object value);
 

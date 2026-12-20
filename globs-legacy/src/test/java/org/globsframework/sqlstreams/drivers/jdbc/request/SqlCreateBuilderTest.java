@@ -3,7 +3,7 @@ package org.globsframework.sqlstreams.drivers.jdbc.request;
 import org.globsframework.metamodel.DummyObject;
 import static org.globsframework.model.KeyBuilder.newKey;
 import org.globsframework.sqlstreams.drivers.jdbc.GlobsDatabaseTestCase;
-import org.globsframework.streams.accessors.utils.ValueBlobAccessor;
+import org.globsframework.streams.accessors.utils.ValueBytesAccessor;
 import org.globsframework.streams.accessors.utils.ValueIntegerAccessor;
 import org.globsframework.streams.accessors.utils.ValueStringAccessor;
 
@@ -14,7 +14,7 @@ public class SqlCreateBuilderTest extends GlobsDatabaseTestCase {
     sqlConnection.startCreate(DummyObject.TYPE)
       .set(DummyObject.ID, new ValueIntegerAccessor(1))
       .set(DummyObject.NAME, new ValueStringAccessor("hello"))
-      .set(DummyObject.PASSWORD, new ValueBlobAccessor("world".getBytes()))
+      .set(DummyObject.PASSWORD, new ValueBytesAccessor("world".getBytes()))
       .getRequest()
       .execute();
     checkDb(newKey(DummyObject.TYPE, 1), DummyObject.NAME, "hello", sqlConnection);

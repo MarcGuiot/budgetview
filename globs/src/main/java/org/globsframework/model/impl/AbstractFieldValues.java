@@ -69,7 +69,7 @@ public abstract class AbstractFieldValues implements FieldValues {
     return doGet(field);
   }
 
-  public byte[] get(BlobField field) {
+  public byte[] get(BytesField field) {
     return (byte[])doGet(field);
   }
 

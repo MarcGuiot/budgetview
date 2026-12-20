@@ -5,7 +5,7 @@ import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.Required;
-import org.globsframework.metamodel.fields.BlobField;
+import org.globsframework.metamodel.fields.BytesField;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.LinkField;
 import org.globsframework.model.*;
@@ -35,7 +35,7 @@ public class Picture {
   public static IntegerField ID;
 
   @Required
-  public static BlobField IMAGE_DATA;
+  public static BytesField IMAGE_DATA;
 
   static {
     TypeLoader.init(Picture.class, "picture");

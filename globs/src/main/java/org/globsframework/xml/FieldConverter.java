@@ -114,7 +114,7 @@ public class FieldConverter {
       value = toTimestamp(stringValue);
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       value = stringValue.getBytes();
     }
 
@@ -176,7 +176,7 @@ public class FieldConverter {
       stringValue = TIMESTAMP_FORMAT.format(value);
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       stringValue = new String((byte[])value);
     }
 

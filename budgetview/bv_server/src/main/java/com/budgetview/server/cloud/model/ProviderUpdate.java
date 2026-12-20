@@ -25,7 +25,7 @@ public class ProviderUpdate {
 
   public static IntegerField PROVIDER_CONNECTION;
 
-  public static BlobField DATA;
+  public static BytesField DATA;
 
   static {
     GlobTypeLoader.init(ProviderUpdate.class, "providerUpdate");

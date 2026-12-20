@@ -42,9 +42,9 @@ public interface SqlUpdateBuilder {
 
   SqlUpdateBuilder set(BooleanField field, Boolean value);
 
-  SqlUpdateBuilder set(BlobField field, byte[] value);
+  SqlUpdateBuilder set(BytesField field, byte[] value);
 
-  SqlUpdateBuilder set(BlobField field, BlobAccessor accessor);
+  SqlUpdateBuilder set(BytesField field, BytesAccessor accessor);
 
   SqlUpdateBuilder set(LinkField field, IntegerAccessor accessor);
 

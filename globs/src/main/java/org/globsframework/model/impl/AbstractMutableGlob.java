@@ -38,7 +38,7 @@ public abstract class AbstractMutableGlob extends AbstractGlob implements Mutabl
     setObject(field, value);
   }
 
-  public void set(BlobField field, byte[] value) {
+  public void set(BytesField field, byte[] value) {
     setObject(field, value);
   }
 

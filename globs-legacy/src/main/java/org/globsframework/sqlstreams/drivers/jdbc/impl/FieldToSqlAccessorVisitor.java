@@ -38,7 +38,7 @@ public class FieldToSqlAccessorVisitor implements FieldVisitor {
     accessor = new TimestampSqlAccessor();
   }
 
-  public void visitBlob(BlobField field) throws Exception {
+  public void visitBytes(BytesField field) throws Exception {
     accessor = new BlobSqlAccessor();
   }
 

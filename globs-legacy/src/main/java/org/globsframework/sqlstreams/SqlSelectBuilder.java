@@ -29,7 +29,7 @@ public interface SqlSelectBuilder {
 
   SqlSelectBuilder select(TimeStampField field, Ref<TimestampAccessor> accessor);
 
-  SqlSelectBuilder select(BlobField field, Ref<BlobAccessor> accessor);
+  SqlSelectBuilder select(BytesField field, Ref<BytesAccessor> accessor);
 
   IntegerAccessor retrieve(IntegerField field);
 
@@ -43,7 +43,7 @@ public interface SqlSelectBuilder {
 
   DoubleAccessor retrieve(DoubleField field);
 
-  BlobAccessor retrieve(BlobField field);
+  BytesAccessor retrieve(BytesField field);
 
   Accessor retrieveValue(Field field);
 

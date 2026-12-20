@@ -117,7 +117,7 @@ public class FieldValuesBuilder {
     return setValue(field, value);
   }
 
-  public FieldValuesBuilder set(BlobField field, byte[] value) {
+  public FieldValuesBuilder set(BytesField field, byte[] value) {
     return setValue(field, value);
   }
 

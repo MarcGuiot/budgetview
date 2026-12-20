@@ -150,7 +150,7 @@ public class ConstraintSerializer {
       output.writeDate((Date)value);
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       output.writeBytes((byte[])value);
     }
 

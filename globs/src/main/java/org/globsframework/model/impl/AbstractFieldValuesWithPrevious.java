@@ -75,7 +75,7 @@ public abstract class AbstractFieldValuesWithPrevious implements FieldValuesWith
     return (Long)doGet(field);
   }
 
-  public byte[] get(BlobField field) throws ItemNotFound {
+  public byte[] get(BytesField field) throws ItemNotFound {
     return (byte[])doGet(field);
   }
 
@@ -127,7 +127,7 @@ public abstract class AbstractFieldValuesWithPrevious implements FieldValuesWith
     return (Long)doGetPrevious(field);
   }
 
-  public byte[] getPrevious(BlobField field) throws ItemNotFound {
+  public byte[] getPrevious(BytesField field) throws ItemNotFound {
     return (byte[])doGetPrevious(field);
   }
 

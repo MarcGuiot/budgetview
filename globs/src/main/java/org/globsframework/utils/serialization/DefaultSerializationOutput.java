@@ -240,7 +240,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeDate(value);
     }
 
-    public void visitBlob(BlobField field, byte[] value) throws Exception {
+    public void visitBytes(BytesField field, byte[] value) throws Exception {
       writeBytes(value);
     }
 
@@ -290,7 +290,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeDate(value);
     }
 
-    public void visitBlob(BlobField field, byte[] value) throws Exception {
+    public void visitBytes(BytesField field, byte[] value) throws Exception {
       writeBytes(value);
     }
 
@@ -335,7 +335,7 @@ public class DefaultSerializationOutput implements SerializedOutput, ChangeSetVi
       writeDate(glob.get(field));
     }
 
-    public void visitBlob(BlobField field) throws Exception {
+    public void visitBytes(BytesField field) throws Exception {
       writeBytes(glob.get(field));
     }
 

@@ -62,7 +62,7 @@ class DefaultFieldFactory {
     else if (TimeStampField.class.isAssignableFrom(fieldClass)) {
       return addTimestamp(name, isKeyField, annotations);
     }
-    else if (BlobField.class.isAssignableFrom(fieldClass)) {
+    else if (BytesField.class.isAssignableFrom(fieldClass)) {
       return addBlob(name, isKeyField, annotations);
     }
     throw new UnexpectedApplicationState("unknown field type " + type);
@@ -119,7 +119,7 @@ class DefaultFieldFactory {
     return add(new DefaultBooleanField(name, type, annotations), isKeyField);
   }
 
-  public BlobField addBlob(String name,
+  public BytesField addBlob(String name,
                            boolean isKeyField,
                            Map<Class<? extends Annotation>, Annotation> annotations) {
     return add(new DefaultBlobField(name, type, annotations), isKeyField);
@@ -552,7 +552,7 @@ class DefaultFieldFactory {
     }
   }
 
-  private static class DefaultBlobField extends AbstractField implements BlobField {
+  private static class DefaultBlobField extends AbstractField implements BytesField {
     private int maxSize;
 
     public DefaultBlobField(String name, GlobType globType,
@@ -568,12 +568,12 @@ class DefaultFieldFactory {
     }
 
     public void visit(FieldVisitor visitor) throws Exception {
-      visitor.visitBlob(this);
+      visitor.visitBytes(this);
     }
 
     public void safeVisit(FieldVisitor visitor) {
       try {
-        visitor.visitBlob(this);
+        visitor.visitBytes(this);
       }
       catch (RuntimeException e) {
         throw new RuntimeException("On " + this, e);
@@ -585,7 +585,7 @@ class DefaultFieldFactory {
 
     public void safeVisit(FieldValueVisitor visitor, Object value) {
       try {
-        visitor.visitBlob(this, (byte[])value);
+        visitor.visitBytes(this, (byte[])value);
       }
       catch (RuntimeException e) {
         throw new RuntimeException("On " + this, e);

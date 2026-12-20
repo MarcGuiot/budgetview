@@ -49,7 +49,7 @@ public abstract class SqlFieldCreationVisitor implements FieldVisitor {
     add(field, "TIMESTAMP");
   }
 
-  public void visitBlob(BlobField field) throws Exception {
+  public void visitBytes(BytesField field) throws Exception {
     add(field, "BLOB");
   }
 

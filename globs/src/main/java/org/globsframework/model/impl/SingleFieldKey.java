@@ -72,7 +72,7 @@ public class SingleFieldKey extends Key {
     return 1;
   }
 
-  public byte[] get(BlobField field) {
+  public byte[] get(BytesField field) {
     checkIsKeyField(field);
     return (byte[])value;
   }
