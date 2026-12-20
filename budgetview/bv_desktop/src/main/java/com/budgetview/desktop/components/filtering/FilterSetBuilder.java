@@ -1,6 +1,7 @@
 package com.budgetview.desktop.components.filtering;
 
-import org.globsframework.model.utils.GlobMatcher;
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import org.globsframework.model.utils.GlobMatchers;
 
 import java.util.HashMap;
@@ -8,13 +9,13 @@ import java.util.Map;
 
 public class FilterSetBuilder {
 
-  private Map<String, GlobMatcher> filters = new HashMap<String, GlobMatcher>();
+  private Map<String, Predicate<Glob>> filters = new HashMap<String, Predicate<Glob>>();
 
   public static FilterSetBuilder init() {
     return new FilterSetBuilder();
   }
 
-  public FilterSetBuilder set(String name, GlobMatcher matcher) {
+  public FilterSetBuilder set(String name, Predicate<Glob> matcher) {
     if (matcher == GlobMatchers.ALL) {
       matcher = null;
     }

@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
@@ -61,7 +62,7 @@ public class GlobList extends ArrayList<Glob> {
     return strings.toString();
   }
 
-  public GlobList filterSelf(GlobMatcher matcher, GlobRepository repository) {
+  public GlobList filterSelf(Predicate<Glob> matcher, GlobRepository repository) {
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
       if (!matcher.test(glob)) {
@@ -71,7 +72,7 @@ public class GlobList extends ArrayList<Glob> {
     return this;
   }
 
-  public GlobList filter(GlobMatcher matcher, GlobRepository repository) {
+  public GlobList filter(Predicate<Glob> matcher, GlobRepository repository) {
     GlobList result = new GlobList();
     for (Glob glob : this) {
       if (matcher.test(glob)) {
@@ -112,7 +113,7 @@ public class GlobList extends ArrayList<Glob> {
     }
   }
 
-  public void removeAll(GlobMatcher matcher, GlobRepository repository) {
+  public void removeAll(Predicate<Glob> matcher, GlobRepository repository) {
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
       if (matcher.test(glob)) {

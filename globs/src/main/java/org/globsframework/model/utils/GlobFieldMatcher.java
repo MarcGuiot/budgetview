@@ -1,10 +1,11 @@
 package org.globsframework.model.utils;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 
-public class GlobFieldMatcher implements GlobMatcher {
+public class GlobFieldMatcher implements Predicate<Glob> {
   private Field field;
   private Object value;
 

@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.util.TypeLoader;
@@ -12,7 +13,6 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.Utils;
@@ -165,7 +165,7 @@ public class Series {
 
   public static org.globsframework.model.Key UNCATEGORIZED_SERIES;
 
-  public static final GlobMatcher USER_SERIES_MATCHER;
+  public static final Predicate<Glob> USER_SERIES_MATCHER;
 
   static {
     TypeLoader.init(Series.class, "series");

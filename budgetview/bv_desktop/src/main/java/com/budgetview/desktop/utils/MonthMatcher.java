@@ -1,9 +1,10 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.model.utils.GlobMatcher;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import java.util.Set;
 
-public interface MonthMatcher extends GlobMatcher {
+public interface MonthMatcher extends Predicate<Glob> {
   void filterMonths(Set<Integer> monthIds);
 }

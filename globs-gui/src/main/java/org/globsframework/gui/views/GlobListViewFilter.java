@@ -1,11 +1,11 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.ComponentHolder;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.exceptions.InvalidParameter;
@@ -26,7 +26,7 @@ public class GlobListViewFilter implements ComponentHolder {
   private JList list;
   private Key defaultSelectionKey;
   private GlobRepository repository;
-  private GlobMatcher defaultMatcher = GlobMatchers.ALL;
+  private Predicate<Glob> defaultMatcher = GlobMatchers.ALL;
   private OnKeyActionListener filter;
   private String[] filters = new String[0];
   private boolean ignoreAccents;
@@ -51,7 +51,7 @@ public class GlobListViewFilter implements ComponentHolder {
     });
   }
 
-  public GlobListViewFilter setDefaultMatcher(GlobMatcher defaultMatcher) {
+  public GlobListViewFilter setDefaultMatcher(Predicate<Glob> defaultMatcher) {
     this.defaultMatcher = defaultMatcher;
     listView.setFilter(filter);
     return this;
@@ -156,7 +156,7 @@ public class GlobListViewFilter implements ComponentHolder {
 
   }
 
-  private class OnKeyActionListener implements GlobMatcher, DocumentListener {
+  private class OnKeyActionListener implements Predicate<Glob>, DocumentListener {
 
     public boolean test(Glob item) {
       if ((defaultSelectionKey != null) && (item != null)

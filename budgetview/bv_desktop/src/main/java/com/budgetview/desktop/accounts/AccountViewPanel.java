@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.actions.AccountPopupFactory;
 import com.budgetview.desktop.accounts.chart.MainDailyPositionsChartView;
 import com.budgetview.desktop.accounts.components.AccountWeatherButton;
@@ -51,15 +52,15 @@ public abstract class AccountViewPanel {
   protected GlobRepository repository;
   protected Directory directory;
   private AccountType accountType;
-  private GlobMatcher accountTypeMatcher;
-  private GlobMatcher filterMatcherWithDates;
+  private Predicate<Glob> accountTypeMatcher;
+  private Predicate<Glob> filterMatcherWithDates;
   private Integer summaryId;
   private JPanel panel;
   protected JPanel header;
   private GlobRepeat accountRepeat;
 
   public AccountViewPanel(final GlobRepository repository, final Directory directory,
-                          GlobMatcher accountMatcher, AccountType accountType, Integer summaryId) {
+                          Predicate<Glob> accountMatcher, AccountType accountType, Integer summaryId) {
     this.repository = repository;
     this.directory = directory;
     this.accountTypeMatcher = accountMatcher;

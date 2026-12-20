@@ -1,10 +1,10 @@
 package com.budgetview.desktop.components.expansion;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
 import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -12,13 +12,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListener {
+public abstract class TableExpansionModel implements Predicate<Glob>, ChangeSetListener {
   private Map<Key, NodeState> nodeStatesMap = new HashMap<Key, NodeState>();
   private GlobRepository repository;
   private Directory directory;
   private ExpandableTable table;
   private GlobType type;
-  private GlobMatcher baseMatcher = GlobMatchers.ALL;
+  private Predicate<Glob> baseMatcher = GlobMatchers.ALL;
 
   public TableExpansionModel(GlobType type, GlobRepository repository, Directory directory, ExpandableTable table) {
     this.repository = repository;
@@ -29,7 +29,7 @@ public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListe
     updateNodeStates();
   }
 
-  public void setBaseMatcher(GlobMatcher baseMatcher) {
+  public void setBaseMatcher(Predicate<Glob> baseMatcher) {
     this.baseMatcher = baseMatcher;
   }
 
@@ -43,15 +43,15 @@ public abstract class TableExpansionModel implements GlobMatcher, ChangeSetListe
     });
   }
 
-  private GlobMatcher getMasterMatcher() {
-    return new GlobMatcher() {
+  private Predicate<Glob> getMasterMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob wrapper) {
         return isParent(wrapper);
       }
     };
   }
 
-  protected abstract boolean hasChildren(Key key, GlobMatcher baseMatcher, GlobRepository repository);
+  protected abstract boolean hasChildren(Key key, Predicate<Glob> baseMatcher, GlobRepository repository);
 
   public abstract boolean isRoot(Glob glob);
 

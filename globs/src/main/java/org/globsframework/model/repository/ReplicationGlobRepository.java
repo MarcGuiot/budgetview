@@ -1,5 +1,6 @@
 package org.globsframework.model.repository;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
@@ -9,7 +10,6 @@ import org.globsframework.model.*;
 import org.globsframework.model.delta.DefaultChangeSet;
 import org.globsframework.model.utils.ChangeVisitor;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.collections.MultiMap;
 import org.globsframework.utils.exceptions.*;
@@ -89,8 +89,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     return globs;
   }
 
-  public GlobList getAll(GlobType type, final GlobMatcher matcher) {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public GlobList getAll(GlobType type, final Predicate<Glob> matcher) {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
     if (managedTypes.contains(type)) {
       return super.getAll(type, globMatcher);
     }
@@ -99,8 +99,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public void apply(GlobType type, GlobMatcher matcher, GlobFunctor callback) throws Exception {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
     if (managedTypes.contains(type)) {
       super.apply(type, globMatcher, callback);
     }
@@ -109,8 +109,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public void safeApply(GlobType type, GlobMatcher matcher, GlobFunctor callback) {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public void safeApply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
     if (managedTypes.contains(type)) {
       super.safeApply(type, globMatcher, callback);
     }
@@ -119,8 +119,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public Glob findUnique(GlobType type, GlobMatcher matcher) throws ItemAmbiguity {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public Glob findUnique(GlobType type, Predicate<Glob> matcher) throws ItemAmbiguity {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
     if (managedTypes.contains(type)) {
       return super.findUnique(type, globMatcher);
     }
@@ -129,8 +129,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     }
   }
 
-  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, GlobMatcher matcher) {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, Predicate<Glob> matcher) {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
 
     if (managedTypes.contains(type)) {
       return super.getSorted(type, comparator, globMatcher);
@@ -223,8 +223,8 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     return super.contains(type) || originalRepository.contains(type);
   }
 
-  public boolean contains(GlobType type, GlobMatcher matcher) {
-    GlobMatcher globMatcher = new DecoratedGlobMatcher(matcher);
+  public boolean contains(GlobType type, Predicate<Glob> matcher) {
+    Predicate<Glob> globMatcher = new DecoratedGlobMatcher(matcher);
 
     return super.contains(type, globMatcher) || originalRepository.contains(type, globMatcher);
   }
@@ -281,13 +281,13 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
   }
 
   public void delete(GlobList list) throws OperationDenied {
-    GlobList localDelete = list.filter(new GlobMatcher() {
+    GlobList localDelete = list.filter(new Predicate<Glob>() {
       public boolean test(Glob item) {
         return managedTypes.contains(item.getType());
       }
     }, this);
     super.delete(localDelete);
-    GlobList remoteDelete = list.filter(new GlobMatcher() {
+    GlobList remoteDelete = list.filter(new Predicate<Glob>() {
       public boolean test(Glob item) {
         return !managedTypes.contains(item.getType());
       }
@@ -408,10 +408,10 @@ public class ReplicationGlobRepository extends DefaultGlobRepository implements 
     return super.getIdGenerator();
   }
 
-  private class DecoratedGlobMatcher implements GlobMatcher {
-    private final GlobMatcher matcher;
+  private class DecoratedGlobMatcher implements Predicate<Glob> {
+    private final Predicate<Glob> matcher;
 
-    public DecoratedGlobMatcher(GlobMatcher matcher) {
+    public DecoratedGlobMatcher(Predicate<Glob> matcher) {
       this.matcher = matcher;
     }
 

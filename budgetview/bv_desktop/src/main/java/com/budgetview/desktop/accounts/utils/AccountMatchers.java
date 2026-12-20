@@ -1,12 +1,12 @@
 package com.budgetview.desktop.accounts.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 
@@ -15,8 +15,8 @@ import java.util.SortedSet;
 
 public class AccountMatchers {
 
-  public static GlobMatcher userOrSummaryMainAccounts(final Integer userAccountId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userOrSummaryMainAccounts(final Integer userAccountId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         Integer accountId = account.get(Account.ID);
         return Utils.equal(accountId, userAccountId) || Utils.equal(accountId, Account.MAIN_SUMMARY_ACCOUNT_ID);
@@ -24,27 +24,27 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher userOrSummaryMainAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userOrSummaryMainAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserOrSummaryMain(account) && !account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId());
       }
     };
   }
 
-  public static GlobMatcher userOrAllAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userOrAllAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserCreatedAccountOrAll(account);
       }
     };
   }
 
-  public static GlobMatcher activeUserCreatedAccounts(final SortedSet<Integer> monthIds) {
+  public static Predicate<Glob> activeUserCreatedAccounts(final SortedSet<Integer> monthIds) {
     if (monthIds.isEmpty()) {
       return GlobMatchers.NONE;
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         if (!Account.isUserCreatedAccount(account)) {
           return false;
@@ -66,8 +66,8 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher activeMainAccountsForPlannedTransactions(final Integer monthId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> activeMainAccountsForPlannedTransactions(final Integer monthId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
           return false;
@@ -92,11 +92,11 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher activeUserCreatedMainAccounts(final SortedSet<Integer> monthIds) {
+  public static Predicate<Glob> activeUserCreatedMainAccounts(final SortedSet<Integer> monthIds) {
     if (monthIds.isEmpty()) {
       return GlobMatchers.NONE;
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         if (!Account.isUserCreatedMainAccount(account)) {
           return false;
@@ -118,11 +118,11 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher activeUserCreatedSavingsAccounts(final SortedSet<Integer> monthIds) {
+  public static Predicate<Glob> activeUserCreatedSavingsAccounts(final SortedSet<Integer> monthIds) {
     if (monthIds.isEmpty()) {
       return GlobMatchers.NONE;
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         if (!Account.isUserCreatedSavingsAccount(account)) {
           return false;
@@ -144,8 +144,8 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher accountsNotClosedAsOf(final Date date) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> accountsNotClosedAsOf(final Date date) {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         Date endDate = account.get(Account.CLOSED_DATE);
         return endDate == null || endDate.after(date);
@@ -153,40 +153,40 @@ public class AccountMatchers {
     };
   }
 
-  public static GlobMatcher userCreatedAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userCreatedAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserCreatedAccount(account);
       }
     };
   }
 
-  public static GlobMatcher userCreatedAccounts(final AccountType type) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userCreatedAccounts(final AccountType type) {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserCreatedAccount(account) && type.getId().equals(account.get(Account.ACCOUNT_TYPE));
       }
     };
   }
 
-  public static GlobMatcher userCreatedMainAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userCreatedMainAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserCreatedMainAccount(account);
       }
     };
   }
 
-  public static GlobMatcher userCreatedSavingsAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userCreatedSavingsAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return Account.isUserCreatedSavingsAccount(account);
       }
     };
   }
 
-  public static GlobMatcher nonSummaryAccounts() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> nonSummaryAccounts() {
+    return new Predicate<Glob>() {
       public boolean test(Glob account) {
         return account != null &&
                !Account.SUMMARY_ACCOUNT_IDS.contains(account.get(Account.ID));

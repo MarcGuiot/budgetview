@@ -1,11 +1,11 @@
 package org.globsframework.model.repository;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
 import org.globsframework.model.repository.GlobRepositoryDecorator;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Log;
 import org.globsframework.utils.exceptions.ExceptionHandler;
 import org.globsframework.utils.exceptions.*;
@@ -20,7 +20,7 @@ public class StrictGlobRepository extends GlobRepositoryDecorator {
     this.exceptionHandler = exceptionHandler;
   }
 
-  public void apply(GlobType type, GlobMatcher matcher, GlobFunctor callback) throws Exception {
+  public void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception {
     try {
       super.apply(type, matcher, callback);
     }

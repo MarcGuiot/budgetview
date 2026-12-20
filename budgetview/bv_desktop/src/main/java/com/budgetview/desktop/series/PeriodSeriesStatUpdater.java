@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
@@ -15,7 +16,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.DoubleField;
 import org.globsframework.model.*;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.directory.Directory;
@@ -33,7 +33,7 @@ public class PeriodSeriesStatUpdater implements GlobSelectionListener, ChangeSet
 
   private GlobList selectedMonths = GlobList.EMPTY;
   private Integer selectedAccountId = null;
-  private GlobMatcher selectedAccountSeriesMatcher = GlobMatchers.ALL;
+  private Predicate<Glob> selectedAccountSeriesMatcher = GlobMatchers.ALL;
   private GlobRepository repository;
   private Directory directory;
 

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
@@ -8,7 +9,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.ReadOnlyGlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 
 import java.util.Set;
@@ -57,7 +57,7 @@ public class Uncategorized {
   }
 
   public static Level getLevel(Set<Integer> selectedMonths, boolean filterOnCurrentMonth, GlobRepository repository) {
-    GlobMatcher monthFilter =
+    Predicate<Glob> monthFilter =
       filterOnCurrentMonth ? GlobMatchers.fieldIn(Transaction.MONTH, selectedMonths) : GlobMatchers.ALL;
     GlobList transactions =
       repository.getAll(Transaction.TYPE, and(TransactionMatchers.realTransactions(), monthFilter));

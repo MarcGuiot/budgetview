@@ -1,5 +1,6 @@
 package org.globsframework.gui.views.utils;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.components.GlobRepeat;
 import org.globsframework.gui.components.GlobRepeatListener;
 import org.globsframework.gui.splits.repeat.Repeat;
@@ -7,7 +8,6 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.views.GlobViewModel;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobMatcher;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,7 +76,7 @@ public class GlobRepeatUpdater implements GlobViewModel.Listener, GlobRepeat, Di
     return model.getAll();
   }
 
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     model.setFilter(matcher, false);
   }
 

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.steps;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.bank.BankChooserPanel;
 import com.budgetview.desktop.cloud.CloudService;
 import com.budgetview.desktop.components.ProgressPanel;
@@ -20,7 +21,6 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.directory.Directory;
@@ -80,8 +80,8 @@ public class ImportCloudBankSelectionPanel extends AbstractImportStepPanel imple
     return builder;
   }
 
-  private GlobMatcher testBankFilter() {
-    GlobMatcher result = GlobMatchers.not(GlobMatchers.fieldEquals(Bank.ID, BudgeaConstants.TEST_BANK_ID));
+  private Predicate<Glob> testBankFilter() {
+    Predicate<Glob> result = GlobMatchers.not(GlobMatchers.fieldEquals(Bank.ID, BudgeaConstants.TEST_BANK_ID));
     Utils.beginRemove();
     result = GlobMatchers.ALL;
     Utils.endRemove();
@@ -142,7 +142,7 @@ public class ImportCloudBankSelectionPanel extends AbstractImportStepPanel imple
     }
   }
 
-  private class NotConnectedBankMatcher implements GlobMatcher {
+  private class NotConnectedBankMatcher implements Predicate<Glob> {
     public boolean test(Glob bank) {
       return !repository.contains(CloudProviderConnection.TYPE, linkedTo(bank, CloudProviderConnection.BANK));
     }

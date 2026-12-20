@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.search;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.components.filtering.FilterManager;
 import com.budgetview.desktop.components.filtering.components.TextFilterPanel;
 import com.budgetview.desktop.description.stringifiers.TransactionSeriesStringifier;
@@ -8,7 +9,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Map;
@@ -25,7 +25,7 @@ public class TransactionFilterPanel extends TextFilterPanel {
     descriptionService = directory.get(DescriptionService.class);
   }
 
-  protected GlobMatcher createMatcher(String searchFilter) {
+  protected Predicate<Glob> createMatcher(String searchFilter) {
     searchFilter = searchFilter.toLowerCase();
     return or(fieldContainsIgnoreCaseAndAccents(Transaction.ORIGINAL_LABEL, searchFilter),
               fieldContainsIgnoreCaseAndAccents(Transaction.LABEL, searchFilter),
@@ -34,7 +34,7 @@ public class TransactionFilterPanel extends TextFilterPanel {
               new SeriesMatcher(searchFilter));
   }
 
-  private class AmountMatcher implements GlobMatcher {
+  private class AmountMatcher implements Predicate<Glob> {
     final GlobStringifier amountStringifier;
     private final String searchFilter;
 
@@ -49,7 +49,7 @@ public class TransactionFilterPanel extends TextFilterPanel {
     }
   }
 
-  private class SeriesMatcher implements GlobMatcher {
+  private class SeriesMatcher implements Predicate<Glob> {
     private Map<Integer, String> seriesNamesCache;
     private Map<Integer, String> subSeriesNamesCache;
     private final GlobStringifier seriesNameStringifier;

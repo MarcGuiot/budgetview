@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.position.DailyAccountPositionComputer;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.PeriodAccountStat;
@@ -12,7 +13,6 @@ import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Set;
@@ -97,7 +97,7 @@ public class PeriodAccountStatUpdater implements ChangeSetListener, GlobSelectio
       }
     }
     if (!transactionsFound) {
-      GlobMatcher accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
+      Predicate<Glob> accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
       Double lastKnownPosition = DailyAccountPositionComputer.getLastValue(accountMatcher, monthIds.first(), Transaction.ACCOUNT_POSITION, repository);
       isOk = lastKnownPosition == null || lastKnownPosition >= 0;
     }

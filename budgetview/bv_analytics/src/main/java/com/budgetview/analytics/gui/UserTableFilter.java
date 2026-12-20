@@ -1,8 +1,9 @@
 package com.budgetview.analytics.gui;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.analytics.model.User;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 
 import javax.swing.*;
@@ -23,9 +24,9 @@ public class UserTableFilter {
                                                           isNotNull(User.EMAIL)));
 
     private final String label;
-    private final GlobMatcher matcher;
+    private final Predicate<Glob> matcher;
 
-    Filter(String label, GlobMatcher matcher) {
+    Filter(String label, Predicate<Glob> matcher) {
       this.label = label;
       this.matcher = matcher;
     }

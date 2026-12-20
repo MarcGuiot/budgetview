@@ -1,16 +1,16 @@
 package com.budgetview.desktop.utils.datacheck.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.model.Transaction;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 
 public class TransactionMonthRange implements GlobFunctor {
   int firstMonthForTransaction = Integer.MAX_VALUE;
   int lastMonthForTransaction = Integer.MIN_VALUE;
 
-  public static TransactionMonthRange get(GlobRepository repository, GlobMatcher matcher) {
+  public static TransactionMonthRange get(GlobRepository repository, Predicate<Glob> matcher) {
     TransactionMonthRange range = new TransactionMonthRange();
     repository.safeApply(Transaction.TYPE, matcher, range);
     return range;

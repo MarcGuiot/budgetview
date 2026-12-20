@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.view;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.components.expansion.ExpandableTable;
 import com.budgetview.desktop.components.expansion.TableExpansionModel;
 import org.globsframework.gui.GlobSelection;
@@ -10,7 +11,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import org.globsframework.model.utils.GlobMatchers;
@@ -40,7 +40,7 @@ public class SeriesExpansionModel extends TableExpansionModel {
     }, SeriesWrapper.TYPE);
   }
 
-  protected boolean hasChildren(Key key, GlobMatcher baseMatcher, GlobRepository repository) {
+  protected boolean hasChildren(Key key, Predicate<Glob> baseMatcher, GlobRepository repository) {
     return repository.contains(SeriesWrapper.TYPE,
                                GlobMatchers.and(fieldEquals(SeriesWrapper.PARENT, key.get(SeriesWrapper.ID)),
                                    baseMatcher));

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import java.util.function.Predicate;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
@@ -16,7 +17,6 @@ import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.LinkField;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.exceptions.InvalidParameter;
 
 import java.util.Set;
@@ -171,8 +171,8 @@ public class PeriodSeriesStat {
   }
 
 
-  public static GlobMatcher statsForAccounts(final Set<Integer> accountIds, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> statsForAccounts(final Set<Integer> accountIds, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob periodStat) {
         Glob target = findTarget(periodStat, repository);
         if (target == null) {

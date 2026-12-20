@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.reconciliation;
 
+import java.util.function.Predicate;
 import com.budgetview.model.Transaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobSelection;
@@ -9,14 +10,13 @@ import org.globsframework.gui.SelectionService;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
 public abstract class ReconciliationNavigationPanel implements GlobSelectionListener {
-  private GlobMatcher toReconcileMatcher;
+  private Predicate<Glob> toReconcileMatcher;
   private GlobRepository repository;
   private Directory directory;
 
@@ -24,7 +24,7 @@ public abstract class ReconciliationNavigationPanel implements GlobSelectionList
   private JButton switchToReconciliation;
   private JButton switchToCategorization;
 
-  public ReconciliationNavigationPanel(GlobMatcher toReconcileMatcher, GlobRepository repository, Directory directory) {
+  public ReconciliationNavigationPanel(Predicate<Glob> toReconcileMatcher, GlobRepository repository, Directory directory) {
     this.toReconcileMatcher = toReconcileMatcher;
     this.repository = repository;
     this.directory = directory;

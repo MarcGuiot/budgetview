@@ -1,5 +1,6 @@
 package org.globsframework.model.utils;
 
+import java.util.function.Predicate;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
@@ -59,7 +60,7 @@ public class SortedGlobList implements Iterable<Glob> {
     return Collections.binarySearch(list, value, comparator);
   }
 
-  public int firstIndexOf(GlobMatcher matcher, GlobRepository repository) {
+  public int firstIndexOf(Predicate<Glob> matcher, GlobRepository repository) {
     int index = 0;
     for (Glob item : list) {
       if (matcher.test(item)) {
@@ -70,7 +71,7 @@ public class SortedGlobList implements Iterable<Glob> {
     return -1;
   }
 
-  public Glob getFirst(GlobMatcher matcher, GlobRepository repository) {
+  public Glob getFirst(Predicate<Glob> matcher, GlobRepository repository) {
     for (Glob item : list) {
       if (matcher.test(item)) {
         return item;

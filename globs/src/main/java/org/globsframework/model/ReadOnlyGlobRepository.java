@@ -1,12 +1,12 @@
 package org.globsframework.model;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
 import org.globsframework.metamodel.index.Index;
 import org.globsframework.metamodel.index.MultiFieldIndex;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.exceptions.ItemAmbiguity;
 import org.globsframework.utils.exceptions.ItemNotFound;
 
@@ -22,7 +22,7 @@ public interface ReadOnlyGlobRepository {
 
   boolean contains(GlobType type);
 
-  boolean contains(GlobType type, GlobMatcher matcher);
+  boolean contains(GlobType type, Predicate<Glob> matcher);
   
   Glob find(Key key);
 
@@ -31,19 +31,19 @@ public interface ReadOnlyGlobRepository {
 
   GlobList getAll(GlobType... type);
 
-  GlobList getAll(GlobType type, GlobMatcher matcher);
+  GlobList getAll(GlobType type, Predicate<Glob> matcher);
 
-  void apply(GlobType type, GlobMatcher matcher, GlobFunctor callback) throws Exception;
+  void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception;
 
-  void safeApply(GlobType type, GlobMatcher matcher, GlobFunctor callback);
+  void safeApply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback);
 
   Glob findUnique(GlobType type, FieldValue... values)
     throws ItemAmbiguity;
 
-  Glob findUnique(GlobType type, GlobMatcher matcher)
+  Glob findUnique(GlobType type, Predicate<Glob> matcher)
     throws ItemAmbiguity;
 
-  Glob[] getSorted(GlobType type, Comparator<Glob> comparator, GlobMatcher matcher);
+  Glob[] getSorted(GlobType type, Comparator<Glob> comparator, Predicate<Glob> matcher);
 
   GlobList findByIndex(Index index, Object value);
 

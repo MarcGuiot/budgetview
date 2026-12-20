@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.ComponentHolder;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
@@ -24,7 +25,7 @@ public abstract class AbstractGlobTextView<T extends AbstractGlobTextView>
   private GlobRepository repository;
   private Directory directory;
   private GlobListStringifier stringifier;
-  private GlobMatcher filter = GlobMatchers.ALL;
+  private Predicate<Glob> filter = GlobMatchers.ALL;
   protected GlobList currentSelection = new GlobList();
   private boolean autoHideIfEmpty;
   private boolean autoDisableIfEmpty;
@@ -43,7 +44,7 @@ public abstract class AbstractGlobTextView<T extends AbstractGlobTextView>
     repository.addChangeListener(this);
   }
 
-  public T setFilter(GlobMatcher matcher) {
+  public T setFilter(Predicate<Glob> matcher) {
     this.filter = matcher;
     if (initCompleted) {
       update();

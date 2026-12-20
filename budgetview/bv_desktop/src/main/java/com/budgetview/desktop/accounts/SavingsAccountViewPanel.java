@@ -1,9 +1,10 @@
 package com.budgetview.desktop.accounts;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.model.Account;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import static org.globsframework.model.utils.GlobMatchers.*;
@@ -14,7 +15,7 @@ public class SavingsAccountViewPanel extends AccountViewPanel {
     super(repository, directory, createMatcher(), AccountType.SAVINGS, Account.SAVINGS_SUMMARY_ACCOUNT_ID);
   }
 
-  private static GlobMatcher createMatcher() {
+  private static Predicate<Glob> createMatcher() {
     return and(fieldEquals(Account.ACCOUNT_TYPE, AccountType.SAVINGS.getId()),
                not(fieldEquals(Account.ID, Account.SAVINGS_SUMMARY_ACCOUNT_ID)),
                not(fieldEquals(Account.ID, Account.EXTERNAL_ACCOUNT_ID)),

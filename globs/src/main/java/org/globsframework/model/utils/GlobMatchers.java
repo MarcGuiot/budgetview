@@ -1,5 +1,6 @@
 package org.globsframework.model.utils;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.Link;
 import org.globsframework.metamodel.fields.*;
@@ -14,7 +15,7 @@ import java.util.*;
 
 public class GlobMatchers {
 
-  public static GlobMatcher ALL = new GlobMatcher() {
+  public static Predicate<Glob> ALL = new Predicate<Glob>() {
     public boolean test(Glob item) {
       return true;
     }
@@ -24,7 +25,7 @@ public class GlobMatchers {
     }
   };
 
-  public static GlobMatcher NONE = new GlobMatcher() {
+  public static Predicate<Glob> NONE = new Predicate<Glob>() {
     public boolean test(Glob item) {
       return false;
     }
@@ -34,15 +35,15 @@ public class GlobMatchers {
     }
   };
 
-  public static GlobMatcher fieldEquals(IntegerField field, Integer value) {
+  public static Predicate<Glob> fieldEquals(IntegerField field, Integer value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldIn(final IntegerField field, final Integer... values) {
+  public static Predicate<Glob> fieldIn(final IntegerField field, final Integer... values) {
     if (values.length == 0) {
       return GlobMatchers.NONE;
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         Integer fieldValue = item.get(field);
         for (Integer value : values) {
@@ -59,16 +60,16 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldEquals(LinkField field, Integer value) {
+  public static Predicate<Glob> fieldEquals(LinkField field, Integer value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEquals(StringField field, String value) {
+  public static Predicate<Glob> fieldEquals(StringField field, String value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEqualsIgnoreCase(final StringField field, final String value) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldEqualsIgnoreCase(final StringField field, final String value) {
+    return new Predicate<Glob>() {
       public boolean test(Glob glob) {
         return Utils.equalIgnoreCase(glob.get(field), value);
       }
@@ -79,24 +80,24 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldEquals(DoubleField field, Double value) {
+  public static Predicate<Glob> fieldEquals(DoubleField field, Double value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEquals(BlobField field, byte[] value) {
+  public static Predicate<Glob> fieldEquals(BlobField field, byte[] value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEquals(DateField field, Date value) {
+  public static Predicate<Glob> fieldEquals(DateField field, Date value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher isTrue(BooleanField field) {
+  public static Predicate<Glob> isTrue(BooleanField field) {
     return fieldEqualsObject(field, true);
   }
 
-  public static GlobMatcher isNotTrue(final BooleanField field) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isNotTrue(final BooleanField field) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         Boolean value = item.get(field);
         return value == null || value == false;
@@ -108,44 +109,44 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher isFalse(BooleanField field) {
+  public static Predicate<Glob> isFalse(BooleanField field) {
     return fieldEqualsObject(field, false);
   }
 
-  public static GlobMatcher fieldEquals(BooleanField field, Boolean value) {
+  public static Predicate<Glob> fieldEquals(BooleanField field, Boolean value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEquals(LongField field, Long value) {
+  public static Predicate<Glob> fieldEquals(LongField field, Long value) {
     return fieldEqualsObject(field, value);
   }
 
-  public static GlobMatcher fieldEqualsObject(Field field, Object value) {
+  public static Predicate<Glob> fieldEqualsObject(Field field, Object value) {
     return new SingleFieldMatcher(field, value);
   }
 
-  public static GlobMatcher fieldBefore(final DateField field, final Date date) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldBefore(final DateField field, final Date date) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field).before(date);
       }
     };
   }
 
-  public static GlobMatcher fieldAfter(final DateField field, final Date date) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldAfter(final DateField field, final Date date) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field).after(date);
       }
     };
   }
 
-  public static GlobMatcher fieldContainsIgnoreCaseAndAccents(final StringField field, final String value) {
+  public static Predicate<Glob> fieldContainsIgnoreCaseAndAccents(final StringField field, final String value) {
     if (Strings.isNullOrEmpty(value)) {
       return ALL;
     }
     final String rawValue = normalize(value);
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         String actual = item.get(field);
         return actual != null && normalize(actual).contains(rawValue);
@@ -161,11 +162,11 @@ public class GlobMatchers {
     return Strings.unaccent(value.toLowerCase());
   }
 
-  public static GlobMatcher contained(Field field, Object... values) {
+  public static Predicate<Glob> contained(Field field, Object... values) {
     return contained(field, Arrays.asList(values));
   }
 
-  public static GlobMatcher contained(Field field, Collection values) {
+  public static Predicate<Glob> contained(Field field, Collection values) {
     if ((values == null) || values.isEmpty()) {
       return NONE;
     }
@@ -178,7 +179,7 @@ public class GlobMatchers {
   /**
    * Accepts all Globs who are linked to a given Glob.
    */
-  public static GlobMatcher linkedTo(final Glob target, final Link link) {
+  public static Predicate<Glob> linkedTo(final Glob target, final Link link) {
     if (target == null) {
       return NONE;
     }
@@ -197,7 +198,7 @@ public class GlobMatchers {
       i++;
     }
     final Field sourceFielsArray[] = sourceFields.toArray(new Field[sourceFields.size()]);
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(final Glob item) {
         for (int j = 0; j < sourceFielsArray.length; j++) {
           Field field = sourceFielsArray[j];
@@ -214,7 +215,7 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher linkedTo(Glob target, final LinkField link) {
+  public static Predicate<Glob> linkedTo(Glob target, final LinkField link) {
     if (target == null) {
       return NONE;
     }
@@ -222,7 +223,7 @@ public class GlobMatchers {
     return fieldEquals(link, targetvalue);
   }
 
-  public static GlobMatcher linkedTo(Key target, final LinkField link) {
+  public static Predicate<Glob> linkedTo(Key target, final LinkField link) {
     if (target == null) {
       return NONE;
     }
@@ -230,16 +231,16 @@ public class GlobMatchers {
     return fieldEquals(link, targetvalue);
   }
 
-  public static GlobMatcher linkedTo(Collection<Key> targetKeys, final LinkField link) {
+  public static Predicate<Glob> linkedTo(Collection<Key> targetKeys, final LinkField link) {
     if (targetKeys.isEmpty()) {
       return NONE;
     }
     return fieldIn(link, GlobUtils.getValues(targetKeys, link.getTargetKeyField()));
   }
 
-  public static GlobMatcher linkTargetFieldEquals(final Link link, final Field targetField,
+  public static Predicate<Glob> linkTargetFieldEquals(final Link link, final Field targetField,
                                                   final Object targetFieldValue, final GlobRepository repository) {
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         final Glob target = repository.findLinkTarget(item, link);
         if (target == null) {
@@ -255,8 +256,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher linkedTo(final Link link, final GlobMatcher linkedObjectMatcher, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> linkedTo(final Link link, final Predicate<Glob> linkedObjectMatcher, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         Glob target = repository.findLinkTarget(item, link);
         return (target != null) && linkedObjectMatcher.test(target);
@@ -268,16 +269,16 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher linkTargetIsNull(final Link link, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> linkTargetIsNull(final Link link, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return repository.findLinkTarget(item, link) == null;
       }
     };
   }
 
-  public static GlobMatcher isNull(final Field field) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isNull(final Field field) {
+    return new Predicate<Glob>() {
       public boolean test(Glob glob) {
         return glob.getValue(field) == null;
       }
@@ -288,8 +289,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher isNotNull(final Field field) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isNotNull(final Field field) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.getValue(field) != null;
       }
@@ -300,8 +301,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher isNullOrEmpty(final StringField field) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isNullOrEmpty(final StringField field) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return Strings.isNullOrEmpty(item.get(field));
       }
@@ -312,8 +313,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher isNotEmpty(final StringField field) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isNotEmpty(final StringField field) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return Strings.isNotEmpty(item.get(field));
       }
@@ -324,19 +325,20 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher and(List<GlobMatcher> matchers) {
-    GlobMatcher[] array = matchers.toArray(new GlobMatcher[matchers.size()]);
+  public static Predicate<Glob> and(List<Predicate<Glob>> matchers) {
+    @SuppressWarnings("unchecked")
+    Predicate<Glob>[] array = matchers.toArray(new Predicate[matchers.size()]);
     return and(array);
   }
 
-  public static GlobMatcher and(final GlobMatcher... matchers) {
-    for (GlobMatcher matcher : matchers) {
+  public static Predicate<Glob> and(final Predicate<Glob>... matchers) {
+    for (Predicate<Glob> matcher : matchers) {
       if (NONE.equals(matcher)) {
         return NONE;
       }
     }
-    List<GlobMatcher> significantMatchers = new ArrayList<GlobMatcher>();
-    for (GlobMatcher matcher : matchers) {
+    List<Predicate<Glob>> significantMatchers = new ArrayList<Predicate<Glob>>();
+    for (Predicate<Glob> matcher : matchers) {
       if ((matcher != null) && (matcher != ALL)) {
         significantMatchers.add(matcher);
       }
@@ -347,9 +349,9 @@ public class GlobMatchers {
     if (significantMatchers.size() == 1) {
       return significantMatchers.get(0);
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
-        for (GlobMatcher matcher : matchers) {
+        for (Predicate<Glob> matcher : matchers) {
           if (matcher != null && !matcher.test(item)) {
             return false;
           }
@@ -360,7 +362,7 @@ public class GlobMatchers {
       public String toString() {
         StringBuilder builder = new StringBuilder();
         builder.append("and {\n");
-        for (GlobMatcher matcher : matchers) {
+        for (Predicate<Glob> matcher : matchers) {
           builder.append(matcher).append('\n');
         }
         builder.append("}");
@@ -369,9 +371,9 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher or(final GlobMatcher... matchers) {
-    List<GlobMatcher> significantMatchers = new ArrayList<GlobMatcher>();
-    for (GlobMatcher matcher : matchers) {
+  public static Predicate<Glob> or(final Predicate<Glob>... matchers) {
+    List<Predicate<Glob>> significantMatchers = new ArrayList<Predicate<Glob>>();
+    for (Predicate<Glob> matcher : matchers) {
       if ((matcher != null) && matcher.equals(ALL)) {
         return ALL;
       }
@@ -385,9 +387,9 @@ public class GlobMatchers {
     if (significantMatchers.size() == 1) {
       return significantMatchers.get(0);
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob glob) {
-        for (GlobMatcher matcher : matchers) {
+        for (Predicate<Glob> matcher : matchers) {
           if (matcher.test(glob)) {
             return true;
           }
@@ -398,7 +400,7 @@ public class GlobMatchers {
       public String toString() {
         StringBuilder builder = new StringBuilder();
         builder.append("or {\n");
-        for (GlobMatcher matcher : matchers) {
+        for (Predicate<Glob> matcher : matchers) {
           builder.append(matcher).append('\n');
         }
         builder.append("}");
@@ -407,8 +409,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher not(final GlobMatcher matcher) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> not(final Predicate<Glob> matcher) {
+    return new Predicate<Glob>() {
       public boolean test(Glob glob) {
         return !matcher.test(glob);
       }
@@ -419,8 +421,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher keyEquals(final Key key) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> keyEquals(final Key key) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return key.equals(item.getKey());
       }
@@ -431,8 +433,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher keyIn(final Collection<Key> keys) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> keyIn(final Collection<Key> keys) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return keys.contains(item.getKey());
       }
@@ -444,8 +446,8 @@ public class GlobMatchers {
   }
 
 
-  public static GlobMatcher fieldIn(final IntegerField field, final Collection<Integer> values) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldIn(final IntegerField field, final Collection<Integer> values) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         Integer value = item.get(field);
         return value != null && values.contains(value);
@@ -457,8 +459,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldGreaterOrEqual(final IntegerField field, final int value) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldGreaterOrEqual(final IntegerField field, final int value) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field) >= value;
       }
@@ -469,8 +471,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldStrictlyGreaterThan(final IntegerField field, final int value) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldStrictlyGreaterThan(final IntegerField field, final int value) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field) > value;
       }
@@ -481,8 +483,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldStrictlyLessThan(final IntegerField field, final int value) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldStrictlyLessThan(final IntegerField field, final int value) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field) < value;
       }
@@ -493,8 +495,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldLessOrEqual(final IntegerField field, final int value) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldLessOrEqual(final IntegerField field, final int value) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(field) <= value;
       }
@@ -505,8 +507,8 @@ public class GlobMatchers {
     };
   }
 
-  public static GlobMatcher fieldContained(final Field field, final Collection values) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> fieldContained(final Field field, final Collection values) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return values.contains(item.getValue(field));
       }
@@ -519,7 +521,7 @@ public class GlobMatchers {
   }
 
 
-  private static class SingleFieldMatcher implements GlobMatcher {
+  private static class SingleFieldMatcher implements Predicate<Glob> {
     private Field field;
     private Object value;
 
@@ -537,7 +539,7 @@ public class GlobMatchers {
     }
   }
 
-  private static class CollectionFieldMatcher implements GlobMatcher {
+  private static class CollectionFieldMatcher implements Predicate<Glob> {
     private Field field;
     private Collection values;
 

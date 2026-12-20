@@ -1,16 +1,16 @@
 package com.budgetview.desktop.components.expansion;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 
 public class ExpandableTable {
 
   private GlobTableView globTable;
-  private GlobMatcher baseMatcher = GlobMatchers.ALL;
+  private Predicate<Glob> baseMatcher = GlobMatchers.ALL;
 
-  public ExpandableTable(GlobMatcher baseMatcher) {
+  public ExpandableTable(Predicate<Glob> baseMatcher) {
     this.baseMatcher = baseMatcher;
   }
 
@@ -26,7 +26,7 @@ public class ExpandableTable {
     globTable.select(seriesWrapper);
   }
 
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     globTable.setFilter(GlobMatchers.and(baseMatcher, matcher));
   }
 }

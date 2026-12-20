@@ -1,5 +1,6 @@
 package com.budgetview.desktop.budget;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.series.utils.SeriesMatchers;
 import com.budgetview.desktop.utils.MonthMatcher;
@@ -8,20 +9,19 @@ import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 
 import java.util.Collections;
 import java.util.Set;
 
-public class BudgetAreaStatFilter implements GlobMatcher {
+public class BudgetAreaStatFilter implements Predicate<Glob> {
 
   private MonthMatcher seriesDateFilter;
   private boolean monthFilteringEnabled = true;
   private Set<Integer> selectedMonthIds = Collections.emptySet();
   private BudgetArea budgetArea;
-  private GlobMatcher accountMatcher = GlobMatchers.ALL;
+  private Predicate<Glob> accountMatcher = GlobMatchers.ALL;
   private final GlobRepository repository;
 
   public BudgetAreaStatFilter(BudgetArea budgetArea, GlobRepository repository) {
@@ -89,7 +89,7 @@ public class BudgetAreaStatFilter implements GlobMatcher {
     return activeMonthsInPeriod && seriesDateFilter.test(series);
   }
 
-  public void setAccountMatcher(GlobMatcher matcher) {
+  public void setAccountMatcher(Predicate<Glob> matcher) {
     accountMatcher = matcher;
   }
 

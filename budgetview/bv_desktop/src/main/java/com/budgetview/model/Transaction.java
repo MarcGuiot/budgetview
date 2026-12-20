@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.AmountFormat;
@@ -13,7 +14,6 @@ import org.globsframework.metamodel.index.MultiFieldNotUniqueIndex;
 import org.globsframework.metamodel.index.NotUniqueIndex;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.utils.serialization.SerializedInput;
@@ -157,7 +157,7 @@ public class Transaction {
     loader.defineNonUniqueIndex(POSITION_MONTH_INDEX, POSITION_MONTH);
   }
 
-  public static Glob[] getAllSortedByPositionDate(GlobRepository repository, final GlobMatcher filter,
+  public static Glob[] getAllSortedByPositionDate(GlobRepository repository, final Predicate<Glob> filter,
                                                   TransactionComparator comparator) {
     Glob[] transactions = new Glob[0];
     int total = 0;

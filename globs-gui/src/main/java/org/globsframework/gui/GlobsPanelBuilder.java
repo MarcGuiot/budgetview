@@ -1,5 +1,6 @@
 package org.globsframework.gui;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.actions.CreateGlobAction;
 import org.globsframework.gui.actions.DeleteGlobAction;
 import org.globsframework.gui.editors.*;
@@ -21,7 +22,6 @@ import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.ArrayList;
@@ -181,18 +181,18 @@ public class GlobsPanelBuilder extends SplitsBuilder {
     return this;
   }
 
-  public GlobRepeat addRepeat(String name, final GlobType type, GlobMatcher matcher,
+  public GlobRepeat addRepeat(String name, final GlobType type, Predicate<Glob> matcher,
                               RepeatComponentFactory<Glob> factory) {
     final GlobStringifier stringifier = directory.get(DescriptionService.class).getStringifier(type);
     return addRepeat(name, type, matcher, stringifier.getComparator(repository), factory);
   }
 
-  public GlobRepeat addRepeat(String name, final GlobType type, GlobMatcher matcher,
+  public GlobRepeat addRepeat(String name, final GlobType type, Predicate<Glob> matcher,
                               Comparator<Glob> comparator, RepeatComponentFactory<Glob> factory) {
     return addRepeat(name, type, matcher, comparator, repository, this, factory);
   }
 
-  public static GlobRepeat addRepeat(String name, final GlobType type, GlobMatcher matcher,
+  public static GlobRepeat addRepeat(String name, final GlobType type, Predicate<Glob> matcher,
                                      Comparator<Glob> comparator, GlobRepository repository, SplitsBuilder builder,
                                      RepeatComponentFactory<Glob> factory) {
     GlobRepeatUpdater updater = new GlobRepeatUpdater();
@@ -205,7 +205,7 @@ public class GlobsPanelBuilder extends SplitsBuilder {
     return updater;
   }
 
-  public static GlobRepeat addRepeat(String name, final GlobType type, GlobMatcher matcher,
+  public static GlobRepeat addRepeat(String name, final GlobType type, Predicate<Glob> matcher,
                                      Comparator<Glob> comparator, GlobRepository repository, PanelBuilder builder,
                                      RepeatComponentFactory<Glob> factory) {
     GlobRepeatUpdater updater = new GlobRepeatUpdater();

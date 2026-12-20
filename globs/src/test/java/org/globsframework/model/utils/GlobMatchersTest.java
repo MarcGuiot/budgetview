@@ -1,5 +1,6 @@
 package org.globsframework.model.utils;
 
+import java.util.function.Predicate;
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObjectWithCompositeKey;
@@ -63,7 +64,7 @@ public class GlobMatchersTest extends TestCase {
   }
 
   public void testNot() throws Exception {
-    GlobMatcher matcher = not(fieldEquals(DummyObject.NAME, "obj_c"));
+    Predicate<Glob> matcher = not(fieldEquals(DummyObject.NAME, "obj_c"));
     check(matcher, a, b, d);
   }
 
@@ -77,7 +78,7 @@ public class GlobMatchersTest extends TestCase {
     check(fieldIn(DummyObject.ID, 0, 2), a, c);
   }
 
-  private void check(GlobMatcher matcher, Glob... result) {
+  private void check(Predicate<Glob> matcher, Glob... result) {
     GlobList actual = list.filter(matcher, repository);
     TestUtils.assertEquals(actual, result);
   }

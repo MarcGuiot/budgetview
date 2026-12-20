@@ -1,5 +1,7 @@
 package com.budgetview.triggers;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
@@ -8,7 +10,6 @@ import com.budgetview.utils.PicsouTestCase;
 import static org.globsframework.model.FieldValue.value;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatcher;
 import static org.globsframework.model.utils.GlobMatchers.*;
 import org.globsframework.utils.Dates;
 
@@ -68,7 +69,7 @@ public abstract class PicsouTriggerTestCase extends PicsouTestCase {
   }
 
   protected Integer[] getPlannedTransactions(Integer... seriesId) {
-    GlobMatcher globMatcher = isTrue(Transaction.PLANNED);
+    Predicate<Glob> globMatcher = isTrue(Transaction.PLANNED);
     for (Integer series : seriesId) {
       globMatcher = and(globMatcher, fieldEquals(Transaction.SERIES, series));
     }

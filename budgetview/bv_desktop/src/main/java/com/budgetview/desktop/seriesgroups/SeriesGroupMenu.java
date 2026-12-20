@@ -1,5 +1,6 @@
 package com.budgetview.desktop.seriesgroups;
 
+import java.util.function.Predicate;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.utils.Lang;
@@ -7,7 +8,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -40,7 +40,7 @@ public class SeriesGroupMenu {
     Glob series = repository.get(seriesKey);
     GlobList groups = repository.getAll(SeriesGroup.TYPE,
                                         and(fieldEquals(SeriesGroup.BUDGET_AREA, series.get(Series.BUDGET_AREA)),
-                                            new GlobMatcher() {
+                                            new Predicate<Glob>() {
                                               public boolean test(Glob group) {
                                                 return !SeriesGroup.isForProject(group, repository);
                                               }

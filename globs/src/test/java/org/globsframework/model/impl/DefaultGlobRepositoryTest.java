@@ -1,5 +1,6 @@
 package org.globsframework.model.impl;
 
+import java.util.function.Predicate;
 import junit.framework.Assert;
 import org.globsframework.metamodel.*;
 import org.globsframework.model.*;
@@ -166,7 +167,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
          "<dummyObject2 id='3' label='name2'/>" +
          "");
     final GlobList actual = new GlobList();
-    GlobMatcher matcher = GlobMatchers.fieldEquals(DummyObject2.LABEL, "name2");
+    Predicate<Glob> matcher = GlobMatchers.fieldEquals(DummyObject2.LABEL, "name2");
     repository.apply(DummyObject2.TYPE, matcher, new GlobFunctor() {
       public void run(Glob glob, GlobRepository repository) throws Exception {
         actual.add(glob);

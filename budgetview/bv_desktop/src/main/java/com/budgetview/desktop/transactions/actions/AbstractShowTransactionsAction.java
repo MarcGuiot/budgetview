@@ -1,12 +1,13 @@
 package com.budgetview.desktop.transactions.actions;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -21,10 +22,10 @@ public abstract class AbstractShowTransactionsAction extends AbstractAction {
   private GlobRepository repository;
   private Directory directory;
   private Set<Integer> monthIds;
-  private GlobMatcher matcher;
+  private Predicate<Glob> matcher;
 
   public AbstractShowTransactionsAction(String label,
-                                        Set<Integer> monthIds, GlobMatcher matcher,
+                                        Set<Integer> monthIds, Predicate<Glob> matcher,
                                         GlobRepository repository, Directory directory) {
     super(label);
     this.monthIds = monthIds;

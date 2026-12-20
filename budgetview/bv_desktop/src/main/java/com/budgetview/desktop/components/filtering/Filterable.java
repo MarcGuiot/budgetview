@@ -1,12 +1,14 @@
 package com.budgetview.desktop.components.filtering;
 
-import org.globsframework.model.utils.GlobMatcher;
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
+
 
 public interface Filterable {
-  void setFilter(GlobMatcher matcher);
+  void setFilter(Predicate<Glob> matcher);
 
   public static Filterable NO_OP = new Filterable() {
-    public void setFilter(GlobMatcher matcher) {
+    public void setFilter(Predicate<Glob> matcher) {
 
     }
   };

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.utils.MonthMatcher;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
@@ -9,7 +10,6 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 
@@ -21,8 +21,8 @@ import static org.globsframework.model.utils.GlobMatchers.*;
 
 public class SeriesMatchers {
 
-  public static GlobMatcher activeInMonth(final int monthId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> activeInMonth(final int monthId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob series) {
         if (series == null) {
           return false;
@@ -48,28 +48,28 @@ public class SeriesMatchers {
     };
   }
 
-  public static GlobMatcher deferredCardSeries() {
+  public static Predicate<Glob> deferredCardSeries() {
     return and(fieldEquals(Series.BUDGET_AREA, BudgetArea.OTHER.getId()),
                not(fieldEquals(Series.ID, Series.ACCOUNT_SERIES_ID)));
   }
 
-  public static GlobMatcher seriesForAccount(final Glob account, final GlobRepository repository) {
+  public static Predicate<Glob> seriesForAccount(final Glob account, final GlobRepository repository) {
     return seriesForAccount(account != null ? account.get(Account.ID) : null, repository);
   }
 
-  public static GlobMatcher seriesForAccount(final Integer accountId, final GlobRepository repository) {
+  public static Predicate<Glob> seriesForAccount(final Integer accountId, final GlobRepository repository) {
     if (accountId == null) {
       return GlobMatchers.ALL;
     }
-    return new GlobMatcher() {
+    return new Predicate<Glob>() {
       public boolean test(Glob series) {
         return Series.isSeriesForAccount(series, accountId, repository);
       }
     };
   }
 
-  public static GlobMatcher seriesForGlobalBudget(final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> seriesForGlobalBudget(final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob series) {
         Glob account = repository.findLinkTarget(series, Series.TARGET_ACCOUNT);
         if (account != null && !Account.isMain(account) && !Account.isSavings(account)) {

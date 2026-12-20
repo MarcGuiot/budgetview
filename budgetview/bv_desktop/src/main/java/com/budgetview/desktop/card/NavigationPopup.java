@@ -1,5 +1,6 @@
 package com.budgetview.desktop.card;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.categorization.actions.EditSeriesAction;
 import com.budgetview.desktop.categorization.actions.ShowMonthTransactionsInCategorizationViewAction;
@@ -20,7 +21,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.model.utils.GlobUtils;
 import org.globsframework.utils.directory.DefaultDirectory;
@@ -129,7 +129,7 @@ public class NavigationPopup {
 
   private void initSeriesPopup(JPopupMenu popup, SortedSet<Integer> monthIds, Set<Key> objectKeys) {
     Set<Integer> seriesIds = GlobUtils.getValues(objectKeys, Series.ID);
-    GlobMatcher matcher = TransactionMatchers.transactionsForSeries(seriesIds);
+    Predicate<Glob> matcher = TransactionMatchers.transactionsForSeries(seriesIds);
     addShowInCategorization(popup, monthIds, matcher);
     popup.add(new ShowSeriesTransactionsInAccountViewAction(seriesIds, localDirectory));
 
@@ -147,7 +147,7 @@ public class NavigationPopup {
       seriesIds.addAll(repository.findLinkedTo(group, Series.GROUP).getValueSet(Series.ID));
     }
     GlobUtils.getValues(objectKeys, SeriesGroup.ID);
-    GlobMatcher matcher = TransactionMatchers.transactionsForSeries(seriesIds);
+    Predicate<Glob> matcher = TransactionMatchers.transactionsForSeries(seriesIds);
     addShowInCategorization(popup, monthIds, matcher);
     popup.add(new ShowSeriesTransactionsInAccountViewAction(seriesIds, localDirectory));
   }
@@ -156,16 +156,16 @@ public class NavigationPopup {
     addShowTransactionActions(popup, monthIds, GlobMatchers.keyIn(objectKeys));
   }
 
-  private void addShowTransactionActions(JPopupMenu popup, SortedSet<Integer> monthIds, GlobMatcher matcher) {
+  private void addShowTransactionActions(JPopupMenu popup, SortedSet<Integer> monthIds, Predicate<Glob> matcher) {
     addShowInCategorization(popup, monthIds, matcher);
     addShowInAccounts(popup, monthIds, matcher);
   }
 
-  private void addShowInAccounts(JPopupMenu popup, SortedSet<Integer> monthIds, GlobMatcher matcher) {
+  private void addShowInAccounts(JPopupMenu popup, SortedSet<Integer> monthIds, Predicate<Glob> matcher) {
     popup.add(new ShowTransactionsInAccountViewAction(monthIds, matcher, repository, localDirectory));
   }
 
-  private void addShowInCategorization(JPopupMenu popup, SortedSet<Integer> monthIds, GlobMatcher matcher) {
+  private void addShowInCategorization(JPopupMenu popup, SortedSet<Integer> monthIds, Predicate<Glob> matcher) {
     popup.add(new ShowTransactionsInCategorizationViewAction(monthIds, matcher, repository, localDirectory));
   }
 }

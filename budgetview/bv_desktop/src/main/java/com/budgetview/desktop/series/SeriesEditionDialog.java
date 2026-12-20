@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.actions.CreateAccountAction;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.actions.SelectCardAction;
@@ -83,7 +84,7 @@ public class SeriesEditionDialog {
   private JLabel savingsMessage;
   private SubSeriesEditionPanel subSeriesEditionPanel;
   private SeriesForecastPanel forecastPanel;
-  private GlobMatcher accountFilter;
+  private Predicate<Glob> accountFilter;
   private GlobLinkComboEditor budgetAreaCombo;
   private CardHandler cards;
 
@@ -297,7 +298,7 @@ public class SeriesEditionDialog {
     dialog.addPanelWithButtons(panel, okAction, new CancelAction());
   }
 
-  public static GlobMatcher createAccountFilter() {
+  public static Predicate<Glob> createAccountFilter() {
     return or(fieldEquals(Account.ID, Account.EXTERNAL_ACCOUNT_ID),
               not(contained(Account.ID, Account.SUMMARY_ACCOUNT_IDS)));
   }

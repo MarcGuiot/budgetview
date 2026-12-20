@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.splits.utils.GuiUtils;
@@ -19,7 +20,6 @@ import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.LinkField;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.comparators.CompositeComparator;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -40,7 +40,7 @@ import static org.globsframework.gui.views.utils.LabelCustomizers.chain;
 public class GlobTableView extends AbstractGlobComponentHolder<GlobTableView> implements GlobSelectionListener {
   private List<GlobTableColumn> columns = new ArrayList<GlobTableColumn>();
   private Comparator<Glob> initialComparator;
-  private GlobMatcher initialFilter;
+  private Predicate<Glob> initialFilter;
   private JTable table;
   private GlobTableModel tableModel;
   private PopupMenuFactory popupMenuFactory;
@@ -229,7 +229,7 @@ public class GlobTableView extends AbstractGlobComponentHolder<GlobTableView> im
     return this;
   }
 
-  public GlobTableView setFilter(GlobMatcher matcher) {
+  public GlobTableView setFilter(Predicate<Glob> matcher) {
     if (table == null) {
       this.initialFilter = matcher;
       return this;
@@ -845,7 +845,7 @@ public class GlobTableView extends AbstractGlobComponentHolder<GlobTableView> im
       return model.indexOf(glob);
     }
 
-    public void setFilter(GlobMatcher matcher) {
+    public void setFilter(Predicate<Glob> matcher) {
       model.setFilter(matcher, true);
     }
 

@@ -1,12 +1,13 @@
 package org.globsframework.gui.actions;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.directory.Directory;
@@ -19,7 +20,7 @@ public abstract class AbstractGlobSelectionAction extends AbstractAction impleme
   protected final Directory directory;
   private String name;
   protected GlobList lastSelection = GlobList.EMPTY;
-  private GlobMatcher matcher = GlobMatchers.ALL;
+  private Predicate<Glob> matcher = GlobMatchers.ALL;
 
   protected AbstractGlobSelectionAction(String name, GlobType type, GlobRepository repository, Directory directory) {
     super(name);
@@ -35,7 +36,7 @@ public abstract class AbstractGlobSelectionAction extends AbstractAction impleme
     this(null, type, repository, directory);
   }
 
-  public void setMatcher(GlobMatcher matcher) {
+  public void setMatcher(Predicate<Glob> matcher) {
     this.matcher = matcher;
   }
 

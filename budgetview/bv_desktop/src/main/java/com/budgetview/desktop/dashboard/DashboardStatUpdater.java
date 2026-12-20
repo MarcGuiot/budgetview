@@ -1,5 +1,6 @@
 package com.budgetview.desktop.dashboard;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.categorization.utils.Uncategorized;
 import com.budgetview.desktop.model.AccountWeather;
@@ -13,7 +14,6 @@ import org.globsframework.gui.SelectionService;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.LinkField;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.directory.Directory;
@@ -230,7 +230,7 @@ public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionLis
     return months;
   }
 
-  private static class AccountFieldMatcher implements GlobMatcher {
+  private static class AccountFieldMatcher implements Predicate<Glob> {
 
     private LinkField field;
     private Set<Integer> accountIds;

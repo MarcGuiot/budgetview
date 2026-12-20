@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.chart;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.analysis.histobuilders.HistoChartBuilder;
 import com.budgetview.desktop.analysis.histobuilders.range.HistoChartRange;
 import com.budgetview.desktop.card.NavigationService;
@@ -19,7 +20,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -32,7 +32,7 @@ public class MainDailyPositionsChartView extends PositionsChartView {
   private boolean showFullMonthLabels = false;
   private String tooltipKey;
   private final SidebarAccountChartColors accountChartColors;
-  private GlobMatcher accountMatcher = GlobMatchers.NONE;
+  private Predicate<Glob> accountMatcher = GlobMatchers.NONE;
   private DisposableGroup disposables = new DisposableGroup();
 
   public MainDailyPositionsChartView(HistoChartRange range, HistoChartConfig config, String componentName,
@@ -47,7 +47,7 @@ public class MainDailyPositionsChartView extends PositionsChartView {
     chart.addListener(new ChartListener(repository, chart, directory));
   }
 
-  public void setAccount(GlobMatcher accountMatcher) {
+  public void setAccount(Predicate<Glob> accountMatcher) {
     this.accountMatcher = accountMatcher;
     update();
   }
