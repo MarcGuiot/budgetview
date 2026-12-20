@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
@@ -296,7 +297,7 @@ public class Series {
   }
 
   public static void delete(Glob series, GlobRepository repository) {
-    if (series != null && series.exists()) {
+    if (GlobExistence.exists(series, repository)) {
       repository.startChangeSet();
       try {
         Transaction.uncategorize(repository.getAll(Transaction.TYPE, linkedTo(series, Transaction.SERIES)), repository);

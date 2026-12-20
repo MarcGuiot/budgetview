@@ -40,7 +40,7 @@ public class CategorizationSelector extends View implements TableView, Filterabl
   private TransactionCreationPanel transactionCreation;
 
   public CategorizationSelector(final GlobRepository repository, Directory parentDirectory) {
-    super(repository, createLocalDirectory(parentDirectory));
+    super(repository, createLocalDirectory(repository, parentDirectory));
     this.parentDirectory = parentDirectory;
     parentDirectory.get(SelectionService.class).addListener(new GlobSelectionListener() {
       public void selectionUpdated(GlobSelection selection) {
@@ -139,9 +139,10 @@ public class CategorizationSelector extends View implements TableView, Filterabl
     categorizationTableView.setFilteringMode(mode);
   }
 
-  private static Directory createLocalDirectory(Directory directory) {
+  private static Directory createLocalDirectory(GlobRepository repository, Directory directory) {
     Directory localDirectory = new DefaultDirectory(directory);
     SelectionService selectionService = new SelectionService();
+    selectionService.track(repository);
     localDirectory.add(selectionService);
     return localDirectory;
   }

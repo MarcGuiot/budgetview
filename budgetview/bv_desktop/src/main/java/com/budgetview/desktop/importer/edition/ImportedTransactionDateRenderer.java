@@ -1,5 +1,7 @@
 package com.budgetview.desktop.importer.edition;
 
+import org.globsframework.model.GlobRepository;
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.ImportedTransaction;
 import org.globsframework.gui.views.GlobTableView;
@@ -14,8 +16,13 @@ import java.util.Comparator;
 import java.util.Date;
 
 public class ImportedTransactionDateRenderer implements LabelCustomizer {
+  private final GlobRepository repository;
   private GlobTableView transactionTable;
   private SimpleDateFormat format;
+
+  public ImportedTransactionDateRenderer(GlobRepository repository) {
+    this.repository = repository;
+  }
 
   public void changeDateFormat(String dateFormat) {
     if (dateFormat == null) {
@@ -28,7 +35,7 @@ public class ImportedTransactionDateRenderer implements LabelCustomizer {
   }
 
   public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
-    if (!glob.exists()) {
+    if (!GlobExistence.exists(glob, repository)) {
       label.setText("");
       return;
     }

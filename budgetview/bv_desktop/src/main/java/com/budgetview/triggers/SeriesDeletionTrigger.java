@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
@@ -31,7 +32,7 @@ public class SeriesDeletionTrigger extends DefaultChangeSetListener {
 
       if (deleteMirror) {
         for (Glob mirror : repository.getAll(Series.TYPE, fieldEquals(Series.MIRROR_SERIES, seriesId))) {
-          if (mirror.exists()) {
+          if (GlobExistence.exists(mirror, repository)) {
             propagateSeriesDeletion(mirror.getKey(), false, repository);
           }
         }

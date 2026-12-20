@@ -1,5 +1,6 @@
 package org.globsframework.gui.views.impl;
 
+import org.globsframework.support.GlobExistence;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
@@ -27,7 +28,7 @@ public class StringListCellRenderer extends DefaultListCellRenderer {
                                                   boolean isSelected, boolean cellHasFocus) {
         Glob glob = (Glob) object;
         String value;
-        if (glob != null && (isSelected || glob.exists())) { // if not selected it can be due to a delete so we checl glob exist.
+        if (glob != null && (isSelected || GlobExistence.exists(glob, globRepository))) { // if not selected it can be due to a delete so we checl glob exist.
             value = stringifier.toString(glob, globRepository);
             if (value == null) {
                 value = getValueForNull();

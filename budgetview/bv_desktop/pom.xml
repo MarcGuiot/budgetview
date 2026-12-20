@@ -144,6 +144,11 @@
     </dependency>
     <dependency>
       <groupId>com.budgetview</groupId>
+      <artifactId>globs-support</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.budgetview</groupId>
       <artifactId>globs-gui</artifactId>
       <version>1.0</version>
     </dependency>

@@ -62,6 +62,7 @@ public class AbstractAccountPanel<T extends GlobRepository> {
 
     localDirectory = new DefaultDirectory(parentDirectory);
     selectionService = new SelectionService();
+    selectionService.track(localRepository);
     localDirectory.add(selectionService);
     accountTypeCombo = AccountTypeCombo.create(localRepository);
   }

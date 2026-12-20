@@ -14,9 +14,6 @@ public class ReadOnlyGlob extends AbstractGlob {
     super(type, values);
   }
 
-  public boolean exists() {
-    return true;
-  }
 
   public void dispose() {
   }

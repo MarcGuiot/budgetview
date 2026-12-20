@@ -1,5 +1,6 @@
 package com.budgetview.desktop.upgrade.triggers;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import org.globsframework.model.FieldValue;
@@ -25,7 +26,7 @@ public class BindTransactionsToSeries implements PostProcessor.Functor {
 
   public static void run(GlobList transactions, Integer seriesId, GlobRepository repository) {
     for (Glob transaction : transactions) {
-      if (transaction.exists()) {
+      if (GlobExistence.exists(transaction, repository)) {
         repository.update(transaction.getKey(),
                           FieldValue.value(Transaction.SERIES, seriesId),
                           value(Transaction.SUB_SERIES, null));

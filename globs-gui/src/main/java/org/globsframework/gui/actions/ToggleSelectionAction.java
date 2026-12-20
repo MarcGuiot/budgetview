@@ -34,6 +34,7 @@ public class ToggleSelectionAction extends AbstractAction implements GlobSelecti
     this.repository = repository;
     this.directory = directory;
     selectionService = directory.get(SelectionService.class);
+    selectionService.track(repository);
     selectionService.addListener(this, key.getGlobType());
     update();
   }

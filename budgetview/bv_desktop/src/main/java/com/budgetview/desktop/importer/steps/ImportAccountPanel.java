@@ -27,11 +27,13 @@ public class ImportAccountPanel extends AbstractImportStepPanel {
 
   public ImportAccountPanel(PicsouDialog dialog, ImportController controller, LocalGlobRepository localGlobRepository, Directory directory) {
     super(dialog, controller, new DefaultDirectory(directory));
-    this.localDirectory.add(new SelectionService());
     this.localGlobRepository =
       LocalGlobRepositoryBuilder.init(localGlobRepository)
         .copy(Bank.TYPE, BankEntity.TYPE, MonthDay.TYPE, RealAccount.TYPE)
         .get();
+    SelectionService selectionService = new SelectionService();
+    selectionService.track(this.localGlobRepository);
+    this.localDirectory.add(selectionService);
   }
 
   public GlobsPanelBuilder createPanelBuilder() {

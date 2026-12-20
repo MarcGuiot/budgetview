@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.categorization.actions.CategorizationTableActions;
 import com.budgetview.desktop.components.filtering.FilterClearer;
@@ -120,7 +121,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     DescriptionService descriptionService = directory.get(DescriptionService.class);
 
     return builder.addTable(name, Transaction.TYPE, transactionComparator)
-      .setDefaultLabelCustomizer(new TransactionLabelCustomizer(colors))
+      .setDefaultLabelCustomizer(new TransactionLabelCustomizer(colors, repository))
       .setDefaultBackgroundPainter(colors.getBackgroundPainter())
       .addColumn(Lang.get("date"), new TransactionDateStringifier(TransactionComparator.DESCENDING_SPLIT_AFTER),
                  fontSize(9))
@@ -129,11 +130,11 @@ public class CategorizationTableView extends View implements TableView, Filterab
       .addColumn(Lang.get("label"),
                  new CategorizationTransationStringifier(descriptionService.getStringifier(Transaction.LABEL)),
                  chain(BOLD,
-                       new SplitTransactionCustomizer(directory),
-                       new ReconciliationCustomizer(directory),
+                       new SplitTransactionCustomizer(directory, repository),
+                       new ReconciliationCustomizer(directory, repository),
                        autoTooltip()))
       .addColumn(Lang.get("amount"), descriptionService.getStringifier(Transaction.AMOUNT),
-                 LabelCustomizers.chain(ALIGN_RIGHT, new TransactionAmountCustomizer(colors)));
+                 LabelCustomizers.chain(ALIGN_RIGHT, new TransactionAmountCustomizer(colors, repository)));
   }
 
   public void registerComponents(GlobsPanelBuilder builder) {
@@ -396,7 +397,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     }
 
     public void process(JLabel label, Glob glob, boolean isSelected, boolean hasFocus, int row, int column) {
-      if (glob.exists() && categorizedTransactions.contains(glob.getKey())) {
+      if (GlobExistence.exists(glob, repository) && categorizedTransactions.contains(glob.getKey())) {
         label.setForeground(envelopeSeriesLabelForegroundColor);
         label.setFont(font);
         if (isSelected) {

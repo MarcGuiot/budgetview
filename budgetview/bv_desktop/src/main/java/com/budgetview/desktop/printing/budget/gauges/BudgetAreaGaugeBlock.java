@@ -37,6 +37,7 @@ public class BudgetAreaGaugeBlock implements PageBlock {
   private void init(GlobRepository repository, Directory parentDirectory) {
     Directory localDirectory = new DefaultDirectory(parentDirectory);
     SelectionService selectionService = new SelectionService();
+    selectionService.track(repository);
     localDirectory.add(selectionService);
 
     TextDisplayHolder actualLabel = new TextDisplayHolder();

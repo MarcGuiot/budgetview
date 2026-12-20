@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.budgetview</groupId>
+  <artifactId>globs-support</artifactId>
+  <packaging>jar</packaging>
+  <version>1.0</version>
+  <name>Globs - utilitaires gardés par BudgetView</name>
+  <!-- Ce que BudgetView garde de Globs, ou ajoute, au-dessus du cœur (étude de migration, lot 3) :
+       les remplaçants des API absentes du Globs public (org.globsframework.support), et les classes du
+       cœur interne sans équivalent public que BudgetView conserve. Dépend du cœur seulement, pour compiler
+       demain contre org.globsframework:globs. -->
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>21</release>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.0.0</version>
+        <configuration>
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-internal</artifactId>
+      <version>1.0</version>
+    </dependency>
+
+    <!-- For tests only -->
+
+    <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-internal</artifactId>
+      <version>1.0</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.12</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

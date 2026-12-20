@@ -1,5 +1,7 @@
 package com.budgetview.desktop.transactions.columns;
 
+import org.globsframework.model.GlobRepository;
+import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.splits.ImageLocator;
 import org.globsframework.gui.views.LabelCustomizer;
@@ -11,13 +13,15 @@ import javax.swing.*;
 public class ReconciliationCustomizer implements LabelCustomizer {
   private Icon icon;
   private Directory directory;
+  private GlobRepository repository;
 
-  public ReconciliationCustomizer(Directory directory) {
+  public ReconciliationCustomizer(Directory directory, GlobRepository repository) {
     this.directory = directory;
+    this.repository = repository;
   }
 
   public void process(JLabel label, Glob transaction, boolean isSelected, boolean hasFocus, int row, int column) {
-    if (!transaction.exists()) {
+    if (!GlobExistence.exists(transaction, repository)) {
       return;
     }
     if (transaction.isTrue(Transaction.TO_RECONCILE)) {

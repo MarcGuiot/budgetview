@@ -82,7 +82,8 @@ public class ImportPreviewPanel extends AbstractImportStepPanel implements Messa
     cardHandler = builder.addCardHandler("mainCardOperations");
     noOperationLabel = new JEditorPane();
     builder.add("noOperationLabel", noOperationLabel);
-    dateRenderer = new ImportedTransactionDateRenderer();
+    sessionRepository = controller.getSessionRepository();
+    dateRenderer = new ImportedTransactionDateRenderer(sessionRepository);
     dateFormatSelectionPanel = new DateFormatSelectionPanel(localRepository, localDirectory,
                                                             new DateFormatSelectionPanel.Callback() {
                                                               public void dateFormatSelected(String format) {
@@ -92,7 +93,6 @@ public class ImportPreviewPanel extends AbstractImportStepPanel implements Messa
     builder.add("dateSelectionPanel", dateFormatSelectionPanel.getBuilder());
 
     sessionDirectory = new DefaultDirectory(localDirectory);
-    sessionRepository = controller.getSessionRepository();
 
     accountEditionRepository = LocalGlobRepositoryBuilder.init(sessionRepository).get();
     accountEditionPanel = new AccountEditionPanel(dialog, accountEditionRepository, sessionDirectory);

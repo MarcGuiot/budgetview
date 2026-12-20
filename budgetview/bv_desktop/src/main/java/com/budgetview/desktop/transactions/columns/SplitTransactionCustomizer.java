@@ -1,5 +1,7 @@
 package com.budgetview.desktop.transactions.columns;
 
+import org.globsframework.model.GlobRepository;
+import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.splits.ImageLocator;
 import org.globsframework.gui.views.LabelCustomizer;
@@ -12,13 +14,15 @@ public class SplitTransactionCustomizer implements LabelCustomizer {
 
   private Icon icon;
   private Directory directory;
+  private GlobRepository repository;
 
-  public SplitTransactionCustomizer(Directory directory) {
+  public SplitTransactionCustomizer(Directory directory, GlobRepository repository) {
     this.directory = directory;
+    this.repository = repository;
   }
 
   public void process(JLabel label, Glob transaction, boolean isSelected, boolean hasFocus, int row, int column) {
-    if (transaction.exists() && Transaction.isSplitTransaction(transaction)) {
+    if (GlobExistence.exists(transaction, repository) && Transaction.isSplitTransaction(transaction)) {
       label.setIcon(getIcon());
     }
     else {

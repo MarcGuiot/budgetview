@@ -33,6 +33,7 @@ public class GlobSelectionToggle implements GlobSelectionListener, ActionListene
     this.toggleButton.addActionListener(this);
 
     this.selectionService = directory.get(SelectionService.class);
+    this.selectionService.track(repository);
     this.selectionService.addListener(this, type);
     updateToggle(selectionService.getSelection(type));
   }

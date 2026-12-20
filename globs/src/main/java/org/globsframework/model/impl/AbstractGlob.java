@@ -42,9 +42,6 @@ public abstract class AbstractGlob extends AbstractFieldValues implements Glob {
     return type;
   }
 
-  public boolean exists() {
-    return !disposed;
-  }
 
   public boolean contains(Field field) {
     return field.getGlobType().equals(type);

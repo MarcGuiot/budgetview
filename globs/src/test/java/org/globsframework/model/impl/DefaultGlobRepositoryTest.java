@@ -543,7 +543,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
     init("<dummyObject id='1' name='name'/>");
     Key key = getKey(1);
     Glob glob = repository.get(key);
-    assertTrue(glob.exists());
+    assertSame(glob, repository.find(glob.getKey()));
 
     repository.deleteAll(DummyObject.TYPE);
     checkDummyObjectDisabled(glob);
@@ -558,7 +558,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
 
     Key key = getKey(1);
     Glob glob = repository.get(key);
-    assertTrue(glob.exists());
+    assertSame(glob, repository.find(glob.getKey()));
 
     repository.deleteAll();
     checkDummyObjectDisabled(glob);
@@ -569,7 +569,7 @@ public class DefaultGlobRepositoryTest extends DefaultGlobRepositoryTestCase {
   }
 
   private void checkDummyObjectDisabled(Glob glob) {
-    assertFalse(glob.exists());
+    assertNotSame(glob, repository.find(glob.getKey()));
     try {
       glob.get(DummyObject.NAME);
       fail();

@@ -95,7 +95,9 @@ public class GlobList extends ArrayList<Glob> {
   public void keepExistingGlobsOnly(GlobRepository repository) {
     for (Iterator<Glob> iter = iterator(); iter.hasNext(); ) {
       Glob glob = iter.next();
-      if (!glob.exists() || !repository.contains(glob)) {
+      // Le Glob doit être encore celui que le repository tient sous sa clé (même sens que l'ancien
+      // glob.exists() : le repository réutilise l'objet d'un Glob supprimé puis recréé).
+      if (repository.find(glob.getKey()) != glob) {
         iter.remove();
       }
     }
