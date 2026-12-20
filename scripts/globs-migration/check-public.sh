@@ -7,9 +7,9 @@
 # bascule (org.globsframework.{model,metamodel,streams,utils} -> org.globsframework.core.…,
 # utils.directory -> core.directory).
 #
-# Les parties de la copie interne sans équivalent public (gui, json, remote, sqlstreams, xml) sont
-# compilées avec BudgetView : elles resteront dans le dépôt (lot 2) et doivent elles aussi
-# compiler contre le cœur public.
+# Les parties de Globs sans équivalent public sont compilées avec BudgetView, car elles resteront
+# dans le dépôt et doivent elles aussi compiler contre le cœur public : globs-gui (gui), globs-legacy
+# (json, remote, sqlstreams) et, en attendant le lot 5, le package xml resté dans globs/.
 #
 # Usage : scripts/globs-migration/check-public.sh [--tests] [--record] [--version X.Y.Z]
 #   --tests    ajoute les sources de test (BudgetView et tests de la copie interne)
@@ -43,8 +43,9 @@ if [ -z "$VERSION" ]; then
 fi
 
 MODULES=(budgetview/bv_shared budgetview/bv_analytics budgetview/bv_server budgetview/bv_desktop)
-# Packages de la copie interne qui n'existent pas dans le cœur public : compilés avec BudgetView.
-KEPT_PACKAGES=(gui json remote sqlstreams xml)
+# Modules Globs gardés dans BudgetView (lot 2), et packages du cœur interne sans équivalent public.
+KEPT_MODULES=(globs-gui globs-legacy)
+KEPT_CORE_PACKAGES=(xml)
 
 rm -rf "$WORK"
 mkdir -p "$WORK/src" "$WORK/classes" "$WORK/lib" "$WORK/cp"
@@ -72,20 +73,26 @@ copy_tree() { # $1 = répertoire source java, $2 = étiquette
   cp -r "$1/." "$WORK/src/$2/"
 }
 
-for p in "${KEPT_PACKAGES[@]}"; do
-  copy_tree "$ROOT/globs/src/main/java/org/globsframework/$p" "globs-kept/org/globsframework/$p"
+for m in "${KEPT_MODULES[@]}"; do
+  copy_tree "$ROOT/$m/src/main/java" "$m"
+done
+for p in "${KEPT_CORE_PACKAGES[@]}"; do
+  copy_tree "$ROOT/globs/src/main/java/org/globsframework/$p" "globs-xml/org/globsframework/$p"
 done
 for m in "${MODULES[@]}"; do
   copy_tree "$ROOT/$m/src/main/java" "$(basename "$m")"
 done
 if [ "$WITH_TESTS" = 1 ]; then
   copy_tree "$ROOT/globs/src/test/java" "globs-tests"
+  for m in "${KEPT_MODULES[@]}"; do
+    copy_tree "$ROOT/$m/src/test/java" "$m-tests"
+  done
   for m in "${MODULES[@]}"; do
     copy_tree "$ROOT/$m/src/test/java" "$(basename "$m")-tests"
   done
 fi
 
-# Renommage des packages du cœur, comme à la bascule. Les packages conservés (gui, sqlstreams…)
+# Renommage des packages du cœur, comme à la bascule. Les packages conservés (gui, sqlstreams, xml…)
 # gardent leur nom.
 find "$WORK/src" -name '*.java' -print0 | xargs -0 perl -pi -e '
   s/\borg\.globsframework\.utils\.directory\b/org.globsframework.core.directory/g;
@@ -144,7 +151,7 @@ set -e
 set +o pipefail
 ERRORS="$(grep -cE '^/.*\.java:[0-9]+: error:' "$WORK/javac.log" || true)"
 {
-  echo "Globs public $VERSION — $(git -C "$ROOT" rev-parse --short HEAD) — $(date '+%Y-%m-%d %H:%M')"
+  echo "Globs public $VERSION — $(git -C "$ROOT" describe --always --dirty) — $(date '+%Y-%m-%d %H:%M')"
   echo "Erreurs de compilation : $ERRORS"
   echo
   echo "== Par partie"
@@ -173,7 +180,7 @@ cat "$WORK/summary.txt"
 if [ "$RECORD" = 1 ]; then
   HISTORY="$ROOT/scripts/globs-migration/history.tsv"
   [ -f "$HISTORY" ] || printf 'date\tcommit\tglobs\ttests\terreurs\n' > "$HISTORY"
-  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d')" "$(git -C "$ROOT" rev-parse --short HEAD)" \
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d')" "$(git -C "$ROOT" describe --always --dirty)" \
     "$VERSION" "$WITH_TESTS" "$ERRORS" >> "$HISTORY"
   echo "Ligne ajoutée à $HISTORY"
 fi

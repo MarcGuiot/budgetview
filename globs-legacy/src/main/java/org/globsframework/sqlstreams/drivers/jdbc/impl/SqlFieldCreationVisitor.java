@@ -3,7 +3,7 @@ package org.globsframework.sqlstreams.drivers.jdbc.impl;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.sqlstreams.GlobsDatabase;
-import org.globsframework.sqlstreams.annotations.AutoIncrement;
+import org.globsframework.metamodel.annotations.AutoIncrement;
 import org.globsframework.sqlstreams.utils.StringPrettyWriter;
 
 public abstract class SqlFieldCreationVisitor implements FieldVisitor {

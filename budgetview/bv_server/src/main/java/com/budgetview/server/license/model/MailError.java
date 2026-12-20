@@ -5,7 +5,7 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.sqlstreams.annotations.AutoIncrement;
+import org.globsframework.metamodel.annotations.AutoIncrement;
 
 public class MailError {
   public static GlobType TYPE;

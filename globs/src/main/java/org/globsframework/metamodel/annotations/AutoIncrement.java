@@ -1,4 +1,4 @@
-package org.globsframework.sqlstreams.annotations;
+package org.globsframework.metamodel.annotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
