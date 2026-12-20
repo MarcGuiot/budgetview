@@ -177,7 +177,7 @@ public class MenuBarBuilder {
     devMenu.add(ToggleAllAddOnsAction.enableAll(repository));
     devMenu.add(ToggleAllAddOnsAction.disableAll(repository));
     devMenu.addSeparator();
-    // Synchro bancaire (Budgea) désactivée en usage local (docs/perimetre-local.md)
+    // Synchro bancaire (Budgea) désactivée en usage local (agents/perimetre-local.md)
     if (Application.isServerEnabled()) {
       devMenu.add(new ShowSynchroErrorAction(directory));
       devMenu.add(new CloudDemoAction(repository, directory));
