@@ -1,0 +1,6 @@
+# Classes du cœur interne (globs/) sans équivalent dans le Globs public, que BudgetView conserve.
+# Elles restent physiquement dans globs/ jusqu'à la bascule (lot 5), où elles passeront dans
+# globs-support en gardant leur nom complet. La jauge (check-public.sh) les compile avec BudgetView
+# contre le Globs public, sans renommer leur package.
+org.globsframework.model.GlobList
+org.globsframework.model.utils.EmptyGlobList
