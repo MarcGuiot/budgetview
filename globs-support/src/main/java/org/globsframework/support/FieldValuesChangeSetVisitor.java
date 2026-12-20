@@ -37,6 +37,13 @@ public interface FieldValuesChangeSetVisitor extends ChangeSetVisitor {
 
   static FieldValues toFieldValues(Key key, FieldsValueScanner scanner) {
     KeyedFieldValues values = new KeyedFieldValues(key);
+    // Création et suppression : l'ancienne copie interne transmettait tous les champs (contains vrai, valeur
+    // éventuellement null) ; le Globs public omet les champs null.
+    for (Field field : key.getGlobType().getFields()) {
+      if (!field.isKeyField()) {
+        values.setValue(field, null, null);
+      }
+    }
     scanner.safeApply((field, value) -> {
       if (!field.isKeyField()) {
         values.setValue(field, value, value);
