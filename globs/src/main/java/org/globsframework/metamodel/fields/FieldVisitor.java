@@ -13,7 +13,7 @@ public interface FieldVisitor {
 
   void visitDate(DateField field) throws Exception;
 
-  void visitTimeStamp(TimeStampField field) throws Exception;
+  void visitDateTime(DateTimeField field) throws Exception;
 
   void visitLink(LinkField field) throws Exception;
 

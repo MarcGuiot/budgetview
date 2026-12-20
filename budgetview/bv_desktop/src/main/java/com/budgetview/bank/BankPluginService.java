@@ -1,5 +1,6 @@
 package com.budgetview.bank;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.bank.plugins.AbstractBankPlugin;
 import com.budgetview.model.Account;
 import com.budgetview.model.Bank;
@@ -24,8 +25,8 @@ public class BankPluginService {
       if (!bank.get(Bank.INVALID_POSITION)) {
         String amount = importedAccount.get(RealAccount.POSITION);
         if (Strings.isNotEmpty(amount)) {
-          Date currentDate = account.get(Account.POSITION_DATE);
-          Date importDate = importedAccount.get(RealAccount.POSITION_DATE);
+          Date currentDate = Dates.toDate(account.get(Account.POSITION_DATE));
+          Date importDate = Dates.toDate(importedAccount.get(RealAccount.POSITION_DATE));
           // ce doit etre la derniere date.
           if (importDate != null && (currentDate == null || importDate.after(currentDate))) {
             localRepository.update(account.getKey(), value(Account.LAST_IMPORT_POSITION, Amounts.extractAmount(amount)));

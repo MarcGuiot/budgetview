@@ -1,5 +1,7 @@
 package org.globsframework.remote;
 
+import org.globsframework.support.SerializedDates;
+import org.globsframework.utils.Dates;
 import org.globsframework.support.JavaStrings;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobModel;
@@ -132,15 +134,15 @@ public class RemoteExecutor {
     }
 
     public void visitDate(DateField field) throws Exception {
-      request.update(field, input.readDate());
+      request.update(field, Dates.toLocalDate(SerializedDates.readUtilDate(input)));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       request.update(field, input.readBoolean());
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      request.update(field, input.readDate());
+    public void visitDateTime(DateTimeField field) throws Exception {
+      request.update(field, Dates.toZonedDateTime(SerializedDates.readUtilDate(input)));
     }
 
     public void visitBytes(BytesField field) throws Exception {

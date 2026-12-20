@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.OnboardingInfoEntry;
 import com.budgetview.analytics.model.OnboardingStats;
 import com.budgetview.analytics.utils.AnalyticsUtils;
@@ -40,7 +41,7 @@ public class OnboardingCountFunctor implements GlobFunctor {
       return;
     }
 
-    Date date = userProgress.get(OnboardingInfoEntry.DATE);
+    Date date = Dates.toDate(userProgress.get(OnboardingInfoEntry.DATE));
     Glob onboardingCount = AnalyticsUtils.getWeekStat(date, OnboardingStats.TYPE,
                                                      OnboardingStats.ID, OnboardingStats.LAST_DAY,
                                                      repository);

@@ -68,7 +68,7 @@ public class GlobTypeBuilder {
   }
 
   public GlobTypeBuilder addTimestampField(String fieldName) {
-    factory.addTimestamp(fieldName, false, Collections.EMPTY_MAP);
+    factory.addDateTime(fieldName, false, Collections.EMPTY_MAP);
     return this;
   }
 

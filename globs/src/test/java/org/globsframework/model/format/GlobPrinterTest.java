@@ -139,8 +139,8 @@ public class GlobPrinterTest extends TestCase {
     repository.create(DummyObject.TYPE,
                       value(DummyObject.ID, id),
                       value(DummyObject.NAME, name),
-                      value(DummyObject.DATE, Dates.parse(date)),
-                      value(DummyObject.TIMESTAMP, Dates.parseTimestamp(timestamp)));
+                      value(DummyObject.DATE, Dates.toLocalDate(Dates.parse(date))),
+                      value(DummyObject.TIMESTAMP, Dates.toZonedDateTime(Dates.parseTimestamp(timestamp))));
   }
 
   private void createObj2(int id, String value) {

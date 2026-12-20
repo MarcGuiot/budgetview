@@ -1,5 +1,6 @@
 package com.budgetview.desktop.utils.dev;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.Account;
@@ -31,7 +32,7 @@ public class AddAccountErrorAction extends AbstractAction {
     repository.update(key,
                       value(AccountPositionError.IMPORTED_POSITION, 10.00),
                       value(AccountPositionError.LAST_REAL_OPERATION_POSITION, 20.00),
-                      FieldValue.value(AccountPositionError.UPDATE_DATE, TimeService.getToday()),
+                      FieldValue.value(AccountPositionError.UPDATE_DATE, Dates.toLocalDate(TimeService.getToday())),
                       value(AccountPositionError.CLEARED, false));
   }
 }

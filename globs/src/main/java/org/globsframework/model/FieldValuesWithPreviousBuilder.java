@@ -1,5 +1,7 @@
 package org.globsframework.model;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -58,7 +60,7 @@ public class FieldValuesWithPreviousBuilder {
     setValue(field, newValue, previousValue);
   }
 
-  public void set(DateField field, Date newValue, Date previousValue) {
+  public void set(DateField field, LocalDate newValue, LocalDate previousValue) {
     setValue(field, newValue, previousValue);
   }
 
@@ -66,7 +68,7 @@ public class FieldValuesWithPreviousBuilder {
     setValue(field, newValue, previousValue);
   }
 
-  public void set(TimeStampField field, Date newValue, Date previousValue) {
+  public void set(DateTimeField field, ZonedDateTime newValue, ZonedDateTime previousValue) {
     setValue(field, newValue, previousValue);
   }
 

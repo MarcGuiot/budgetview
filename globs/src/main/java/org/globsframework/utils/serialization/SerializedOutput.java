@@ -3,10 +3,8 @@ package org.globsframework.utils.serialization;
 import org.globsframework.model.ChangeSet;
 import org.globsframework.model.Glob;
 
-import java.util.Date;
 
 public interface SerializedOutput {
-  void writeDate(Date date);
 
   void write(int value);
 

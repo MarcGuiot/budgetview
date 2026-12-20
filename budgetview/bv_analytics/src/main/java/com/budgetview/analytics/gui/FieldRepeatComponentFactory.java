@@ -106,8 +106,8 @@ public class FieldRepeatComponentFactory implements RepeatComponentFactory<Field
   }
 
   private GlobList getGlob() {
-    return repository.getAll(type,
-                             GlobMatchers.fieldGreaterOrEqual(typeId, AnalyticsApp.MIN_WEEK));
+    return GlobList.of(repository.getAll(type,
+                             GlobMatchers.fieldGreaterOrEqual(typeId, AnalyticsApp.MIN_WEEK)));
   }
 
   private Double getValue(Glob glob, Field field) {

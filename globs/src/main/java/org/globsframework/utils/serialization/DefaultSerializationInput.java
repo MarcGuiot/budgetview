@@ -1,5 +1,6 @@
 package org.globsframework.utils.serialization;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobModel;
 import org.globsframework.metamodel.GlobType;
@@ -147,15 +148,15 @@ public class DefaultSerializationInput implements SerializedInput {
     }
 
     public void visitDate(DateField field) throws Exception {
-      builder.set(field, input.readDate());
+      builder.set(field, Dates.toLocalDate(input.readDate()));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       builder.set(field, input.readBoolean());
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      builder.set(field, input.readDate());
+    public void visitDateTime(DateTimeField field) throws Exception {
+      builder.set(field, Dates.toZonedDateTime(input.readDate()));
     }
 
     public void visitBytes(BytesField field) throws Exception {
@@ -193,15 +194,15 @@ public class DefaultSerializationInput implements SerializedInput {
     }
 
     public void visitDate(DateField field) throws Exception {
-      builder.set(field, input.readDate(), input.readDate());
+      builder.set(field, Dates.toLocalDate(input.readDate()), Dates.toLocalDate(input.readDate()));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       builder.set(field, input.readBoolean(), input.readBoolean());
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      builder.set(field, input.readDate(), input.readDate());
+    public void visitDateTime(DateTimeField field) throws Exception {
+      builder.set(field, Dates.toZonedDateTime(input.readDate()), Dates.toZonedDateTime(input.readDate()));
     }
 
     public void visitBytes(BytesField field) throws Exception {
@@ -418,15 +419,15 @@ public class DefaultSerializationInput implements SerializedInput {
     }
 
     public void visitDate(DateField field) throws Exception {
-      builder.set(field, readDate());
+      builder.set(field, Dates.toLocalDate(readDate()));
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
       builder.set(field, readBoolean());
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      builder.set(field, readDate());
+    public void visitDateTime(DateTimeField field) throws Exception {
+      builder.set(field, Dates.toZonedDateTime(readDate()));
     }
 
     public void visitBytes(BytesField field) throws Exception {

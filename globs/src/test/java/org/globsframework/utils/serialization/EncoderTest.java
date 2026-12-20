@@ -24,8 +24,8 @@ public class EncoderTest extends TestCase {
     output.writeBytes(null);
     output.writeDouble(1.3);
     output.writeDouble(null);
-    output.writeDate(new Date(123));
-    output.writeDate(null);
+    output.write(new Date(123).getTime()); // format de l'ancien writeDate (SerializedDates)
+    output.write(-1L);
     output.writeByte(-12);
     output.writeByte(-1);
 
@@ -38,8 +38,8 @@ public class EncoderTest extends TestCase {
     assertNull(input.readBytes());
     assertEquals(1.3, input.readDouble());
     assertNull(input.readDouble());
-    assertEquals(new Date(123), input.readDate());
-    assertNull(input.readDate());
+    assertEquals(123L, input.readNotNullLong());
+    assertEquals(-1L, input.readNotNullLong());
     assertEquals(-12, input.readByte());
     assertEquals(-1, input.readByte());
   }
@@ -57,12 +57,12 @@ public class EncoderTest extends TestCase {
     Glob glob = GlobBuilder
       .init(TYPE)
       .set(ID, id)
-      .set(DATE, date)
+      .set(DATE, Dates.toLocalDate(date))
       .set(LINK, linkId)
       .set(NAME, name)
       .set(PASSWORD, blob)
       .set(PRESENT, present)
-      .set(TIMESTAMP, timestamp)
+      .set(TIMESTAMP, Dates.toZonedDateTime(timestamp))
       .set(VALUE, value).get();
 
     SerializedByteArrayOutput output = new SerializedByteArrayOutput();
@@ -71,12 +71,12 @@ public class EncoderTest extends TestCase {
     Glob decodedGlob = input.readGlob(DummyModel.get());
 
     assertEquals(1, decodedGlob.get(ID).intValue());
-    assertEquals(date, decodedGlob.get(DATE));
+    assertEquals(Dates.toLocalDate(date), decodedGlob.get(DATE));
     assertEquals(linkId, decodedGlob.get(LINK).intValue());
     assertEquals(name, decodedGlob.get(NAME));
     assertTrue(Arrays.equals(blob, decodedGlob.get(PASSWORD)));
     assertEquals(present, decodedGlob.get(PRESENT).booleanValue());
-    assertEquals(timestamp, decodedGlob.get(TIMESTAMP));
+    assertEquals(Dates.toZonedDateTime(timestamp), decodedGlob.get(TIMESTAMP));
     assertEquals(value, decodedGlob.get(VALUE));
   }
 

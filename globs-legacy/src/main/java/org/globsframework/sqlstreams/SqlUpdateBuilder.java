@@ -1,10 +1,11 @@
 package org.globsframework.sqlstreams;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.streams.accessors.*;
 
-import java.util.Date;
 
 public interface SqlUpdateBuilder {
 
@@ -28,11 +29,11 @@ public interface SqlUpdateBuilder {
 
   SqlUpdateBuilder set(DateField field, DateAccessor accessor);
 
-  SqlUpdateBuilder set(DateField field, Date value);
+  SqlUpdateBuilder set(DateField field, LocalDate value);
 
-  SqlUpdateBuilder set(TimeStampField field, Date value);
+  SqlUpdateBuilder set(DateTimeField field, ZonedDateTime value);
 
-  SqlUpdateBuilder set(TimeStampField field, DateAccessor value);
+  SqlUpdateBuilder set(DateTimeField field, DateTimeAccessor value);
 
   SqlUpdateBuilder set(StringField field, StringAccessor accessor);
 

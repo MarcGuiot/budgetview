@@ -3,7 +3,6 @@ package org.globsframework.utils.serialization;
 import org.globsframework.model.ChangeSet;
 import org.globsframework.model.Glob;
 
-import java.util.Date;
 
 class SerializedOutputChecker implements SerializedOutput {
   private final DefaultSerializationOutput serializationOutput;
@@ -30,11 +29,6 @@ class SerializedOutputChecker implements SerializedOutput {
   public void write(long[] array) {
     serializationOutput.writeUtf8String("long array");
     serializationOutput.write(array);
-  }
-
-  public void writeDate(Date date) {
-    serializationOutput.writeUtf8String("Date");
-    serializationOutput.writeDate(date);
   }
 
   public void write(int value) {

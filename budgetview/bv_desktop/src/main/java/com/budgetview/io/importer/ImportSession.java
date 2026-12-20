@@ -1,5 +1,6 @@
 package com.budgetview.io.importer;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.importer.utils.NoOperations;
@@ -456,7 +457,7 @@ public class ImportSession {
     }
     Glob transactionImport =
       targetRepository.create(TransactionImport.TYPE,
-                              value(TransactionImport.IMPORT_DATE, TimeService.getToday()),
+                              value(TransactionImport.IMPORT_DATE, Dates.toLocalDate(TimeService.getToday())),
                               value(TransactionImport.SOURCE, file.getFileName()),
                               value(TransactionImport.IS_WITH_SERIES, shouldImportSeries()),
                               value(TransactionImport.REPLACE_SERIES, replaceSeries),

@@ -39,7 +39,7 @@ public class XmlGlobWriterTest extends TestCase {
         .init()
         .add(GlobBuilder.init(DummyObject.TYPE)
           .set(DummyObject.ID, 1)
-          .set(DummyObject.DATE, Dates.parse("2006/12/05"))
+          .set(DummyObject.DATE, Dates.toLocalDate(Dates.parse("2006/12/05")))
           .get())
         .get();
 

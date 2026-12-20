@@ -60,11 +60,13 @@ public class GeneratedIds {
     }
 
     public void visitDate(DateField field) throws Exception {
-      value = resultSet.getDate(index);
+      java.sql.Date date = resultSet.getDate(index);
+      value = date == null ? null : date.toLocalDate();
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
-      value = resultSet.getTimestamp(index);
+    public void visitDateTime(DateTimeField field) throws Exception {
+      java.sql.Timestamp timestamp = resultSet.getTimestamp(index);
+      value = timestamp == null ? null : timestamp.toInstant().atZone(java.time.ZoneId.systemDefault());
     }
 
     public void visitLink(LinkField field) throws Exception {

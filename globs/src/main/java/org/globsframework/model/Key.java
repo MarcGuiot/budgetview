@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.BooleanField;
@@ -25,8 +26,8 @@ public abstract class Key implements FieldValues {
     return value;
   }
 
-  public Date get(DateField field, Date valueIfNull) throws ItemNotFound {
-    Date value = get(field);
+  public LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound {
+    LocalDate value = get(field);
     if (value == null) {
       return valueIfNull;
     }

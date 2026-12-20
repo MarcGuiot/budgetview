@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.servlet;
 
+import org.globsframework.model.GlobList;
 import com.budgetview.server.cloud.budgea.Budgea;
 import com.budgetview.server.cloud.budgea.BudgeaAccountTypeConverter;
 import com.budgetview.server.cloud.model.CloudUser;
@@ -256,8 +257,8 @@ public class BudgeaWebHookServlet extends HttpCloudServlet {
                         value(ProviderTransaction.ID, providerTransactionId),
                         value(ProviderTransaction.ACCOUNT, accountId),
                         value(ProviderTransaction.AMOUNT, transaction.getDouble("value")),
-                        value(ProviderTransaction.BANK_DATE, bankDate),
-                        value(ProviderTransaction.OPERATION_DATE, operationDate),
+                        value(ProviderTransaction.BANK_DATE, Dates.toLocalDate(bankDate)),
+                        value(ProviderTransaction.OPERATION_DATE, Dates.toLocalDate(operationDate)),
                         value(ProviderTransaction.LABEL, transaction.getString("wording")),
                         value(ProviderTransaction.ORIGINAL_LABEL, transaction.getString("original_wording")),
                         value(ProviderTransaction.DEFAULT_SERIES_ID, defaultSeries != null ? defaultSeries.getId() : null),
@@ -281,7 +282,7 @@ public class BudgeaWebHookServlet extends HttpCloudServlet {
       }
 
       if (debug) {
-        logger.info("Saving test user update: \n" + GlobPrinter.init(repository.getAll(ProviderAccount.TYPE)).toString());
+        logger.info("Saving test user update: \n" + GlobPrinter.init(GlobList.of(repository.getAll(ProviderAccount.TYPE))).toString());
       }
 
       SqlConnection sqlConnection = db.connect();
@@ -290,7 +291,7 @@ public class BudgeaWebHookServlet extends HttpCloudServlet {
         .set(ProviderUpdate.PROVIDER, Provider.BUDGEA.getId())
         .set(ProviderUpdate.PROVIDER_CONNECTION, connectionId)
         .set(ProviderUpdate.USER, userId)
-        .set(ProviderUpdate.DATE, new Date())
+        .set(ProviderUpdate.DATE, Dates.toZonedDateTime(new Date()))
         .set(ProviderUpdate.DATA, serializer.toBlob(repository))
         .run();
       sqlConnection.commitAndClose();

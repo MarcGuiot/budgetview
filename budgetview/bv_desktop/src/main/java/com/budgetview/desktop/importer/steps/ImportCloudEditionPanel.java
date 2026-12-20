@@ -1,5 +1,6 @@
 package com.budgetview.desktop.importer.steps;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.cloud.CloudService;
 import com.budgetview.desktop.components.ProgressPanel;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
@@ -149,7 +150,7 @@ public class ImportCloudEditionPanel extends AbstractImportStepPanel {
     progressPanel.start();
     cloudService.updateBankConnections(repository, new CloudService.Callback() {
       public void processCompletion() {
-        Date date = repository.get(CloudDesktopUser.KEY).get(CloudDesktopUser.SUBSCRIPTION_END_DATE);
+        Date date = Dates.toDate(repository.get(CloudDesktopUser.KEY).get(CloudDesktopUser.SUBSCRIPTION_END_DATE));
         subscriptionEndDate.setText(Lang.get("import.cloud.edition.subscriptionEndDate", Formatting.toString(date)));
         repeat.setFilter(GlobMatchers.ALL);
         dialog.revalidate();

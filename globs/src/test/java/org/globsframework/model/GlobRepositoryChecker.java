@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import org.globsframework.utils.Dates;
 import junit.framework.Assert;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.DateField;
@@ -21,7 +22,7 @@ public class GlobRepositoryChecker {
   }
 
   public Glob findUnique(DateField field, Date value) {
-    return doFindUnique(field, value);
+    return doFindUnique(field, Dates.toLocalDate(value));
   }
 
   public Glob doFindUnique(Field field, Object value) {

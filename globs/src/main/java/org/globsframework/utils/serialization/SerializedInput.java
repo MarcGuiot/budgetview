@@ -4,10 +4,8 @@ import org.globsframework.metamodel.GlobModel;
 import org.globsframework.model.ChangeSet;
 import org.globsframework.model.Glob;
 
-import java.util.Date;
 
 public interface SerializedInput {
-  Date readDate();
 
   Integer readInteger();
 

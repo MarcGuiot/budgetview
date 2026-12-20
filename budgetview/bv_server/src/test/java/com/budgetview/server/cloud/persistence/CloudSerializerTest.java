@@ -42,8 +42,8 @@ public class CloudSerializerTest extends TestCase {
       value(ProviderTransaction.LABEL, "FNAC"),
       value(ProviderTransaction.ORIGINAL_LABEL, "ACHAT CB FNAC"),
       value(ProviderTransaction.AMOUNT, -50.00),
-      value(ProviderTransaction.OPERATION_DATE, Dates.parse("2016/09/02")),
-      value(ProviderTransaction.BANK_DATE, Dates.parse("2016/09/03")),
+      value(ProviderTransaction.OPERATION_DATE, Dates.toLocalDate(Dates.parse("2016/09/02"))),
+      value(ProviderTransaction.BANK_DATE, Dates.toLocalDate(Dates.parse("2016/09/03"))),
       value(ProviderTransaction.DEFAULT_SERIES_ID, DefaultSeries.ELECTRICITY.getId()),
       value(ProviderTransaction.PROVIDER_CATEGORY_NAME, BudgeaCategory.ELECTRICITE.getName()),
       value(ProviderTransaction.DELETED, false)};

@@ -34,7 +34,7 @@ public class FieldToSqlAccessorVisitor implements FieldVisitor {
     accessor = new BooleanSqlAccessor();
   }
 
-  public void visitTimeStamp(TimeStampField field) throws Exception {
+  public void visitDateTime(DateTimeField field) throws Exception {
     accessor = new TimestampSqlAccessor();
   }
 

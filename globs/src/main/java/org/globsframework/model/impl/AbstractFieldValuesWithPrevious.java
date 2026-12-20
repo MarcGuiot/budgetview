@@ -1,5 +1,7 @@
 package org.globsframework.model.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.FieldValues;
@@ -29,17 +31,17 @@ public abstract class AbstractFieldValuesWithPrevious implements FieldValuesWith
     return (Double)value;
   }
 
-  public Date get(DateField field) throws ItemNotFound {
-    return (Date)doGet(field);
+  public LocalDate get(DateField field) throws ItemNotFound {
+    return (LocalDate)doGet(field);
   }
 
-  public Date get(DateField field, Date valueIfNull) throws ItemNotFound {
-    Date value = get(field);
+  public LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound {
+    LocalDate value = get(field);
     return value == null ? valueIfNull : value;
   }
 
-  public Date get(TimeStampField field) throws ItemNotFound {
-    return (Date)doGet(field);
+  public ZonedDateTime get(DateTimeField field) throws ItemNotFound {
+    return (ZonedDateTime)doGet(field);
   }
 
   public Integer get(IntegerField field) throws ItemNotFound {
@@ -95,12 +97,12 @@ public abstract class AbstractFieldValuesWithPrevious implements FieldValuesWith
     return previous;
   }
 
-  public Date getPrevious(DateField field) throws ItemNotFound {
-    return (Date)doGetPrevious(field);
+  public LocalDate getPrevious(DateField field) throws ItemNotFound {
+    return (LocalDate)doGetPrevious(field);
   }
 
-  public Date getPrevious(TimeStampField field) throws ItemNotFound {
-    return (Date)doGetPrevious(field);
+  public ZonedDateTime getPrevious(DateTimeField field) throws ItemNotFound {
+    return (ZonedDateTime)doGetPrevious(field);
   }
 
   public Integer getPrevious(IntegerField field) throws ItemNotFound {

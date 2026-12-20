@@ -1,5 +1,6 @@
 package org.globsframework.model.utils;
 
+import java.time.LocalDate;
 import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.Link;
@@ -88,7 +89,7 @@ public class GlobMatchers {
     return fieldEqualsObject(field, value);
   }
 
-  public static Predicate<Glob> fieldEquals(DateField field, Date value) {
+  public static Predicate<Glob> fieldEquals(DateField field, LocalDate value) {
     return fieldEqualsObject(field, value);
   }
 
@@ -125,18 +126,18 @@ public class GlobMatchers {
     return new SingleFieldMatcher(field, value);
   }
 
-  public static Predicate<Glob> fieldBefore(final DateField field, final Date date) {
+  public static Predicate<Glob> fieldBefore(final DateField field, final LocalDate date) {
     return new Predicate<Glob>() {
       public boolean test(Glob item) {
-        return item.get(field).before(date);
+        return item.get(field).isBefore(date);
       }
     };
   }
 
-  public static Predicate<Glob> fieldAfter(final DateField field, final Date date) {
+  public static Predicate<Glob> fieldAfter(final DateField field, final LocalDate date) {
     return new Predicate<Glob>() {
       public boolean test(Glob item) {
-        return item.get(field).after(date);
+        return item.get(field).isAfter(date);
       }
     };
   }

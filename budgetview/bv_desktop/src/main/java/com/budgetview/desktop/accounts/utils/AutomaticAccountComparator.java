@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.utils;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.time.TimeService;
 import org.globsframework.model.Glob;
 import org.globsframework.utils.Utils;
@@ -47,14 +48,14 @@ public class AutomaticAccountComparator implements Comparator<Glob> {
   }
 
   private int diffClosedDate(Glob account1, Glob account2) {
-    Date closedDate1 = account1.get(CLOSED_DATE);
+    Date closedDate1 = Dates.toDate(account1.get(CLOSED_DATE));
     boolean before1 = false;
     if (closedDate1 != null) {
       if (TimeService.getToday().after(closedDate1)) {
         before1 = true;
       }
     }
-    Date closedDate2 = account2.get(CLOSED_DATE);
+    Date closedDate2 = Dates.toDate(account2.get(CLOSED_DATE));
     boolean before2 = false;
     if (closedDate2 != null) {
       if (TimeService.getToday().after(closedDate2)) {

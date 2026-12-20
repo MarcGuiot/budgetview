@@ -32,7 +32,7 @@ public class JsonGlobWriter extends JSONWriter {
     value(fieldValues.get(field));
   }
 
-  public void field(TimeStampField field, String key) {
+  public void field(DateTimeField field, String key) {
     key(key);
     value(JsonGlobFormat.toString(fieldValues.get(field)));
   }

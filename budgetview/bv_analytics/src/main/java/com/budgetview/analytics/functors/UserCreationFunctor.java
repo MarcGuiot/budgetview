@@ -28,7 +28,7 @@ public class UserCreationFunctor implements GlobFunctor {
 
     if ((userIdFromEmail != null) && (userIdFromRepo != null) && !userIdFromEmail.equals(userIdFromRepo)) {
       GlobList previousEntriesWithRepo = 
-        repository.getAll(LogEntry.TYPE, GlobMatchers.fieldEquals(LogEntry.USER, userIdFromRepo));
+        GlobList.of(repository.getAll(LogEntry.TYPE, GlobMatchers.fieldEquals(LogEntry.USER, userIdFromRepo)));
       for (Glob previousEntry : previousEntriesWithRepo) {
         repository.update(previousEntry.getKey(), LogEntry.USER, userIdFromEmail);
       }

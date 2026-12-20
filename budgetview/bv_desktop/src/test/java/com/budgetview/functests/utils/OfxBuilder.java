@@ -83,7 +83,7 @@ public class OfxBuilder {
                         value(Account.BRANCH_ID, branchId),
                         value(Account.NUMBER, accountNumber),
                         value(Account.POSITION_WITH_PENDING, position),
-                        value(Account.POSITION_DATE, updateDate != null ? Dates.parse(updateDate) : null));
+                        value(Account.POSITION_DATE, Dates.toLocalDate(updateDate != null ? Dates.parse(updateDate) : null)));
     return this;
   }
 
@@ -98,7 +98,7 @@ public class OfxBuilder {
                         value(Account.BANK_ENTITY, bankEntityId),
                         value(Account.BANK_ENTITY_LABEL, bankEntityLabel),
                         value(Account.POSITION_WITH_PENDING, position),
-                        value(Account.POSITION_DATE, updateDate != null ? Dates.parse(updateDate) : null),
+                        value(Account.POSITION_DATE, Dates.toLocalDate(updateDate != null ? Dates.parse(updateDate) : null)),
                         value(Account.CARD_TYPE, AccountCardType.DEFERRED.getId()));
     return this;
   }

@@ -1,5 +1,7 @@
 package org.globsframework.model.utils;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -54,12 +56,12 @@ public class GlobBuilder implements FieldValues.Functor, FieldSetter, FieldValue
     return this;
   }
 
-  public GlobBuilder set(DateField field, Date value) {
+  public GlobBuilder set(DateField field, LocalDate value) {
     fieldValuesBuilder.set(field, value);
     return this;
   }
 
-  public GlobBuilder set(TimeStampField field, Date value) {
+  public GlobBuilder set(DateTimeField field, ZonedDateTime value) {
     fieldValuesBuilder.set(field, value);
     return this;
   }
@@ -131,15 +133,15 @@ public class GlobBuilder implements FieldValues.Functor, FieldSetter, FieldValue
     return fieldValuesBuilder.get().get(field, valueIfNull);
   }
 
-  public Date get(DateField field) throws ItemNotFound {
+  public LocalDate get(DateField field) throws ItemNotFound {
     return fieldValuesBuilder.get().get(field);
   }
 
-  public Date get(DateField field, Date valueIfNull) throws ItemNotFound {
+  public LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound {
     return fieldValuesBuilder.get().get(field, valueIfNull);
   }
 
-  public Date get(TimeStampField field) throws ItemNotFound {
+  public ZonedDateTime get(DateTimeField field) throws ItemNotFound {
     return fieldValuesBuilder.get().get(field);
   }
 

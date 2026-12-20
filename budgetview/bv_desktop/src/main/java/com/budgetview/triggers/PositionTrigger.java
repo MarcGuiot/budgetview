@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
@@ -121,13 +122,13 @@ public class PositionTrigger implements ChangeSetListener {
       if (lastTransaction != null) {
         repository.update(KeyBuilder.newKey(Account.TYPE, id),
                           value(Account.POSITION_DATE,
-                                Month.toDate(lastTransaction.get(Transaction.POSITION_MONTH),
-                                             lastTransaction.get(Transaction.POSITION_DAY))),
+                                Dates.toLocalDate(Month.toDate(lastTransaction.get(Transaction.POSITION_MONTH),
+                                             lastTransaction.get(Transaction.POSITION_DAY)))),
                           value(Account.POSITION_WITH_PENDING, total));
       }
       else {
         repository.update(KeyBuilder.newKey(Account.TYPE, id),
-                          value(Account.POSITION_DATE, Month.toDate(monthId, day)),
+                          value(Account.POSITION_DATE, Dates.toLocalDate(Month.toDate(monthId, day))),
                           value(Account.POSITION_WITH_PENDING, 0.));
       }
     }
@@ -427,8 +428,8 @@ public class PositionTrigger implements ChangeSetListener {
     if (lastTransaction != null) {
       repository.update(account.getKey(),
                         value(Account.POSITION_DATE,
-                              Month.toDate(lastTransaction.get(Transaction.POSITION_MONTH),
-                                           lastTransaction.get(Transaction.POSITION_DAY))),
+                              Dates.toLocalDate(Month.toDate(lastTransaction.get(Transaction.POSITION_MONTH),
+                                           lastTransaction.get(Transaction.POSITION_DAY)))),
                         value(Account.POSITION_WITH_PENDING, lastTransaction.get(Transaction.ACCOUNT_POSITION)));
     }
 
@@ -478,14 +479,14 @@ public class PositionTrigger implements ChangeSetListener {
       if (lastTransaction != null) {
         Date accountDate = Month.toDate(lastTransaction.get(Transaction.POSITION_MONTH), lastTransaction.get(Transaction.POSITION_DAY));
         repository.update(account.getKey(),
-                          value(Account.POSITION_DATE, accountDate),
+                          value(Account.POSITION_DATE, Dates.toLocalDate(accountDate)),
                           value(Account.POSITION_WITH_PENDING, lastTransaction.get(Transaction.ACCOUNT_POSITION)));
         if (checkAccountPosition) {
           if (account.get(Account.LAST_IMPORT_POSITION) != null &&
               !Amounts.equal(lastTransaction.get(Transaction.ACCOUNT_POSITION), account.get(Account.LAST_IMPORT_POSITION))) {
             Glob accountError = repository.findOrCreate(KeyBuilder.create(AccountPositionError.TYPE, account.get(Account.ID)));
             repository.update(accountError.getKey(),
-                              value(AccountPositionError.UPDATE_DATE, TimeService.getToday()),
+                              value(AccountPositionError.UPDATE_DATE, Dates.toLocalDate(TimeService.getToday())),
                               value(AccountPositionError.CLEARED, false),
                               value(AccountPositionError.IMPORTED_POSITION, account.get(Account.LAST_IMPORT_POSITION)),
                               value(AccountPositionError.LAST_REAL_OPERATION_POSITION, lastTransaction.get(Transaction.ACCOUNT_POSITION)),
@@ -505,7 +506,7 @@ public class PositionTrigger implements ChangeSetListener {
       else if (openTransaction != null) {
         Date accountDate = Month.toDate(openTransaction.get(Transaction.POSITION_MONTH), openTransaction.get(Transaction.POSITION_DAY));
         repository.update(account.getKey(),
-                          value(Account.POSITION_DATE, accountDate),
+                          value(Account.POSITION_DATE, Dates.toLocalDate(accountDate)),
                           value(Account.POSITION_WITH_PENDING, openTransaction.get(Transaction.ACCOUNT_POSITION)));
       }
 
@@ -674,11 +675,11 @@ public class PositionTrigger implements ChangeSetListener {
       int lastDate = 0;
       for (Glob account : accounts) {
 //        if (!deferredAccounts.contains(account.get(Account.ID))) {
-        Date closedDate = account.get(Account.CLOSED_DATE);
+        Date closedDate = Dates.toDate(account.get(Account.CLOSED_DATE));
         if (closedDate == null || Month.toFullDate(closedDate) > TimeService.getCurrentFullDate()) {
           total += account.get(Account.POSITION_WITH_PENDING, 0);
         }
-        int tmp = Month.getFullDate(account.get(Account.POSITION_DATE));
+        int tmp = Month.getFullDate(Dates.toDate(account.get(Account.POSITION_DATE)));
         if (tmp > lastDate) {
           lastDate = tmp;
         }
@@ -688,8 +689,8 @@ public class PositionTrigger implements ChangeSetListener {
         repository.update(sameCheckerAccount.getSummary(),
                           value(Account.POSITION_WITH_PENDING, total),
                           value(Account.POSITION_DATE,
-                                Month.toDate(Month.getMonthIdFromFullDate(lastDate),
-                                             Month.getDayFromFullDate(lastDate))));
+                                Dates.toLocalDate(Month.toDate(Month.getMonthIdFromFullDate(lastDate),
+                                             Month.getDayFromFullDate(lastDate)))));
       }
     }
   }

@@ -1,5 +1,6 @@
 package com.budgetview.analytics.gui;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.*;
 import com.budgetview.analytics.utils.Weeks;
 import com.budgetview.desktop.utils.Gui;
@@ -103,8 +104,8 @@ public class AnalyticsWindow {
         selectStat(weekId, OnboardingStats.TYPE);
 
         GlobList users =
-          repository.getAll(User.TYPE,
-                            GlobMatchers.fieldAfter(User.FIRST_DATE, Weeks.getFirstDay(weekId)));
+          GlobList.of(repository.getAll(User.TYPE,
+                            GlobMatchers.fieldAfter(User.FIRST_DATE, Dates.toLocalDate(Weeks.getFirstDay(weekId)))));
         selectionService.select(users, User.TYPE);
       }
 

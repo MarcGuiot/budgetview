@@ -1,5 +1,7 @@
 package org.globsframework.model.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -106,19 +108,19 @@ public class TwoFieldKey extends Key {
     return Boolean.TRUE.equals(get(field));
   }
 
-  public Date get(DateField field) {
+  public LocalDate get(DateField field) {
     checkIsKeyField(field);
     if (field == keyField1) {
-      return (Date)value1;
+      return (LocalDate)value1;
     }
     if (field == keyField2) {
-      return (Date)value2;
+      return (LocalDate)value2;
     }
     return null;
   }
 
-  public Date get(DateField field, Date valueIfNull) throws ItemNotFound {
-    Date value = get(field);
+  public LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound {
+    LocalDate value = get(field);
     if (value == null) {
       return valueIfNull;
     }
@@ -197,13 +199,13 @@ public class TwoFieldKey extends Key {
     return null;
   }
 
-  public Date get(TimeStampField field) {
+  public ZonedDateTime get(DateTimeField field) {
     checkIsKeyField(field);
     if (field == keyField1) {
-      return (Date)value1;
+      return (ZonedDateTime)value1;
     }
     if (field == keyField2) {
-      return (Date)value2;
+      return (ZonedDateTime)value2;
     }
     return null;
   }

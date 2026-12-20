@@ -1,5 +1,7 @@
 package org.globsframework.model;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -14,11 +16,11 @@ public interface FieldValues {
 
   Double get(DoubleField field, double valueIfNull) throws ItemNotFound;
 
-  Date get(DateField field) throws ItemNotFound;
+  LocalDate get(DateField field) throws ItemNotFound;
 
-  Date get(DateField field, Date valueIfNull) throws ItemNotFound;
+  LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound;
 
-  Date get(TimeStampField field) throws ItemNotFound;
+  ZonedDateTime get(DateTimeField field) throws ItemNotFound;
 
   Integer get(IntegerField field) throws ItemNotFound;
 
@@ -75,15 +77,15 @@ public interface FieldValues {
       throw new ItemNotFound(field.getName());
     }
 
-    public Date get(DateField field) throws ItemNotFound {
+    public LocalDate get(DateField field) throws ItemNotFound {
       throw new ItemNotFound(field.getName());
     }
 
-    public Date get(DateField field, Date valueIfNull) throws ItemNotFound {
+    public LocalDate get(DateField field, LocalDate valueIfNull) throws ItemNotFound {
       throw new ItemNotFound(field.getName());
     }
 
-    public Date get(TimeStampField field) throws ItemNotFound {
+    public ZonedDateTime get(DateTimeField field) throws ItemNotFound {
       throw new ItemNotFound(field.getName());
     }
 

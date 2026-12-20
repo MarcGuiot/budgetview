@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -43,7 +44,7 @@ public class TransactionImport {
       SerializedByteArrayOutput serializedByteArrayOutput = new SerializedByteArrayOutput();
       SerializedOutput stream = serializedByteArrayOutput.getOutput();
       stream.writeUtf8String(values.get(TransactionImport.SOURCE));
-      stream.writeDate(values.get(TransactionImport.IMPORT_DATE));
+      SerializedDates.writeDate(stream, values.get(TransactionImport.IMPORT_DATE));
       stream.writeBytes(values.get(TransactionImport.FILE_CONTENT));
       stream.writeBoolean(values.get(TransactionImport.IS_WITH_SERIES));
       stream.writeBoolean(values.get(TransactionImport.REPLACE_SERIES));
@@ -79,7 +80,7 @@ public class TransactionImport {
     private void deserializeDataV5(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(TransactionImport.SOURCE, input.readUtf8String());
-      fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
+      fieldSetter.set(TransactionImport.IMPORT_DATE, SerializedDates.readDate(input));
       fieldSetter.set(TransactionImport.FILE_CONTENT, input.readBytes());
       fieldSetter.set(TransactionImport.IS_WITH_SERIES, input.readBoolean());
       fieldSetter.set(TransactionImport.REPLACE_SERIES, input.readBoolean());
@@ -88,7 +89,7 @@ public class TransactionImport {
     private void deserializeDataV4(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(TransactionImport.SOURCE, input.readUtf8String());
-      fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
+      fieldSetter.set(TransactionImport.IMPORT_DATE, SerializedDates.readDate(input));
       fieldSetter.set(TransactionImport.FILE_CONTENT, input.readBytes());
       fieldSetter.set(TransactionImport.IS_WITH_SERIES, input.readBoolean());
       fieldSetter.set(TransactionImport.REPLACE_SERIES, false);
@@ -97,7 +98,7 @@ public class TransactionImport {
     private void deserializeDataV3(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(TransactionImport.SOURCE, input.readUtf8String());
-      fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
+      fieldSetter.set(TransactionImport.IMPORT_DATE, SerializedDates.readDate(input));
       fieldSetter.set(TransactionImport.FILE_CONTENT, input.readBytes());
       fieldSetter.set(TransactionImport.REPLACE_SERIES, false);
     }
@@ -105,14 +106,14 @@ public class TransactionImport {
     private void deserializeDataV2(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(TransactionImport.SOURCE, input.readUtf8String());
-      fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
+      fieldSetter.set(TransactionImport.IMPORT_DATE, SerializedDates.readDate(input));
       fieldSetter.set(TransactionImport.REPLACE_SERIES, false);
     }
 
     private void deserializeDataV1(FieldSetter fieldSetter, byte[] data) {
       SerializedInput input = SerializedInputOutputFactory.init(data);
       fieldSetter.set(TransactionImport.SOURCE, JavaStrings.read(input));
-      fieldSetter.set(TransactionImport.IMPORT_DATE, input.readDate());
+      fieldSetter.set(TransactionImport.IMPORT_DATE, SerializedDates.readDate(input));
       fieldSetter.set(TransactionImport.REPLACE_SERIES, false);
     }
   }

@@ -62,7 +62,7 @@ public class JsonImporter implements AccountFileImporter {
       targetRepository.update(realAccount,
                               value(RealAccount.TRANSACTION_ID, null),
                               value(RealAccount.POSITION, Double.toString(jsonAccount.getDouble("position"))),
-                              value(RealAccount.POSITION_DATE, Month.toDate(jsonAccount.getInt("position_month"), jsonAccount.getInt("position_day"))),
+                              value(RealAccount.POSITION_DATE, Dates.toLocalDate(Month.toDate(jsonAccount.getInt("position_month"), jsonAccount.getInt("position_day")))),
                               value(RealAccount.FILE_NAME, inputStream.getFileName()),
                               value(RealAccount.FILE_CONTENT, "{}"));
     }

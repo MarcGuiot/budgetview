@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.metamodel.GlobType;
@@ -80,13 +81,13 @@ public class DeferredCardDayTrigger extends DefaultChangeSetListener {
     GlobList months = GlobList.of(repository.getAll(Month.TYPE)).sort(Month.ID);
 
     int startMonth = months.getFirst().get(Month.ID);
-    Date openDate = account.get(Account.OPEN_DATE);
+    Date openDate = Dates.toDate(account.get(Account.OPEN_DATE));
     if (openDate != null) {
       startMonth = Math.max(Month.getMonthId(openDate), startMonth);
     }
 
     int endMonth = months.getLast().get(Month.ID);
-    Date closedDate = account.get(Account.CLOSED_DATE);
+    Date closedDate = Dates.toDate(account.get(Account.CLOSED_DATE));
     if (closedDate != null) {
       endMonth = Math.min(Month.getMonthId(closedDate), endMonth);
     }

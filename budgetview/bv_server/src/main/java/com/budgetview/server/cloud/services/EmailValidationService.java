@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.services;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.server.cloud.model.CloudEmailValidation;
 import com.budgetview.server.cloud.model.CloudUser;
 import com.budgetview.server.cloud.utils.RandomStrings;
@@ -70,8 +71,8 @@ public class EmailValidationService {
         .set(CloudEmailValidation.CODE, validationCode)
         .set(CloudEmailValidation.EMAIL, email)
         .set(CloudEmailValidation.USER, userId)
-        .set(CloudEmailValidation.CREATION_DATE, now())
-        .set(CloudEmailValidation.EXPIRATION_DATE, getTokenExpirationDate())
+        .set(CloudEmailValidation.CREATION_DATE, Dates.toZonedDateTime(now()))
+        .set(CloudEmailValidation.EXPIRATION_DATE, Dates.toZonedDateTime(getTokenExpirationDate()))
         .run();
     }
     finally {
@@ -100,7 +101,7 @@ public class EmailValidationService {
         throw new ValidationFailed(CloudValidationStatus.UNKNOWN_VALIDATION_CODE);
       }
       Glob entry = entries.getFirst();
-      Date referenceCodeDate = entry.get(CloudEmailValidation.EXPIRATION_DATE);
+      Date referenceCodeDate = Dates.toDate(entry.get(CloudEmailValidation.EXPIRATION_DATE));
       if (referenceCodeDate == null || now().after(referenceCodeDate)) {
         logger.debug("Temp token expired since " + referenceCodeDate);
         throw new ValidationFailed(CloudValidationStatus.TEMP_VALIDATION_CODE_EXPIRED);
@@ -153,7 +154,7 @@ public class EmailValidationService {
       if (item.isTrue(CloudEmailValidation.VALIDATED)) {
         throw new ItemAlreadyUsed();
       }
-      Date expirationDate = item.get(CloudEmailValidation.EXPIRATION_DATE);
+      Date expirationDate = Dates.toDate(item.get(CloudEmailValidation.EXPIRATION_DATE));
       if (now().after(expirationDate)) {
         throw new TimeExpired();
       }

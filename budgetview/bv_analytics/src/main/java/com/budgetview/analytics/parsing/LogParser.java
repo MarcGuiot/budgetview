@@ -1,5 +1,6 @@
 package com.budgetview.analytics.parsing;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.*;
 import org.globsframework.model.FieldValuesBuilder;
 import org.globsframework.model.GlobRepository;
@@ -124,8 +125,8 @@ public class LogParser {
   public void complete() {
     repository.findOrCreate(LogPeriod.KEY);
     repository.update(LogPeriod.KEY,
-                      value(LogPeriod.FIRST_DATE, firstDate),
-                      value(LogPeriod.LAST_DATE, lastDate));
+                      value(LogPeriod.FIRST_DATE, Dates.toLocalDate(firstDate)),
+                      value(LogPeriod.LAST_DATE, Dates.toLocalDate(lastDate)));
   }
 
   private void processCommand(String date, String entryType, String args, GlobRepository repository) {
@@ -133,7 +134,7 @@ public class LogParser {
       return;
     }
     repository.create(LogEntry.TYPE,
-                      value(LogEntry.DATE, parseDate(date)),
+                      value(LogEntry.DATE, Dates.toLocalDate(parseDate(date))),
                       value(LogEntry.ENTRY_TYPE, parseEntryType(entryType).getId()),
                       value(LogEntry.REPO_ID, parseArg(args, REPO_ID_FORMAT)),
                       value(LogEntry.IP, parseArg(args, IP_FORMAT)),
@@ -143,14 +144,14 @@ public class LogParser {
 
   private void processPurchase(String date, String email, GlobRepository repository) {
     repository.create(LogEntry.TYPE,
-                      value(LogEntry.DATE, parseDate(date)),
+                      value(LogEntry.DATE, Dates.toLocalDate(parseDate(date))),
                       value(LogEntry.ENTRY_TYPE, LogEntryType.PURCHASE.getId()),
                       value(LogEntry.EMAIL, email));
   }
 
   private void processUserEvaluation(String date, String result, GlobRepository repository) {
     repository.create(UserEvaluationEntry.TYPE,
-                      value(UserEvaluationEntry.DATE, parseDate(date)),
+                      value(UserEvaluationEntry.DATE, Dates.toLocalDate(parseDate(date))),
                       value(UserEvaluationEntry.SATISFIED, "yes".equalsIgnoreCase(result.trim())));
   }
 
@@ -158,7 +159,7 @@ public class LogParser {
                                GlobRepository repository) {
 
     FieldValuesBuilder values = new FieldValuesBuilder();
-    values.set(OnboardingInfoEntry.DATE, date);
+    values.set(OnboardingInfoEntry.DATE, Dates.toLocalDate(date));
     OnboardingParser.parseValues(content.trim(), values);
 
     repository.create(OnboardingInfoEntry.TYPE, values.get().toArray());

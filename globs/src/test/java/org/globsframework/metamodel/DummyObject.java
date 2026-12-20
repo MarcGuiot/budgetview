@@ -24,7 +24,7 @@ public class DummyObject {
   public static IntegerField COUNTER;
   public static BooleanField PRESENT;
   public static DateField DATE;
-  public static TimeStampField TIMESTAMP;
+  public static DateTimeField TIMESTAMP;
   public static BytesField PASSWORD;
 
   @Target(DummyObject.class)

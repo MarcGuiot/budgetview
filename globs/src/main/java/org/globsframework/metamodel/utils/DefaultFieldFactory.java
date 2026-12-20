@@ -20,7 +20,8 @@ import org.globsframework.utils.exceptions.UnexpectedApplicationState;
 
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.Map;
 
 class DefaultFieldFactory {
@@ -59,8 +60,8 @@ class DefaultFieldFactory {
     else if (DoubleField.class.isAssignableFrom(fieldClass)) {
       return addDouble(name, isKeyField, annotations);
     }
-    else if (TimeStampField.class.isAssignableFrom(fieldClass)) {
-      return addTimestamp(name, isKeyField, annotations);
+    else if (DateTimeField.class.isAssignableFrom(fieldClass)) {
+      return addDateTime(name, isKeyField, annotations);
     }
     else if (BytesField.class.isAssignableFrom(fieldClass)) {
       return addBlob(name, isKeyField, annotations);
@@ -86,7 +87,7 @@ class DefaultFieldFactory {
     return add(new DefaultLongField(name, type, annotations), isKeyField);
   }
 
-  public TimeStampField addTimestamp(String name,
+  public DateTimeField addDateTime(String name,
                                      boolean isKeyField,
                                      Map<Class<? extends Annotation>, Annotation> annotations) {
     return add(new DefaultTimeStampField(name, type, annotations), isKeyField);
@@ -483,7 +484,7 @@ class DefaultFieldFactory {
   private static class DefaultDateField extends AbstractField implements DateField {
     public DefaultDateField(String name, GlobType globType,
                             Map<Class<? extends Annotation>, Annotation> annotations) {
-      super(name, globType, Date.class, annotations);
+      super(name, globType, LocalDate.class, annotations);
       setDefaultValue(computeDefaultValue(this, annotations, DefaultDate.class));
     }
 
@@ -505,7 +506,7 @@ class DefaultFieldFactory {
 
     public void safeVisit(FieldValueVisitor visitor, Object value) {
       try {
-        visitor.visitDate(this, (Date)value);
+        visitor.visitDate(this, (LocalDate)value);
       }
       catch (RuntimeException e) {
         throw new RuntimeException("On " + this, e);
@@ -516,20 +517,20 @@ class DefaultFieldFactory {
     }
   }
 
-  private static class DefaultTimeStampField extends AbstractField implements TimeStampField {
+  private static class DefaultTimeStampField extends AbstractField implements DateTimeField {
     public DefaultTimeStampField(String name, GlobType globType,
                                  Map<Class<? extends Annotation>, Annotation> annotations) {
-      super(name, globType, Date.class, annotations);
+      super(name, globType, ZonedDateTime.class, annotations);
       setDefaultValue(computeDefaultValue(this, annotations, DefaultDate.class));
     }
 
     public void visit(FieldVisitor visitor) throws Exception {
-      visitor.visitTimeStamp(this);
+      visitor.visitDateTime(this);
     }
 
     public void safeVisit(FieldVisitor visitor) {
       try {
-        visitor.visitTimeStamp(this);
+        visitor.visitDateTime(this);
       }
       catch (RuntimeException e) {
         throw new RuntimeException("On " + this, e);
@@ -541,7 +542,7 @@ class DefaultFieldFactory {
 
     public void safeVisit(FieldValueVisitor visitor, Object value) {
       try {
-        visitor.visitTimeStamp(this, (Date)value);
+        visitor.visitDateTime(this, (ZonedDateTime)value);
       }
       catch (RuntimeException e) {
         throw new RuntimeException("On " + this, e);
@@ -619,7 +620,8 @@ class DefaultFieldFactory {
                                    " instead of @" + annotationClass.getSimpleName());
       }
       if (targetAnnotationClass.equals(DefaultDate.class)) {
-        return new Date();
+        // Aujourd'hui, au chargement du type : LocalDate pour un DateField, ZonedDateTime pour un DateTimeField.
+        return (field instanceof DateTimeField) ? ZonedDateTime.now() : LocalDate.now();
       }
       try {
         return annotationClass.getMethod("value").invoke(annotation);

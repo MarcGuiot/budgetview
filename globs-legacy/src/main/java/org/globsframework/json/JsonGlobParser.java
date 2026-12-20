@@ -1,5 +1,6 @@
 package org.globsframework.json;
 
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.fields.*;
@@ -92,10 +93,10 @@ public class JsonGlobParser {
             }
 
             public void visitDate(DateField field) throws Exception {
-              builder.set(field, JsonGlobFormat.parseDate(json.getString(name)));
+              builder.set(field, Dates.toLocalDate(JsonGlobFormat.parseDate(json.getString(name))));
             }
 
-            public void visitTimeStamp(TimeStampField field) throws Exception {
+            public void visitDateTime(DateTimeField field) throws Exception {
               throw new InvalidParameter("Unexpected type TimeStamp for field: " + name);
             }
 

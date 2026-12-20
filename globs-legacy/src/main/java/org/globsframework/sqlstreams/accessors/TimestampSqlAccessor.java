@@ -1,20 +1,18 @@
 package org.globsframework.sqlstreams.accessors;
 
-import org.globsframework.streams.accessors.TimestampAccessor;
+import java.time.ZonedDateTime;
+import java.time.ZoneId;
+import org.globsframework.streams.accessors.DateTimeAccessor;
 
-import java.util.Date;
 
-public class TimestampSqlAccessor extends SqlAccessor implements TimestampAccessor {
+public class TimestampSqlAccessor extends SqlAccessor implements DateTimeAccessor {
 
-  public long getTimestamp() {
-    return getSqlStream().getTimeStamp(getIndex()).getTime();
-  }
-
-  public Date getDate() {
-    return getSqlStream().getTimeStamp(getIndex());
+  public ZonedDateTime getDateTime() {
+    java.sql.Timestamp timestamp = getSqlStream().getTimeStamp(getIndex());
+    return timestamp == null ? null : timestamp.toInstant().atZone(ZoneId.systemDefault());
   }
 
   public Object getObjectValue() {
-    return getDate();
+    return getDateTime();
   }
 }

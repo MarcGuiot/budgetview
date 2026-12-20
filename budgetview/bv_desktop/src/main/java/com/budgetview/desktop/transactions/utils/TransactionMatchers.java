@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.utils;
 
+import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
@@ -190,8 +191,8 @@ public class TransactionMatchers {
     }
 
     public boolean test(Glob item) {
-      Date startDate = item.get(Account.OPEN_DATE);
-      Date endDate = item.get(Account.CLOSED_DATE);
+      Date startDate = Dates.toDate(item.get(Account.OPEN_DATE));
+      Date endDate = Dates.toDate(item.get(Account.CLOSED_DATE));
       if (startDate == null && endDate == null) {
         return true;
       }

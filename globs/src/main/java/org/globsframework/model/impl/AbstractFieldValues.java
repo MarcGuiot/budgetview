@@ -1,5 +1,7 @@
 package org.globsframework.model.impl;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.FieldValues;
@@ -21,20 +23,20 @@ public abstract class AbstractFieldValues implements FieldValues {
     return (Double)o;
   }
 
-  public Date get(DateField field) {
-    return (Date)doGet(field);
+  public LocalDate get(DateField field) {
+    return (LocalDate)doGet(field);
   }
 
-  public Date get(DateField field, Date valueIfNull) {
+  public LocalDate get(DateField field, LocalDate valueIfNull) {
     Object date = doGet(field);
     if (date == null) {
       return valueIfNull;
     }
-    return (Date)date;
+    return (LocalDate)date;
   }
 
-  public Date get(TimeStampField field) {
-    return (Date)doGet(field);
+  public ZonedDateTime get(DateTimeField field) {
+    return (ZonedDateTime)doGet(field);
   }
 
   public Integer get(IntegerField field) {

@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import java.time.LocalDate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 
@@ -13,7 +14,7 @@ public interface MutableGlob extends Glob {
 
   void set(StringField field, String value);
 
-  void set(DateField field, Date value);
+  void set(DateField field, LocalDate value);
 
   void set(BooleanField field, Boolean value);
 

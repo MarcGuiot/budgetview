@@ -20,7 +20,7 @@ public class CloudUser {
 
   public static StringField EMAIL;
 
-  public static TimeStampField CREATION_DATE;
+  public static DateTimeField CREATION_DATE;
 
   @DefaultBoolean(false)
   public static BooleanField EMAIL_VERIFIED;

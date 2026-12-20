@@ -1,5 +1,6 @@
 package com.budgetview.analytics.checker;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.Analytics;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.OnboardingInfoEntry;
@@ -42,7 +43,7 @@ public class AnalyticsChecker {
   }
 
   public void checkUseInfo(Date date, FieldValue... values) {
-    doCheck(OnboardingInfoEntry.TYPE, OnboardingInfoEntry.DATE, date, values);
+    doCheck(OnboardingInfoEntry.TYPE, OnboardingInfoEntry.DATE, Dates.toLocalDate(date), values);
   }
 
   public void checkWeekPerf(int weekId, FieldValue... values) {

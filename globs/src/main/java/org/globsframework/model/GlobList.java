@@ -1,5 +1,6 @@
 package org.globsframework.model;
 
+import java.time.LocalDate;
 import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
@@ -285,10 +286,10 @@ public class GlobList extends ArrayList<Glob> {
     return result;
   }
 
-  public SortedSet<Date> getSortedSet(DateField field) {
-    SortedSet<Date> result = new TreeSet<Date>();
+  public SortedSet<LocalDate> getSortedSet(DateField field) {
+    SortedSet<LocalDate> result = new TreeSet<LocalDate>();
     for (FieldValues values : this) {
-      Date e = values.get(field);
+      LocalDate e = values.get(field);
       if (e != null) {
         result.add(e);
       }

@@ -1,5 +1,8 @@
 package org.globsframework.gui.editors;
 
+import java.time.ZonedDateTime;
+import java.time.LocalDate;
+import org.globsframework.utils.Dates;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.GlobRepository;
@@ -220,17 +223,17 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
     public void visitDate(DateField field) throws Exception {
       value = valueForNull;
       if (!"".equals(text)) {
-        value = descriptionService.getFormats().getDateFormat().parse(text);
+        value = Dates.toLocalDate(descriptionService.getFormats().getDateFormat().parse(text));
       }
     }
 
     public void visitBoolean(BooleanField field) throws Exception {
     }
 
-    public void visitTimeStamp(TimeStampField field) throws Exception {
+    public void visitDateTime(DateTimeField field) throws Exception {
       value = valueForNull;
       if (!"".equals(text)) {
-        value = descriptionService.getFormats().getTimestampFormat().parse(text);
+        value = Dates.toZonedDateTime(descriptionService.getFormats().getTimestampFormat().parse(text));
       }
     }
 
@@ -278,18 +281,18 @@ public class GlobNumericEditor extends AbstractGlobTextFieldEditor<GlobNumericEd
       }
     }
 
-    public void visitDate(DateField field, Date value) throws Exception {
+    public void visitDate(DateField field, LocalDate value) throws Exception {
       if (value != null) {
-        text = descriptionService.getFormats().getDateFormat().format(value);
+        text = descriptionService.getFormats().getDateFormat().format(Dates.toDate(value));
       }
     }
 
     public void visitBoolean(BooleanField field, Boolean value) throws Exception {
     }
 
-    public void visitTimeStamp(TimeStampField field, Date value) throws Exception {
+    public void visitDateTime(DateTimeField field, ZonedDateTime value) throws Exception {
       if (value != null) {
-        text = descriptionService.getFormats().getTimestampFormat().format(value);
+        text = descriptionService.getFormats().getTimestampFormat().format(Dates.toDate(value));
       }
     }
 

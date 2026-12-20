@@ -57,7 +57,7 @@ public class SerializationTest extends TestCase {
     output.writeUtf8String("blah");
     output.writeBoolean(Boolean.TRUE);
     output.writeDouble(6.33);
-    output.writeDate(currentDate);
+    output.write(currentDate.getTime()); // format de l'ancien writeDate (SerializedDates)
     output.writeInteger(4);
     output.writeLong(666L);
     outputStream.close();
@@ -65,7 +65,7 @@ public class SerializationTest extends TestCase {
     assertEquals("blah", input.readUtf8String());
     assertEquals(Boolean.TRUE, input.readBoolean());
     assertEquals(6.33, input.readDouble().doubleValue());
-    assertEquals(currentDate, input.readDate());
+    assertEquals(currentDate.getTime(), input.readNotNullLong());
     assertEquals(4, input.readInteger().intValue());
     assertEquals(666L, input.readLong().longValue());
     inputStream.close();
@@ -100,7 +100,7 @@ public class SerializationTest extends TestCase {
                               FieldValuesBuilder.init()
                                 .set(DummyObject.ID, 1)
                                 .set(DummyObject.NAME, "name1")
-                                .set(DummyObject.DATE, currentDate)
+                                .set(DummyObject.DATE, Dates.toLocalDate(currentDate))
                                 .get());
     changeSet.processUpdate(KeyBuilder.newKey(DummyObject.TYPE, 2), DummyObject.NAME, "name2", null);
     changeSet.processDeletion(KeyBuilder.newKey(DummyObject.TYPE, 3),
@@ -149,10 +149,10 @@ public class SerializationTest extends TestCase {
     return FieldValuesBuilder.init()
       .set(DummyObject.ID, 1)
       .set(DummyObject.NAME, "obj1")
-      .set(DummyObject.DATE, new Date())
+      .set(DummyObject.DATE, Dates.toLocalDate(new Date()))
       .set(DummyObject.LINK, 7)
       .set(DummyObject.PRESENT, false)
-      .set(DummyObject.TIMESTAMP, new Date())
+      .set(DummyObject.TIMESTAMP, Dates.toZonedDateTime(new Date()))
       .set(DummyObject.VALUE, 6.2)
       .get();
   }

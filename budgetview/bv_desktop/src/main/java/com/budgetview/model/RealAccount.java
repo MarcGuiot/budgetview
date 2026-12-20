@@ -1,5 +1,7 @@
 package com.budgetview.model;
 
+import org.globsframework.utils.Dates;
+import org.globsframework.support.SerializedDates;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.Provider;
@@ -156,7 +158,7 @@ public class RealAccount {
   }
 
   public static void copy(GlobRepository repository, Glob from, Glob to) {
-    if (from.get(RealAccount.POSITION_DATE).after(to.get(RealAccount.POSITION_DATE))) {
+    if (Dates.toDate(from.get(RealAccount.POSITION_DATE)).after(Dates.toDate(to.get(RealAccount.POSITION_DATE)))) {
       repository.update(to.getKey(),
                         value(RealAccount.POSITION, from.get(RealAccount.POSITION)),
                         value(RealAccount.POSITION_DATE, from.get(RealAccount.POSITION_DATE)));
@@ -204,7 +206,7 @@ public class RealAccount {
       output.writeUtf8String(fieldValues.get(NAME));
       output.writeUtf8String(fieldValues.get(NUMBER));
       output.writeUtf8String(fieldValues.get(POSITION));
-      output.writeDate(fieldValues.get(POSITION_DATE));
+      SerializedDates.writeDate(output, fieldValues.get(POSITION_DATE));
       output.writeInteger(fieldValues.get(BANK));
       output.writeInteger(fieldValues.get(BANK_ENTITY));
       output.writeUtf8String(fieldValues.get(BANK_ENTITY_LABEL));
@@ -242,7 +244,7 @@ public class RealAccount {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(NUMBER, input.readUtf8String());
       fieldSetter.set(POSITION, input.readUtf8String());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -261,7 +263,7 @@ public class RealAccount {
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(NUMBER, input.readUtf8String());
       fieldSetter.set(POSITION, input.readUtf8String());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(BANK, input.readInteger());
       fieldSetter.set(BANK_ENTITY, input.readInteger());
       fieldSetter.set(BANK_ENTITY_LABEL, input.readUtf8String());
@@ -287,7 +289,7 @@ public class RealAccount {
       input.readUtf8String(); // FID
       fieldSetter.set(NUMBER, input.readUtf8String());
       fieldSetter.set(POSITION, input.readUtf8String());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       input.readBoolean(); // SAVINGS
@@ -312,7 +314,7 @@ public class RealAccount {
       input.readUtf8String(); // FID
       fieldSetter.set(NUMBER, input.readUtf8String());
       fieldSetter.set(POSITION, input.readUtf8String());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       input.readBoolean(); // SAVINGS
@@ -336,7 +338,7 @@ public class RealAccount {
       input.readUtf8String(); // FID
       fieldSetter.set(NUMBER, input.readUtf8String());
       fieldSetter.set(POSITION, input.readUtf8String());
-      fieldSetter.set(POSITION_DATE, input.readDate());
+      fieldSetter.set(POSITION_DATE, SerializedDates.readDate(input));
       fieldSetter.set(NAME, input.readUtf8String());
       fieldSetter.set(ACCOUNT_TYPE, input.readInteger());
       input.readBoolean(); // SAVINGS

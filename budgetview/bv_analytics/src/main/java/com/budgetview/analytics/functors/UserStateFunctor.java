@@ -1,5 +1,6 @@
 package com.budgetview.analytics.functors;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.utils.Days;
@@ -29,16 +30,16 @@ public class UserStateFunctor implements GlobFunctor {
       cohortWeek = arbitraryStartWeek;
     }
     else {
-      cohortWeek = Weeks.getWeekId(user.get(User.FIRST_DATE));
+      cohortWeek = Weeks.getWeekId(Dates.toDate(user.get(User.FIRST_DATE)));
     }
 
-    int usagePeriodLength = Days.daysBetween(user.get(User.FIRST_DATE), user.get(User.LAST_DATE));
+    int usagePeriodLength = Days.daysBetween(Dates.toDate(user.get(User.FIRST_DATE)), Dates.toDate(user.get(User.LAST_DATE)));
     int pings = user.get(User.PING_COUNT, 0);
     double weeklyUsage = usagePeriodLength == 0 ? 0 : (double)pings / ((double)usagePeriodLength / 7);
     boolean activated = pings > 2 && usagePeriodLength > 2;
     boolean retained = pings > 5 && usagePeriodLength > 60;
     boolean purchased = isPreviousUser || user.get(User.PURCHASE_DATE) != null;
-    boolean lost = Days.daysBetween(user.get(User.LAST_DATE), LogPeriod.getLastDate(repository)) > 60;
+    boolean lost = Days.daysBetween(Dates.toDate(user.get(User.LAST_DATE)), LogPeriod.getLastDate(repository)) > 60;
 
     repository.update(user.getKey(),
                       value(User.COHORT_WEEK, cohortWeek),

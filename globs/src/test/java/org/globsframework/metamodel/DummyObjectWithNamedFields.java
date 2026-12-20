@@ -28,7 +28,7 @@ public class DummyObjectWithNamedFields {
   public static DateField DATE;
 
   @Name("named_timestamp")
-  public static TimeStampField TIMESTAMP;
+  public static DateTimeField TIMESTAMP;
 
   @Name("named_link")
   @Target(DummyObject.class)

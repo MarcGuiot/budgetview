@@ -13,7 +13,7 @@ import org.globsframework.streams.GlobStream;
 import org.globsframework.streams.accessors.DateAccessor;
 import org.globsframework.streams.accessors.IntegerAccessor;
 import org.globsframework.streams.accessors.StringAccessor;
-import org.globsframework.streams.accessors.TimestampAccessor;
+import org.globsframework.streams.accessors.DateTimeAccessor;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.Ref;
 import org.globsframework.utils.Strings;
@@ -45,7 +45,7 @@ public class ListCloudUsers {
 
     Ref<IntegerAccessor> id = new Ref<IntegerAccessor>();
     Ref<StringAccessor> email = new Ref<StringAccessor>();
-    Ref<TimestampAccessor> creationDate = new Ref<TimestampAccessor>();
+    Ref<DateTimeAccessor> creationDate = new Ref<DateTimeAccessor>();
     Ref<DateAccessor> subscriptionEndDate = new Ref<DateAccessor>();
     GlobStream stream = connection.startSelect(CloudUser.TYPE)
       .orderBy(CloudUser.CREATION_DATE)
@@ -61,9 +61,9 @@ public class ListCloudUsers {
       out.print("  ");
       out.print(Strings.leftAlign(email.get().getString(), 40));
       out.print("  ");
-      out.print(toYyyyMmDd(creationDate.get().getDate()));
+      out.print(toYyyyMmDd(Dates.toDate(creationDate.get().getDateTime())));
       out.print("  ");
-      out.print(toYyyyMmDd(subscriptionEndDate.get().getDate()));
+      out.print(toYyyyMmDd(Dates.toDate(subscriptionEndDate.get().getDate())));
       out.print("  ");
       out.print(toYyyyMmDd(lastSeen.get(id.get().getValue())));
       out.print("  ");
@@ -90,7 +90,7 @@ public class ListCloudUsers {
         continue;
       }
       Date previous = lastSeen.get(id);
-      lastSeen.put(id, Dates.last(previous, lastSeenDate.get().getDate()));
+      lastSeen.put(id, Dates.last(previous, Dates.toDate(lastSeenDate.get().getDate())));
     }
     deviceStream.close();
     return lastSeen;
@@ -99,7 +99,7 @@ public class ListCloudUsers {
   public static Map<Integer, Date> retrieveLastUpdatedDates(SqlConnection connection) {
     Map<Integer, Date> lastUpdated = new HashMap<Integer, Date>();
     Ref<IntegerAccessor> userId = new Ref<IntegerAccessor>();
-    Ref<TimestampAccessor> lastSeenDate = new Ref<TimestampAccessor>();
+    Ref<DateTimeAccessor> lastSeenDate = new Ref<DateTimeAccessor>();
     GlobStream deviceStream = connection.startSelect(ProviderUpdate.TYPE)
       .select(ProviderUpdate.USER, userId)
       .select(ProviderUpdate.DATE, lastSeenDate)
@@ -111,7 +111,7 @@ public class ListCloudUsers {
         continue;
       }
       Date previous = lastUpdated.get(id);
-      lastUpdated.put(id, Dates.last(previous, lastSeenDate.get().getDate()));
+      lastUpdated.put(id, Dates.last(previous, Dates.toDate(lastSeenDate.get().getDateTime())));
     }
     deviceStream.close();
     return lastUpdated;

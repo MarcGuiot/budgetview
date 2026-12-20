@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedDates;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -81,7 +82,7 @@ public class CloudDesktopUser {
       outputStream.writeBoolean(values.get(REGISTERED));
       outputStream.writeBoolean(values.get(SYNCHRO_ENABLED));
       outputStream.writeInteger(values.get(LAST_UPDATE));
-      outputStream.writeDate(values.get(SUBSCRIPTION_END_DATE));
+      SerializedDates.writeDate(outputStream, values.get(SUBSCRIPTION_END_DATE));
       return serializedByteArrayOutput.toByteArray();
     }
 
@@ -100,7 +101,7 @@ public class CloudDesktopUser {
       fieldSetter.set(REGISTERED, input.readBoolean());
       fieldSetter.set(SYNCHRO_ENABLED, input.readBoolean());
       fieldSetter.set(LAST_UPDATE, input.readInteger());
-      fieldSetter.set(SUBSCRIPTION_END_DATE, input.readDate());
+      fieldSetter.set(SUBSCRIPTION_END_DATE, SerializedDates.readDate(input));
     }
   }
 }

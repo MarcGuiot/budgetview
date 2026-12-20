@@ -1,5 +1,6 @@
 package com.budgetview.desktop.dashboard.widgets;
 
+import org.globsframework.utils.Dates;
 import com.budgetview.desktop.card.utils.GotoCardAction;
 import com.budgetview.desktop.dashboard.DashboardWidget;
 import com.budgetview.desktop.description.Formatting;
@@ -24,7 +25,7 @@ public class AllAccountsWidget extends DashboardWidget {
       setWidgetStyle(amount >= 0 ? "textOK" : "textNOK");
       widgetButton.setText(Formatting.toStandardValueString(amount));
       legend.setText(Lang.get("allAccountsWidget.legend",
-                              Formatting.toString(dashboardStat.get(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE))));
+                              Formatting.toString(Dates.toDate(dashboardStat.get(DashboardStat.TOTAL_ALL_ACCOUNTS_DATE)))));
     }
     else {
       widgetButton.setVisible(false);

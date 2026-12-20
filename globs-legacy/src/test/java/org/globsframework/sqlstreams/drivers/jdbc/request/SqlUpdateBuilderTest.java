@@ -1,5 +1,6 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
+import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
@@ -31,10 +32,10 @@ public class SqlUpdateBuilderTest extends GlobsDatabaseTestCase {
     SqlUpdateBuilder updateBuilder = sqlConnection.startUpdate(DummyObject.TYPE, Where.fieldEquals(DummyObject.ID, keyValue));
 
     Date date = Dates.parse("2000/01/01");
-    updateBuilder.set(DummyObject.DATE, date);
+    updateBuilder.set(DummyObject.DATE, Dates.toLocalDate(date));
 
     Date timestamp = Dates.parseTimestamp("03/10/2002 12:34:20");
-    updateBuilder.set(DummyObject.TIMESTAMP, new ValueDateAccessor(timestamp));
+    updateBuilder.set(DummyObject.TIMESTAMP, new ValueDateTimeAccessor(Dates.toZonedDateTime(timestamp)));
 
     ValueDoubleAccessor valueAccessor = new ValueDoubleAccessor(2.2);
     updateBuilder.setValue(DummyObject.VALUE, valueAccessor);
@@ -45,7 +46,7 @@ public class SqlUpdateBuilderTest extends GlobsDatabaseTestCase {
 
     keyValue.setValue(1);
     updateRequest.execute();
-    checkDb(key1, DummyObject.DATE, date, sqlConnection);
+    checkDb(key1, DummyObject.DATE, Dates.toLocalDate(date), sqlConnection);
     checkDb(key1, DummyObject.VALUE, 2.2, sqlConnection);
     assertEquals(new String((byte[])getNextValue(key1, sqlConnection, DummyObject.PASSWORD)), "some blog");
 
