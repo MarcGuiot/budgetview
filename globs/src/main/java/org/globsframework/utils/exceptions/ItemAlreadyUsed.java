@@ -3,6 +3,7 @@ package org.globsframework.utils.exceptions;
 public class ItemAlreadyUsed extends GlobsException {
 
   public ItemAlreadyUsed() {
+    super((String)null); // GlobsException n'a pas de constructeur sans argument dans le Globs public
   }
 
   public ItemAlreadyUsed(Exception e) {
