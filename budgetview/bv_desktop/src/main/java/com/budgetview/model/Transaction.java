@@ -1,16 +1,23 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.TransactionComparator;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.metamodel.index.MultiFieldNotUniqueIndex;
 import org.globsframework.core.metamodel.index.NotUniqueIndex;
@@ -29,43 +36,30 @@ import static org.globsframework.core.model.FieldValue.value;
 public class Transaction {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField LABEL;
 
-  @Target(Month.class)
-  @Required
-  public static LinkField POSITION_MONTH; // yyyymm format
-  @Required
+  public static IntegerField POSITION_MONTH; // yyyymm format
+  public static DirectLink POSITION_MONTH_LINK;
   public static IntegerField POSITION_DAY; // Starts at 1
 
-  @Required
   public static DoubleField AMOUNT;
 
-  @Target(Month.class)
-  @Required
-  public static LinkField MONTH; // yyyymm format
-  @Required
+  public static IntegerField MONTH; // yyyymm format
+  public static DirectLink MONTH_LINK;
   public static IntegerField DAY; // Starts at 1
 
-  @Target(Month.class)
-  @Required
-  public static LinkField BUDGET_MONTH; // yyyymm format
-  @Required
+  public static IntegerField BUDGET_MONTH; // yyyymm format
+  public static DirectLink BUDGET_MONTH_LINK;
   public static IntegerField BUDGET_DAY; // Starts at 1
 
-  @Target(Month.class)
-  @Required
-  public static LinkField BANK_MONTH; // yyyymm format
-  @Required
+  public static IntegerField BANK_MONTH; // yyyymm format
+  public static DirectLink BANK_MONTH_LINK;
   public static IntegerField BANK_DAY; // Starts at 1
 
-  @DoublePrecision(4)
   public static DoubleField SUMMARY_POSITION;
 
-  @DoublePrecision(4)
   public static DoubleField ACCOUNT_POSITION;
 
   public static StringField ORIGINAL_LABEL;
@@ -84,54 +78,47 @@ public class Transaction {
 
   public static StringField BANK_TRANSACTION_TYPE;  //QIF : N et ofx : TRNTYPE
 
-  @Target(ImportType.class)
   public static IntegerField IMPORT_TYPE;
 
   public static StringField LABEL_FOR_CATEGORISATION;
 
-  @Target(TransactionType.class)
-  @Required
-  public static LinkField TRANSACTION_TYPE;
+  public static IntegerField TRANSACTION_TYPE;
+  public static DirectLink TRANSACTION_TYPE_LINK;
 
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @Target(Account.class)
-  public static LinkField ORIGINAL_ACCOUNT;
+  public static IntegerField ORIGINAL_ACCOUNT;
+  public static DirectLink ORIGINAL_ACCOUNT_LINK;
 
   // si == null => pas une operation importée.
-  @Target(TransactionImport.class)
-  public static LinkField IMPORT;
+  public static IntegerField IMPORT;
+  public static DirectLink IMPORT_LINK;
 
   public static BooleanField SPLIT;
 
-  @Target(Transaction.class)
-  public static LinkField SPLIT_SOURCE;
+  public static IntegerField SPLIT_SOURCE;
+  public static DirectLink SPLIT_SOURCE_LINK;
 
   public static IntegerField DAY_BEFORE_SHIFT;
 
-  @Target(Series.class)
-  @Required()
-  @DefaultInteger(1)
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
-  @Target(SubSeries.class)
-  public static LinkField SUB_SERIES;
+  public static IntegerField SUB_SERIES;
+  public static DirectLink SUB_SERIES_LINK;
 
-  @DefaultBoolean(false)
   public static BooleanField PLANNED;
 
-  @DefaultBoolean(false)
   public static BooleanField MIRROR;
 
   /**
    * @deprecated
    **/
-  @DefaultBoolean(false)
   public static BooleanField CREATED_BY_SERIES;
 
-  @Target(Transaction.class)
-  public static LinkField NOT_IMPORTED_TRANSACTION;
+  public static IntegerField NOT_IMPORTED_TRANSACTION;
+  public static DirectLink NOT_IMPORTED_TRANSACTION_LINK;
 
   public static BooleanField RECONCILIATION_ANNOTATION_SET;
 
@@ -143,8 +130,8 @@ public class Transaction {
 
   public static NotUniqueIndex POSITION_MONTH_INDEX;
 
-  @Target(Provider.class)
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
   public static IntegerField PROVIDER_CONNECTION_ID;
 
@@ -153,10 +140,68 @@ public class Transaction {
   public static IntegerField PROVIDER_TRANSACTION_ID;
 
   static {
-    TypeLoader loader = TypeLoader.init(Transaction.class, "transaction");
-    loader.defineNonUniqueIndex(LABEL_FOR_CATEGORISATION_INDEX, LABEL_FOR_CATEGORISATION);
-    loader.defineMultiFieldNotUniqueIndex(SERIES_INDEX, SERIES, POSITION_MONTH);
-    loader.defineNonUniqueIndex(POSITION_MONTH_INDEX, POSITION_MONTH);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("transaction");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB);
+    POSITION_MONTH = builder.declareIntegerField("positionMonth", Required.UNIQUE_GLOB);
+    POSITION_DAY = builder.declareIntegerField("positionDay", Required.UNIQUE_GLOB);
+    AMOUNT = builder.declareDoubleField("amount", Required.UNIQUE_GLOB);
+    MONTH = builder.declareIntegerField("month", Required.UNIQUE_GLOB);
+    DAY = builder.declareIntegerField("day", Required.UNIQUE_GLOB);
+    BUDGET_MONTH = builder.declareIntegerField("budgetMonth", Required.UNIQUE_GLOB);
+    BUDGET_DAY = builder.declareIntegerField("budgetDay", Required.UNIQUE_GLOB);
+    BANK_MONTH = builder.declareIntegerField("bankMonth", Required.UNIQUE_GLOB);
+    BANK_DAY = builder.declareIntegerField("bankDay", Required.UNIQUE_GLOB);
+    SUMMARY_POSITION = builder.declareDoubleField("summaryPosition", DoublePrecision.create(4));
+    ACCOUNT_POSITION = builder.declareDoubleField("accountPosition", DoublePrecision.create(4));
+    ORIGINAL_LABEL = builder.declareStringField("originalLabel");
+    NOTE = builder.declareStringField("note");
+    OFX_CHECK_NUM = builder.declareStringField("ofxCheckNum");
+    OFX_NAME = builder.declareStringField("ofxName");
+    OFX_MEMO = builder.declareStringField("ofxMemo");
+    QIF_M = builder.declareStringField("qifM");
+    QIF_P = builder.declareStringField("qifP");
+    BANK_TRANSACTION_TYPE = builder.declareStringField("bankTransactionType");
+    IMPORT_TYPE = builder.declareIntegerField("importType");
+    LABEL_FOR_CATEGORISATION = builder.declareStringField("labelForCategorisation");
+    TRANSACTION_TYPE = builder.declareIntegerField("transactionType", Required.UNIQUE_GLOB);
+    ACCOUNT = builder.declareIntegerField("account");
+    ORIGINAL_ACCOUNT = builder.declareIntegerField("originalAccount");
+    IMPORT = builder.declareIntegerField("import");
+    SPLIT = builder.declareBooleanField("split");
+    SPLIT_SOURCE = builder.declareIntegerField("splitSource");
+    DAY_BEFORE_SHIFT = builder.declareIntegerField("dayBeforeShift");
+    SERIES = builder.declareIntegerField("series", DefaultInteger.create(1), Required.UNIQUE_GLOB);
+    SUB_SERIES = builder.declareIntegerField("subSeries");
+    PLANNED = builder.declareBooleanField("planned", DefaultBoolean.create(false));
+    MIRROR = builder.declareBooleanField("mirror", DefaultBoolean.create(false));
+    CREATED_BY_SERIES = builder.declareBooleanField("createdBySeries", DefaultBoolean.create(false));
+    NOT_IMPORTED_TRANSACTION = builder.declareIntegerField("notImportedTransaction");
+    RECONCILIATION_ANNOTATION_SET = builder.declareBooleanField("reconciliationAnnotationSet");
+    TO_RECONCILE = builder.declareBooleanField("toReconcile");
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_CONNECTION_ID = builder.declareIntegerField("providerConnectionId");
+    PROVIDER_ACCOUNT_ID = builder.declareIntegerField("providerAccountId");
+    PROVIDER_TRANSACTION_ID = builder.declareIntegerField("providerTransactionId");
+    LABEL_FOR_CATEGORISATION_INDEX = builder.addNotUniqueIndex("LABEL_FOR_CATEGORISATION_INDEX", LABEL_FOR_CATEGORISATION);
+    SERIES_INDEX = builder.addMultiFieldNotUniqueIndex("SERIES_INDEX", SERIES, POSITION_MONTH);
+    POSITION_MONTH_INDEX = builder.addNotUniqueIndex("POSITION_MONTH_INDEX", POSITION_MONTH);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        POSITION_MONTH_LINK = POSITION_MONTH_LINK != null ? POSITION_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "positionMonth", true).add(POSITION_MONTH, Month.ID).publish();
+        MONTH_LINK = MONTH_LINK != null ? MONTH_LINK : linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish();
+        BUDGET_MONTH_LINK = BUDGET_MONTH_LINK != null ? BUDGET_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "budgetMonth", true).add(BUDGET_MONTH, Month.ID).publish();
+        BANK_MONTH_LINK = BANK_MONTH_LINK != null ? BANK_MONTH_LINK : linkModel.getDirectLinkBuilder(null, "bankMonth", true).add(BANK_MONTH, Month.ID).publish();
+        TRANSACTION_TYPE_LINK = TRANSACTION_TYPE_LINK != null ? TRANSACTION_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "transactionType", true).add(TRANSACTION_TYPE, TransactionType.ID).publish();
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        ORIGINAL_ACCOUNT_LINK = ORIGINAL_ACCOUNT_LINK != null ? ORIGINAL_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "originalAccount", false).add(ORIGINAL_ACCOUNT, Account.ID).publish();
+        IMPORT_LINK = IMPORT_LINK != null ? IMPORT_LINK : linkModel.getDirectLinkBuilder(null, "import", false).add(IMPORT, TransactionImport.ID).publish();
+        SPLIT_SOURCE_LINK = SPLIT_SOURCE_LINK != null ? SPLIT_SOURCE_LINK : linkModel.getDirectLinkBuilder(null, "splitSource", false).add(SPLIT_SOURCE, Transaction.ID).publish();
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
+        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
+        NOT_IMPORTED_TRANSACTION_LINK = NOT_IMPORTED_TRANSACTION_LINK != null ? NOT_IMPORTED_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "notImportedTransaction", false).add(NOT_IMPORTED_TRANSACTION, Transaction.ID).publish();
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob[] getAllSortedByPositionDate(GlobRepository repository, final Predicate<Glob> filter,

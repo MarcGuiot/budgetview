@@ -1,22 +1,26 @@
 package com.budgetview.budgea.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
-import org.globsframework.core.metamodel.annotations.Target;
-import org.globsframework.core.metamodel.fields.LinkField;
 
 public class BudgeaConnection {
 
   public static GlobType TYPE;
 
-  @Key
-  @Target(BudgeaBank.class)
-  @NoObfuscation
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   static {
-    TypeLoader.init(BudgeaConnection.class, "budgeaConnection");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("budgeaConnection");
+    BANK = builder.declareIntegerField("bank", KeyField.ZERO);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, BudgeaBank.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

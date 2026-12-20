@@ -1,11 +1,12 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.SerializedDates;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.IntegerField;
@@ -21,18 +22,21 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class StandardMessage {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField MESSAGE;
 
   public static DateField DATE;
 
-  @DefaultBoolean(false)
   public static BooleanField CLEARED;
 
   static {
-    TypeLoader.init(StandardMessage.class, "standardMessage");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("standardMessage");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    MESSAGE = builder.declareStringField("message");
+    DATE = builder.declareDateField("date");
+    CLEARED = builder.declareBooleanField("cleared", DefaultBoolean.create(false));
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

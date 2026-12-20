@@ -1,11 +1,12 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.KeyBuilder;
@@ -26,14 +27,15 @@ public enum Card implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   private int id;
   private String name;
 
   static {
-    TypeLoader.init(Card.class, "card");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("card");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   Card(String name, int id) {

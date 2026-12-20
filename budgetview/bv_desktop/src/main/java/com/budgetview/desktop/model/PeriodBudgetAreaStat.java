@@ -1,47 +1,54 @@
 package com.budgetview.desktop.model;
 
-import com.budgetview.model.util.TypeLoader;
-import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.DefaultBoolean;
 import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import com.budgetview.shared.model.BudgetArea;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
-import org.globsframework.core.metamodel.fields.LinkField;
 
 public class PeriodBudgetAreaStat {
   public static GlobType TYPE;
 
-  @Key
-  @Target(BudgetArea.class)
-  public static LinkField BUDGET_AREA;
+  public static IntegerField BUDGET_AREA;
+  public static DirectLink BUDGET_AREA_LINK;
 
-  @DefaultDouble(0.0)
   public static DoubleField AMOUNT;
 
   public static DoubleField PLANNED_AMOUNT;
 
-  @DefaultDouble(0.0)
   public static DoubleField PAST_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField FUTURE_REMAINING;
 
-  @DefaultDouble(0.0)
   public static DoubleField PAST_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField FUTURE_OVERRUN;
 
-  @DefaultDouble(0.0)
   public static DoubleField ABS_SUM_AMOUNT;
 
-  @DefaultBoolean(true)
   public static BooleanField ACTIVE;
 
   static {
-    TypeLoader.init(PeriodBudgetAreaStat.class, "periodBudgetAreaStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("periodBudgetAreaStat");
+    BUDGET_AREA = builder.declareIntegerField("budgetArea", KeyField.ZERO);
+    AMOUNT = builder.declareDoubleField("amount", DefaultDouble.create(0.0));
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount");
+    PAST_REMAINING = builder.declareDoubleField("pastRemaining", DefaultDouble.create(0.0));
+    FUTURE_REMAINING = builder.declareDoubleField("futureRemaining", DefaultDouble.create(0.0));
+    PAST_OVERRUN = builder.declareDoubleField("pastOverrun", DefaultDouble.create(0.0));
+    FUTURE_OVERRUN = builder.declareDoubleField("futureOverrun", DefaultDouble.create(0.0));
+    ABS_SUM_AMOUNT = builder.declareDoubleField("absSumAmount", DefaultDouble.create(0.0));
+    ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

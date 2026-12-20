@@ -1,5 +1,8 @@
 package com.budgetview.desktop.projects.components;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.desktop.components.MonthSlider;
 import com.budgetview.desktop.components.MonthSliderAdapter;
 import com.budgetview.desktop.components.dialogs.CancelAction;
@@ -10,7 +13,6 @@ import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.desktop.projects.utils.ProjectPeriodSliderAdapter;
 import com.budgetview.model.Month;
 import com.budgetview.model.Project;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobTextEditor;
@@ -149,14 +151,17 @@ public class DuplicateProjectDialog {
   public static class ProjectDuplicate {
     public static GlobType TYPE;
 
-    @org.globsframework.core.metamodel.annotations.Key
     public static IntegerField ID;
 
     public static StringField NAME;
     public static IntegerField FIRST_MONTH;
 
     static {
-      TypeLoader.init(ProjectDuplicate.class, "duplicateInfo");
+      GlobTypeBuilder builder = GlobTypeBuilderFactory.create("duplicateInfo");
+      ID = builder.declareIntegerField("id", KeyField.ZERO);
+      NAME = builder.declareStringField("name");
+      FIRST_MONTH = builder.declareIntegerField("firstMonth");
+      TYPE = builder.build();
     }
   }
 }

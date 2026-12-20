@@ -1,12 +1,12 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.FieldSetter;
@@ -24,22 +24,23 @@ public class AddOns {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NoObfuscation
   public static BooleanField EXTRA_RANGE;
-  @NoObfuscation
   public static BooleanField PROJECTS;
-  @NoObfuscation
   public static BooleanField GROUPS;
-  @NoObfuscation
   public static BooleanField ANALYSIS;
-  @NoObfuscation
   public static BooleanField MOBILE;
 
   static {
-    TypeLoader.init(AddOns.class, "addOns");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("addOns");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    EXTRA_RANGE = builder.declareBooleanField("extraRange");
+    PROJECTS = builder.declareBooleanField("projects");
+    GROUPS = builder.declareBooleanField("groups");
+    ANALYSIS = builder.declareBooleanField("analysis");
+    MOBILE = builder.declareBooleanField("mobile");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

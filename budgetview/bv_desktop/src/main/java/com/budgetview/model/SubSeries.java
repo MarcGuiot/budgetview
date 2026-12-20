@@ -1,13 +1,14 @@
 package com.budgetview.model;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.metamodel.index.NotUniqueIndex;
 import org.globsframework.core.model.FieldSetter;
@@ -21,20 +22,25 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class SubSeries {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Series.class)
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
-  @NamingField
   public static StringField NAME;
 
   public static NotUniqueIndex SERIES_INDEX;
 
   static {
-    TypeLoader loader = TypeLoader.init(SubSeries.class, "subSeries");
-    loader.defineNonUniqueIndex(SERIES_INDEX, SERIES);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("subSeries");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    SERIES = builder.declareIntegerField("series");
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", SERIES);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

@@ -1,5 +1,15 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import org.globsframework.support.SerializedDates;
@@ -7,15 +17,12 @@ import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.accounts.utils.MonthDay;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
 import com.budgetview.utils.PicsouUtils;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
@@ -47,100 +54,123 @@ public class Account {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField NUMBER;
 
-  @Target(BankEntity.class)
-  public static LinkField BANK_ENTITY;
+  public static IntegerField BANK_ENTITY;
+  public static DirectLink BANK_ENTITY_LINK;
 
   public static StringField BANK_ENTITY_LABEL;
 
-  @Target(Bank.class)
-  public static LinkField BANK;
+  public static IntegerField BANK;
+  public static DirectLink BANK_LINK;
 
   public static IntegerField BRANCH_ID;
 
   public static StringField NAME;
 
-  @DoublePrecision(4)
   public static DoubleField POSITION_WITH_PENDING;
 
-  @DoublePrecision(4)
   public static DoubleField PAST_POSITION;
 
-  @DoublePrecision(4)
   public static DoubleField LAST_IMPORT_POSITION;
 
-  @Target(Transaction.class)
-  public static LinkField LAST_TRANSACTION;
+  public static IntegerField LAST_TRANSACTION;
+  public static DirectLink LAST_TRANSACTION_LINK;
 
   public static DateField POSITION_DATE;
 
-  @DoublePrecision(4)
-  @DefaultDouble(0.)
   public static DoubleField FIRST_POSITION;
 
-  @DoublePrecision(4)
-  @DefaultDouble(0.)
   public static DoubleField CLOSE_POSITION;
 
   public static DateField OPEN_DATE;
 
   public static DateField CLOSED_DATE;
 
-  @Target(MonthDay.class)
-  @DefaultInteger(31)
-  public static LinkField DEFERRED_DAY;
+  public static IntegerField DEFERRED_DAY;
+  public static DirectLink DEFERRED_DAY_LINK;
 
-  @Target(MonthDay.class)
-  @DefaultInteger(31)
-  public static LinkField DEFERRED_DEBIT_DAY;
+  public static IntegerField DEFERRED_DEBIT_DAY;
+  public static DirectLink DEFERRED_DEBIT_DAY_LINK;
 
-  @DefaultInteger(0)
   public static IntegerField DEFERRED_MONTH_SHIFT;
 
-  @Target(Account.class)
-  public static LinkField DEFERRED_TARGET_ACCOUNT;
+  public static IntegerField DEFERRED_TARGET_ACCOUNT;
+  public static DirectLink DEFERRED_TARGET_ACCOUNT_LINK;
 
-  @Target(AccountCardType.class)
-  @DefaultInteger(0)
-  public static LinkField CARD_TYPE;
+  public static IntegerField CARD_TYPE;
+  public static DirectLink CARD_TYPE_LINK;
 
-  @Target(AccountType.class)
-  public static LinkField ACCOUNT_TYPE;
+  public static IntegerField ACCOUNT_TYPE;
+  public static DirectLink ACCOUNT_TYPE_LINK;
 
-  @Target(AccountUpdateMode.class)
-  @DefaultInteger(2)
-  @Required
-  public static LinkField UPDATE_MODE;
+  public static IntegerField UPDATE_MODE;
+  public static DirectLink UPDATE_MODE_LINK;
 
-  @DefaultBoolean(false)
-  @Required
   public static BooleanField IS_IMPORTED_ACCOUNT;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField IS_VALIDATED;
 
-  @DefaultBoolean(false)
-  @Required
   public static BooleanField DIRECT_SYNCHRO;
 
-  @Target(Transaction.class)
-  public static LinkField OPEN_TRANSACTION;
+  public static IntegerField OPEN_TRANSACTION;
+  public static DirectLink OPEN_TRANSACTION_LINK;
 
-  @Target(Transaction.class)
-  public static LinkField CLOSED_TRANSACTION;
+  public static IntegerField CLOSED_TRANSACTION;
+  public static DirectLink CLOSED_TRANSACTION_LINK;
 
-  @DefaultBoolean(false)
   public static BooleanField SHOW_CHART;
 
   public static IntegerField SEQUENCE;
 
   static {
-    TypeLoader.init(Account.class, "account");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("account");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NUMBER = builder.declareStringField("number");
+    BANK_ENTITY = builder.declareIntegerField("bankEntity");
+    BANK_ENTITY_LABEL = builder.declareStringField("bankEntityLabel");
+    BANK = builder.declareIntegerField("bank");
+    BRANCH_ID = builder.declareIntegerField("branchId");
+    NAME = builder.declareStringField("name");
+    POSITION_WITH_PENDING = builder.declareDoubleField("positionWithPending", DoublePrecision.create(4));
+    PAST_POSITION = builder.declareDoubleField("pastPosition", DoublePrecision.create(4));
+    LAST_IMPORT_POSITION = builder.declareDoubleField("lastImportPosition", DoublePrecision.create(4));
+    LAST_TRANSACTION = builder.declareIntegerField("lastTransaction");
+    POSITION_DATE = builder.declareDateField("positionDate");
+    FIRST_POSITION = builder.declareDoubleField("firstPosition", DefaultDouble.create(0.), DoublePrecision.create(4));
+    CLOSE_POSITION = builder.declareDoubleField("closePosition", DefaultDouble.create(0.), DoublePrecision.create(4));
+    OPEN_DATE = builder.declareDateField("openDate");
+    CLOSED_DATE = builder.declareDateField("closedDate");
+    DEFERRED_DAY = builder.declareIntegerField("deferredDay", DefaultInteger.create(31));
+    DEFERRED_DEBIT_DAY = builder.declareIntegerField("deferredDebitDay", DefaultInteger.create(31));
+    DEFERRED_MONTH_SHIFT = builder.declareIntegerField("deferredMonthShift", DefaultInteger.create(0));
+    DEFERRED_TARGET_ACCOUNT = builder.declareIntegerField("deferredTargetAccount");
+    CARD_TYPE = builder.declareIntegerField("cardType", DefaultInteger.create(0));
+    ACCOUNT_TYPE = builder.declareIntegerField("accountType");
+    UPDATE_MODE = builder.declareIntegerField("updateMode", DefaultInteger.create(2), Required.UNIQUE_GLOB);
+    IS_IMPORTED_ACCOUNT = builder.declareBooleanField("isImportedAccount", Required.UNIQUE_GLOB, DefaultBoolean.create(false));
+    IS_VALIDATED = builder.declareBooleanField("isValidated", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    DIRECT_SYNCHRO = builder.declareBooleanField("directSynchro", Required.UNIQUE_GLOB, DefaultBoolean.create(false));
+    OPEN_TRANSACTION = builder.declareIntegerField("openTransaction");
+    CLOSED_TRANSACTION = builder.declareIntegerField("closedTransaction");
+    SHOW_CHART = builder.declareBooleanField("showChart", DefaultBoolean.create(false));
+    SEQUENCE = builder.declareIntegerField("sequence");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_ENTITY_LINK = BANK_ENTITY_LINK != null ? BANK_ENTITY_LINK : linkModel.getDirectLinkBuilder(null, "bankEntity", false).add(BANK_ENTITY, BankEntity.ID).publish();
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+        LAST_TRANSACTION_LINK = LAST_TRANSACTION_LINK != null ? LAST_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "lastTransaction", false).add(LAST_TRANSACTION, Transaction.ID).publish();
+        DEFERRED_DAY_LINK = DEFERRED_DAY_LINK != null ? DEFERRED_DAY_LINK : linkModel.getDirectLinkBuilder(null, "deferredDay", false).add(DEFERRED_DAY, MonthDay.ID).publish();
+        DEFERRED_DEBIT_DAY_LINK = DEFERRED_DEBIT_DAY_LINK != null ? DEFERRED_DEBIT_DAY_LINK : linkModel.getDirectLinkBuilder(null, "deferredDebitDay", false).add(DEFERRED_DEBIT_DAY, MonthDay.ID).publish();
+        DEFERRED_TARGET_ACCOUNT_LINK = DEFERRED_TARGET_ACCOUNT_LINK != null ? DEFERRED_TARGET_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "deferredTargetAccount", false).add(DEFERRED_TARGET_ACCOUNT, Account.ID).publish();
+        CARD_TYPE_LINK = CARD_TYPE_LINK != null ? CARD_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "cardType", false).add(CARD_TYPE, AccountCardType.ID).publish();
+        ACCOUNT_TYPE_LINK = ACCOUNT_TYPE_LINK != null ? ACCOUNT_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "accountType", false).add(ACCOUNT_TYPE, AccountType.ID).publish();
+        UPDATE_MODE_LINK = UPDATE_MODE_LINK != null ? UPDATE_MODE_LINK : linkModel.getDirectLinkBuilder(null, "updateMode", true).add(UPDATE_MODE, AccountUpdateMode.ID).publish();
+        OPEN_TRANSACTION_LINK = OPEN_TRANSACTION_LINK != null ? OPEN_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "openTransaction", false).add(OPEN_TRANSACTION, Transaction.ID).publish();
+        CLOSED_TRANSACTION_LINK = CLOSED_TRANSACTION_LINK != null ? CLOSED_TRANSACTION_LINK : linkModel.getDirectLinkBuilder(null, "closedTransaction", false).add(CLOSED_TRANSACTION, Transaction.ID).publish();
+    });
+    TYPE = builder.build();
     MAIN_SUMMARY_KEY = KeyBuilder.create(TYPE, MAIN_SUMMARY_ACCOUNT_ID);
     SAVINGS_SUMMARY_KEY = KeyBuilder.create(TYPE, SAVINGS_SUMMARY_ACCOUNT_ID);
     ALL_SUMMARY_KEY = KeyBuilder.create(TYPE, ALL_SUMMARY_ACCOUNT_ID);

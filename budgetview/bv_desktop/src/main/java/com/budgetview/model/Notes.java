@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
@@ -22,13 +23,15 @@ public class Notes {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField TEXT;
 
   static {
-    TypeLoader.init(Notes.class, "notes");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("notes");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TEXT = builder.declareStringField("text");
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

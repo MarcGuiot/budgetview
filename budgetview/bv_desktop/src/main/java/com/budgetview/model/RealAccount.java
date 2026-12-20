@@ -1,18 +1,20 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import org.globsframework.support.SerializedDates;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.DefaultInteger;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.Strings;
@@ -31,7 +33,6 @@ public class RealAccount {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField NAME;
@@ -42,42 +43,67 @@ public class RealAccount {
 
   public static DateField POSITION_DATE;
 
-  @Target(Bank.class)
-  public static LinkField BANK; // to protect if same name
+  public static IntegerField BANK; // to protect if same name
+  public static DirectLink BANK_LINK;
 
-  @Target(BankEntity.class)
-  public static LinkField BANK_ENTITY;
+  public static IntegerField BANK_ENTITY;
+  public static DirectLink BANK_ENTITY_LINK;
 
   public static StringField BANK_ENTITY_LABEL;
 
-  @Target(AccountType.class)
-  public static LinkField ACCOUNT_TYPE;
+  public static IntegerField ACCOUNT_TYPE;
+  public static DirectLink ACCOUNT_TYPE_LINK;
 
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
   public static IntegerField TRANSACTION_ID;
 
-  @Target(AccountCardType.class)
-  @DefaultInteger(0)
-  public static LinkField CARD_TYPE;
+  public static IntegerField CARD_TYPE;
+  public static DirectLink CARD_TYPE_LINK;
 
   public static StringField FILE_NAME;
 
   public static StringField FILE_CONTENT;
 
-  @Target(Provider.class)
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
   public static IntegerField PROVIDER_CONNECTION_ID;
 
   public static IntegerField PROVIDER_ACCOUNT_ID;
 
-  @DefaultBoolean(true)
   public static BooleanField ENABLED;
 
   static {
-    TypeLoader.init(RealAccount.class, "realAccount");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("realAccount");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name");
+    NUMBER = builder.declareStringField("number");
+    POSITION = builder.declareStringField("position");
+    POSITION_DATE = builder.declareDateField("positionDate");
+    BANK = builder.declareIntegerField("bank");
+    BANK_ENTITY = builder.declareIntegerField("bankEntity");
+    BANK_ENTITY_LABEL = builder.declareStringField("bankEntityLabel");
+    ACCOUNT_TYPE = builder.declareIntegerField("accountType");
+    ACCOUNT = builder.declareIntegerField("account");
+    TRANSACTION_ID = builder.declareIntegerField("transactionId");
+    CARD_TYPE = builder.declareIntegerField("cardType", DefaultInteger.create(0));
+    FILE_NAME = builder.declareStringField("fileName");
+    FILE_CONTENT = builder.declareStringField("fileContent");
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_CONNECTION_ID = builder.declareIntegerField("providerConnectionId");
+    PROVIDER_ACCOUNT_ID = builder.declareIntegerField("providerAccountId");
+    ENABLED = builder.declareBooleanField("enabled", DefaultBoolean.create(true));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BANK_LINK = BANK_LINK != null ? BANK_LINK : linkModel.getDirectLinkBuilder(null, "bank", false).add(BANK, Bank.ID).publish();
+        BANK_ENTITY_LINK = BANK_ENTITY_LINK != null ? BANK_ENTITY_LINK : linkModel.getDirectLinkBuilder(null, "bankEntity", false).add(BANK_ENTITY, BankEntity.ID).publish();
+        ACCOUNT_TYPE_LINK = ACCOUNT_TYPE_LINK != null ? ACCOUNT_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "accountType", false).add(ACCOUNT_TYPE, AccountType.ID).publish();
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        CARD_TYPE_LINK = CARD_TYPE_LINK != null ? CARD_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "cardType", false).add(CARD_TYPE, AccountCardType.ID).publish();
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob findFromProvider(Integer providerId, Integer providerConnectionId, Integer providerAccountId, GlobRepository repository) {

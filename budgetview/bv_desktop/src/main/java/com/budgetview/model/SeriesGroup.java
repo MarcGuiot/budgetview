@@ -1,17 +1,18 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import java.util.function.Predicate;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -28,20 +29,25 @@ public class SeriesGroup {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
   public static StringField NAME;
 
-  @Target(BudgetArea.class)
-  public static LinkField BUDGET_AREA;
+  public static IntegerField BUDGET_AREA;
+  public static DirectLink BUDGET_AREA_LINK;
 
-  @DefaultBoolean(true)
   public static BooleanField EXPANDED;
 
   static {
-    TypeLoader.init(SeriesGroup.class, "seriesGroup");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesGroup");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    BUDGET_AREA = builder.declareIntegerField("budgetArea");
+    EXPANDED = builder.declareBooleanField("expanded", DefaultBoolean.create(true));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", false).add(BUDGET_AREA, BudgetArea.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static BudgetArea getBudgetArea(Glob group) {

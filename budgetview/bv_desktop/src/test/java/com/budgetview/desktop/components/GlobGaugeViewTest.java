@@ -1,18 +1,18 @@
 package com.budgetview.desktop.components;
 
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.desktop.components.charts.Gauge;
 import com.budgetview.desktop.components.charts.GlobGaugeView;
 import org.globsframework.gui.GuiTestCase;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.GlobRepository;
@@ -105,7 +105,6 @@ public class GlobGaugeViewTest extends GuiTestCase {
   public static class MyObject {
     public static GlobType TYPE;
 
-    @Key
     public static IntegerField ID;
 
     public static DoubleField ACTUAL;
@@ -117,11 +116,19 @@ public class GlobGaugeViewTest extends GuiTestCase {
     public static DoubleField PAST_REMAINING;
     public static DoubleField FUTURE_REMAINING;
 
-    @DefaultBoolean(true)
     public static BooleanField ACTIVE;
 
     static {
-      TypeLoader.init(MyObject.class, "myObject");
+      GlobTypeBuilder builder = GlobTypeBuilderFactory.create("myObject");
+      ID = builder.declareIntegerField("id", KeyField.ZERO);
+      ACTUAL = builder.declareDoubleField("actual");
+      TARGET = builder.declareDoubleField("target");
+      PAST_OVERRUN = builder.declareDoubleField("pastOverrun");
+      FUTURE_OVERRUN = builder.declareDoubleField("futureOverrun");
+      PAST_REMAINING = builder.declareDoubleField("pastRemaining");
+      FUTURE_REMAINING = builder.declareDoubleField("futureRemaining");
+      ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
+      TYPE = builder.build();
     }
   }
 

@@ -1,11 +1,12 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.utils.GlobConstantContainer;
@@ -20,14 +21,15 @@ public enum   SeriesType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   private final int id;
   private final GlobType targetType;
 
   static {
-    TypeLoader.init(SeriesType.class, "seriesType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("seriesType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   SeriesType(int id, GlobType targetType) {

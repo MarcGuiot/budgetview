@@ -1,10 +1,11 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.Glob;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.core.utils.exceptions.InvalidData;
@@ -18,13 +19,14 @@ public enum WeatherType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   private final int id;
 
   static {
-    TypeLoader.init(WeatherType.class, "weatherType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("weatherType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   WeatherType(int id) {

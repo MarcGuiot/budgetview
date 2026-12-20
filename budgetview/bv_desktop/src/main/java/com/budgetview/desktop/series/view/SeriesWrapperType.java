@@ -1,10 +1,11 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.utils.GlobConstantContainer;
@@ -21,7 +22,6 @@ public enum SeriesWrapperType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   private int id;
@@ -31,7 +31,9 @@ public enum SeriesWrapperType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(SeriesWrapperType.class, "SeriesWrapperType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("SeriesWrapperType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   public Glob getGlob() {

@@ -1,31 +1,40 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.model.ProjectItem;
-import com.budgetview.model.util.TypeLoader;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
-import org.globsframework.core.metamodel.fields.LinkField;
 
 public class ProjectItemStat {
   public static GlobType TYPE;
 
-  @Key @Target(ProjectItem.class)
-  public static LinkField PROJECT_ITEM;
+  public static IntegerField PROJECT_ITEM;
+  public static DirectLink PROJECT_ITEM_LINK;
 
-  @DefaultDouble(0.00)
-  @DoublePrecision(4)
   public static DoubleField ACTUAL_AMOUNT;
 
-  @DefaultDouble(0.00)
-  @DoublePrecision(4)
   public static DoubleField PLANNED_AMOUNT;
 
-  @DefaultBoolean(false)
   public static BooleanField CATEGORIZATION_WARNING;
 
   static {
-    TypeLoader.init(ProjectItemStat.class, "projectItemStat");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("projectItemStat");
+    PROJECT_ITEM = builder.declareIntegerField("projectItem", KeyField.ZERO);
+    ACTUAL_AMOUNT = builder.declareDoubleField("actualAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
+    CATEGORIZATION_WARNING = builder.declareBooleanField("categorizationWarning", DefaultBoolean.create(false));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROJECT_ITEM_LINK = PROJECT_ITEM_LINK != null ? PROJECT_ITEM_LINK : linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish();
+    });
+    TYPE = builder.build();
   }
 }

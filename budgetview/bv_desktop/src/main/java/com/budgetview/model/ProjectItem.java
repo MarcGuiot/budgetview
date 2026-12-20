@@ -1,13 +1,22 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultString;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectItemStat;
 import com.budgetview.model.util.ClosedMonthRange;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.metamodel.index.NotUniqueIndex;
 import org.globsframework.core.model.*;
@@ -26,54 +35,40 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 public class ProjectItem {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(Project.class)
-  @Required
-  public static LinkField PROJECT;
+  public static IntegerField PROJECT;
+  public static DirectLink PROJECT_LINK;
 
-  @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @Target(ProjectItemType.class)
-  @DefaultInteger(0)
-  @Required
-  public static LinkField ITEM_TYPE;
+  public static IntegerField ITEM_TYPE;
+  public static DirectLink ITEM_TYPE_LINK;
 
-  @NamingField
-  @DefaultString("")
   public static StringField LABEL;
 
-  @Target(Month.class)
   public static IntegerField FIRST_MONTH;
 
-  @DefaultBoolean(true)
   public static BooleanField USE_SAME_AMOUNTS;
 
-  @DefaultDouble(0.00)
-  @DoublePrecision(4)
   public static DoubleField PLANNED_AMOUNT;
 
-  @Required
-  @DefaultInteger(1)
   public static IntegerField MONTH_COUNT;
 
-  @DefaultBoolean(true)
   public static BooleanField ACTIVE;
 
-  @Target(Series.class)
-  @Required
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
   /**
    * @deprecated *
    */
-  @Target(SubSeries.class)
-  public static LinkField SUB_SERIES;
+  public static IntegerField SUB_SERIES;
+  public static DirectLink SUB_SERIES_LINK;
 
-  @Target(Picture.class)
-  public static LinkField PICTURE;
+  public static IntegerField PICTURE;
+  public static DirectLink PICTURE_LINK;
 
   public static StringField URL;
 
@@ -84,8 +79,33 @@ public class ProjectItem {
   public static NotUniqueIndex SERIES_INDEX;
 
   static {
-    TypeLoader loader = TypeLoader.init(ProjectItem.class, "projectItem");
-    loader.defineNonUniqueIndex(SERIES_INDEX, SERIES);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("projectItem");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    PROJECT = builder.declareIntegerField("project", Required.UNIQUE_GLOB);
+    ACCOUNT = builder.declareIntegerField("account");
+    ITEM_TYPE = builder.declareIntegerField("itemType", DefaultInteger.create(0), Required.UNIQUE_GLOB);
+    LABEL = builder.declareStringField("label", NamingField.UNIQUE_GLOB, DefaultString.create(""));
+    FIRST_MONTH = builder.declareIntegerField("firstMonth");
+    USE_SAME_AMOUNTS = builder.declareBooleanField("useSameAmounts", DefaultBoolean.create(true));
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
+    MONTH_COUNT = builder.declareIntegerField("monthCount", Required.UNIQUE_GLOB, DefaultInteger.create(1));
+    ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
+    SERIES = builder.declareIntegerField("series", Required.UNIQUE_GLOB);
+    SUB_SERIES = builder.declareIntegerField("subSeries");
+    PICTURE = builder.declareIntegerField("picture");
+    URL = builder.declareStringField("url");
+    DESCRIPTION = builder.declareStringField("description");
+    SEQUENCE_NUMBER = builder.declareIntegerField("sequenceNumber");
+    SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", SERIES);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROJECT_LINK = PROJECT_LINK != null ? PROJECT_LINK : linkModel.getDirectLinkBuilder(null, "project", true).add(PROJECT, Project.ID).publish();
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+        ITEM_TYPE_LINK = ITEM_TYPE_LINK != null ? ITEM_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "itemType", true).add(ITEM_TYPE, ProjectItemType.ID).publish();
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish();
+        SUB_SERIES_LINK = SUB_SERIES_LINK != null ? SUB_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish();
+        PICTURE_LINK = PICTURE_LINK != null ? PICTURE_LINK : linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Double getTotalPlannedAmount(FieldValues projectItem, GlobRepository repository) {

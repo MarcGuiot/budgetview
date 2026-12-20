@@ -1,17 +1,17 @@
 package com.budgetview.server.license.model;
 
-import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
-import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
 import org.globsframework.core.metamodel.annotations.AutoIncrement;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
 
 public class RepoInfo {
   public static GlobType TYPE;
 
-  @Key
-  @AutoIncrement
   public static IntegerField ID;
 
   public static StringField REPO_ID;
@@ -22,11 +22,21 @@ public class RepoInfo {
 
   public static LongField JAR_VERSION;
 
-  @Target(License.class)
-  public static LinkField LICENSE_ID;
+  public static IntegerField LICENSE_ID;
+  public static DirectLink LICENSE_ID_LINK;
 
   static {
-    GlobTypeLoader.init(RepoInfo.class);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("repoInfo");
+    ID = builder.declareIntegerField("id", KeyField.ZERO, AutoIncrement.INSTANCE);
+    REPO_ID = builder.declareStringField("repoId");
+    LAST_ACCESS_DATE = builder.declareDateTimeField("lastAccessDate");
+    COUNT = builder.declareLongField("count");
+    JAR_VERSION = builder.declareLongField("jarVersion");
+    LICENSE_ID = builder.declareIntegerField("licenseId");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        LICENSE_ID_LINK = LICENSE_ID_LINK != null ? LICENSE_ID_LINK : linkModel.getDirectLinkBuilder(null, "licenseId", false).add(LICENSE_ID, License.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
 }

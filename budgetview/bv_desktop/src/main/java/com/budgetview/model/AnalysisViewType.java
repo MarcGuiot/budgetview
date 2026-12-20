@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.ConstantGlobs;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.GlobRepository;
@@ -20,7 +21,6 @@ public enum AnalysisViewType implements GlobConstantContainer {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   private final int id;
@@ -30,7 +30,9 @@ public enum AnalysisViewType implements GlobConstantContainer {
   }
 
   static {
-    TypeLoader.init(AnalysisViewType.class, "analysisViewType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("analysisViewType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    TYPE = builder.build();
   }
 
   public Glob getGlob() {

@@ -1,12 +1,14 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.SerializedDates;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -19,10 +21,9 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class AccountPositionError {
   public static GlobType TYPE;
 
-  @Key @Target(Account.class)
-  public static LinkField ACCOUNT;
+  public static IntegerField ACCOUNT;
+  public static DirectLink ACCOUNT_LINK;
 
-  @DefaultBoolean(false)
   public static BooleanField CLEARED;
 
   public static DateField UPDATE_DATE;
@@ -35,7 +36,17 @@ public class AccountPositionError {
   public static IntegerField LAST_PREVIOUS_IMPORT_DATE;
 
   static {
-    TypeLoader.init(AccountPositionError.class, "accountPositionError");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("accountPositionError");
+    ACCOUNT = builder.declareIntegerField("account", KeyField.ZERO);
+    CLEARED = builder.declareBooleanField("cleared", DefaultBoolean.create(false));
+    UPDATE_DATE = builder.declareDateField("updateDate");
+    IMPORTED_POSITION = builder.declareDoubleField("importedPosition");
+    LAST_REAL_OPERATION_POSITION = builder.declareDoubleField("lastRealOperationPosition");
+    LAST_PREVIOUS_IMPORT_DATE = builder.declareIntegerField("lastPreviousImportDate");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        ACCOUNT_LINK = ACCOUNT_LINK != null ? ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

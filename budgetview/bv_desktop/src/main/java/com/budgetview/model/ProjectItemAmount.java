@@ -1,16 +1,17 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultDouble;
-import org.globsframework.core.metamodel.annotations.DoublePrecision;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.exceptions.InvalidState;
@@ -24,24 +25,28 @@ import static org.globsframework.core.model.FieldValue.value;
 public class ProjectItemAmount {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Target(ProjectItem.class)
-  public static LinkField PROJECT_ITEM;
+  public static IntegerField PROJECT_ITEM;
+  public static DirectLink PROJECT_ITEM_LINK;
 
-  @Target(Month.class)
   public static IntegerField MONTH;
 
-  @DefaultDouble(0.00)
-  @DoublePrecision(4)
   public static DoubleField PLANNED_AMOUNT;
 
   public static MultiFieldUniqueIndex PROJECT_ITEM_INDEX;
 
   static {
-    TypeLoader loader = TypeLoader.init(ProjectItemAmount.class, "projectItemAmount");
-    loader.defineMultiFieldUniqueIndex(PROJECT_ITEM_INDEX, PROJECT_ITEM, MONTH);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("projectItemAmount");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    PROJECT_ITEM = builder.declareIntegerField("projectItem");
+    MONTH = builder.declareIntegerField("month");
+    PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
+    PROJECT_ITEM_INDEX = builder.addMultiFieldUniqueIndex("PROJECT_ITEM_INDEX", PROJECT_ITEM, MONTH);
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROJECT_ITEM_LINK = PROJECT_ITEM_LINK != null ? PROJECT_ITEM_LINK : linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob findOrCreate(Integer projectItemId, Integer monthId, GlobRepository repository) {

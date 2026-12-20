@@ -1,13 +1,19 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.RandomStrings;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -25,59 +31,47 @@ public class UserPreferences {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField LAST_IMPORT_DIRECTORY;
 
   public static StringField LAST_BACKUP_RESTORE_DIRECTORY;
 
-  @DefaultInteger(12)
   public static IntegerField FUTURE_MONTH_COUNT;
 
-  @DefaultBoolean(false)
   public static BooleanField REGISTERED_USER;
 
-  @DefaultInteger(1)
   public static IntegerField CATEGORIZATION_FILTERING_MODE;
 
-  @Target(SeriesOrder.class)
-  public static LinkField SERIES_ORDER_INCOME;
+  public static IntegerField SERIES_ORDER_INCOME;
+  public static DirectLink SERIES_ORDER_INCOME_LINK;
 
-  @Target(SeriesOrder.class)
-  public static LinkField SERIES_ORDER_SAVINGS;
+  public static IntegerField SERIES_ORDER_SAVINGS;
+  public static DirectLink SERIES_ORDER_SAVINGS_LINK;
 
-  @Target(SeriesOrder.class)
-  public static LinkField SERIES_ORDER_RECURRING;
+  public static IntegerField SERIES_ORDER_RECURRING;
+  public static DirectLink SERIES_ORDER_RECURRING_LINK;
 
-  @Target(SeriesOrder.class)
-  public static LinkField SERIES_ORDER_VARIABLE;
+  public static IntegerField SERIES_ORDER_VARIABLE;
+  public static DirectLink SERIES_ORDER_VARIABLE_LINK;
 
-  @Target(SeriesOrder.class)
-  public static LinkField SERIES_ORDER_EXTRA;
+  public static IntegerField SERIES_ORDER_EXTRA;
+  public static DirectLink SERIES_ORDER_EXTRA_LINK;
 
-  @DefaultInteger(10)
   public static IntegerField PERIOD_COUNT_FOR_PLANNED;
 
-  @DefaultInteger(3)
   public static IntegerField MONTH_FOR_PLANNED;
 
-  @DefaultBoolean(true)
   public static BooleanField MULTIPLE_PLANNED;
 
-  @DefaultBoolean(true)
   public static BooleanField SHOW_BUDGET_AREA_DESCRIPTIONS;
 
-  @DefaultBoolean(false)
   public static BooleanField SHOW_RECONCILIATION;
 
-  @DefaultInteger(0)
   public static IntegerField EXIT_COUNT;
 
-  @DefaultBoolean(false)
   public static BooleanField EVALUATION_SHOWN;
 
-  @DefaultBoolean(false)
   public static BooleanField RECONCILIATION_FILTERING_TIP_SHOWN;
 
   public static IntegerField TRANSACTION_POS1;
@@ -90,40 +84,84 @@ public class UserPreferences {
   public static IntegerField TRANSACTION_POS8;
   public static IntegerField TRANSACTION_POS9;
 
-  @Target(ColorTheme.class)
-  @DefaultInteger(1)
-  public static LinkField COLOR_THEME;
+  public static IntegerField COLOR_THEME;
+  public static DirectLink COLOR_THEME_LINK;
 
-  @Target(NumericDateType.class)
-  public static LinkField NUMERIC_DATE_TYPE;
+  public static IntegerField NUMERIC_DATE_TYPE;
+  public static DirectLink NUMERIC_DATE_TYPE_LINK;
 
-  @Target(TextDateType.class)
-  public static LinkField TEXT_DATE_TYPE;
+  public static IntegerField TEXT_DATE_TYPE;
+  public static DirectLink TEXT_DATE_TYPE_LINK;
 
   public static StringField MAIL_FOR_MOBILE;
   public static StringField PASSWORD_FOR_MOBILE;
 
-  @DefaultBoolean(false)
   public static BooleanField SHOW_TRANSACTION_GRAPH;
 
-  @DefaultBoolean(true)
   public static BooleanField SHOW_MAIN_ACCOUNT_LIST_IN_SUMMARY;
 
-  @DefaultBoolean(true)
   public static BooleanField SHOW_SAVINGS_ACCOUNT_LIST_IN_SUMMARY;
 
   /**
    * @deprecated
    */
-  @Target(AnalysisViewType.class)
-  @DefaultInteger(0)
-  public static LinkField ANALYSIS_VIEW_TYPE;
+  public static IntegerField ANALYSIS_VIEW_TYPE;
+  public static DirectLink ANALYSIS_VIEW_TYPE_LINK;
 
-  @DefaultDouble(-100.00)
   public static DoubleField RAINY_WEATHER_THRESHOLD;
 
   static {
-    TypeLoader.init(UserPreferences.class, "userPreferences");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("userPreferences");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    LAST_IMPORT_DIRECTORY = builder.declareStringField("lastImportDirectory");
+    LAST_BACKUP_RESTORE_DIRECTORY = builder.declareStringField("lastBackupRestoreDirectory");
+    FUTURE_MONTH_COUNT = builder.declareIntegerField("futureMonthCount", DefaultInteger.create(12));
+    REGISTERED_USER = builder.declareBooleanField("registeredUser", DefaultBoolean.create(false));
+    CATEGORIZATION_FILTERING_MODE = builder.declareIntegerField("categorizationFilteringMode", DefaultInteger.create(1));
+    SERIES_ORDER_INCOME = builder.declareIntegerField("seriesOrderIncome");
+    SERIES_ORDER_SAVINGS = builder.declareIntegerField("seriesOrderSavings");
+    SERIES_ORDER_RECURRING = builder.declareIntegerField("seriesOrderRecurring");
+    SERIES_ORDER_VARIABLE = builder.declareIntegerField("seriesOrderVariable");
+    SERIES_ORDER_EXTRA = builder.declareIntegerField("seriesOrderExtra");
+    PERIOD_COUNT_FOR_PLANNED = builder.declareIntegerField("periodCountForPlanned", DefaultInteger.create(10));
+    MONTH_FOR_PLANNED = builder.declareIntegerField("monthForPlanned", DefaultInteger.create(3));
+    MULTIPLE_PLANNED = builder.declareBooleanField("multiplePlanned", DefaultBoolean.create(true));
+    SHOW_BUDGET_AREA_DESCRIPTIONS = builder.declareBooleanField("showBudgetAreaDescriptions", DefaultBoolean.create(true));
+    SHOW_RECONCILIATION = builder.declareBooleanField("showReconciliation", DefaultBoolean.create(false));
+    EXIT_COUNT = builder.declareIntegerField("exitCount", DefaultInteger.create(0));
+    EVALUATION_SHOWN = builder.declareBooleanField("evaluationShown", DefaultBoolean.create(false));
+    RECONCILIATION_FILTERING_TIP_SHOWN = builder.declareBooleanField("reconciliationFilteringTipShown", DefaultBoolean.create(false));
+    TRANSACTION_POS1 = builder.declareIntegerField("transactionPos1");
+    TRANSACTION_POS2 = builder.declareIntegerField("transactionPos2");
+    TRANSACTION_POS3 = builder.declareIntegerField("transactionPos3");
+    TRANSACTION_POS4 = builder.declareIntegerField("transactionPos4");
+    TRANSACTION_POS5 = builder.declareIntegerField("transactionPos5");
+    TRANSACTION_POS6 = builder.declareIntegerField("transactionPos6");
+    TRANSACTION_POS7 = builder.declareIntegerField("transactionPos7");
+    TRANSACTION_POS8 = builder.declareIntegerField("transactionPos8");
+    TRANSACTION_POS9 = builder.declareIntegerField("transactionPos9");
+    COLOR_THEME = builder.declareIntegerField("colorTheme", DefaultInteger.create(1));
+    NUMERIC_DATE_TYPE = builder.declareIntegerField("numericDateType");
+    TEXT_DATE_TYPE = builder.declareIntegerField("textDateType");
+    MAIL_FOR_MOBILE = builder.declareStringField("mailForMobile");
+    PASSWORD_FOR_MOBILE = builder.declareStringField("passwordForMobile");
+    SHOW_TRANSACTION_GRAPH = builder.declareBooleanField("showTransactionGraph", DefaultBoolean.create(false));
+    SHOW_MAIN_ACCOUNT_LIST_IN_SUMMARY = builder.declareBooleanField("showMainAccountListInSummary", DefaultBoolean.create(true));
+    SHOW_SAVINGS_ACCOUNT_LIST_IN_SUMMARY = builder.declareBooleanField("showSavingsAccountListInSummary", DefaultBoolean.create(true));
+    ANALYSIS_VIEW_TYPE = builder.declareIntegerField("analysisViewType", DefaultInteger.create(0));
+    RAINY_WEATHER_THRESHOLD = builder.declareDoubleField("rainyWeatherThreshold", DefaultDouble.create(-100.00));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        SERIES_ORDER_INCOME_LINK = SERIES_ORDER_INCOME_LINK != null ? SERIES_ORDER_INCOME_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderIncome", false).add(SERIES_ORDER_INCOME, SeriesOrder.ID).publish();
+        SERIES_ORDER_SAVINGS_LINK = SERIES_ORDER_SAVINGS_LINK != null ? SERIES_ORDER_SAVINGS_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderSavings", false).add(SERIES_ORDER_SAVINGS, SeriesOrder.ID).publish();
+        SERIES_ORDER_RECURRING_LINK = SERIES_ORDER_RECURRING_LINK != null ? SERIES_ORDER_RECURRING_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderRecurring", false).add(SERIES_ORDER_RECURRING, SeriesOrder.ID).publish();
+        SERIES_ORDER_VARIABLE_LINK = SERIES_ORDER_VARIABLE_LINK != null ? SERIES_ORDER_VARIABLE_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderVariable", false).add(SERIES_ORDER_VARIABLE, SeriesOrder.ID).publish();
+        SERIES_ORDER_EXTRA_LINK = SERIES_ORDER_EXTRA_LINK != null ? SERIES_ORDER_EXTRA_LINK : linkModel.getDirectLinkBuilder(null, "seriesOrderExtra", false).add(SERIES_ORDER_EXTRA, SeriesOrder.ID).publish();
+        COLOR_THEME_LINK = COLOR_THEME_LINK != null ? COLOR_THEME_LINK : linkModel.getDirectLinkBuilder(null, "colorTheme", false).add(COLOR_THEME, ColorTheme.ID).publish();
+        NUMERIC_DATE_TYPE_LINK = NUMERIC_DATE_TYPE_LINK != null ? NUMERIC_DATE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "numericDateType", false).add(NUMERIC_DATE_TYPE, NumericDateType.ID).publish();
+        TEXT_DATE_TYPE_LINK = TEXT_DATE_TYPE_LINK != null ? TEXT_DATE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "textDateType", false).add(TEXT_DATE_TYPE, TextDateType.ID).publish();
+        ANALYSIS_VIEW_TYPE_LINK = ANALYSIS_VIEW_TYPE_LINK != null ? ANALYSIS_VIEW_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "analysisViewType", false).add(ANALYSIS_VIEW_TYPE, AnalysisViewType.ID).publish();
+    });
+    TYPE = builder.build();
     KEY = KeyBuilder.create(TYPE, SINGLETON_ID);
   }
 

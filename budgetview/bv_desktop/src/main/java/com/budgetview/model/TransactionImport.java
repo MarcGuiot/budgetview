@@ -1,12 +1,13 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.DefaultBoolean;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -19,23 +20,27 @@ import org.globsframework.core.utils.serialization.SerializedOutput;
 public class TransactionImport {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField SOURCE;
 
   public static DateField IMPORT_DATE;
 
-  @DefaultBoolean(false)
   public static BooleanField IS_WITH_SERIES;
 
-  @DefaultBoolean(false)
   public static BooleanField REPLACE_SERIES;
 
   public static BytesField FILE_CONTENT;
 
   static {
-    TypeLoader.init(TransactionImport.class, "transactionImport");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("transactionImport");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    SOURCE = builder.declareStringField("source");
+    IMPORT_DATE = builder.declareDateField("importDate");
+    IS_WITH_SERIES = builder.declareBooleanField("isWithSeries", DefaultBoolean.create(false));
+    REPLACE_SERIES = builder.declareBooleanField("replaceSeries", DefaultBoolean.create(false));
+    FILE_CONTENT = builder.declareBytesField("fileContent");
+    TYPE = builder.build();
   }
 
   public static class Serializer implements GlobSerializer {

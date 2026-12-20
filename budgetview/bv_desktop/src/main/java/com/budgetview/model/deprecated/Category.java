@@ -1,17 +1,18 @@
 package com.budgetview.model.deprecated;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.support.JavaStrings;
 import org.globsframework.core.model.KeyBuilder;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NamingField;
-import org.globsframework.core.metamodel.annotations.Target;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
@@ -29,21 +30,28 @@ public class Category {
 
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static StringField NAME;
 
-  @NamingField
   public static StringField INNER_NAME;
 
-  @Target(Category.class)
-  public static LinkField MASTER;
+  public static IntegerField MASTER;
+  public static DirectLink MASTER_LINK;
 
   public static BooleanField SYSTEM;
 
   static {
-    TypeLoader.init(Category.class, "category");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("category");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name");
+    INNER_NAME = builder.declareStringField("innerName", NamingField.UNIQUE_GLOB);
+    MASTER = builder.declareIntegerField("master");
+    SYSTEM = builder.declareBooleanField("system");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        MASTER_LINK = MASTER_LINK != null ? MASTER_LINK : linkModel.getDirectLinkBuilder(null, "master", false).add(MASTER, Category.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static String getName(Integer categoryId, GlobRepository repository) {

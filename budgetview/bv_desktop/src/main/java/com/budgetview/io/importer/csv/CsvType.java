@@ -1,13 +1,13 @@
 package com.budgetview.io.importer.csv;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.model.ImportedTransaction;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
-import org.globsframework.core.metamodel.annotations.NoObfuscation;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.utils.Strings;
@@ -19,37 +19,26 @@ public class CsvType {
 
   public static GlobType CSV_TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NoObfuscation
   public static StringField USER_DATE;
 
-  @NoObfuscation
   public static StringField BANK_DATE;
 
-  @NoObfuscation
   public static StringField LABEL;
 
-  @NoObfuscation
   public static StringField NOTE;
 
-  @NoObfuscation
   public static StringField AMOUNT;
 
-  @NoObfuscation
   public static StringField CREDIT;
 
-  @NoObfuscation
   public static StringField DEBIT;
 
-  @NoObfuscation
   public static StringField ENVELOPE;
 
-  @NoObfuscation
   public static StringField SUB_ENVELOPE;
 
-  @NoObfuscation
   public static StringField NOT_IMPORTED;
 
   public static Mapper[] getMappers(CsvReader.TextType type) {
@@ -63,7 +52,19 @@ public class CsvType {
   }
 
   static {
-    TypeLoader.init(CsvType.class, "csvType");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("csvType");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    USER_DATE = builder.declareStringField("userDate");
+    BANK_DATE = builder.declareStringField("bankDate");
+    LABEL = builder.declareStringField("label");
+    NOTE = builder.declareStringField("note");
+    AMOUNT = builder.declareStringField("amount");
+    CREDIT = builder.declareStringField("credit");
+    DEBIT = builder.declareStringField("debit");
+    ENVELOPE = builder.declareStringField("envelope");
+    SUB_ENVELOPE = builder.declareStringField("subEnvelope");
+    NOT_IMPORTED = builder.declareStringField("notImported");
+    TYPE = builder.build();
   }
 
   public interface CsvConverter {

@@ -1,17 +1,17 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 
 public class Experiment {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
   public static IntegerField WEEK;
@@ -19,6 +19,10 @@ public class Experiment {
   public static StringField ACTION;
 
   static {
-    GlobTypeLoader.init(Experiment.class);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("experiment");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    WEEK = builder.declareIntegerField("week");
+    ACTION = builder.declareStringField("action");
+    TYPE = builder.build();
   }
 }

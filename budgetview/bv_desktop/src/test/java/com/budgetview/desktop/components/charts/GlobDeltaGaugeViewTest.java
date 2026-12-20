@@ -1,13 +1,13 @@
 package com.budgetview.desktop.components.charts;
 
-import com.budgetview.model.util.TypeLoader;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GuiTestCase;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.core.model.GlobRepository;
 import org.globsframework.core.model.GlobRepositoryBuilder;
 
@@ -90,7 +90,6 @@ public class GlobDeltaGaugeViewTest extends GuiTestCase {
   public static class MyObject {
     public static GlobType TYPE;
 
-    @Key
     public static IntegerField ID;
 
     public static DoubleField PREVIOUS_VALUE;
@@ -100,7 +99,13 @@ public class GlobDeltaGaugeViewTest extends GuiTestCase {
     public static IntegerField NEW_MONTH;
 
     static {
-      TypeLoader.init(MyObject.class, "myObject");
+      GlobTypeBuilder builder = GlobTypeBuilderFactory.create("myObject");
+      ID = builder.declareIntegerField("id", KeyField.ZERO);
+      PREVIOUS_VALUE = builder.declareDoubleField("previousValue");
+      NEW_VALUE = builder.declareDoubleField("newValue");
+      PREVIOUS_MONTH = builder.declareIntegerField("previousMonth");
+      NEW_MONTH = builder.declareIntegerField("newMonth");
+      TYPE = builder.build();
     }
   }
 }

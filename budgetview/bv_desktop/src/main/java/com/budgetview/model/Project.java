@@ -1,15 +1,20 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultString;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectStat;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
@@ -31,31 +36,38 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 public class Project {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
-  @Required
-  @DefaultString("")
   public static StringField NAME;
 
-  @Target(SeriesGroup.class)
-  public static LinkField SERIES_GROUP;
+  public static IntegerField SERIES_GROUP;
+  public static DirectLink SERIES_GROUP_LINK;
 
-  @DefaultBoolean(true)
   public static BooleanField ACTIVE;
 
-  @Target(Picture.class)
-  public static LinkField PICTURE;
+  public static IntegerField PICTURE;
+  public static DirectLink PICTURE_LINK;
 
   /**
    * @deprecated
    */
-  @Target(Series.class)
-  public static LinkField SERIES;
+  public static IntegerField SERIES;
+  public static DirectLink SERIES_LINK;
 
   static {
-    TypeLoader.init(Project.class, "project");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("project");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB, Required.UNIQUE_GLOB, DefaultString.create(""));
+    SERIES_GROUP = builder.declareIntegerField("seriesGroup");
+    ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
+    PICTURE = builder.declareIntegerField("picture");
+    SERIES = builder.declareIntegerField("series");
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        SERIES_GROUP_LINK = SERIES_GROUP_LINK != null ? SERIES_GROUP_LINK : linkModel.getDirectLinkBuilder(null, "seriesGroup", false).add(SERIES_GROUP, SeriesGroup.ID).publish();
+        PICTURE_LINK = PICTURE_LINK != null ? PICTURE_LINK : linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish();
+        SERIES_LINK = SERIES_LINK != null ? SERIES_LINK : linkModel.getDirectLinkBuilder(null, "series", false).add(SERIES, Series.ID).publish();
+    });
+    TYPE = builder.build();
   }
 
   public static Glob findProjectForGroup(Glob seriesGroup, GlobRepository repository) {

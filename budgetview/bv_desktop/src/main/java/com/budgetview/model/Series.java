@@ -1,17 +1,24 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
@@ -31,132 +38,89 @@ import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 public class Series {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @NamingField
-  @Required
   public static StringField NAME;
 
-  @Target(BudgetArea.class)
-  @Required
-  public static LinkField BUDGET_AREA;
+  public static IntegerField BUDGET_AREA;
+  public static DirectLink BUDGET_AREA_LINK;
 
   public static StringField DESCRIPTION;
 
-  @Target(ProfileType.class)
-  @DefaultInteger(2)
-  @Required
-  public static LinkField PROFILE_TYPE;
+  public static IntegerField PROFILE_TYPE;
+  public static DirectLink PROFILE_TYPE_LINK;
 
-  @DefaultBoolean(true)
   public static BooleanField ACTIVE;
 
-  @Target(SeriesGroup.class)
-  public static LinkField GROUP;
+  public static IntegerField GROUP;
+  public static DirectLink GROUP_LINK;
 
-  @Target(Month.class)
   public static IntegerField FIRST_MONTH;
 
-  @Target(Month.class)
   public static IntegerField LAST_MONTH;
 
-  @DefaultInteger(1)
-  @Required
   public static IntegerField DAY;
 
-  @DoublePrecision(4)
   public static DoubleField INITIAL_AMOUNT;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField IS_AUTOMATIC;
 
   /**
    * sert pour les savings mais aussi pour les compte carte a debit differe
    */
-  @Target(Account.class)
-  public static LinkField FROM_ACCOUNT;
+  public static IntegerField FROM_ACCOUNT;
+  public static DirectLink FROM_ACCOUNT_LINK;
 
   /**
    * cette serie appartient au compte courant mais ses transactions impactent le compte courant pointé
    */
-  @Target(Account.class)
-  public static LinkField TO_ACCOUNT;
+  public static IntegerField TO_ACCOUNT;
+  public static DirectLink TO_ACCOUNT_LINK;
 
   /**
    * si les deux comptes sont importés. reference la series miroir
    */
-  @Target(Series.class)
-  public static LinkField MIRROR_SERIES;
+  public static IntegerField MIRROR_SERIES;
+  public static DirectLink MIRROR_SERIES_LINK;
 
   /**
    * la serie miroir a les montant de budget negatif elle est donc pour le compte "from"
    */
-  @DefaultBoolean(false)
-  @Required
   public static BooleanField IS_MIRROR;
 
-  @Target(Account.class)
-  public static LinkField TARGET_ACCOUNT;
+  public static IntegerField TARGET_ACCOUNT;
+  public static DirectLink TARGET_ACCOUNT_LINK;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField JANUARY;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField FEBRUARY;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField MARCH;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField APRIL;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField MAY;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField JUNE;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField JULY;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField AUGUST;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField SEPTEMBER;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField OCTOBER;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField NOVEMBER;
 
-  @DefaultBoolean(true)
-  @Required
   public static BooleanField DECEMBER;
 
-  @DefaultBoolean(false)
   public static BooleanField IS_INITIAL;
 
-  @DefaultBoolean(false)
   public static BooleanField FORCE_SINGLE_OPERATION;
 
-  @Target(DayOfMonth.class)
-  @DefaultInteger(15)
-  public static LinkField FORCE_SINGLE_OPERATION_DAY;
+  public static IntegerField FORCE_SINGLE_OPERATION_DAY;
+  public static DirectLink FORCE_SINGLE_OPERATION_DAY_LINK;
 
   /**
    * @deprecated
@@ -170,7 +134,50 @@ public class Series {
   public static final Predicate<Glob> USER_SERIES_MATCHER;
 
   static {
-    TypeLoader.init(Series.class, "series");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("series");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB, Required.UNIQUE_GLOB);
+    BUDGET_AREA = builder.declareIntegerField("budgetArea", Required.UNIQUE_GLOB);
+    DESCRIPTION = builder.declareStringField("description");
+    PROFILE_TYPE = builder.declareIntegerField("profileType", DefaultInteger.create(2), Required.UNIQUE_GLOB);
+    ACTIVE = builder.declareBooleanField("active", DefaultBoolean.create(true));
+    GROUP = builder.declareIntegerField("group");
+    FIRST_MONTH = builder.declareIntegerField("firstMonth");
+    LAST_MONTH = builder.declareIntegerField("lastMonth");
+    DAY = builder.declareIntegerField("day", Required.UNIQUE_GLOB, DefaultInteger.create(1));
+    INITIAL_AMOUNT = builder.declareDoubleField("initialAmount", DoublePrecision.create(4));
+    IS_AUTOMATIC = builder.declareBooleanField("isAutomatic", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    FROM_ACCOUNT = builder.declareIntegerField("fromAccount");
+    TO_ACCOUNT = builder.declareIntegerField("toAccount");
+    MIRROR_SERIES = builder.declareIntegerField("mirrorSeries");
+    IS_MIRROR = builder.declareBooleanField("isMirror", Required.UNIQUE_GLOB, DefaultBoolean.create(false));
+    TARGET_ACCOUNT = builder.declareIntegerField("targetAccount");
+    JANUARY = builder.declareBooleanField("january", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    FEBRUARY = builder.declareBooleanField("february", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    MARCH = builder.declareBooleanField("march", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    APRIL = builder.declareBooleanField("april", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    MAY = builder.declareBooleanField("may", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    JUNE = builder.declareBooleanField("june", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    JULY = builder.declareBooleanField("july", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    AUGUST = builder.declareBooleanField("august", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    SEPTEMBER = builder.declareBooleanField("september", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    OCTOBER = builder.declareBooleanField("october", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    NOVEMBER = builder.declareBooleanField("november", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    DECEMBER = builder.declareBooleanField("december", Required.UNIQUE_GLOB, DefaultBoolean.create(true));
+    IS_INITIAL = builder.declareBooleanField("isInitial", DefaultBoolean.create(false));
+    FORCE_SINGLE_OPERATION = builder.declareBooleanField("forceSingleOperation", DefaultBoolean.create(false));
+    FORCE_SINGLE_OPERATION_DAY = builder.declareIntegerField("forceSingleOperationDay", DefaultInteger.create(15));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        BUDGET_AREA_LINK = BUDGET_AREA_LINK != null ? BUDGET_AREA_LINK : linkModel.getDirectLinkBuilder(null, "budgetArea", true).add(BUDGET_AREA, BudgetArea.ID).publish();
+        PROFILE_TYPE_LINK = PROFILE_TYPE_LINK != null ? PROFILE_TYPE_LINK : linkModel.getDirectLinkBuilder(null, "profileType", true).add(PROFILE_TYPE, ProfileType.ID).publish();
+        GROUP_LINK = GROUP_LINK != null ? GROUP_LINK : linkModel.getDirectLinkBuilder(null, "group", false).add(GROUP, SeriesGroup.ID).publish();
+        FROM_ACCOUNT_LINK = FROM_ACCOUNT_LINK != null ? FROM_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "fromAccount", false).add(FROM_ACCOUNT, Account.ID).publish();
+        TO_ACCOUNT_LINK = TO_ACCOUNT_LINK != null ? TO_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "toAccount", false).add(TO_ACCOUNT, Account.ID).publish();
+        MIRROR_SERIES_LINK = MIRROR_SERIES_LINK != null ? MIRROR_SERIES_LINK : linkModel.getDirectLinkBuilder(null, "mirrorSeries", false).add(MIRROR_SERIES, Series.ID).publish();
+        TARGET_ACCOUNT_LINK = TARGET_ACCOUNT_LINK != null ? TARGET_ACCOUNT_LINK : linkModel.getDirectLinkBuilder(null, "targetAccount", false).add(TARGET_ACCOUNT, Account.ID).publish();
+        FORCE_SINGLE_OPERATION_DAY_LINK = FORCE_SINGLE_OPERATION_DAY_LINK != null ? FORCE_SINGLE_OPERATION_DAY_LINK : linkModel.getDirectLinkBuilder(null, "forceSingleOperationDay", false).add(FORCE_SINGLE_OPERATION_DAY, DayOfMonth.ID).publish();
+    });
+    TYPE = builder.build();
     UNCATEGORIZED_SERIES = KeyBuilder.create(TYPE, UNCATEGORIZED_SERIES_ID);
     USER_SERIES_MATCHER = org.globsframework.core.model.utils.GlobMatchers.fieldIn(BUDGET_AREA,
                                                                               BudgetArea.INCOME.getId(),

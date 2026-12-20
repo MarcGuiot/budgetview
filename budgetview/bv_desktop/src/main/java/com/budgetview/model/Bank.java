@@ -1,16 +1,20 @@
 package com.budgetview.model;
 
+import org.globsframework.core.metamodel.links.DirectLink;
+import org.globsframework.core.metamodel.MutableGlobLinkModel;
+import org.globsframework.core.metamodel.annotations.DefaultString;
+import org.globsframework.core.metamodel.annotations.DefaultBoolean;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.*;
 import org.globsframework.support.JavaStrings;
-import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.Provider;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.*;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.fields.LinkField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
@@ -26,61 +30,65 @@ public class Bank {
 
   public static GlobType TYPE;
 
-  @Key @NoObfuscation
   public static IntegerField ID;
 
-  @NamingField @NoObfuscation
   public static StringField NAME;
 
-  @NamingField @NoObfuscation
   public static StringField SHORT_NAME;
 
-  @DefaultString("") @NoObfuscation
   public static StringField COUNTRY;
 
-  @Target(Provider.class) @NoObfuscation
-  public static LinkField PROVIDER;
+  public static IntegerField PROVIDER;
+  public static DirectLink PROVIDER_LINK;
 
-  @NoObfuscation
   public static IntegerField PROVIDER_ID;
 
-  @DefaultString("") @NoObfuscation
   public static StringField URL;
 
-  @NamingField @NoObfuscation
   public static StringField ICON;
 
-  @DefaultString("") @NoObfuscation
   public static StringField DOWNLOAD_URL;
 
-  @DefaultString("") @NoObfuscation
   public static StringField ORG;
 
-  @DefaultString("") @NoObfuscation
   public static StringField FID;
 
-  @Target(BankFormat.class) @NoObfuscation
-  public static LinkField BANK_FORMAT;
+  public static IntegerField BANK_FORMAT;
+  public static DirectLink BANK_FORMAT_LINK;
 
-  @NoObfuscation
-  @DefaultBoolean(false)
   public static BooleanField INVALID_POSITION;
 
-  @NoObfuscation
   public static BooleanField OFX_DOWNLOAD;
 
-  @DefaultBoolean(false)
-  @NoObfuscation
   public static BooleanField SYNCHRO_ENABLED;
 
-  @NoObfuscation
-  @DefaultBoolean(false)
   public static BooleanField USER_CREATED;
 
   public static org.globsframework.core.model.Key GENERIC_BANK_KEY;
 
   static {
-    TypeLoader.init(Bank.class, "bank");
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("bank");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
+    SHORT_NAME = builder.declareStringField("shortName", NamingField.UNIQUE_GLOB);
+    COUNTRY = builder.declareStringField("country", DefaultString.create(""));
+    PROVIDER = builder.declareIntegerField("provider");
+    PROVIDER_ID = builder.declareIntegerField("providerId");
+    URL = builder.declareStringField("url", DefaultString.create(""));
+    ICON = builder.declareStringField("icon", NamingField.UNIQUE_GLOB);
+    DOWNLOAD_URL = builder.declareStringField("downloadUrl", DefaultString.create(""));
+    ORG = builder.declareStringField("org", DefaultString.create(""));
+    FID = builder.declareStringField("fid", DefaultString.create(""));
+    BANK_FORMAT = builder.declareIntegerField("bankFormat");
+    INVALID_POSITION = builder.declareBooleanField("invalidPosition", DefaultBoolean.create(false));
+    OFX_DOWNLOAD = builder.declareBooleanField("ofxDownload");
+    SYNCHRO_ENABLED = builder.declareBooleanField("synchroEnabled", DefaultBoolean.create(false));
+    USER_CREATED = builder.declareBooleanField("userCreated", DefaultBoolean.create(false));
+    builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
+        PROVIDER_LINK = PROVIDER_LINK != null ? PROVIDER_LINK : linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish();
+        BANK_FORMAT_LINK = BANK_FORMAT_LINK != null ? BANK_FORMAT_LINK : linkModel.getDirectLinkBuilder(null, "bankFormat", false).add(BANK_FORMAT, BankFormat.ID).publish();
+    });
+    TYPE = builder.build();
     GENERIC_BANK_KEY = KeyBuilder.create(TYPE, GENERIC_BANK_ID);
   }
 

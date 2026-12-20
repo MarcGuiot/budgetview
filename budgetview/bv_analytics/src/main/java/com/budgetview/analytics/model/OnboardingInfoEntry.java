@@ -1,20 +1,19 @@
 package com.budgetview.analytics.model;
 
-import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.metamodel.annotations.Key;
 import org.globsframework.core.metamodel.annotations.Required;
+import org.globsframework.core.metamodel.annotations.KeyField;
+import org.globsframework.core.metamodel.GlobTypeBuilderFactory;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 
 public class OnboardingInfoEntry {
   public static GlobType TYPE;
 
-  @Key
   public static IntegerField ID;
 
-  @Required
   public static DateField DATE;
 
   public static IntegerField COUNT;
@@ -27,6 +26,17 @@ public class OnboardingInfoEntry {
   public static BooleanField GOTO_BUDGET_SHOWN;
 
   static {
-    GlobTypeLoader.init(OnboardingInfoEntry.class);
+    GlobTypeBuilder builder = GlobTypeBuilderFactory.create("onboardingInfoEntry");
+    ID = builder.declareIntegerField("id", KeyField.ZERO);
+    DATE = builder.declareDateField("date", Required.UNIQUE_GLOB);
+    COUNT = builder.declareIntegerField("count");
+    INITIAL_STEPS_COMPLETED = builder.declareBooleanField("initialStepsCompleted");
+    IMPORT_STARTED = builder.declareBooleanField("importStarted");
+    CATEGORIZATION_SELECTION_DONE = builder.declareBooleanField("categorizationSelectionDone");
+    CATEGORIZATION_AREA_SELECTION_DONE = builder.declareBooleanField("categorizationAreaSelectionDone");
+    FIRST_CATEGORIZATION_DONE = builder.declareBooleanField("firstCategorizationDone");
+    CATEGORIZATION_SKIPPED = builder.declareBooleanField("categorizationSkipped");
+    GOTO_BUDGET_SHOWN = builder.declareBooleanField("gotoBudgetShown");
+    TYPE = builder.build();
   }
 }
