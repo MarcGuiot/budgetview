@@ -68,6 +68,16 @@
       <version>1.0</version>
     </dependency>
     <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-gui</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20160212</version>
+    </dependency>
+    <dependency>
       <groupId>org.uispec4j</groupId>
       <artifactId>uispec4j</artifactId>
       <version>2.3-SNAPSHOT</version>

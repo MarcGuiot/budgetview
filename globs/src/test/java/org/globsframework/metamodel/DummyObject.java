@@ -7,7 +7,7 @@ import org.globsframework.metamodel.fields.*;
 import org.globsframework.metamodel.index.NotUniqueIndex;
 import org.globsframework.metamodel.index.UniqueIndex;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.sqlstreams.annotations.AutoIncrement;
+import org.globsframework.metamodel.annotations.AutoIncrement;
 
 public class DummyObject {
 

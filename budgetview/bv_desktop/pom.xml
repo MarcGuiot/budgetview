@@ -143,6 +143,16 @@
       <version>1.0</version>
     </dependency>
     <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-gui</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-legacy</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
       <groupId>org.hsqldb</groupId>
       <artifactId>hsqldb</artifactId>
       <version>2.3.4</version>
@@ -175,6 +185,13 @@
     <dependency>
       <groupId>com.budgetview</groupId>
       <artifactId>globs-internal</artifactId>
+      <version>1.0</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.budgetview</groupId>
+      <artifactId>globs-gui</artifactId>
       <version>1.0</version>
       <type>test-jar</type>
       <scope>test</scope>

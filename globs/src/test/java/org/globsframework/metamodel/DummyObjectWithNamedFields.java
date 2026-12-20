@@ -3,7 +3,7 @@ package org.globsframework.metamodel;
 import org.globsframework.metamodel.annotations.*;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.sqlstreams.annotations.AutoIncrement;
+import org.globsframework.metamodel.annotations.AutoIncrement;
 
 public class DummyObjectWithNamedFields {
   public static GlobType TYPE;

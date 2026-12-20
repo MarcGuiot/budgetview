@@ -6,7 +6,7 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.Target;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.sqlstreams.annotations.AutoIncrement;
+import org.globsframework.metamodel.annotations.AutoIncrement;
 
 public class ProviderUpdate {
   public static GlobType TYPE;

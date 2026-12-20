@@ -19,7 +19,8 @@ jpackage --input budgetview/bv_desktop/target/dist --dest version --main-jar bud
 Il faut un **JDK 21** : le réacteur est compilé en `--release 21`, et `jpackage` est fourni par le JDK.
 uispec4j, dont dépendent les tests d'IHM, sous-classe `sun.awt.SunToolkit` : le jar installé dans
 `~/.m2` ne marche qu'avec le JDK qui l'a construit. Après un changement de JDK, le réinstaller,
-puis refaire un `clean install`.
+puis refaire un `clean install`. Sous Linux, `UISpec4J.init()` force `awt.toolkit=sun.awt.motif.MToolkit`,
+absent des JDK récents : les tests d'IHM (45 classes de globs-gui, et ceux de bv_desktop) n'y démarrent pas.
 
 ```sh
 # Une fois : installer uispec4j dans ~/.m2. Il est hors du réacteur racine, mais
@@ -36,7 +37,7 @@ mvn clean install -DskipTests
 mvn -Pgen-demo install -pl budgetview/bv_desktop -DskipTests
 
 # Tests
-mvn test -pl globs
+mvn test -pl globs,globs-gui,globs-legacy
 mvn test -pl budgetview/bv_desktop                    # suite complète, une JVM par classe
 mvn test -pl budgetview/bv_desktop -Dtest=LoginTest   # une classe
 ```
@@ -53,9 +54,17 @@ qui donne la raison.
 
 ### Migration vers le Globs public
 
-La copie interne de Globs (`globs/`) est publiée sous `com.budgetview:globs-internal:1.0`, pour ne pas
-entrer en collision avec `org.globsframework:globs` de Maven Central, la cible de la migration
-(version : propriété `globs.public.version` du pom racine).
+La copie interne de Globs est répartie en trois modules :
+
+| Module | Artefact | Contenu | Après la bascule |
+| --- | --- | --- | --- |
+| `globs/` | `com.budgetview:globs-internal` | cœur (model, metamodel, streams, utils) et, provisoirement, `xml` | remplacé par `org.globsframework:globs` |
+| `globs-gui/` | `com.budgetview:globs-gui` | couche Swing : gui, splits, views | gardé, porté sur le cœur public |
+| `globs-legacy/` | `com.budgetview:globs-legacy` | sqlstreams, json, remote | gardé tant que bv_server n'est pas porté |
+
+Les packages Java n'ont pas changé. `globs-internal` est nommé ainsi pour ne pas entrer en collision avec
+`org.globsframework:globs` de Maven Central, la cible de la migration (version : propriété
+`globs.public.version` du pom racine).
 
 ```sh
 # Après un `mvn install -DskipTests` : compile une copie des sources contre le Globs public
