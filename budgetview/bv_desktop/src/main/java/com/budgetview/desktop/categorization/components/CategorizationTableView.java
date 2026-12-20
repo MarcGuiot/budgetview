@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.categorization.actions.CategorizationTableActions;
@@ -72,8 +73,8 @@ public class CategorizationTableView extends View implements TableView, Filterab
   public static final int[] COLUMN_SIZES_WITH_RECONCILIATION = {5, 10, 12, 24, 10};
   public static final String TRANSACTIONS_FILTER = "transactions";
 
-  private GlobMatcher filter = GlobMatchers.ALL;
-  private GlobMatcher currentTableFilter;
+  private Predicate<Glob> filter = GlobMatchers.ALL;
+  private Predicate<Glob> currentTableFilter;
   private FilterManager filterManager;
 
   private ReconciliationAnnotationColumn column;
@@ -230,7 +231,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     return actions;
   }
 
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     this.filter = matcher;
     updateTableFilter();
     headerPainter.setFiltered(matcher != GlobMatchers.ALL);
@@ -348,7 +349,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     filteringModeCombo.setSelectedItem(mode);
   }
 
-  private GlobMatcher getCurrentFilteringModeMatcher() {
+  private Predicate<Glob> getCurrentFilteringModeMatcher() {
     CategorizationFilteringMode mode = (CategorizationFilteringMode)filteringModeCombo.getSelectedItem();
     return mode.getMatcher(repository, selectionService, categorizedTransactions, reconciledTransactions);
   }
@@ -383,7 +384,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     transactionTable.select(transactions);
   }
 
-  public GlobMatcher getToReconcileMatcher() {
+  public Predicate<Glob> getToReconcileMatcher() {
     return new ToReconcileMatcher();
   }
 
@@ -527,7 +528,7 @@ public class CategorizationTableView extends View implements TableView, Filterab
     }
   }
 
-  private class ToReconcileMatcher implements GlobMatcher {
+  private class ToReconcileMatcher implements Predicate<Glob> {
     public boolean test(Glob transaction) {
       return Transaction.isToReconcile(transaction) && !categorizedTransactions.contains(transaction.getKey());
     }

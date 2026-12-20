@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -8,7 +9,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.exceptions.InvalidData;
 
@@ -56,16 +56,16 @@ public enum ProjectItemType implements GlobConstantContainer {
     return id;
   }
 
-  public static GlobMatcher isExpenses() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isExpenses() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item != null && Utils.equal(EXPENSE.id, item.get(ProjectItem.ITEM_TYPE));
       }
     };
   }
 
-  public static GlobMatcher isTransfer() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isTransfer() {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item != null && Utils.equal(TRANSFER.id, item.get(ProjectItem.ITEM_TYPE));
       }

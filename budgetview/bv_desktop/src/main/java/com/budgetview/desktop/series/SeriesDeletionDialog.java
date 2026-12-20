@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series;
 
+import java.util.function.Predicate;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.description.stringifiers.SeriesNameComparator;
@@ -19,7 +20,6 @@ import org.globsframework.gui.views.GlobListViewFilter;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.directory.DefaultDirectory;
 import org.globsframework.utils.directory.Directory;
@@ -199,7 +199,7 @@ public class SeriesDeletionDialog {
     return action;
   }
 
-  private class SeriesFilter implements GlobMatcher {
+  private class SeriesFilter implements Predicate<Glob> {
     private Integer referenceAccount;
     private final boolean referenceIsMain;
 

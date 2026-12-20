@@ -1,5 +1,6 @@
 package com.budgetview.desktop.analysis.histobuilders;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.position.DailyAccountPositionComputer;
 import com.budgetview.desktop.accounts.position.DailyAccountPositionValues;
 import com.budgetview.desktop.analysis.histobuilders.range.HistoChartRange;
@@ -30,7 +31,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.model.utils.GlobUtils;
 import org.globsframework.utils.directory.Directory;
@@ -182,7 +182,7 @@ public class HistoChartBuilder implements Disposable {
     showDailyHisto(selectedMonthId, false, TransactionMatchers.transactionsForAccount(accountId), daySelection, daily, position, colors);
   }
 
-  public void showDailyHisto(int selectedMonthId, boolean showFullMonthLabels, GlobMatcher accountMatcher, DaySelection daySelection, String daily, final DoubleField position, HistoDailyColors accountDailyColors) {
+  public void showDailyHisto(int selectedMonthId, boolean showFullMonthLabels, Predicate<Glob> accountMatcher, DaySelection daySelection, String daily, final DoubleField position, HistoDailyColors accountDailyColors) {
     List<Integer> monthIdsToShow = getMonthIdsToShow(selectedMonthId);
     final HistoDailyDatasetBuilder builder = createDailyDataset(monthIdsToShow.size(), daily, showFullMonthLabels);
 

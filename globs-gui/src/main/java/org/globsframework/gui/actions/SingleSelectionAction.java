@@ -1,5 +1,6 @@
 package org.globsframework.gui.actions;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
@@ -9,7 +10,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -19,7 +19,7 @@ import java.awt.event.ActionEvent;
 public abstract class SingleSelectionAction extends AbstractAction implements GlobSelectionListener, Disposable {
 
   private GlobType type;
-  private GlobMatcher matcher;
+  private Predicate<Glob> matcher;
   private SelectionService selectionService;
   private Key forcedKey;
 
@@ -35,7 +35,7 @@ public abstract class SingleSelectionAction extends AbstractAction implements Gl
 
   public SingleSelectionAction(String name,
                                GlobType type,
-                               GlobMatcher matcher,
+                               Predicate<Glob> matcher,
                                GlobRepository repository,
                                Directory directory) {
     super(name);

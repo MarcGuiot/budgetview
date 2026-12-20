@@ -1,5 +1,7 @@
 package com.budgetview.desktop.accounts;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.model.BudgetStat;
 import com.budgetview.desktop.signpost.SignpostService;
 import com.budgetview.model.Account;
@@ -8,7 +10,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.ChangeSet;
 import org.globsframework.model.ChangeSetListener;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import java.util.Set;
@@ -41,7 +42,7 @@ public class MainAccountViewPanel extends AccountViewPanel {
     directory.get(SignpostService.class).registerComponent(HEADER_ID, header);
   }
 
-  private static GlobMatcher createMatcher() {
+  private static Predicate<Glob> createMatcher() {
     return and(fieldEquals(Account.ACCOUNT_TYPE, AccountType.MAIN.getId()),
                not(fieldEquals(Account.ID, Account.MAIN_SUMMARY_ACCOUNT_ID)),
                not(fieldEquals(Account.ID, Account.ALL_SUMMARY_ACCOUNT_ID)));

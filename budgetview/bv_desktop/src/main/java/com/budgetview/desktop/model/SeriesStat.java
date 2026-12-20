@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import java.util.function.Predicate;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.Account;
 import com.budgetview.model.Month;
@@ -20,7 +21,6 @@ import org.globsframework.model.FieldValues;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.exceptions.InvalidParameter;
@@ -154,48 +154,48 @@ public class SeriesStat {
                                                                MONTH, monthId));
   }
 
-  public static GlobMatcher isSummary() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSummary() {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat);
       }
     };
   }
 
-  public static GlobMatcher isForAccount(final int accountId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isForAccount(final int accountId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return seriesStat != null && equal(accountId, seriesStat.get(SeriesStat.ACCOUNT));
       }
     };
   }
 
-  public static GlobMatcher isSeriesForAccount(final int accountId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSeriesForAccount(final int accountId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return seriesStat != null && equal(accountId, seriesStat.get(SeriesStat.ACCOUNT)) && isForSeries(seriesStat);
       }
     };
   }
 
-  public static GlobMatcher isSummaryForSeries() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSummaryForSeries() {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat) && isForSeries(seriesStat);
       }
     };
   }
 
-  public static GlobMatcher isSummaryForGroup() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSummaryForGroup() {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return seriesStat != null && isSummary(seriesStat) && isForGroup(seriesStat);
       }
     };
   }
 
-  public static GlobMatcher isSeriesInGroup(final Integer groupId, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSeriesInGroup(final Integer groupId, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         if ((seriesStat == null) || !isForSeries(seriesStat)) {
           return false;
@@ -206,8 +206,8 @@ public class SeriesStat {
     };
   }
 
-  public static GlobMatcher isRoot(final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isRoot(final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         if (seriesStat == null || !isSummary(seriesStat)) {
           return false;
@@ -232,8 +232,8 @@ public class SeriesStat {
               repository);
   }
 
-  public static GlobMatcher linkedToSeries(final org.globsframework.model.Key seriesKey) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> linkedToSeries(final org.globsframework.model.Key seriesKey) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&
                equal(seriesStat.get(SeriesStat.TARGET_TYPE), SeriesType.SERIES.getId()) &&
@@ -242,8 +242,8 @@ public class SeriesStat {
     };
   }
 
-  public static GlobMatcher summariesLinkedToSeries(final org.globsframework.model.Key seriesKey) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> summariesLinkedToSeries(final org.globsframework.model.Key seriesKey) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         return (seriesStat != null) &&
                isSummary(seriesStat) &&
@@ -272,8 +272,8 @@ public class SeriesStat {
                   repository);
   }
 
-  public static GlobMatcher isSummaryForBudgetArea(final BudgetArea budgetArea, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> isSummaryForBudgetArea(final BudgetArea budgetArea, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob seriesStat) {
         if (seriesStat == null || !isSummary(seriesStat)) {
           return false;

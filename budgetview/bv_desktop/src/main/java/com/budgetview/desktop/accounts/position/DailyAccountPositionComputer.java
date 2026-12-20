@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.position;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.desktop.utils.DaySelection;
 import com.budgetview.model.Account;
@@ -14,7 +15,6 @@ import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 
 import java.util.HashMap;
 import java.util.List;
@@ -34,7 +34,7 @@ public class DailyAccountPositionComputer {
     Map<Integer, Double> lastValueForAccounts = new HashMap<Integer, Double>();
     if (!monthIdsToShow.isEmpty()) {
       for (Integer accountId : accountIds) {
-        GlobMatcher accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
+        Predicate<Glob> accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
         Double lastValue = getLastValue(accountMatcher, monthIdsToShow.get(0), Transaction.ACCOUNT_POSITION, repository);
         if (lastValue == null) {
           Glob account = repository.find(KeyBuilder.create(Account.TYPE, accountId));
@@ -56,7 +56,7 @@ public class DailyAccountPositionComputer {
       Double[] minValuesForAll = new Double[maxDayForMonth];
       for (Integer accountId : accountIds) {
 
-        GlobMatcher accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
+        Predicate<Glob> accountMatcher = TransactionMatchers.transactionsForAccount(accountId);
 
         GlobList transactions = repository.findByIndex(Transaction.POSITION_MONTH_INDEX, monthId)
           .filterSelf(accountMatcher, repository)
@@ -91,7 +91,7 @@ public class DailyAccountPositionComputer {
     return getDailyValues(monthIdsToShow, selectedMonthId, TransactionMatchers.transactionsForSavingsAccounts(repository), DaySelection.EMPTY, Transaction.SUMMARY_POSITION);
   }
 
-  public DailyAccountPositionValues getDailyValues(List<Integer> monthIdsToShow, int selectedMonthId, GlobMatcher accountMatcher,
+  public DailyAccountPositionValues getDailyValues(List<Integer> monthIdsToShow, int selectedMonthId, Predicate<Glob> accountMatcher,
                                                    DaySelection daySelection, final DoubleField position) {
 
     DailyAccountPositionValues positionValues = new DailyAccountPositionValues();
@@ -146,7 +146,7 @@ public class DailyAccountPositionComputer {
     return lastValue;
   }
 
-  public static Double getLastValue(GlobMatcher accountMatcher, Integer currentMonthId, DoubleField positionField, GlobRepository repository) {
+  public static Double getLastValue(Predicate<Glob> accountMatcher, Integer currentMonthId, DoubleField positionField, GlobRepository repository) {
 
     LastGlobFunctor callback = new LastGlobFunctor(accountMatcher);
 
@@ -174,9 +174,9 @@ public class DailyAccountPositionComputer {
 
   private static class LastGlobFunctor implements GlobFunctor {
     private Glob transaction;
-    private GlobMatcher accountMatcher;
+    private Predicate<Glob> accountMatcher;
 
-    public LastGlobFunctor(GlobMatcher accountMatcher) {
+    public LastGlobFunctor(Predicate<Glob> accountMatcher) {
       this.accountMatcher = accountMatcher;
     }
 
@@ -194,9 +194,9 @@ public class DailyAccountPositionComputer {
 
   private static class FirstGlobFunctor implements GlobFunctor {
     private Glob transaction;
-    private GlobMatcher accountMatcher;
+    private Predicate<Glob> accountMatcher;
 
-    public FirstGlobFunctor(GlobMatcher accountMatcher) {
+    public FirstGlobFunctor(Predicate<Glob> accountMatcher) {
       this.accountMatcher = accountMatcher;
     }
 

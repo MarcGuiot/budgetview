@@ -1,5 +1,6 @@
 package org.globsframework.gui.editors;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
@@ -9,7 +10,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -143,7 +143,7 @@ public class GlobLinkComboEditor
     }
   }
 
-  public GlobLinkComboEditor setFilter(final GlobMatcher filter) {
+  public GlobLinkComboEditor setFilter(final Predicate<Glob> filter) {
     globComboView.setFilter(filter);
     return this;
   }

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.analysis.table;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.analysis.SeriesChartsBackgroundPainter;
 import com.budgetview.desktop.analysis.SeriesChartsColors;
@@ -29,7 +30,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifiers;
 import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -265,7 +265,7 @@ public class SeriesEvolutionTableView extends View {
     return size;
   }
 
-  private class SeriesWrapperMatcher implements GlobMatcher {
+  private class SeriesWrapperMatcher implements Predicate<Glob> {
     public boolean test(Glob wrapper) {
       return !SeriesWrapper.isAll(wrapper);
     }

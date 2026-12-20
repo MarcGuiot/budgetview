@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.model.util.TypeLoader;
@@ -14,7 +15,6 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.*;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.collections.Pair;
 import org.globsframework.utils.exceptions.ItemNotFound;
 import org.globsframework.utils.serialization.SerializedByteArrayOutput;
@@ -714,19 +714,19 @@ public class Account {
     }
   }
 
-  public static class UserSavingAccountMatcher implements GlobMatcher {
+  public static class UserSavingAccountMatcher implements Predicate<Glob> {
     public boolean test(Glob account) {
       return isUserCreatedSavingsAccount(account);
     }
   }
 
-  public static class UserOrSummaryMainMatcher implements GlobMatcher {
+  public static class UserOrSummaryMainMatcher implements Predicate<Glob> {
     public boolean test(Glob account) {
       return isUserOrSummaryMain(account);
     }
   }
 
-  public static class UserAccountMatcher implements GlobMatcher {
+  public static class UserAccountMatcher implements Predicate<Glob> {
     public boolean test(Glob account) {
       return isUserCreatedAccount(account)
              && account.get(Account.ACCOUNT_TYPE).equals(AccountType.MAIN.getId());

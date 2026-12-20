@@ -1,12 +1,12 @@
 package org.globsframework.model.format;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.fields.DoubleField;
 import org.globsframework.metamodel.Field;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.utils.GlobListFieldStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Strings;
 
 import java.text.DecimalFormat;
@@ -92,7 +92,7 @@ public class GlobListStringifiers {
     };
   }
 
-  public static GlobListStringifier conditionalSum(final GlobMatcher matcher,
+  public static GlobListStringifier conditionalSum(final Predicate<Glob> matcher,
                                                    final DecimalFormat format,
                                                    final DoubleField... fields) {
     return new GlobListStringifier() {

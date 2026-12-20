@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions;
 
+import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.accounts.chart.SelectedAccountPositionsChartView;
@@ -42,7 +43,6 @@ import org.globsframework.model.Key;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifiers;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.model.utils.GlobUtils;
 import org.globsframework.model.utils.TypeChangeSetListener;
@@ -70,7 +70,7 @@ public class TransactionView extends View implements Filterable {
 
   private static final int[] COLUMN_SIZES = {10, 10, 20, 40, 9, 15, 10, 10, 25};
 
-  private static final GlobMatcher HIDE_PLANNED_MATCHER =
+  private static final Predicate<Glob> HIDE_PLANNED_MATCHER =
     and(isFalse(Transaction.PLANNED),
         not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.OPEN_ACCOUNT_EVENT.getId())),
         not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.CLOSE_ACCOUNT_EVENT.getId())));
@@ -78,8 +78,8 @@ public class TransactionView extends View implements Filterable {
   private GlobTableView view;
   private TransactionRendererColors rendererColors;
   private TransactionSelection transactionSelection;
-  private GlobMatcher showPlannedTransactionsMatcher = HIDE_PLANNED_MATCHER;
-  private GlobMatcher filter = GlobMatchers.ALL;
+  private Predicate<Glob> showPlannedTransactionsMatcher = HIDE_PLANNED_MATCHER;
+  private Predicate<Glob> filter = GlobMatchers.ALL;
   private FilterManager filterManager;
   private TableHeaderPainter headerPainter;
   private JCheckBox showPlannedTransactionsCheckbox;
@@ -170,13 +170,13 @@ public class TransactionView extends View implements Filterable {
   /**
    * Direct update - warning: does not update the transaction filter panel *
    */
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     this.filter = matcher;
     updateFilter();
   }
 
   private void updateFilter() {
-    GlobMatcher newFilter = and(showPlannedTransactionsMatcher, filter,
+    Predicate<Glob> newFilter = and(showPlannedTransactionsMatcher, filter,
                                 GlobMatchers.not(GlobMatchers.fieldEquals(Transaction.ACCOUNT, Account.EXTERNAL_ACCOUNT_ID)));
     view.setFilter(newFilter);
     headerPainter.setFiltered(filterManager.hasClearableFilters());

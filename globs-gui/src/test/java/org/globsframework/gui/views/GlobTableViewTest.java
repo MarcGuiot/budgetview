@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.DummySelectionListener;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.GuiComponentTestCase;
@@ -21,7 +22,6 @@ import org.globsframework.model.format.GlobStringifiers;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 import org.globsframework.model.utils.GlobBuilder;
 import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 import org.uispec4j.Clipboard;
@@ -189,7 +189,7 @@ public class GlobTableViewTest extends GuiComponentTestCase {
       checker.parse("<dummyObject id='1' name='name1' value='1.1'/>" +
                     "<dummyObject id='2' name='name2' value='2.2'/>");
     Table table = createTableWithNameAndValueColumns(repository);
-    view.setFilter(new GlobMatcher() {
+    view.setFilter(new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.get(DummyObject.NAME).endsWith("3");
       }

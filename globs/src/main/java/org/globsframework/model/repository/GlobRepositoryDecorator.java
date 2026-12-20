@@ -1,5 +1,6 @@
 package org.globsframework.model.repository;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
@@ -7,7 +8,6 @@ import org.globsframework.metamodel.index.Index;
 import org.globsframework.metamodel.index.MultiFieldIndex;
 import org.globsframework.model.*;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.exceptions.*;
 
 import java.util.Collection;
@@ -37,23 +37,23 @@ public class GlobRepositoryDecorator implements GlobRepository {
     return getRepository().getAll(type);
   }
 
-  public GlobList getAll(GlobType type, GlobMatcher matcher) {
+  public GlobList getAll(GlobType type, Predicate<Glob> matcher) {
     return getRepository().getAll(type, matcher);
   }
 
-  public void apply(GlobType type, GlobMatcher matcher, GlobFunctor callback) throws Exception {
+  public void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception {
     getRepository().apply(type, matcher, callback);
   }
 
-  public void safeApply(GlobType type, GlobMatcher matcher, GlobFunctor callback) {
+  public void safeApply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) {
     getRepository().safeApply(type, matcher, callback);
   }
 
-  public Glob findUnique(GlobType type, GlobMatcher matcher) throws ItemAmbiguity {
+  public Glob findUnique(GlobType type, Predicate<Glob> matcher) throws ItemAmbiguity {
     return getRepository().findUnique(type, matcher);
   }
 
-  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, GlobMatcher matcher) {
+  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, Predicate<Glob> matcher) {
     return getRepository().getSorted(type, comparator, matcher);
   }
 
@@ -105,7 +105,7 @@ public class GlobRepositoryDecorator implements GlobRepository {
     return getRepository().contains(type);
   }
 
-  public boolean contains(GlobType type, GlobMatcher matcher) {
+  public boolean contains(GlobType type, Predicate<Glob> matcher) {
     return getRepository().contains(type, matcher);
   }
 
@@ -129,7 +129,7 @@ public class GlobRepositoryDecorator implements GlobRepository {
     getRepository().updateAll(list, values);
   }
 
-  public void updateAll(GlobType type, GlobMatcher matcher, FieldValue... values) throws ItemNotFound {
+  public void updateAll(GlobType type, Predicate<Glob> matcher, FieldValue... values) throws ItemNotFound {
     getRepository().updateAll(type, matcher, values);
   }
 
@@ -153,7 +153,7 @@ public class GlobRepositoryDecorator implements GlobRepository {
     getRepository().delete(list);
   }
 
-  public void delete(GlobType type, GlobMatcher matcher) throws OperationDenied {
+  public void delete(GlobType type, Predicate<Glob> matcher) throws OperationDenied {
     getRepository().delete(type, matcher);
   }
 

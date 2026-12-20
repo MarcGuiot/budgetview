@@ -1,5 +1,6 @@
 package com.budgetview.desktop.analysis.evolution;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.analysis.SeriesChartsColors;
 import com.budgetview.desktop.analysis.histobuilders.HistoChartBuilder;
 import com.budgetview.desktop.analysis.histobuilders.range.ScrollableHistoChartRange;
@@ -33,7 +34,6 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -45,7 +45,7 @@ public class EvolutionAnalysisView extends AnalysisViewPanel {
   private static int MONTHS_BACK = 36;
 
   private final SeriesWrapperComparator comparator;
-  private final GlobMatcher seriesMatcher;
+  private final Predicate<Glob> seriesMatcher;
   private Integer referenceMonthId;
   private GlobRepeat seriesRepeat;
   private BudgetArea currentBudgetArea = BudgetArea.RECURRING;
@@ -73,7 +73,7 @@ public class EvolutionAnalysisView extends AnalysisViewPanel {
         return referenceMonthId;
       }
     };
-    this.seriesMatcher = new GlobMatcher() {
+    this.seriesMatcher = new Predicate<Glob>() {
       public boolean test(Glob wrapper) {
         if (!SeriesWrapper.isSeries(wrapper)) {
           return false;

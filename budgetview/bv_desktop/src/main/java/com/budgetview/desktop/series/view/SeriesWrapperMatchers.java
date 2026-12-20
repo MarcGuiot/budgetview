@@ -1,19 +1,19 @@
 package com.budgetview.desktop.series.view;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 
 import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
 
 public class SeriesWrapperMatchers {
-  public static GlobMatcher budgetAreas() {
+  public static Predicate<Glob> budgetAreas() {
     return fieldEquals(SeriesWrapper.ITEM_TYPE, SeriesWrapperType.BUDGET_AREA.getId());
   }
 
-  public static abstract class ActiveSeries implements GlobMatcher {
+  public static abstract class ActiveSeries implements Predicate<Glob> {
     private final GlobRepository repository;
 
     protected ActiveSeries(GlobRepository repository) {

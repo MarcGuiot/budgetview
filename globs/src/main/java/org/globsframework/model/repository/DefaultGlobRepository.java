@@ -1,5 +1,6 @@
 package org.globsframework.model.repository;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
@@ -18,7 +19,6 @@ import org.globsframework.model.indexing.IndexManager;
 import org.globsframework.model.indexing.IndexSource;
 import org.globsframework.model.indexing.IndexTables;
 import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.collections.MapOfMaps;
@@ -147,7 +147,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return result;
   }
 
-  public GlobList getAll(GlobType type, GlobMatcher matcher) {
+  public GlobList getAll(GlobType type, Predicate<Glob> matcher) {
     if (GlobMatchers.NONE.equals(matcher)) {
       return new GlobList();
     }
@@ -163,7 +163,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return result;
   }
 
-  public void apply(GlobType type, GlobMatcher matcher, GlobFunctor callback) throws Exception {
+  public void apply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) throws Exception {
     if (GlobMatchers.ALL.equals(matcher)) {
       for (Glob glob : globs.values(type)) {
         callback.run(glob, this);
@@ -178,7 +178,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
   }
 
-  public void safeApply(GlobType type, GlobMatcher matcher, GlobFunctor callback) {
+  public void safeApply(GlobType type, Predicate<Glob> matcher, GlobFunctor callback) {
     try {
       apply(type, matcher, callback);
     }
@@ -192,7 +192,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return !globs.values(type).isEmpty();
   }
 
-  public boolean contains(GlobType type, GlobMatcher matcher) {
+  public boolean contains(GlobType type, Predicate<Glob> matcher) {
     if (GlobMatchers.NONE.equals(matcher)) {
       return false;
     }
@@ -204,7 +204,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     return false;
   }
 
-  public Glob findUnique(GlobType type, GlobMatcher matcher) throws ItemAmbiguity {
+  public Glob findUnique(GlobType type, Predicate<Glob> matcher) throws ItemAmbiguity {
     Glob result = null;
     for (Glob glob : globs.values(type)) {
       if (matcher.test(glob)) {
@@ -220,7 +220,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
 
   Glob[] tmp = new Glob[10];
 
-  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, GlobMatcher matcher) {
+  public Glob[] getSorted(GlobType type, Comparator<Glob> comparator, Predicate<Glob> matcher) {
     int i = 0;
     for (Glob glob : globs.values(type)) {
       if (matcher.test(glob)) {
@@ -390,7 +390,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
   }
 
-  public void updateAll(GlobType type, GlobMatcher matcher, FieldValue... values) throws ItemNotFound {
+  public void updateAll(GlobType type, Predicate<Glob> matcher, FieldValue... values) throws ItemNotFound {
     GlobList all = getAll(type, matcher);
     if (all.isEmpty()) {
       return;
@@ -538,7 +538,7 @@ public class DefaultGlobRepository implements GlobRepository, IndexSource {
     }
   }
 
-  public void delete(GlobType type, GlobMatcher matcher) throws OperationDenied {
+  public void delete(GlobType type, Predicate<Glob> matcher) throws OperationDenied {
     delete(getAll(type, matcher));
   }
 

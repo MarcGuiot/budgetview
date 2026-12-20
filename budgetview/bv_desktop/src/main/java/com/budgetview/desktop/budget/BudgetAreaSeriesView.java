@@ -1,5 +1,6 @@
 package com.budgetview.desktop.budget;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.budget.components.NameLabelPopupButton;
 import com.budgetview.desktop.budget.components.SeriesOrderManager;
@@ -40,7 +41,6 @@ import org.globsframework.metamodel.fields.DoubleField;
 import org.globsframework.model.*;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobUtils;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.exceptions.UnexpectedValue;
@@ -116,7 +116,7 @@ public class BudgetAreaSeriesView extends View implements Filterable {
     });
   }
 
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     statFilter.setAccountMatcher(matcher);
     updateRepeat();
   }

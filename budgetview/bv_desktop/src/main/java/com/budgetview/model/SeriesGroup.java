@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
@@ -16,7 +17,6 @@ import org.globsframework.model.FieldSetter;
 import org.globsframework.model.FieldValues;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.utils.serialization.SerializedInput;
 import org.globsframework.utils.serialization.SerializedInputOutputFactory;
@@ -52,8 +52,8 @@ public class SeriesGroup {
     return group != null && repository.contains(Project.TYPE, fieldEquals(Project.SERIES_GROUP, group.get(SeriesGroup.ID)));
   }
 
-  public static GlobMatcher userCreatedGroups(final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> userCreatedGroups(final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob group) {
         return !isForProject(group, repository);
       }

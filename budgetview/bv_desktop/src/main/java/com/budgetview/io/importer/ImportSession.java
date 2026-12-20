@@ -1,5 +1,6 @@
 package com.budgetview.io.importer;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.importer.utils.NoOperations;
 import com.budgetview.desktop.time.TimeService;
@@ -63,7 +64,7 @@ public class ImportSession {
   private Boolean importSeries;
   private boolean replaceSeries = true;
   private Key importKey;
-  private List<GlobMatcher> providerTransactionsToDeleteMatchers = new ArrayList<GlobMatcher>();
+  private List<Predicate<Glob>> providerTransactionsToDeleteMatchers = new ArrayList<Predicate<Glob>>();
 
   public ImportSession(GlobRepository referenceRepository, Directory directory) {
     this.referenceRepository = referenceRepository;
@@ -294,7 +295,7 @@ public class ImportSession {
       updateImportAggregator.dispose();
       referenceRepository.apply(importChangeSet);
       referenceRepository.apply(updateImportChangeSet);
-      for (GlobMatcher matcher : providerTransactionsToDeleteMatchers) {
+      for (Predicate<Glob> matcher : providerTransactionsToDeleteMatchers) {
         referenceRepository.delete(Transaction.TYPE, matcher);
       }
       providerTransactionsToDeleteMatchers.clear();
@@ -535,7 +536,7 @@ public class ImportSession {
   }
 
   private void addProviderTransactionToDelete(final Integer provider, final Integer providerConnectionId, final Integer providerAccountId, final Integer providerTransactionId) {
-    providerTransactionsToDeleteMatchers.add(new GlobMatcher() {
+    providerTransactionsToDeleteMatchers.add(new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         return Utils.equal(provider, transaction.get(Transaction.PROVIDER)) &&
                Utils.equal(providerConnectionId, transaction.get(Transaction.PROVIDER_CONNECTION_ID)) &&

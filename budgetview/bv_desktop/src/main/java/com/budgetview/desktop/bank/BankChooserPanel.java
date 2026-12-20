@@ -1,5 +1,7 @@
 package com.budgetview.desktop.bank;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.bank.actions.AddBankAction;
 import com.budgetview.desktop.bank.actions.DeleteBankAction;
@@ -15,7 +17,6 @@ import org.globsframework.gui.views.GlobListViewFilter;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -33,7 +34,7 @@ public class BankChooserPanel {
   private GlobListViewFilter filter;
   private DeleteBankAction deleteBankAction;
   private GlobsPanelBuilder builder;
-  private final GlobMatcher baseMatcher;
+  private final Predicate<Glob> baseMatcher;
   private JPopupButton countryButton;
   private GlobListView bankListView;
   private JPopupMenu actionMenu;
@@ -41,7 +42,7 @@ public class BankChooserPanel {
   public BankChooserPanel(GlobRepository repository,
                           Directory directory,
                           Action validateAction,
-                          GlobMatcher matcher,
+                          Predicate<Glob> matcher,
                           Window owner) {
 
     builder = new GlobsPanelBuilder(getClass(),

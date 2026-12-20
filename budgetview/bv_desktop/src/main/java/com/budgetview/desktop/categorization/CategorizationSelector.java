@@ -1,5 +1,7 @@
 package com.budgetview.desktop.categorization;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.categorization.components.*;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationWarningPanel;
@@ -22,7 +24,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.DefaultDirectory;
 import org.globsframework.utils.directory.Directory;
 
@@ -105,7 +106,7 @@ public class CategorizationSelector extends View implements TableView, Filterabl
     parentBuilder.add("categorizationSelector", builder);
   }
 
-  public void setFilter(GlobMatcher matcher) {
+  public void setFilter(Predicate<Glob> matcher) {
     categorizationTableView.setFilter(matcher);
   }
 

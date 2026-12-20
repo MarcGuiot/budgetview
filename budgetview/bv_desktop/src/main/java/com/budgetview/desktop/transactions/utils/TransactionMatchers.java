@@ -1,12 +1,12 @@
 package com.budgetview.desktop.transactions.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Utils;
 
@@ -18,19 +18,19 @@ import java.util.Set;
 import static org.globsframework.model.utils.GlobMatchers.*;
 
 public class TransactionMatchers {
-  public static GlobMatcher transactionsForMainAccounts(GlobRepository repository) {
+  public static Predicate<Glob> transactionsForMainAccounts(GlobRepository repository) {
     return transactionsForAccounts(Collections.singleton(Account.MAIN_SUMMARY_ACCOUNT_ID), repository);
   }
 
-  public static GlobMatcher transactionsForSavingsAccounts(GlobRepository repository) {
+  public static Predicate<Glob> transactionsForSavingsAccounts(GlobRepository repository) {
     return transactionsForAccounts(Collections.singleton(Account.SAVINGS_SUMMARY_ACCOUNT_ID), repository);
   }
 
-  public static GlobMatcher transactionsForAccount(Integer accountId) {
+  public static Predicate<Glob> transactionsForAccount(Integer accountId) {
     return GlobMatchers.fieldEquals(Transaction.ACCOUNT, accountId);
   }
 
-  public static GlobMatcher transactionsForAccounts(Set<Integer> accountIds, GlobRepository repository) {
+  public static Predicate<Glob> transactionsForAccounts(Set<Integer> accountIds, GlobRepository repository) {
     if (accountIds.contains(Account.ALL_SUMMARY_ACCOUNT_ID)) {
       return GlobMatchers.ALL;
     }
@@ -51,12 +51,12 @@ public class TransactionMatchers {
     return GlobMatchers.contained(Transaction.ACCOUNT, accountIds);
   }
 
-  public static GlobMatcher transactionsForMonths(Set<Integer> months) {
+  public static Predicate<Glob> transactionsForMonths(Set<Integer> months) {
     return GlobMatchers.contained(Transaction.BUDGET_MONTH, months);
   }
 
-  public static GlobMatcher transactionsForBudgetAreas(final Set<Integer> budgetAreaIds, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> transactionsForBudgetAreas(final Set<Integer> budgetAreaIds, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         Glob series = repository.findLinkTarget(transaction, Transaction.SERIES);
         return (series != null) && budgetAreaIds.contains(series.get(Series.BUDGET_AREA));
@@ -68,8 +68,8 @@ public class TransactionMatchers {
     };
   }
 
-  public static GlobMatcher transactionsForSeries(final Integer targetSeriesId) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> transactionsForSeries(final Integer targetSeriesId) {
+    return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         Integer seriesId = transaction.get(Transaction.SERIES);
         return Utils.equal(targetSeriesId, seriesId);
@@ -81,8 +81,8 @@ public class TransactionMatchers {
     };
   }
 
-  public static GlobMatcher transactionsForSeries(final Set<Integer> targetSeries) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> transactionsForSeries(final Set<Integer> targetSeries) {
+    return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         Integer seriesId = transaction.get(Transaction.SERIES);
         return targetSeries.contains(seriesId);
@@ -94,37 +94,37 @@ public class TransactionMatchers {
     };
   }
 
-  public static GlobMatcher uncategorized() {
+  public static Predicate<Glob> uncategorized() {
     return and(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID),
                isNotTrue(Transaction.PLANNED),
                not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.OPEN_ACCOUNT_EVENT.getId())),
                not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.CLOSE_ACCOUNT_EVENT.getId())));
   }
 
-  public static GlobMatcher categorizedTransactions() {
+  public static Predicate<Glob> categorizedTransactions() {
     return and(isNotNull(Transaction.SERIES),
                not(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID)),
                isNotTrue(Transaction.PLANNED)
     );
   }
 
-  public static GlobMatcher exportableTransactions() {
+  public static Predicate<Glob> exportableTransactions() {
     return and(
       isNotTrue(Transaction.PLANNED),
       isNotTrue(Transaction.MIRROR)
     );
   }
 
-  public static GlobMatcher transactionsToReconcile() {
-    return new GlobMatcher() {
+  public static Predicate<Glob> transactionsToReconcile() {
+    return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         return transaction != null && transaction.isTrue(Transaction.TO_RECONCILE);
       }
     };
   }
 
-  public static GlobMatcher missingReconciliationAnnotation(final Set<Key> reconciledTransactions, final GlobRepository repository) {
-    return new GlobMatcher() {
+  public static Predicate<Glob> missingReconciliationAnnotation(final Set<Key> reconciledTransactions, final GlobRepository repository) {
+    return new Predicate<Glob>() {
       public boolean test(Glob transaction) {
         if (transaction == null) {
           return false;
@@ -138,14 +138,14 @@ public class TransactionMatchers {
     };
   }
 
-  public static GlobMatcher realTransactions() {
+  public static Predicate<Glob> realTransactions() {
     return and(isNotTrue(Transaction.TO_RECONCILE),
                isFalse(Transaction.PLANNED),
                not(GlobMatchers.fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.OPEN_ACCOUNT_EVENT.getId())),
                not(GlobMatchers.fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.CLOSE_ACCOUNT_EVENT.getId())));
   }
 
-  public static GlobMatcher realTransactions(int accountId) {
+  public static Predicate<Glob> realTransactions(int accountId) {
     return and(GlobMatchers.fieldEquals(Transaction.ACCOUNT, accountId),
                isNotTrue(Transaction.TO_RECONCILE),
                isFalse(Transaction.PLANNED),
@@ -153,32 +153,32 @@ public class TransactionMatchers {
                not(GlobMatchers.fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.CLOSE_ACCOUNT_EVENT.getId())));
   }
 
-  public static GlobMatcher realTransactions(int accountId, int monthId, int day) {
+  public static Predicate<Glob> realTransactions(int accountId, int monthId, int day) {
     return and(realTransactions(accountId),
                or(GlobMatchers.fieldStrictlyLessThan(Transaction.POSITION_MONTH, monthId),
                   and(fieldEquals(Transaction.POSITION_MONTH, monthId),
                       fieldLessOrEqual(Transaction.POSITION_DAY, day))));
   }
 
-  public static GlobMatcher uncategorizedForAccounts(Set<Integer> selectedAccounts) {
+  public static Predicate<Glob> uncategorizedForAccounts(Set<Integer> selectedAccounts) {
     return and(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID),
                fieldIn(Transaction.ACCOUNT, selectedAccounts),
                userCreated());
   }
 
-  public static GlobMatcher userCreated() {
+  public static Predicate<Glob> userCreated() {
     return and(not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.OPEN_ACCOUNT_EVENT.getId())),
                not(fieldEquals(Transaction.TRANSACTION_TYPE, TransactionType.CLOSE_ACCOUNT_EVENT.getId())),
                isFalse(Transaction.PLANNED),
                isFalse(Transaction.MIRROR));
   }
 
-  public static GlobMatcher uncategorizedForMonths(Set<Integer> selectedMonthIds) {
+  public static Predicate<Glob> uncategorizedForMonths(Set<Integer> selectedMonthIds) {
     return and(fieldEquals(Transaction.SERIES, Series.UNCATEGORIZED_SERIES_ID),
                fieldIn(Transaction.BUDGET_MONTH, selectedMonthIds));
   }
 
-  public static class AccountDateMatcher implements GlobMatcher {
+  public static class AccountDateMatcher implements Predicate<Glob> {
     private Set<Integer> months = new HashSet<Integer>();
 
     public AccountDateMatcher(GlobList months) {

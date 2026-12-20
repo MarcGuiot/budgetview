@@ -1,5 +1,6 @@
 package com.budgetview.desktop.bank;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.components.dialogs.CancelAction;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.model.Account;
@@ -17,7 +18,6 @@ import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.LocalGlobRepository;
 import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.DefaultDirectory;
 import org.globsframework.utils.directory.Directory;
 
@@ -29,7 +29,7 @@ import java.util.Set;
 public class BankChooserDialog implements GlobSelectionListener {
   private Window parent;
   private Directory directory;
-  private GlobMatcher matcher;
+  private Predicate<Glob> matcher;
   private PicsouDialog dialog;
   private Glob selectedBank;
   private BankChooserDialog.ValidateAction validateAction;
@@ -40,7 +40,7 @@ public class BankChooserDialog implements GlobSelectionListener {
     this(parent, repository, directory, null);
   }
 
-  public BankChooserDialog(Window parent, GlobRepository repository, Directory directory, GlobMatcher matcher) {
+  public BankChooserDialog(Window parent, GlobRepository repository, Directory directory, Predicate<Glob> matcher) {
     this.parent = parent;
 
     localRepository = LocalGlobRepositoryBuilder.init(repository)

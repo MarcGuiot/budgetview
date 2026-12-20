@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.*;
@@ -8,7 +9,6 @@ import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.TransactionComparator;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.collections.MapOfMaps;
 
@@ -153,7 +153,7 @@ public class PositionTrigger implements ChangeSetListener {
 
   private static void computeTotalPosition(GlobRepository repository, Glob[] transactions) {
     Glob currentMonth = repository.get(CurrentMonth.KEY);
-    GlobMatcher futureOperations = getMatcherForFutureOperations(currentMonth.get(CurrentMonth.CURRENT_MONTH), currentMonth.get(CurrentMonth.CURRENT_DAY));
+    Predicate<Glob> futureOperations = getMatcherForFutureOperations(currentMonth.get(CurrentMonth.CURRENT_MONTH), currentMonth.get(CurrentMonth.CURRENT_DAY));
 
     {
       GlobList accounts = repository.getAll(Account.TYPE);
@@ -195,7 +195,7 @@ public class PositionTrigger implements ChangeSetListener {
       if (account != null) {
         Double currentPos = account.get(Account.POSITION_WITH_PENDING);
         if (currentPos != null) {
-          GlobMatcher futureMatcher = getMatcherForFutureOperations(id, currentMonth.get(CurrentMonth.CURRENT_MONTH),
+          Predicate<Glob> futureMatcher = getMatcherForFutureOperations(id, currentMonth.get(CurrentMonth.CURRENT_MONTH),
                                                                     currentMonth.get(CurrentMonth.CURRENT_DAY));
 
           Glob[] positions = extractAccountTransaction(allTransactions, id);
@@ -278,8 +278,8 @@ public class PositionTrigger implements ChangeSetListener {
       changeSet.safeAccept(Transaction.TYPE, extractDate);
       Integer monthId = currentMonth.get(CurrentMonth.CURRENT_MONTH);
       Integer day = currentMonth.get(CurrentMonth.CURRENT_DAY);
-      GlobMatcher futureMatcher = getMatcherForFutureOperations(accountId, monthId, day);
-      GlobMatcher realMatcher = TransactionMatchers.realTransactions(accountId, monthId, day);
+      Predicate<Glob> futureMatcher = getMatcherForFutureOperations(accountId, monthId, day);
+      Predicate<Glob> realMatcher = TransactionMatchers.realTransactions(accountId, monthId, day);
 
       Key accountKey = KeyBuilder.create(Account.TYPE, accountId);
       Glob account = repository.get(accountKey);
@@ -371,7 +371,7 @@ public class PositionTrigger implements ChangeSetListener {
 
   }
 
-  private GlobMatcher getMatcherForFutureOperations(int accountId, int monthId, int day) {
+  private Predicate<Glob> getMatcherForFutureOperations(int accountId, int monthId, int day) {
     return and(fieldEquals(Transaction.ACCOUNT, accountId),
                GlobMatchers.or(
                  GlobMatchers.isTrue(Transaction.PLANNED),
@@ -383,7 +383,7 @@ public class PositionTrigger implements ChangeSetListener {
                ));
   }
 
-  private static GlobMatcher getMatcherForFutureOperations(int monthId, int day) {
+  private static Predicate<Glob> getMatcherForFutureOperations(int monthId, int day) {
     return GlobMatchers.or(GlobMatchers.isTrue(Transaction.PLANNED),
                            GlobMatchers.fieldStrictlyGreaterThan(Transaction.POSITION_MONTH, monthId),
                            fieldEquals(Transaction.TO_RECONCILE, Boolean.TRUE),
@@ -436,8 +436,8 @@ public class PositionTrigger implements ChangeSetListener {
   }
 
   static class AccountUpdate {
-    final GlobMatcher futureMatcher;
-    final GlobMatcher realMatcher;
+    final Predicate<Glob> futureMatcher;
+    final Predicate<Glob> realMatcher;
     final GlobRepository repository;
     private boolean checkAccountPosition;
     Glob lastTransaction = null;
@@ -446,7 +446,7 @@ public class PositionTrigger implements ChangeSetListener {
     Glob openTransaction = null;
     Glob lastOp = null;
 
-    AccountUpdate(GlobMatcher futureMatcher, GlobMatcher realMatcher, GlobRepository repository, boolean checkAccountPosition) {
+    AccountUpdate(Predicate<Glob> futureMatcher, Predicate<Glob> realMatcher, GlobRepository repository, boolean checkAccountPosition) {
       this.futureMatcher = futureMatcher;
       this.realMatcher = realMatcher;
       this.repository = repository;
@@ -537,8 +537,8 @@ public class PositionTrigger implements ChangeSetListener {
     }
   }
 
-  private boolean computeAccountPosition(Glob[] transactions, GlobMatcher futureMatcher,
-                                         GlobMatcher realMatcher, Integer accountId, GlobRepository repository,
+  private boolean computeAccountPosition(Glob[] transactions, Predicate<Glob> futureMatcher,
+                                         Predicate<Glob> realMatcher, Integer accountId, GlobRepository repository,
                                          ChangeSet changeSet, Set<Integer> deferredAccountIds) {
     if (transactions.length == 0) {
       return false;
@@ -607,7 +607,7 @@ public class PositionTrigger implements ChangeSetListener {
   }
 
   private static void computeTotalPosition(GlobRepository repository, Glob[] transactions,
-                                           final SameAccountChecker sameCheckerAccount, GlobMatcher futureMatcher) {
+                                           final SameAccountChecker sameCheckerAccount, Predicate<Glob> futureMatcher) {
 
     double position = 0;
     Glob realPosition = null;
@@ -664,7 +664,7 @@ public class PositionTrigger implements ChangeSetListener {
 //                        value(Account.POSITION_DATE,
 //                              Month.toDate(realPosition.get(Transaction.BANK_MONTH),
 //                                           realPosition.get(Transaction.BANK_DAY))));
-      GlobList accounts = repository.getAll(Account.TYPE).filter(new GlobMatcher() {
+      GlobList accounts = repository.getAll(Account.TYPE).filter(new Predicate<Glob>() {
         public boolean test(Glob item) {
           return sameCheckerAccount.isSame(item.get(Account.ID)) && Account.isUserCreatedAccount(item) &&
                  Account.isNotDeferred(item);

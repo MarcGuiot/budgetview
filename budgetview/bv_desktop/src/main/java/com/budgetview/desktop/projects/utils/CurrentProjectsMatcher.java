@@ -1,12 +1,12 @@
 package com.budgetview.desktop.projects.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.CurrentMonth;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 
-public class CurrentProjectsMatcher implements GlobMatcher {
+public class CurrentProjectsMatcher implements Predicate<Glob> {
   private final GlobRepository repository;
 
   public CurrentProjectsMatcher(GlobRepository repository) {

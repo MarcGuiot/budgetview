@@ -1,5 +1,7 @@
 package com.budgetview.desktop.categorization.components;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
@@ -10,7 +12,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.utils.GlobFieldsComparator;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.exceptions.UnexpectedApplicationState;
@@ -38,7 +39,7 @@ public enum CategorizationFilteringMode {
     return id;
   }
 
-  public GlobMatcher getMatcher(GlobRepository repository,
+  public Predicate<Glob> getMatcher(GlobRepository repository,
                                 SelectionService selectionService,
                                 Collection<Key> categorizedTransactions,
                                 Set<Key> reconciledTransactions) {

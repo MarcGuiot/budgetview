@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.metamodel.GlobType;
@@ -17,7 +18,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
   private GlobType type;
   private GlobRepository repository;
   private Listener listener;
-  private GlobMatcher matcher = GlobMatchers.ALL;
+  private Predicate<Glob> matcher = GlobMatchers.ALL;
   private boolean showNullElement = false;
 
   public interface Listener {
@@ -97,7 +98,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
     if (!glob.getType().equals(type)) {
       return -1;
     }
-    return globs.firstIndexOf(new GlobMatcher() {
+    return globs.firstIndexOf(new Predicate<Glob>() {
       public boolean test(Glob item) {
         return glob == item;
       }
@@ -116,7 +117,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
     return globs.size();
   }
 
-  public void setFilter(GlobMatcher matcher, final boolean reInit) {
+  public void setFilter(Predicate<Glob> matcher, final boolean reInit) {
     this.matcher = matcher;
     if (reInit) {
       initList(true);
@@ -126,7 +127,7 @@ public class GlobViewModel implements ChangeSetListener, Disposable {
     }
   }
 
-  private void reLoadAndCallListener(GlobMatcher matcher) {
+  private void reLoadAndCallListener(Predicate<Glob> matcher) {
     GlobList from = getAll();
     this.matcher = matcher;
     reloadGlobList();

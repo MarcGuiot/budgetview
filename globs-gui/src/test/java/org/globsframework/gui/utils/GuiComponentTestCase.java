@@ -1,5 +1,6 @@
 package org.globsframework.gui.utils;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GuiTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.DummyChangeSetListener;
@@ -7,7 +8,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import static org.globsframework.model.KeyBuilder.newKey;
-import org.globsframework.model.utils.GlobMatcher;
 import org.uispec4j.UISpec4J;
 
 public abstract class GuiComponentTestCase extends GuiTestCase {
@@ -33,8 +33,8 @@ public abstract class GuiComponentTestCase extends GuiTestCase {
     changeListener = null;
   }
 
-  protected GlobMatcher createNameMatcher(final String substring) {
-    return new GlobMatcher() {
+  protected Predicate<Glob> createNameMatcher(final String substring) {
+    return new Predicate<Glob>() {
       public boolean test(Glob dummyObject) {
         return dummyObject.get(DummyObject.NAME).contains(substring);
       }

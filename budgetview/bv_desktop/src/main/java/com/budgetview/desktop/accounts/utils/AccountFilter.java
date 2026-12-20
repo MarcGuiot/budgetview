@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.components.filtering.FilterClearer;
 import com.budgetview.desktop.components.filtering.FilterManager;
 import com.budgetview.desktop.model.PeriodSeriesStat;
@@ -13,7 +14,6 @@ import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -29,9 +29,9 @@ public class AccountFilter {
   public static AccountFilter initForTransactions(final FilterManager filterManager, final GlobRepository repository,
                                                   Directory directory) {
     return new AccountFilter(filterManager, repository, directory, new AccountsToMatcherConverter() {
-      public GlobMatcher convert(GlobList selectedAccounts) {
+      public Predicate<Glob> convert(GlobList selectedAccounts) {
         final Set<Integer> accountIds = selectedAccounts.getValueSet(Account.ID);
-        GlobMatcher  matcher = null;
+        Predicate<Glob>  matcher = null;
         for (Glob account : selectedAccounts) {
           if (account.get(Account.CARD_TYPE).equals(AccountCardType.DEFERRED.getId())) {
             matcher = GlobMatchers.or(matcher, GlobMatchers.fieldEquals(Transaction.ORIGINAL_ACCOUNT, account.get(Account.ID)));
@@ -47,14 +47,14 @@ public class AccountFilter {
   public static AccountFilter initForPeriodStat(final FilterManager filterManager, final GlobRepository repository,
                                                   Directory directory) {
     return new AccountFilter(filterManager, repository, directory, new AccountsToMatcherConverter() {
-      public GlobMatcher convert(GlobList selectedAccounts) {
+      public Predicate<Glob> convert(GlobList selectedAccounts) {
         return PeriodSeriesStat.statsForAccounts(selectedAccounts.getValueSet(Account.ID), repository);
       }
     });
   }
 
   private interface AccountsToMatcherConverter {
-    GlobMatcher convert(GlobList selectedAccounts);
+    Predicate<Glob> convert(GlobList selectedAccounts);
   }
 
   private AccountFilter(final FilterManager filterManager, final GlobRepository repository,
@@ -64,7 +64,7 @@ public class AccountFilter {
     selectionService.addListener(new GlobSelectionListener() {
       public void selectionUpdated(GlobSelection selection) {
         GlobList selectedAccounts = selectionService.getSelection(Account.TYPE);
-        GlobMatcher matcher = converter.convert(selectedAccounts);
+        Predicate<Glob> matcher = converter.convert(selectedAccounts);
         if (selectedAccounts.isEmpty()) {
           filterManager.remove(ACCOUNT_FILTER);
         }

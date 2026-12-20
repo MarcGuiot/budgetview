@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts.utils;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.cloud.accounts.CloudAccountStatus;
 import com.budgetview.desktop.components.dialogs.ConfirmationDialog;
 import com.budgetview.desktop.utils.Gui;
@@ -11,7 +12,6 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.directory.Directory;
@@ -22,8 +22,8 @@ import static org.globsframework.model.utils.GlobMatchers.*;
 
 public class DeleteAccountHandler {
 
-  private GlobMatcher transactionMatcher;
-  private GlobMatcher seriesMatcher;
+  private Predicate<Glob> transactionMatcher;
+  private Predicate<Glob> seriesMatcher;
 
   private GlobRepository parentRepository;
   private LocalGlobRepository localRepository;

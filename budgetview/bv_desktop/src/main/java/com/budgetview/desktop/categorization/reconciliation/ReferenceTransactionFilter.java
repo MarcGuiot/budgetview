@@ -1,15 +1,15 @@
 package com.budgetview.desktop.categorization.reconciliation;
 
+import java.util.function.Predicate;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.model.util.ClosedMonthRange;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Utils;
 
-public class ReferenceTransactionFilter implements GlobMatcher {
+public class ReferenceTransactionFilter implements Predicate<Glob> {
 
   private ClosedMonthRange range;
   private Integer accountId;

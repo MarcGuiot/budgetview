@@ -1,5 +1,6 @@
 package org.globsframework.model.utils;
 
+import java.util.function.Predicate;
 import junit.framework.TestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.Glob;
@@ -97,8 +98,8 @@ public class SortedGlobListTest extends TestCase {
     TestUtils.assertIteratorContains(list.iterator(), a, c);
   }
 
-  private GlobMatcher createMatcher(final Glob expected) {
-    return new GlobMatcher() {
+  private Predicate<Glob> createMatcher(final Glob expected) {
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         return item.equals(expected);
       }

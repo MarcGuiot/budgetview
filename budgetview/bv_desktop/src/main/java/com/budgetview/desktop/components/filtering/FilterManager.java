@@ -1,7 +1,8 @@
 package com.budgetview.desktop.components.filtering;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.Strings;
 
@@ -9,7 +10,7 @@ import java.util.*;
 
 public class FilterManager {
   private Filterable filterable;
-  private Map<String, GlobMatcher> filters = new HashMap<String, GlobMatcher>();
+  private Map<String, Predicate<Glob>> filters = new HashMap<String, Predicate<Glob>>();
   private Map<String, String> labels = new HashMap<String, String>();
   private List<String> clearableNames = new ArrayList<String>();
   private List<FilterClearer> clearers = new ArrayList<FilterClearer>();
@@ -33,12 +34,12 @@ public class FilterManager {
     clearableNames.addAll(clearer.getAssociatedFilters());
   }
 
-  public void set(String name, String label, GlobMatcher matcher) {
+  public void set(String name, String label, Predicate<Glob> matcher) {
     setSilently(name, label, matcher);
     updateAndNotify(Collections.singletonList(name));
   }
 
-  public void replaceAllWith(String name, String label, GlobMatcher matcher) {
+  public void replaceAllWith(String name, String label, Predicate<Glob> matcher) {
     List<String> changedFilters = new ArrayList<String>();
     changedFilters.addAll(filters.keySet());
     changedFilters.add(name);
@@ -48,7 +49,7 @@ public class FilterManager {
     updateAndNotify(changedFilters);
   }
 
-  private void setSilently(String name, String label, GlobMatcher matcher) {
+  private void setSilently(String name, String label, Predicate<Glob> matcher) {
     if ((matcher == GlobMatchers.ALL) || (matcher == null)) {
       removeSilently(name);
     }
@@ -98,7 +99,7 @@ public class FilterManager {
       for (FilterClearer clearer : clearers) {
         List<String> filterNames = clearer.getAssociatedFilters();
         for (String name : filterNames) {
-          GlobMatcher matcher = filters.remove(name);
+          Predicate<Glob> matcher = filters.remove(name);
           if (matcher != null) {
             removedFilters.add(name);
           }
@@ -122,9 +123,9 @@ public class FilterManager {
   }
 
   private void updateAndNotify(List<String> changedFilters) {
-    List<GlobMatcher> filterList = new ArrayList<GlobMatcher>();
+    List<Predicate<Glob>> filterList = new ArrayList<Predicate<Glob>>();
     filterList.addAll(filters.values());
-    GlobMatcher filter = GlobMatchers.and(filterList);
+    Predicate<Glob> filter = GlobMatchers.and(filterList);
     filterable.setFilter(filter);
     doNotify(changedFilters);
   }

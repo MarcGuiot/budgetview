@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationNavigationPanel;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationPanel;
@@ -24,7 +25,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobUtils;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.directory.Directory;
@@ -44,7 +44,7 @@ public class CategorizationHandler implements GlobSelectionListener, ChangeSetLi
 
   private GlobRepository repository;
   private Directory directory;
-  private GlobMatcher toReconcileMatcher;
+  private Predicate<Glob> toReconcileMatcher;
   private TransactionRendererColors colors;
   private CategorizationCard categorizationCard;
   private CardHandler seriesCard;

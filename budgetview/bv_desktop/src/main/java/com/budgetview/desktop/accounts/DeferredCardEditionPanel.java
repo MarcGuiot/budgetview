@@ -1,5 +1,6 @@
 package com.budgetview.desktop.accounts;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.model.Account;
 import com.budgetview.utils.Lang;
@@ -12,7 +13,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.GlobMatchers;
 import org.globsframework.utils.directory.Directory;
 
@@ -31,15 +31,15 @@ public class DeferredCardEditionPanel implements Disposable {
   private JPanel panel;
   private GlobsPanelBuilder builder;
   private GlobLinkComboEditor deferredTargetAccount;
-  private GlobMatcher accountFilter;
+  private Predicate<Glob> accountFilter;
 
   public DeferredCardEditionPanel(GlobRepository repository, Directory directory) {
     this.repository = repository;
     this.directory = directory;
   }
 
-  public static GlobMatcher notInSelection(final GlobType type, final SelectionService selectionService){
-    return new GlobMatcher() {
+  public static Predicate<Glob> notInSelection(final GlobType type, final SelectionService selectionService){
+    return new Predicate<Glob>() {
       public boolean test(Glob item) {
         GlobList currentSelection = selectionService.getSelection(type);
         return !currentSelection.getKeySet().contains(item.getKey());

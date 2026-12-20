@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
@@ -12,7 +13,6 @@ import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 import org.globsframework.utils.exceptions.InvalidState;
 
@@ -253,7 +253,7 @@ public class GlobListView extends AbstractGlobComponentHolder<GlobListView> impl
     return new StringListCellRenderer(stringifier, repository).setUseWhiteSpaceForEmptyStrings(true);
   }
 
-  public GlobListView setFilter(GlobMatcher matcher) {
+  public GlobListView setFilter(Predicate<Glob> matcher) {
     complete();
 
     GlobList selection = getCurrentSelection();

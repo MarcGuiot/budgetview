@@ -1,8 +1,9 @@
 package com.budgetview.desktop.categorization.utils;
 
+import java.util.function.Predicate;
+import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobMatcher;
 
-public interface CategorizationFilter extends GlobMatcher {
+public interface CategorizationFilter extends Predicate<Glob> {
   void filterForTransactions(GlobList transactions);
 }

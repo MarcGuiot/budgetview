@@ -1,5 +1,6 @@
 package com.budgetview.io.importer.ofx;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.importer.utils.InvalidFileFormat;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.io.importer.AccountFileImporter;
@@ -15,7 +16,6 @@ import org.globsframework.model.GlobRepository;
 import org.globsframework.model.Key;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.model.repository.GlobIdGenerator;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.collections.MultiMap;
@@ -354,7 +354,7 @@ public class OfxImporter implements AccountFileImporter {
       }
     }
 
-    private class RealAccountMatcher implements GlobMatcher {
+    private class RealAccountMatcher implements Predicate<Glob> {
       private final String accountNumber;
       private final Integer bankId;
 

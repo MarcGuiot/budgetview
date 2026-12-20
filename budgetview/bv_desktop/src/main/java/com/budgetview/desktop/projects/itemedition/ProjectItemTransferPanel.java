@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects.itemedition;
 
+import java.util.function.Predicate;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.components.dialogs.ConfirmationDialog;
 import com.budgetview.desktop.components.tips.ErrorTip;
@@ -12,7 +13,6 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobLinkComboEditor;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.model.utils.KeyChangeListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.Utils;
@@ -42,7 +42,7 @@ public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
 
     addCommonComponents(builder, true);
 
-    GlobMatcher accountFilter = SeriesEditionDialog.createAccountFilter();
+    Predicate<Glob> accountFilter = SeriesEditionDialog.createAccountFilter();
 
     fromAccountCombo = builder.addComboEditor("fromAccount", ProjectTransfer.FROM_ACCOUNT)
       .setEmptyOptionLabel(Lang.get("projectView.item.transfer.noFromAccount"))

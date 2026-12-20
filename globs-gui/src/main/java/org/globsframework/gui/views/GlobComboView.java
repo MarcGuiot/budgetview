@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
@@ -10,7 +11,6 @@ import org.globsframework.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.directory.Directory;
 
 import javax.swing.*;
@@ -30,7 +30,7 @@ public class GlobComboView extends AbstractGlobComponentHolder<GlobComboView> im
   private boolean selectionEnabled = true;
   private String name;
   private String emptyOptionLabel = "";
-  private GlobMatcher matcher;
+  private Predicate<Glob> matcher;
   private GlobViewModel.Listener listener = new GlobViewModel.NullListener();
 
   public static GlobComboView init(GlobType type, GlobRepository globRepository, Directory directory) {
@@ -182,7 +182,7 @@ public class GlobComboView extends AbstractGlobComponentHolder<GlobComboView> im
     }
   }
 
-  public GlobComboView setFilter(GlobMatcher matcher) {
+  public GlobComboView setFilter(Predicate<Glob> matcher) {
     if (jComboBox == null) {
       this.matcher = matcher;
     }

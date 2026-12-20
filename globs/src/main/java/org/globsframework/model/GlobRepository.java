@@ -1,11 +1,11 @@
 package org.globsframework.model;
 
+import java.util.function.Predicate;
 import org.globsframework.metamodel.Field;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.Link;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.repository.GlobIdGenerator;
-import org.globsframework.model.utils.GlobMatcher;
 import org.globsframework.utils.exceptions.*;
 
 import java.util.Collection;
@@ -36,7 +36,7 @@ public interface GlobRepository extends ReadOnlyGlobRepository {
   void updateAll(GlobList list, FieldValue... values)
     throws ItemNotFound;;
 
-  void updateAll(GlobType type, GlobMatcher matcher, FieldValue... values)
+  void updateAll(GlobType type, Predicate<Glob> matcher, FieldValue... values)
     throws ItemNotFound;
 
   void setTarget(Key source, Link link, Key target)
@@ -54,7 +54,7 @@ public interface GlobRepository extends ReadOnlyGlobRepository {
   void delete(GlobList list)
     throws OperationDenied;
 
-  void delete(GlobType type, GlobMatcher matcher)
+  void delete(GlobType type, Predicate<Glob> matcher)
     throws OperationDenied;
 
   void deleteAll(GlobType... types)
