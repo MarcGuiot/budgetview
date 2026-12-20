@@ -42,6 +42,16 @@ if [ -z "$VERSION" ]; then
   VERSION="$(sed -n 's:.*<globs.public.version>\(.*\)</globs.public.version>.*:\1:p' "$ROOT/pom.xml")"
 fi
 
+# Commit mesuré, suffixé de « -dirty » si l'arbre a des modifications (hors history.tsv, que --record
+# modifie lui-même).
+revision() {
+  local rev dirty
+  rev="$(git -C "$ROOT" rev-parse --short HEAD)"
+  dirty="$(git -C "$ROOT" status --porcelain --untracked-files=no -- . ':!scripts/globs-migration/history.tsv')"
+  [ -n "$dirty" ] && rev="$rev-dirty"
+  echo "$rev"
+}
+
 MODULES=(budgetview/bv_shared budgetview/bv_analytics budgetview/bv_server budgetview/bv_desktop)
 # Modules Globs gardés dans BudgetView (lot 2), et packages du cœur interne sans équivalent public.
 KEPT_MODULES=(globs-gui globs-legacy)
@@ -151,7 +161,7 @@ set -e
 set +o pipefail
 ERRORS="$(grep -cE '^/.*\.java:[0-9]+: error:' "$WORK/javac.log" || true)"
 {
-  echo "Globs public $VERSION — $(git -C "$ROOT" describe --always --dirty) — $(date '+%Y-%m-%d %H:%M')"
+  echo "Globs public $VERSION — $(revision) — $(date '+%Y-%m-%d %H:%M')"
   echo "Erreurs de compilation : $ERRORS"
   echo
   echo "== Par partie"
@@ -180,7 +190,7 @@ cat "$WORK/summary.txt"
 if [ "$RECORD" = 1 ]; then
   HISTORY="$ROOT/scripts/globs-migration/history.tsv"
   [ -f "$HISTORY" ] || printf 'date\tcommit\tglobs\ttests\terreurs\n' > "$HISTORY"
-  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d')" "$(git -C "$ROOT" describe --always --dirty)" \
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%d')" "$(revision)" \
     "$VERSION" "$WITH_TESTS" "$ERRORS" >> "$HISTORY"
   echo "Ligne ajoutée à $HISTORY"
 fi
