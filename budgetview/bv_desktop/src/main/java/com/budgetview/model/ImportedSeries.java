@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobModels;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.Required;
 import org.globsframework.core.metamodel.links.DirectLink;
@@ -42,6 +43,7 @@ public class ImportedSeries {
         SUB_SERIES_LINK = Links.first(SUB_SERIES_LINK, linkModel.getDirectLinkBuilder(null, "subSeries", false).add(SUB_SERIES, SubSeries.ID).publish());
     });
     TYPE = builder.build();
+    GlobModels.publishLinks(TYPE);
   }
 
 }

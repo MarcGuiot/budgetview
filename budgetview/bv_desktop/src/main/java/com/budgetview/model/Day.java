@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.GlobModels;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -26,6 +27,7 @@ public class Day {
         MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
+    GlobModels.publishLinks(TYPE);
   }
 
   public static String getFullLabel(org.globsframework.core.model.Key dayKey) {

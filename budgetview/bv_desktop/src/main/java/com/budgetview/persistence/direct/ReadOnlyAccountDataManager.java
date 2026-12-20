@@ -126,7 +126,7 @@ public class ReadOnlyAccountDataManager {
 
   protected static void apply(MapOfMaps<String, Integer, SerializedGlob> globs, MultiMap<String, SerializedDelta> map) {
     for (Map.Entry<String, List<SerializedDelta>> stringListEntry : map.entries()) {
-      Map<Integer, SerializedGlob> globToMerge = globs.get(stringListEntry.getKey());
+      Map<Integer, SerializedGlob> globToMerge = globs.getModifiable(stringListEntry.getKey());
       for (SerializedDelta deltaGlob : stringListEntry.getValue()) {
         if (deltaGlob.getState() == SerializedDeltaState.DELETED) {
           globToMerge.remove(deltaGlob.getId());

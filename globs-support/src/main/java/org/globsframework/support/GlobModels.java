@@ -18,6 +18,14 @@ public class GlobModels {
     return register(GlobModelBuilder.create(inner, types).get());
   }
 
+  /**
+   * Pour un type qui n'appartient à aucun modèle : dans l'ancienne copie interne, les liens étaient portés par le
+   * type ; dans le Globs public, seul un modèle complété les publie. On complète donc un modèle de ce seul type.
+   */
+  public static void publishLinks(GlobType type) {
+    create(type);
+  }
+
   private static GlobModel register(GlobModel model) {
     FieldLinks.register(model);
     return model;
