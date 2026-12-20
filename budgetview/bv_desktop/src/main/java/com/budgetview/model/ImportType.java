@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.InvalidData;
 
@@ -31,8 +32,8 @@ public enum ImportType implements GlobConstantContainer {
     TypeLoader.init(ImportType.class, "importType");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(ImportType.TYPE, value(ImportType.ID, id));
+  public Glob getGlob() {
+    return ConstantGlobs.create(ImportType.TYPE, value(ImportType.ID, id));
   }
 
   public int getId() {

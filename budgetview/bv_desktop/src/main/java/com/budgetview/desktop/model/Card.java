@@ -1,5 +1,7 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.metamodel.GlobType;
@@ -7,7 +9,6 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.FieldValues;
 import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -52,8 +53,8 @@ public enum Card implements GlobConstantContainer {
     return Lang.get("cards." + getName() + ".description");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(Card.TYPE, value(ID, id));
+  public Glob getGlob() {
+    return ConstantGlobs.create(Card.TYPE, value(ID, id));
   }
 
   public static Card get(FieldValues cardValues) {

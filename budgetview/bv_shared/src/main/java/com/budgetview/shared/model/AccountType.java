@@ -1,5 +1,7 @@
 package com.budgetview.shared.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -9,7 +11,6 @@ import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
 import static org.globsframework.model.FieldValue.value;
 
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -38,8 +39,8 @@ public enum AccountType implements GlobConstantContainer {
     GlobTypeLoader.init(AccountType.class, "accountType");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(AccountType.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(AccountType.TYPE,
                             value(AccountType.ID, id),
                             value(AccountType.NAME, getName()));
   }

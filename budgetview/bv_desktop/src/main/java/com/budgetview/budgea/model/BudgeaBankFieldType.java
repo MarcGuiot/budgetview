@@ -1,12 +1,13 @@
 package com.budgetview.budgea.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.NamingField;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -53,8 +54,8 @@ public enum BudgeaBankFieldType implements GlobConstantContainer {
     throw new ItemNotFound("'" + id + "' does not correspond to any BudgeaBankFieldType enum value");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(TYPE,
                             value(ID, id),
                             value(NAME, name));
   }

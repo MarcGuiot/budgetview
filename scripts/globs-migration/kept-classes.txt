@@ -31,3 +31,6 @@ org.globsframework.utils.Dates
 org.globsframework.utils.Files
 org.globsframework.utils.Functor
 org.globsframework.utils.Log
+
+# Constantes des énumérations (le Glob est construit par org.globsframework.support.ConstantGlobs)
+org.globsframework.model.utils.GlobConstantContainer

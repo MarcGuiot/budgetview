@@ -1,5 +1,7 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
 import org.globsframework.metamodel.GlobType;
@@ -7,7 +9,6 @@ import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.annotations.NamingField;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.InvalidData;
 
@@ -51,8 +52,8 @@ public enum ProfileType implements GlobConstantContainer {
     TypeLoader.init(ProfileType.class, "profileType");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(ProfileType.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(ProfileType.TYPE,
                             value(ProfileType.ID, id),
                             value(ProfileType.NAME, name));
   }

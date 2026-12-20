@@ -1,10 +1,11 @@
 package com.budgetview.analytics.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.InvalidParameter;
 
@@ -32,8 +33,8 @@ public enum LogEntryType implements GlobConstantContainer {
     GlobTypeLoader.init(LogEntryType.class, "commandType");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(LogEntryType.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(LogEntryType.TYPE,
                             value(LogEntryType.ID, id));
   }
 

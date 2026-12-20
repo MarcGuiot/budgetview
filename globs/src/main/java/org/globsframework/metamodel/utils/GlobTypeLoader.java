@@ -170,8 +170,12 @@ public class GlobTypeLoader {
                                  " in order to declare constants");
     }
     for (GlobConstantContainer container : ((Class<GlobConstantContainer>)targetClass).getEnumConstants()) {
-      type.addConstant(container.getGlob());
+      type.addConstant(toConstant(container.getGlob()));
     }
+  }
+
+  private static ReadOnlyGlob toConstant(Glob glob) {
+    return (glob instanceof ReadOnlyGlob) ? (ReadOnlyGlob)glob : new ReadOnlyGlob(glob.getType(), glob.toArray());
   }
 
   private void processIndex(Class<?> targetClass) {
@@ -277,12 +281,7 @@ public class GlobTypeLoader {
 
   public void addConstants(GlobList globs) {
     for (Glob glob : globs) {
-      if (glob instanceof ReadOnlyGlob) {
-        type.addConstant((ReadOnlyGlob)glob);
-      }
-      else {
-        type.addConstant(new ReadOnlyGlob(glob.getType(), glob.toArray()));
-      }
+      type.addConstant(toConstant(glob));
     }
   }
 

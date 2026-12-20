@@ -1,7 +1,7 @@
 package org.globsframework.model.utils;
 
-import org.globsframework.model.impl.ReadOnlyGlob;
+import org.globsframework.model.Glob;
 
 public interface GlobConstantContainer {
-  ReadOnlyGlob getGlob();
+  Glob getGlob();
 }

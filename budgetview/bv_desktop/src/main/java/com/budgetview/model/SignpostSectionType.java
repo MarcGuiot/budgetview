@@ -1,11 +1,12 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.ItemNotFound;
 
@@ -50,8 +51,8 @@ public enum SignpostSectionType implements GlobConstantContainer {
     return nextId < 0;
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(SignpostSectionType.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(SignpostSectionType.TYPE,
                             value(SignpostSectionType.ID, id));
   }
 
