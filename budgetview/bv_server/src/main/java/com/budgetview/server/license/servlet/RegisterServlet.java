@@ -8,14 +8,14 @@ import com.budgetview.server.license.model.RepoInfo;
 import com.budgetview.shared.license.LicenseConstants;
 import com.budgetview.shared.mobile.MobileConstants;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobFieldsComparator;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 import org.globsframework.utils.serialization.Encoder;
 
 import javax.servlet.ServletException;

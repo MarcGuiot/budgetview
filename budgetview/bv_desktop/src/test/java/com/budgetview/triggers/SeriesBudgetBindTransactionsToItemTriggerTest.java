@@ -2,10 +2,10 @@ package com.budgetview.triggers;
 
 import com.budgetview.model.Transaction;
 import com.budgetview.model.SeriesBudget;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SeriesBudgetBindTransactionsToItemTriggerTest extends PicsouTriggerTestCase {
 

@@ -2,13 +2,13 @@ package org.globsframework.gui.editors;
 
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobBuilder;
 
 import javax.swing.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class GlobToggleEditorTest extends GuiComponentTestCase {
   private GlobToggleEditor editor;

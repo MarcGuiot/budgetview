@@ -11,13 +11,13 @@ import com.budgetview.server.cloud.utils.SubscriptionCheckFailed;
 import com.budgetview.shared.cloud.CloudConstants;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.SqlSelect;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;

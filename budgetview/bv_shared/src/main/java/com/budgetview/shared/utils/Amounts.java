@@ -1,8 +1,8 @@
 package com.budgetview.shared.utils;
 
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class Amounts {
 

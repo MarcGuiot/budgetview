@@ -5,10 +5,10 @@ import com.budgetview.desktop.preferences.PreferencesResult;
 import com.budgetview.desktop.preferences.components.ColorThemeItemFactory;
 import com.budgetview.model.ColorTheme;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobComparators;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobComparators;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

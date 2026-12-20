@@ -8,8 +8,8 @@ import com.budgetview.shared.cloud.budgea.BudgeaConstants;
 import org.apache.log4j.Logger;
 import org.eclipse.jetty.server.Request;
 import org.eclipse.jetty.server.handler.AbstractHandler;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

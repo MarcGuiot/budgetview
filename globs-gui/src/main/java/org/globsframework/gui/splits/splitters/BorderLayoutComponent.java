@@ -9,7 +9,7 @@ import org.globsframework.gui.splits.layout.ComponentConstraints;
 import org.globsframework.gui.splits.layout.Fill;
 import org.globsframework.gui.splits.layout.Anchor;
 import org.globsframework.gui.splits.utils.DoubleOperation;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import java.awt.*;

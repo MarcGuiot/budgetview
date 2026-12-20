@@ -1,13 +1,13 @@
 package com.budgetview.desktop.importer.edition;
 
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.ImportedTransaction;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.gui.views.LabelCustomizer;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import java.text.ParseException;

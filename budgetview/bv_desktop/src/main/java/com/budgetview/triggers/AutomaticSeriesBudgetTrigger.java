@@ -1,13 +1,14 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.*;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Utils;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AutomaticSeriesBudgetTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

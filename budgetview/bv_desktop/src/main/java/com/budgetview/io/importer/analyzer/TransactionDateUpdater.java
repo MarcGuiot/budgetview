@@ -1,10 +1,10 @@
 package com.budgetview.io.importer.analyzer;
 
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class TransactionDateUpdater implements TransactionTypeFinalizer {
   public boolean processTransaction(Glob transaction, GlobRepository repository) {

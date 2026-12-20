@@ -11,15 +11,15 @@ import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.SplitsEditor;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.TableModelEvent;
@@ -29,8 +29,8 @@ import java.util.List;
 import java.util.Set;
 
 import static org.globsframework.gui.views.utils.LabelCustomizers.ALIGN_CENTER;
-import static org.globsframework.model.utils.GlobComparators.ascending;
-import static org.globsframework.model.utils.GlobComparators.descending;
+import static org.globsframework.core.model.utils.GlobComparators.ascending;
+import static org.globsframework.core.model.utils.GlobComparators.descending;
 
 public class AnalyticsWindow {
 

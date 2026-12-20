@@ -3,20 +3,20 @@ package com.budgetview.desktop.components.charts;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GuiTestCase;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class GlobDeltaGaugeViewTest extends GuiTestCase {
   private GlobRepository repository;
   private DeltaGauge gauge;
-  private org.globsframework.model.Key key;
+  private org.globsframework.core.model.Key key;
 
   protected void setUp() throws Exception {
     super.setUp();

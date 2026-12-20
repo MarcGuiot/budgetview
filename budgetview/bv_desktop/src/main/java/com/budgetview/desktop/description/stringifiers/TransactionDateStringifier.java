@@ -3,9 +3,9 @@ package com.budgetview.desktop.description.stringifiers;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 
 import java.util.Comparator;

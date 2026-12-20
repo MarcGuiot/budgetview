@@ -6,13 +6,13 @@ import com.budgetview.model.ProjectItem;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class SeriesErrorsUpgrade {
   public static void fixMissingGroups(GlobRepository repository) {

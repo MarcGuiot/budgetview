@@ -6,7 +6,7 @@ import com.budgetview.server.cloud.model.CloudUser;
 import com.budgetview.server.cloud.utils.Debug;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

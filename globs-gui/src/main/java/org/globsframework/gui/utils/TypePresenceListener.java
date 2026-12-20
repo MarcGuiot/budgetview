@@ -1,10 +1,10 @@
 package org.globsframework.gui.utils;
 
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.util.Set;

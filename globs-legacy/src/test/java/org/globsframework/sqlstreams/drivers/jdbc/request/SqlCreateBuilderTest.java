@@ -1,11 +1,11 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
 import org.globsframework.metamodel.DummyObject;
-import static org.globsframework.model.KeyBuilder.newKey;
+import static org.globsframework.core.model.KeyBuilder.newKey;
 import org.globsframework.sqlstreams.drivers.jdbc.GlobsDatabaseTestCase;
-import org.globsframework.streams.accessors.utils.ValueBytesAccessor;
-import org.globsframework.streams.accessors.utils.ValueIntegerAccessor;
-import org.globsframework.streams.accessors.utils.ValueStringAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueBytesAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueIntegerAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueStringAccessor;
 
 public class SqlCreateBuilderTest extends GlobsDatabaseTestCase {
 

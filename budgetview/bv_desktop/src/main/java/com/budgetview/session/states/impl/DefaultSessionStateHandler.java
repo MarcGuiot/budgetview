@@ -6,11 +6,11 @@ import com.budgetview.session.states.ConnectingState;
 import com.budgetview.session.states.Persistence;
 import com.budgetview.session.states.SessionState;
 import com.budgetview.session.states.SessionStateHandler;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Iterator;
 import java.util.Random;

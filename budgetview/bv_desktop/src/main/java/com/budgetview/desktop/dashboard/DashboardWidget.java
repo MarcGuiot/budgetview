@@ -5,10 +5,10 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.splits.utils.OnLoadListener;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.TypeChangeSetListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

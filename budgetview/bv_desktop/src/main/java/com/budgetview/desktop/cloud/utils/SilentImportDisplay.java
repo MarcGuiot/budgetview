@@ -1,9 +1,9 @@
 package com.budgetview.desktop.cloud.utils;
 
 import com.budgetview.desktop.importer.ImportDisplay;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
-import org.globsframework.utils.exceptions.NotSupported;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.exceptions.NotSupported;
 
 import java.io.File;
 import java.util.List;

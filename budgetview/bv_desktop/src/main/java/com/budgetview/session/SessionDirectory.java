@@ -11,9 +11,9 @@ import com.budgetview.persistence.prevayler.users.PRootDataManager;
 import com.budgetview.session.states.Persistence;
 import com.budgetview.session.states.SessionStateHandler;
 import com.budgetview.session.states.impl.DefaultSessionStateHandler;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import java.io.InputStream;
 

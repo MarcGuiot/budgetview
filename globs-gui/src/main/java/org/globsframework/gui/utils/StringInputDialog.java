@@ -1,9 +1,9 @@
 package org.globsframework.gui.utils;
 
 import org.globsframework.gui.splits.SplitsBuilder;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

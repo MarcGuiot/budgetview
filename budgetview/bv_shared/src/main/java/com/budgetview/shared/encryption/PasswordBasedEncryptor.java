@@ -1,6 +1,6 @@
 package com.budgetview.shared.encryption;
 
-import org.globsframework.utils.exceptions.GlobsException;
+import org.globsframework.core.utils.exceptions.GlobsException;
 
 public interface PasswordBasedEncryptor {
   public static class EncryptFail extends GlobsException {

@@ -3,10 +3,10 @@ package com.budgetview.desktop.description.stringifiers;
 import com.budgetview.model.Series;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 
 public class TransactionSeriesStringifier extends AbstractGlobStringifier {

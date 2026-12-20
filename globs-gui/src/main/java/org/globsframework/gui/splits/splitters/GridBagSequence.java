@@ -5,7 +5,7 @@ import org.globsframework.gui.splits.SplitsContext;
 import org.globsframework.gui.splits.Splitter;
 import org.globsframework.gui.splits.layout.ComponentConstraints;
 import org.globsframework.gui.splits.layout.GridBagBuilder;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 

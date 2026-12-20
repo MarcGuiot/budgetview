@@ -1,7 +1,7 @@
 package com.budgetview.shared.license;
 
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;

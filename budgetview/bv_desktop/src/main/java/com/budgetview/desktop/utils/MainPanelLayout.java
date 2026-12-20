@@ -1,7 +1,7 @@
   package com.budgetview.desktop.utils;
 
 import com.budgetview.desktop.model.Card;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;
 

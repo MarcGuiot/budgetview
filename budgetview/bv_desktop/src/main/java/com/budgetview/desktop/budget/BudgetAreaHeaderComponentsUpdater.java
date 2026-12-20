@@ -8,11 +8,11 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.utils.KeyChangeListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

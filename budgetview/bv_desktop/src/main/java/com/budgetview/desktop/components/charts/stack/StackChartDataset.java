@@ -1,8 +1,8 @@
 package com.budgetview.desktop.components.charts.stack;
 
 import com.budgetview.desktop.description.Formatting;
-import org.globsframework.model.Key;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.ArrayList;
 import java.util.Collections;

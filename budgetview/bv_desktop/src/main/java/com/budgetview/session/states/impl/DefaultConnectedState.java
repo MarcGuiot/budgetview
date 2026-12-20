@@ -3,8 +3,8 @@ package com.budgetview.session.states.impl;
 import com.budgetview.persistence.prevayler.AccountDataManager;
 import com.budgetview.session.states.ConnectedState;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.List;
 

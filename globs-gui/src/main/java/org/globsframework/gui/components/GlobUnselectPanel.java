@@ -1,8 +1,8 @@
 package org.globsframework.gui.components;
 
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.MouseAdapter;

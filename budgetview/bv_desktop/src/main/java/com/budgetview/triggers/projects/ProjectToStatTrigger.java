@@ -1,14 +1,15 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.Project;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class ProjectToStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

@@ -4,9 +4,9 @@ import com.budgetview.desktop.actions.ImportFileAction;
 import com.budgetview.desktop.dashboard.DashboardWidget;
 import com.budgetview.desktop.model.DashboardStat;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class ImportWidget extends DashboardWidget {
   public ImportWidget(GlobRepository repository, Directory directory) {

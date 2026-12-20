@@ -2,14 +2,14 @@ package com.budgetview.desktop.model;
 
 import com.budgetview.model.Project;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultDouble;
-import org.globsframework.metamodel.annotations.DoublePrecision;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.DoublePrecision;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
 
 public class ProjectStat {
   public static GlobType TYPE;

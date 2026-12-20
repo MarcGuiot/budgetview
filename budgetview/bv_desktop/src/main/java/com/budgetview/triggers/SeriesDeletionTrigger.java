@@ -1,20 +1,21 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 import static com.budgetview.desktop.model.SeriesStat.linkedToSeries;
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class SeriesDeletionTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

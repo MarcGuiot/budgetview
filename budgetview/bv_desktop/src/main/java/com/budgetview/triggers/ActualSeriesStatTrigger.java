@@ -1,14 +1,15 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Set;
 

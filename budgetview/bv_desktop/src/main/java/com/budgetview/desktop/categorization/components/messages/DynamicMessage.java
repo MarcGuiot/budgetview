@@ -2,8 +2,8 @@ package com.budgetview.desktop.categorization.components.messages;
 
 import com.budgetview.desktop.help.HyperlinkHandler;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

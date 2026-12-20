@@ -5,8 +5,8 @@ import com.budgetview.desktop.backup.BackupService;
 import com.budgetview.desktop.utils.datacheck.DataCheckExceptionHandler;
 import com.budgetview.desktop.utils.datacheck.DataCheckReport;
 import com.budgetview.desktop.utils.datacheck.DataCheckingService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.exceptions.ExceptionHandler;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.exceptions.ExceptionHandler;
 
 import java.io.BufferedInputStream;
 import java.io.File;

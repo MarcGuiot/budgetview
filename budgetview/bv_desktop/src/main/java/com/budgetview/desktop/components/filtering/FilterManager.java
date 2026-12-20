@@ -1,10 +1,10 @@
 package com.budgetview.desktop.components.filtering;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Strings;
 
 import java.util.*;
 

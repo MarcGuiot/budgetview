@@ -4,11 +4,11 @@ import org.globsframework.model.GlobList;
 import com.budgetview.analytics.functors.*;
 import com.budgetview.analytics.model.*;
 import com.budgetview.analytics.parsing.LogParser;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.utils.comparators.StringComparator;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.io.*;
 import java.util.ArrayList;

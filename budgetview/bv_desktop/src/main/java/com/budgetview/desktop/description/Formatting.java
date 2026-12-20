@@ -6,7 +6,7 @@ import com.budgetview.model.TextDateType;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.text.MessageFormat;
 import java.text.SimpleDateFormat;

@@ -2,7 +2,7 @@ package com.budgetview.desktop.components.table;
 
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 public class TransactionTableHeaderPainter extends TableHeaderPainter {
 

@@ -1,7 +1,7 @@
 package com.budgetview.budgea.model;
 
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.utils.DefaultGlobModel;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.impl.DefaultGlobModel;
 
 public class BudgeaModel {
 

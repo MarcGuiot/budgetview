@@ -1,16 +1,17 @@
 package com.budgetview.desktop.series;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.PeriodBudgetAreaStat;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesType;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class PeriodBudgetAreaStatUpdater implements ChangeSetListener {
 

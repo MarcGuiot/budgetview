@@ -3,7 +3,7 @@ package com.budgetview.desktop.components.charts.histo.button;
 import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 

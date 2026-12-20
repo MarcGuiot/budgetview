@@ -6,18 +6,18 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.triggers.MonthsToSeriesBudgetTrigger;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.ReadOnlyGlobRepository;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.core.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class SeriesCheck {
 

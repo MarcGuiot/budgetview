@@ -3,9 +3,9 @@ package com.budgetview.server.cloud.servlet;
 import com.budgetview.server.config.ConfigService;
 import org.apache.log4j.Logger;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 import org.json.JSONWriter;
 
 import javax.servlet.ServletException;

@@ -4,10 +4,10 @@ import com.budgetview.persistence.prevayler.RootDataManager;
 import com.budgetview.session.model.HiddenUser;
 import com.budgetview.session.model.User;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobBuilder;
 import org.globsframework.utils.serialization.Encoder;
 
 public class DummyRootDataManager implements RootDataManager {

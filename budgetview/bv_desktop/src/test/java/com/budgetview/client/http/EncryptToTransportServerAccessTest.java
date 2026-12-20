@@ -1,5 +1,6 @@
 package com.budgetview.client.http;
 
+import org.globsframework.model.*;
 import com.budgetview.client.DataAccess;
 import com.budgetview.client.exceptions.BadPassword;
 import com.budgetview.client.exceptions.UserAlreadyExists;
@@ -17,18 +18,18 @@ import com.budgetview.model.Transaction;
 import com.budgetview.session.SessionDirectory;
 import com.budgetview.session.model.User;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.delta.DefaultChangeSet;
-import org.globsframework.model.repository.DefaultGlobRepository;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.delta.DefaultChangeSet;
+import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobBuilder;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.TestUtils;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.util.HashMap;
 import java.util.Map;

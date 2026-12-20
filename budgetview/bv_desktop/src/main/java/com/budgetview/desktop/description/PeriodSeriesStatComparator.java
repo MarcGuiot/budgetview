@@ -1,10 +1,10 @@
 package com.budgetview.desktop.description;
 
 import com.budgetview.desktop.model.PeriodSeriesStat;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobTreeComparator;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobTreeComparator;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Comparator;
 

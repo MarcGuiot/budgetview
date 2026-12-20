@@ -5,8 +5,8 @@ import com.budgetview.session.states.ConnectingState;
 import com.budgetview.session.states.CreatingUserState;
 import com.budgetview.session.states.IdentifiedState;
 import com.budgetview.session.states.Persistence;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class DefaultConnectingState extends AbstractSessionState implements ConnectingState {
   private Persistence persistence;

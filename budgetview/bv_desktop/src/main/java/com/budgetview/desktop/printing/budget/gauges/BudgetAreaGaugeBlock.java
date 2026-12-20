@@ -8,14 +8,14 @@ import com.budgetview.desktop.printing.utils.PageBlock;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import java.awt.*;
 import java.util.SortedSet;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class BudgetAreaGaugeBlock implements PageBlock {
 

@@ -6,9 +6,9 @@ import com.budgetview.desktop.importer.ImportDialog;
 import com.budgetview.desktop.startup.components.OpenRequestManager;
 import com.budgetview.model.SignpostStatus;
 import com.budgetview.model.User;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

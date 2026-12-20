@@ -1,24 +1,25 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.index.MultiFieldUniqueIndex;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.exceptions.InvalidState;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SeriesBudget {
   public static GlobType TYPE;

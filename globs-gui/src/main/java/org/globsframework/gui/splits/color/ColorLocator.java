@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.color;
 
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;
 

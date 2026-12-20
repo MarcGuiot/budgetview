@@ -5,7 +5,7 @@ import org.globsframework.gui.splits.color.Colors;
 import org.globsframework.gui.splits.icons.ArrowIcon;
 import org.globsframework.gui.splits.utils.TransparentIcon;
 import org.globsframework.gui.views.CellPainter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;

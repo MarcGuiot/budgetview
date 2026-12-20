@@ -1,7 +1,7 @@
 package com.budgetview.desktop.categorization;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.desktop.View;
 import com.budgetview.desktop.categorization.components.*;
 import com.budgetview.desktop.categorization.reconciliation.ReconciliationWarningPanel;
@@ -21,11 +21,11 @@ import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.event.TableModelListener;
 import java.util.Set;

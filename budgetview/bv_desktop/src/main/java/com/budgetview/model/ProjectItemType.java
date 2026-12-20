@@ -3,16 +3,16 @@ package com.budgetview.model;
 import org.globsframework.support.ConstantGlobs;
 import java.util.function.Predicate;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidData;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public enum ProjectItemType implements GlobConstantContainer {
   EXPENSE(0),

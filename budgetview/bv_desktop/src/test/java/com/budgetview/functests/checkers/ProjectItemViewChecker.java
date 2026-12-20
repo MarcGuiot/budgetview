@@ -3,7 +3,7 @@ package com.budgetview.functests.checkers;
 import com.budgetview.functests.checkers.components.GaugeChecker;
 import com.budgetview.functests.checkers.components.MonthSliderChecker;
 import com.budgetview.functests.checkers.components.PopupButton;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 import org.uispec4j.Button;
 import org.uispec4j.Panel;
 import org.uispec4j.ToggleButton;

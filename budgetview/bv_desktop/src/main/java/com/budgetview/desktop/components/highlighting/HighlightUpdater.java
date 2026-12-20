@@ -3,8 +3,8 @@ package com.budgetview.desktop.components.highlighting;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.Key;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.directory.Directory;
 
 import java.util.List;
 

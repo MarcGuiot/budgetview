@@ -6,14 +6,14 @@ import com.budgetview.model.PicsouModel;
 import com.budgetview.model.RealAccount;
 import junit.framework.TestCase;
 import org.globsframework.model.GlobChecker;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
 import org.hsqldb.lib.ReaderInputStream;
 
 import java.io.BufferedInputStream;
 import java.io.StringReader;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class JsonImporterTest extends TestCase {
   // Désactivé (JUnit 3 : renommé pour ne plus commencer par "test") — import JSON du service cloud Budgea (BudgetView Sync), arrêté en 2018.

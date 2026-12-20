@@ -8,19 +8,19 @@ import com.budgetview.client.DataAccess;
 import com.budgetview.desktop.PicsouInit;
 import com.budgetview.desktop.description.PicsouDescriptionService;
 import com.budgetview.desktop.time.TimeService;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;
-import org.globsframework.model.repository.DefaultGlobIdGenerator;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.repository.DefaultGlobIdGenerator;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
 import com.budgetview.desktop.model.DesktopModel;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import java.io.StringWriter;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class DataCheckingServiceTest extends TestCase {
   private GlobRepository repository;

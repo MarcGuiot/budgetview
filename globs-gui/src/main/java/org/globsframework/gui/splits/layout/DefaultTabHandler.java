@@ -1,6 +1,6 @@
 package org.globsframework.gui.splits.layout;
 
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 

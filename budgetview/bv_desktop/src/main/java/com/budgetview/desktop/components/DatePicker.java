@@ -1,13 +1,14 @@
 package com.budgetview.desktop.components;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.description.Formatting;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.fields.DateField;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.DateField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 import org.jdesktop.swingx.JXDatePicker;
 
 import java.beans.PropertyChangeEvent;

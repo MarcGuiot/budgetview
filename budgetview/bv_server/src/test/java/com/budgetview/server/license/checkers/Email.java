@@ -2,7 +2,7 @@ package com.budgetview.server.license.checkers;
 
 import com.dumbster.smtp.SmtpMessage;
 import junit.framework.AssertionFailedError;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Arrays;
 

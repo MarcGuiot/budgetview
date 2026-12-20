@@ -5,22 +5,22 @@ import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
 import org.globsframework.metamodel.DummyObjectWithLinks;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.model.utils.ReverseGlobFieldComparator;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.ReverseGlobFieldComparator;
 import org.uispec4j.ComboBox;
 
 import java.util.Arrays;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class GlobLinkComboEditorTest extends GuiComponentTestCase {
 

@@ -1,10 +1,10 @@
 package com.budgetview.desktop.description.stringifiers;
 
 import com.budgetview.model.Month;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 

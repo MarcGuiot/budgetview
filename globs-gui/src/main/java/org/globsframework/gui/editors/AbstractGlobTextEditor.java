@@ -1,16 +1,17 @@
 package org.globsframework.gui.editors;
 
+import org.globsframework.model.*;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.utils.AbstractDocumentListener;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;

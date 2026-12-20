@@ -1,6 +1,6 @@
 package com.budgetview.desktop.upgrade.triggers;
 
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import java.util.ArrayList;
 import java.util.List;

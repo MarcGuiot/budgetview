@@ -3,10 +3,10 @@ package com.budgetview.persistence.direct;
 import com.budgetview.client.serialization.SerializableDeltaGlobSerializer;
 import com.budgetview.session.serialization.SerializedDelta;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.exceptions.IOFailure;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.utils.exceptions.IOFailure;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 import org.prevayler.implementation.PrevaylerDirectory;
 
 import java.io.*;

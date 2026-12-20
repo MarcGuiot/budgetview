@@ -1,11 +1,11 @@
 package org.globsframework.sqlstreams.utils;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.sqlstreams.SqlCreateBuilder;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.SqlRequest;
-import org.globsframework.streams.accessors.Accessor;
+import org.globsframework.core.streams.accessors.Accessor;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
 
 import java.util.*;

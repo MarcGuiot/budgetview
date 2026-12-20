@@ -2,13 +2,13 @@ package org.globsframework.gui.views;
 
 import java.util.function.Predicate;
 import org.globsframework.gui.ComponentHolder;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

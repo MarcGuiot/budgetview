@@ -12,14 +12,14 @@ import com.budgetview.shared.http.Http;
 import org.apache.http.client.fluent.Request;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobFormat;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

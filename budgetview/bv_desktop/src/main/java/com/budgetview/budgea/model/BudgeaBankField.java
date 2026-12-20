@@ -1,12 +1,12 @@
 package com.budgetview.budgea.model;
 
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.Glob;
 
 public class BudgeaBankField {
 

@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams.drivers.mysql;
 
-import org.globsframework.metamodel.fields.BytesField;
-import org.globsframework.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.fields.BytesField;
+import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.BlobUpdater;
 import org.globsframework.sqlstreams.drivers.jdbc.JdbcConnection;

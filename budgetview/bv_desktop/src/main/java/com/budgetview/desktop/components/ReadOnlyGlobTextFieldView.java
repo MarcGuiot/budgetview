@@ -1,12 +1,12 @@
 package com.budgetview.desktop.components;
 
 import org.globsframework.gui.views.AbstractGlobTextView;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

@@ -1,19 +1,20 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.desktop.model.SeriesType;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 
 import java.util.HashSet;
 import java.util.Set;
 
 import static com.budgetview.desktop.model.SeriesStat.isSummaryForGroup;
 import static com.budgetview.desktop.model.SeriesStat.isSummaryForSeries;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesStatForGroupsTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

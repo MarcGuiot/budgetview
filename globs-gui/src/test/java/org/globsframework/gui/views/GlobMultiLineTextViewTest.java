@@ -1,8 +1,8 @@
 package org.globsframework.gui.views;
 
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 
 public class GlobMultiLineTextViewTest extends GlobTextViewTestCase {

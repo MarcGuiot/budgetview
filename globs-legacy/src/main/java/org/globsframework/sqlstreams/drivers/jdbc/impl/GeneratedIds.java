@@ -1,10 +1,10 @@
 package org.globsframework.sqlstreams.drivers.jdbc.impl;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.FieldValuesBuilder;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.FieldValuesBuilder;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

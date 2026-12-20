@@ -3,7 +3,7 @@ package com.budgetview.desktop.accounts.chart;
 import com.budgetview.desktop.components.charts.histo.daily.HistoDailyColors;
 import com.budgetview.desktop.components.charts.histo.line.HistoLineColors;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 public class ContentAccountChartColors implements Disposable {
   private HistoLineColors accountColors;

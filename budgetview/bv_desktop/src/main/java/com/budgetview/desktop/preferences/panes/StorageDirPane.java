@@ -9,10 +9,10 @@ import com.budgetview.desktop.startup.AppPaths;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

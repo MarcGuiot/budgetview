@@ -6,8 +6,8 @@ import org.apache.http.client.fluent.Response;
 import org.apache.log4j.Logger;
 import org.apache.log4j.PropertyConfigurator;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;

@@ -3,7 +3,7 @@ package com.budgetview.functests.checkers.converters;
 import com.budgetview.desktop.description.stringifiers.TransactionDateStringifier;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.TableCellValueConverter;
 
 import java.awt.*;

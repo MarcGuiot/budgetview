@@ -16,20 +16,20 @@ import com.budgetview.shared.cloud.budgea.BudgeaSeriesConverter;
 import com.budgetview.shared.model.DefaultSeries;
 import com.budgetview.shared.model.Provider;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.TooManyItems;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.TooManyItems;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -43,7 +43,7 @@ import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 import static org.globsframework.sqlstreams.constraints.Where.fieldEquals;
 
 public class BudgeaWebHookServlet extends HttpCloudServlet {

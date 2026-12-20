@@ -12,7 +12,6 @@
   </properties>
 
   <modules>
-    <module>globs</module>
     <module>globs-support</module>
     <module>globs-gui</module>
     <module>globs-legacy</module>

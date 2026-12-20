@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import org.globsframework.support.SerializedDates;
 import org.globsframework.support.JavaStrings;
@@ -12,25 +13,25 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
 import com.budgetview.utils.PicsouUtils;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.utils.collections.Pair;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.collections.Pair;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class Account {
   public static final String SUMMARY_ACCOUNT_NUMBER = null;
@@ -39,10 +40,10 @@ public class Account {
   public static final int ALL_SUMMARY_ACCOUNT_ID = -3;
   public static final int EXTERNAL_ACCOUNT_ID = -4;
   public static final Set<Integer> SUMMARY_ACCOUNT_IDS = new HashSet<Integer>();
-  public static org.globsframework.model.Key MAIN_SUMMARY_KEY;
-  public static org.globsframework.model.Key SAVINGS_SUMMARY_KEY;
-  public static org.globsframework.model.Key ALL_SUMMARY_KEY;
-  public static org.globsframework.model.Key EXTERNAL_KEY;
+  public static org.globsframework.core.model.Key MAIN_SUMMARY_KEY;
+  public static org.globsframework.core.model.Key SAVINGS_SUMMARY_KEY;
+  public static org.globsframework.core.model.Key ALL_SUMMARY_KEY;
+  public static org.globsframework.core.model.Key EXTERNAL_KEY;
 
   public static GlobType TYPE;
 

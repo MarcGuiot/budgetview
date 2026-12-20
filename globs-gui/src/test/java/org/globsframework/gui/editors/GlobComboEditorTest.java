@@ -2,7 +2,7 @@ package org.globsframework.gui.editors;
 
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.GlobRepositoryChecker;
 import org.uispec4j.ComboBox;
@@ -11,7 +11,7 @@ import javax.swing.*;
 
 import java.awt.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class GlobComboEditorTest extends GuiComponentTestCase {
   protected Glob glob1;

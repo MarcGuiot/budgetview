@@ -4,7 +4,7 @@ import org.globsframework.model.GlobList;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.SeriesBudget;
 
-import static org.globsframework.model.utils.GlobMatchers.isTrue;
+import static org.globsframework.core.model.utils.GlobMatchers.isTrue;
 
 public class SeriesUpdateTriggerTest extends PicsouTriggerTestCase {
 

@@ -6,11 +6,11 @@ import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.utils.Dates;
 
 public class FutureMonthTriggerTest extends PicsouTestCase {

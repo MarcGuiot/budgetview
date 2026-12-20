@@ -8,7 +8,7 @@ import com.budgetview.shared.gui.histochart.HistoChartConfig;
 import com.budgetview.shared.gui.histochart.HistoChartMetrics;
 import com.budgetview.shared.gui.histochart.HistoDataset;
 import com.budgetview.shared.utils.AmountFormat;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.awt.*;
 import java.util.Collections;

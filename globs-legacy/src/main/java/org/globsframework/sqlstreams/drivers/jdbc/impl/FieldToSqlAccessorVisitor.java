@@ -1,6 +1,6 @@
 package org.globsframework.sqlstreams.drivers.jdbc.impl;
 
-import org.globsframework.metamodel.fields.*;
+import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.sqlstreams.accessors.*;
 
 public class FieldToSqlAccessorVisitor implements FieldVisitor {

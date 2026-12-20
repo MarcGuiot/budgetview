@@ -3,11 +3,11 @@ package com.budgetview.client.local;
 import com.budgetview.client.DataTransport;
 import com.budgetview.client.exceptions.BadConnection;
 import com.budgetview.session.SessionService;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class LocalSessionDataTransport implements DataTransport {
   private SessionService sessionService;

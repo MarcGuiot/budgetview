@@ -2,8 +2,8 @@ package com.budgetview.desktop.categorization.reconciliation;
 
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Comparator;
 

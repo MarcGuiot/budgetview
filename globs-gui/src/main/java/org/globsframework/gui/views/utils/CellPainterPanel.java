@@ -1,7 +1,7 @@
 package org.globsframework.gui.views.utils;
 
 import org.globsframework.gui.views.CellPainter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import javax.swing.*;
 import java.awt.*;

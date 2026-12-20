@@ -3,9 +3,9 @@ package com.budgetview.persistence.prevayler.users;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.persistence.prevayler.CustomSerializable;
 import com.budgetview.persistence.prevayler.CustomSerializableFactory;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 import org.prevayler.Transaction;
 
 import java.util.Date;

@@ -2,8 +2,8 @@ package org.globsframework.gui.splits.color;
 
 import org.globsframework.gui.splits.SplitsBuilder;
 import org.globsframework.gui.splits.SplitsEditor;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 import java.awt.*;

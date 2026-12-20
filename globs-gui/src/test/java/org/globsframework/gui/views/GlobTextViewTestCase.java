@@ -1,15 +1,16 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.model.*;
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.model.utils.ChangeSetMatchers;
+import org.globsframework.core.model.utils.ChangeSetMatchers;
 import org.globsframework.model.utils.GlobListMatcher;
 import org.globsframework.model.utils.GlobListMatchers;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.uispec4j.TextBox;
 import org.uispec4j.assertion.Assertion;
 import org.uispec4j.assertion.UISpecAssert;

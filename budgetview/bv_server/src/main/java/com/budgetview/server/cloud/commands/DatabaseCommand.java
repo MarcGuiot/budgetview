@@ -2,7 +2,7 @@ package com.budgetview.server.cloud.commands;
 
 import org.apache.log4j.Logger;
 import org.globsframework.sqlstreams.GlobsDatabase;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;

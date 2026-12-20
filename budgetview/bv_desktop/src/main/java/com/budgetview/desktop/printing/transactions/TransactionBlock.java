@@ -4,8 +4,8 @@ import com.budgetview.desktop.printing.PrintStyle;
 import com.budgetview.desktop.printing.utils.PageBlock;
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.utils.AmountFormat;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Strings;
 
 import java.awt.*;
 

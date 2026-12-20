@@ -4,9 +4,9 @@ import com.budgetview.shared.http.Http;
 import com.budgetview.shared.model.Provider;
 import org.apache.http.client.fluent.Request;
 import org.apache.http.entity.ContentType;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.json.JSONObject;
 
 import java.io.IOException;

@@ -12,15 +12,15 @@ import com.budgetview.shared.gui.histochart.HistoChartConfig;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.and;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.and;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class AccountPositionsChartView extends PositionsChartView {
 

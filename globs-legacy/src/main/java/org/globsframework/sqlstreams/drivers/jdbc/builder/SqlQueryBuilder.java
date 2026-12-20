@@ -1,9 +1,10 @@
 package org.globsframework.sqlstreams.drivers.jdbc.builder;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.Glob;
+import org.globsframework.streams.accessors.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlSelect;
@@ -13,11 +14,11 @@ import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.BlobUpdater;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.FieldToSqlAccessorVisitor;
 import org.globsframework.sqlstreams.drivers.jdbc.select.SqlSelectQuery;
-import org.globsframework.streams.accessors.*;
+import org.globsframework.core.streams.accessors.*;
 import org.globsframework.streams.accessors.utils.AbstractGlobAccessor;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.TooManyItems;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.TooManyItems;
 
 import java.sql.Connection;
 import java.util.HashMap;

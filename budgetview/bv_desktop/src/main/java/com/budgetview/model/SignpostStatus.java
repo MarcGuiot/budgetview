@@ -1,32 +1,32 @@
 package com.budgetview.model;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultInteger;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NoObfuscation;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.FieldSetter;
-import org.globsframework.model.FieldValues;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultInteger;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NoObfuscation;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.FieldSetter;
+import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class SignpostStatus {
 
   public static final Integer SINGLETON_ID = 0;
-  public static org.globsframework.model.Key KEY;
+  public static org.globsframework.core.model.Key KEY;
 
   public static GlobType TYPE;
 
@@ -148,13 +148,13 @@ public class SignpostStatus {
     repository.update(KEY, CURRENT_SECTION, SignpostSectionType.COMPLETED.getId());
   }
 
-  public static void setAmountSeriesKey(org.globsframework.model.Key seriesKey,
+  public static void setAmountSeriesKey(org.globsframework.core.model.Key seriesKey,
                                         GlobRepository repository) {
     repository.findOrCreate(KEY);
     repository.update(KEY, AMOUNT_SERIES, seriesKey.get(Series.ID));
   }
 
-  public static void setPeriodicitySeriesKey(org.globsframework.model.Key seriesKey,
+  public static void setPeriodicitySeriesKey(org.globsframework.core.model.Key seriesKey,
                                              GlobRepository repository) {
     repository.findOrCreate(KEY);
     repository.update(KEY, PERIODICITY_SERIES, seriesKey.get(Series.ID));

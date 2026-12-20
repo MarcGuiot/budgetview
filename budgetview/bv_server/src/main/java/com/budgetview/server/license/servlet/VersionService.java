@@ -1,8 +1,8 @@
 package com.budgetview.server.license.servlet;
 
 import org.apache.log4j.Logger;
-import org.globsframework.streams.accessors.utils.ValueLongAccessor;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.streams.accessors.utils.ValueLongAccessor;
+import org.globsframework.core.utils.Strings;
 
 import java.util.HashMap;
 import java.util.Map;

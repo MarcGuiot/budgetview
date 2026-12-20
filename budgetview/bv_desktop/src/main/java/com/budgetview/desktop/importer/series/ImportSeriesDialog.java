@@ -12,21 +12,21 @@ import org.globsframework.gui.editors.GlobLinkComboEditor;
 import org.globsframework.gui.editors.GlobTextEditor;
 import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.GlobFieldComparator;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
-import static org.globsframework.model.utils.GlobMatchers.keyIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.keyIn;
 
 public class ImportSeriesDialog {
   private Window parent;

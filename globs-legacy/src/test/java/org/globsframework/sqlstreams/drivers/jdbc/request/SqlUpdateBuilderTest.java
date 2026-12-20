@@ -1,19 +1,19 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
-import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueDateTimeAccessor;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import static org.globsframework.model.KeyBuilder.newKey;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import static org.globsframework.core.model.KeyBuilder.newKey;
 import org.globsframework.sqlstreams.SqlRequest;
 import org.globsframework.sqlstreams.SqlUpdateBuilder;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.constraints.impl.KeyConstraint;
 import org.globsframework.sqlstreams.drivers.jdbc.GlobsDatabaseTestCase;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.streams.accessors.utils.ValueDateAccessor;
-import org.globsframework.streams.accessors.utils.ValueDoubleAccessor;
-import org.globsframework.streams.accessors.utils.ValueIntegerAccessor;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.streams.accessors.utils.ValueDateAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueDoubleAccessor;
+import org.globsframework.core.streams.accessors.utils.ValueIntegerAccessor;
 import org.globsframework.streams.xml.XmlGlobStreamReader;
 import org.globsframework.utils.Dates;
 

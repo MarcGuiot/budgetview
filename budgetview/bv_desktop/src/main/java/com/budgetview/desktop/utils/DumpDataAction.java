@@ -1,7 +1,7 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

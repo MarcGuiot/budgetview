@@ -2,10 +2,10 @@ package org.globsframework.gui.utils;
 
 import org.globsframework.gui.ComponentHolder;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 public abstract class AbstractGlobComponentHolder<T extends AbstractGlobComponentHolder> implements ComponentHolder {
   protected final GlobType type;

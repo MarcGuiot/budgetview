@@ -3,22 +3,22 @@ package com.budgetview.desktop.model;
 import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.utils.GlobBuilder;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class SeriesShape {
   public static GlobType TYPE;
 
   @Target(Series.class)
-  @org.globsframework.metamodel.annotations.Key
+  @org.globsframework.core.metamodel.annotations.Key
   public static LinkField SERIES_ID;
   //attention PERCENT_1 doit etre le field numero 1...
   public static IntegerField PERCENT_1; // 1->4     1->5    1->6

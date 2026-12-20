@@ -4,9 +4,9 @@ import com.budgetview.desktop.model.BudgetStat;
 import com.budgetview.desktop.model.SavingsBudgetStat;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 public abstract class TotalBudgetAreaAmounts {
   private double actual;

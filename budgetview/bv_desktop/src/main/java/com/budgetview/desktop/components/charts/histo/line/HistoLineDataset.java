@@ -3,7 +3,7 @@ package com.budgetview.desktop.components.charts.histo.line;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.shared.gui.histochart.utils.AbstractHistoDataset;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.util.Collections;
 import java.util.Set;

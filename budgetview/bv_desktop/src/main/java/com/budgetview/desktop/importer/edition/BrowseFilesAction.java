@@ -4,8 +4,8 @@ import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.io.importer.BankFileType;
 import com.budgetview.model.UserPreferences;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
-import org.globsframework.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.repository.LocalGlobRepository;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileFilter;

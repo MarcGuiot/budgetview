@@ -8,13 +8,13 @@ import org.globsframework.gui.splits.layout.ComponentConstraints;
 import org.globsframework.gui.splits.layout.Fill;
 import org.globsframework.gui.splits.repeat.RepeatLayout;
 import org.globsframework.gui.views.Alignment;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-import static org.globsframework.utils.Utils.equal;
+import static org.globsframework.core.utils.Utils.equal;
 
 @SuppressWarnings("UnusedDeclaration")
 public class BudgetAreaSeriesLayout implements RepeatLayout {

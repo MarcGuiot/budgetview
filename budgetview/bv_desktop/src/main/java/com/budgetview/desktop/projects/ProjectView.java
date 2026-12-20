@@ -1,14 +1,15 @@
 package com.budgetview.desktop.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.View;
 import com.budgetview.model.Project;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.layout.CardHandler;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

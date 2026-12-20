@@ -2,11 +2,11 @@ package com.budgetview.utils;
 
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.model.DummyChangeSetListener;
 import org.globsframework.model.GlobChecker;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.GlobRepositoryBuilder;
 import org.globsframework.utils.ServicesTestCase;
 
 import java.util.Locale;

@@ -1,10 +1,10 @@
 package com.budgetview.desktop.components.layoutconfig;
 
 import com.jidesoft.swing.JideSplitPane;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.FieldValuesBuilder;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.FieldValuesBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.directory.Directory;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;

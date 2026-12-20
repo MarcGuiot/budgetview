@@ -9,9 +9,9 @@ import org.globsframework.gui.splits.layout.WrappedColumnLayout;
 import org.globsframework.gui.splits.repeat.*;
 import org.globsframework.gui.splits.utils.ScrollableFlowLayout;
 import org.globsframework.utils.ClassUtils;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import java.awt.*;

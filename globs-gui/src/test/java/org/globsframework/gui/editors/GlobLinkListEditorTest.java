@@ -2,7 +2,7 @@ package org.globsframework.gui.editors;
 
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.ListBox;
 
 import java.util.Arrays;

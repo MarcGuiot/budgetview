@@ -3,8 +3,8 @@ package com.budgetview.desktop.projects.utils;
 import java.util.function.Predicate;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.CurrentMonth;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 public class PastProjectsMatcher implements Predicate<Glob> {
   private final GlobRepository repository;

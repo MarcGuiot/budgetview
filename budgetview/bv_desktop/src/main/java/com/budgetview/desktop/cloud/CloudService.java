@@ -1,6 +1,7 @@
 package com.budgetview.desktop.cloud;
 
 import com.budgetview.desktop.Application;
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.budgea.model.*;
 import com.budgetview.desktop.cloud.accounts.CloudAccountUpdates;
@@ -13,12 +14,12 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.json.JsonGlobFormat;
 import org.globsframework.json.JsonGlobParser;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONWriter;
@@ -28,9 +29,9 @@ import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class CloudService {
 

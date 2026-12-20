@@ -1,26 +1,26 @@
 package com.budgetview.shared.model;
 
 import org.globsframework.support.ConstantGlobs;
-import org.globsframework.model.Glob;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NamingField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.ReadOnlyGlobRepository;
+import org.globsframework.core.model.ReadOnlyGlobRepository;
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public enum BudgetArea implements GlobConstantContainer {
   ALL("ALL", -1, false, false),
@@ -110,7 +110,7 @@ public enum BudgetArea implements GlobConstantContainer {
     return id;
   }
 
-  public org.globsframework.model.Key getKey() {
+  public org.globsframework.core.model.Key getKey() {
     return KeyBuilder.create(BudgetArea.TYPE, id);
   }
 
@@ -130,8 +130,8 @@ public enum BudgetArea implements GlobConstantContainer {
     return !area.isIncome() && (area != BudgetArea.UNCATEGORIZED);
   }
 
-  public static Set<org.globsframework.model.Key> getKeys(Set<BudgetArea> budgetAreas) {
-    Set<org.globsframework.model.Key> keys = new HashSet<org.globsframework.model.Key>();
+  public static Set<org.globsframework.core.model.Key> getKeys(Set<BudgetArea> budgetAreas) {
+    Set<org.globsframework.core.model.Key> keys = new HashSet<org.globsframework.core.model.Key>();
     for (BudgetArea budgetArea : budgetAreas) {
       keys.add(budgetArea.getKey());
     }

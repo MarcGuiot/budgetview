@@ -5,8 +5,8 @@ import com.budgetview.model.Account;
 import com.budgetview.model.deprecated.AccountPositionThreshold;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 public class AccountThresholdMessage {
   public static String getMessage(final Double currentPosition, GlobRepository repository) {

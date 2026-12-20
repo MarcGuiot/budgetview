@@ -3,7 +3,7 @@ package com.budgetview.server.cloud.servlet;
 import com.budgetview.server.cloud.utils.SubscriptionCheckFailed;
 import com.budgetview.shared.cloud.CloudConstants;
 import com.budgetview.shared.cloud.CloudSubscriptionStatus;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.json.JSONWriter;
 
 import javax.servlet.http.HttpServlet;

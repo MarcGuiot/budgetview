@@ -8,8 +8,8 @@ import org.globsframework.model.GlobChecker;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.Formats;
 import org.globsframework.model.format.utils.DefaultDescriptionService;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.UISpecTestCase;
 
 import java.text.DecimalFormat;

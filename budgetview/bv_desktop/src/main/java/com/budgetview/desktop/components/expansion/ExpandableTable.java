@@ -2,8 +2,8 @@ package com.budgetview.desktop.components.expansion;
 
 import java.util.function.Predicate;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 public class ExpandableTable {
 

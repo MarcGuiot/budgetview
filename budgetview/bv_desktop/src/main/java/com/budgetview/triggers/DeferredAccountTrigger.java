@@ -1,18 +1,19 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountCardType;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class DeferredAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

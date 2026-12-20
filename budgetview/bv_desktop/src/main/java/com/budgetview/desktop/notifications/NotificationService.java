@@ -1,8 +1,8 @@
 package com.budgetview.desktop.notifications;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import java.util.ArrayList;
 import java.util.List;

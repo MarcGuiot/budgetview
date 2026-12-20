@@ -1,5 +1,6 @@
 package org.globsframework.gui.views;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
@@ -13,16 +14,16 @@ import org.globsframework.gui.views.impl.SortableTableModel;
 import org.globsframework.gui.views.impl.SortingIcon;
 import org.globsframework.gui.views.utils.GlobViewUtils;
 import org.globsframework.gui.views.utils.LabelCustomizers;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.Link;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.links.Link;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.utils.comparators.CompositeComparator;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import javax.swing.*;
 import javax.swing.event.*;

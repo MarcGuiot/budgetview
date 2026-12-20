@@ -1,6 +1,6 @@
 package org.globsframework.support;
 
-import org.globsframework.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInput;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;

@@ -3,13 +3,13 @@ package com.budgetview.io.importer.analyzer;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -17,7 +17,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.regex.Pattern;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public abstract class AbstractTransactionTypeFinalizer implements TransactionTypeFinalizer {
   static Pattern ALL = Pattern.compile(".*");

@@ -1,20 +1,22 @@
 package org.globsframework.sqlstreams.drivers.jdbc.builder;
 
-import org.globsframework.streams.accessors.utils.ValueDateTimeAccessor;
+import org.globsframework.streams.accessors.utils.*;
+import org.globsframework.streams.accessors.*;
+import org.globsframework.core.streams.accessors.utils.ValueDateTimeAccessor;
 import java.time.ZonedDateTime;
 import java.time.LocalDate;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlRequest;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.BlobUpdater;
 import org.globsframework.sqlstreams.drivers.jdbc.request.JdbcUpdateRequest;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.streams.accessors.*;
-import org.globsframework.streams.accessors.utils.*;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.streams.accessors.*;
+import org.globsframework.core.streams.accessors.utils.*;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.sql.Connection;
 import java.util.HashMap;

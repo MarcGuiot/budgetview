@@ -1,10 +1,10 @@
 package com.budgetview.desktop.description.stringifiers;
 
 import com.budgetview.model.Series;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.GlobFieldsComparator;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
 
 import java.util.Comparator;
 

@@ -1,11 +1,12 @@
 package com.budgetview.desktop.components.charts;
 
+import org.globsframework.model.*;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

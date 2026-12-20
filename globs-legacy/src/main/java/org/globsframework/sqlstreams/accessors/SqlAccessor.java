@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams.accessors;
 
 import org.globsframework.sqlstreams.drivers.jdbc.SqlGlobStream;
-import org.globsframework.streams.accessors.Accessor;
+import org.globsframework.core.streams.accessors.Accessor;
 
 public abstract class SqlAccessor implements Accessor {
   private SqlGlobStream sqlMoStream;

@@ -15,14 +15,14 @@ import com.stripe.model.Event;
 import com.stripe.net.APIResource;
 import org.apache.log4j.Logger;
 import org.globsframework.json.JsonGlobWriter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.categorization.utils.Uncategorized;
 import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.BudgetStat;
@@ -9,19 +10,19 @@ import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 
 /*

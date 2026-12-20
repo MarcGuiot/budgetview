@@ -1,5 +1,6 @@
 package com.budgetview.desktop.dashboard;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.categorization.utils.Uncategorized;
@@ -11,19 +12,19 @@ import com.budgetview.model.*;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.*;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Date;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class DashboardStatUpdater implements ChangeSetListener, GlobSelectionListener {
 

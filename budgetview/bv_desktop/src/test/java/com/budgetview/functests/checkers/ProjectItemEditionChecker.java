@@ -3,7 +3,7 @@ package com.budgetview.functests.checkers;
 import com.budgetview.functests.checkers.components.AmountEditorChecker;
 import com.budgetview.functests.checkers.components.MonthSliderChecker;
 import junit.framework.Assert;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 import org.uispec4j.Panel;
 import org.uispec4j.Table;
 import org.uispec4j.TextBox;

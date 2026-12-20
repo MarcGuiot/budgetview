@@ -2,7 +2,7 @@ package com.budgetview.desktop.importer.components;
 
 import com.budgetview.desktop.components.tips.DetailsTip;
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

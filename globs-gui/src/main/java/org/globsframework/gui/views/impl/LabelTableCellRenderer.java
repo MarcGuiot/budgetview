@@ -2,7 +2,7 @@ package org.globsframework.gui.views.impl;
 
 import org.globsframework.gui.views.CellPainter;
 import org.globsframework.gui.views.LabelCustomizer;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import javax.swing.*;
 import javax.swing.border.Border;

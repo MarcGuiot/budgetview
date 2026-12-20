@@ -4,10 +4,10 @@ import com.budgetview.desktop.analysis.SeriesChartsColors;
 import com.budgetview.desktop.series.view.SeriesWrapperType;
 import org.globsframework.gui.views.GlobTableColumn;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;

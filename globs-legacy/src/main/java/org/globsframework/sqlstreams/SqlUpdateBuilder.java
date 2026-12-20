@@ -1,10 +1,11 @@
 package org.globsframework.sqlstreams;
 
+import org.globsframework.streams.accessors.*;
 import java.time.ZonedDateTime;
 import java.time.LocalDate;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.streams.accessors.*;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.streams.accessors.*;
 
 
 public interface SqlUpdateBuilder {

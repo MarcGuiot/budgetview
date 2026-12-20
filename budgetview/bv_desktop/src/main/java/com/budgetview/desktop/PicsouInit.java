@@ -1,5 +1,6 @@
 package com.budgetview.desktop;
 
+import org.globsframework.model.*;
 import com.budgetview.client.DataAccess;
 import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.desktop.backup.BackupService;
@@ -22,26 +23,26 @@ import com.budgetview.triggers.cloud.CloudAccountTrigger;
 import com.budgetview.triggers.projects.*;
 import com.budgetview.triggers.savings.SavingsUpdateSeriesMirrorTrigger;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
-import org.globsframework.model.delta.DefaultChangeSet;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.model.repository.DefaultGlobIdGenerator;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.delta.DefaultChangeSet;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.model.repository.DefaultGlobIdGenerator;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ExceptionHandler;
-import org.globsframework.utils.exceptions.InvalidData;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ExceptionHandler;
+import org.globsframework.core.utils.exceptions.InvalidData;
 
 import java.util.Arrays;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class PicsouInit {
 

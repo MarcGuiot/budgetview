@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.font;
 
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 import org.uispec4j.UISpecTestCase;
 
 import java.awt.*;

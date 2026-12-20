@@ -6,7 +6,7 @@ import org.globsframework.gui.components.GlobRepeatListener;
 import org.globsframework.gui.splits.repeat.Repeat;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.views.GlobViewModel;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 import java.util.ArrayList;

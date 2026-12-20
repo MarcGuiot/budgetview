@@ -1,11 +1,12 @@
 package org.globsframework.sqlstreams;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobList;
 import org.globsframework.streams.accessors.*;
-import org.globsframework.utils.Ref;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.Glob;
+import org.globsframework.model.GlobList;
+import org.globsframework.core.streams.accessors.*;
+import org.globsframework.core.utils.Ref;
 
 // attention sur le distinct : les valeurs de la clef sont automatiquement ajoutees  ==> faire un distinct a part
 

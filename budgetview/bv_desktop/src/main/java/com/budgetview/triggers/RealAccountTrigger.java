@@ -1,16 +1,17 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import com.budgetview.model.RealAccount;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
-import static org.globsframework.model.utils.GlobUtils.getValues;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.utils.GlobUtils.getValues;
 
 public class RealAccountTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

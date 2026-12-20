@@ -4,9 +4,9 @@ import com.budgetview.desktop.components.PopupGlobFunctor;
 import org.globsframework.gui.ComponentHolder;
 import org.globsframework.gui.utils.DisposablePopupMenuFactory;
 import org.globsframework.gui.views.GlobButtonView;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

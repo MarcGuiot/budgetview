@@ -1,9 +1,9 @@
 package org.globsframework.gui.editors;
 
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

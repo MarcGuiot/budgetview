@@ -1,9 +1,9 @@
 package org.globsframework.support;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
-import org.globsframework.model.impl.ReadOnlyGlob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.impl.ReadOnlyGlob;
 
 /**
  * Construit le Glob d'une constante (GlobConstantContainer.getGlob). Le Globs public n'a pas de ReadOnlyGlob :

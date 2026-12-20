@@ -1,9 +1,9 @@
 package com.budgetview.analytics.model;
 
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 
 public class User {
 

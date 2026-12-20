@@ -15,21 +15,21 @@ import com.budgetview.shared.cloud.CloudSubscriptionStatus;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.repository.LocalGlobRepository;
 import org.globsframework.model.utils.GlobFieldMatcher;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.OperationCancelled;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
 
 import javax.swing.*;
 import java.io.ByteArrayInputStream;
@@ -37,7 +37,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class ImportController implements RealAccountImporter, Disposable {
 

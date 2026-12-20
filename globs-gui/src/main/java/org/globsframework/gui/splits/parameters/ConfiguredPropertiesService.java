@@ -1,8 +1,8 @@
 package org.globsframework.gui.splits.parameters;
 
 import org.globsframework.gui.splits.exceptions.SplitsException;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.List;
 import java.util.Map;

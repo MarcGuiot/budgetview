@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.font;
 
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import java.awt.*;

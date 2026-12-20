@@ -1,10 +1,10 @@
 package org.globsframework.gui.splits.font;
 
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.Strings;
 import org.globsframework.utils.Files;
 import org.globsframework.gui.splits.exceptions.SplitsException;
 

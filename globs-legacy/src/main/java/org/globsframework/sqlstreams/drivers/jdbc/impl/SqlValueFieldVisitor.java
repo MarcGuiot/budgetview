@@ -2,7 +2,7 @@ package org.globsframework.sqlstreams.drivers.jdbc.impl;
 
 import java.time.ZonedDateTime;
 import java.time.LocalDate;
-import org.globsframework.metamodel.fields.*;
+import org.globsframework.core.metamodel.fields.*;
 
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;

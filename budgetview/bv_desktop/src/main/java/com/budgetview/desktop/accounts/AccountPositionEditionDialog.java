@@ -7,11 +7,11 @@ import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

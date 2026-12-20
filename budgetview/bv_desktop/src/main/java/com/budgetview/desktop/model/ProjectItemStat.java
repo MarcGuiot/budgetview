@@ -2,11 +2,11 @@ package com.budgetview.desktop.model;
 
 import com.budgetview.model.ProjectItem;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.LinkField;
 
 public class ProjectItemStat {
   public static GlobType TYPE;

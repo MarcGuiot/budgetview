@@ -1,8 +1,8 @@
 package com.budgetview.desktop.components.charts.stack;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Key;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.utils.Strings;
 
 import java.awt.*;
 import java.util.ArrayList;

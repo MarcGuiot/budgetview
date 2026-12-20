@@ -5,7 +5,7 @@ import org.globsframework.gui.splits.SplitProperties;
 import org.globsframework.gui.splits.SplitsContext;
 import org.globsframework.gui.splits.Splitter;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkListener;

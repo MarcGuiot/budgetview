@@ -1,11 +1,12 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectToItemTrigger extends AbstractChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

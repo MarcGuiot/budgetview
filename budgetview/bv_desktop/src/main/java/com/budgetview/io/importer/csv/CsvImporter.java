@@ -4,9 +4,9 @@ import com.budgetview.desktop.importer.csv.CsvImporterDialog;
 import com.budgetview.io.importer.AccountFileImporter;
 import com.budgetview.io.importer.utils.TypedInputStream;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.OperationCancelled;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
 
 import java.awt.*;
 import java.io.IOException;

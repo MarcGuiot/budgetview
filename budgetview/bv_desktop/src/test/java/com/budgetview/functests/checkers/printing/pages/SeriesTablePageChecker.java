@@ -2,7 +2,7 @@ package com.budgetview.functests.checkers.printing.pages;
 
 import com.budgetview.desktop.printing.budget.tables.SeriesTable;
 import junit.framework.Assert;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 import org.globsframework.utils.TestUtils;
 
 import java.util.ArrayList;

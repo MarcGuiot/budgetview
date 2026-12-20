@@ -4,16 +4,16 @@ import com.budgetview.desktop.cloud.CloudService;
 import com.budgetview.desktop.undo.UndoRedoService;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.cloud.CloudSubscriptionStatus;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.prevayler.foundation.UnexpectedException;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class CloudAccountStatus {
 

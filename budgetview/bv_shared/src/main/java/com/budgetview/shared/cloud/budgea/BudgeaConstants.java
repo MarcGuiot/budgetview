@@ -1,6 +1,6 @@
 package com.budgetview.shared.cloud.budgea;
 
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 public class BudgeaConstants {
   public static final String APPNAME = "budgetview";

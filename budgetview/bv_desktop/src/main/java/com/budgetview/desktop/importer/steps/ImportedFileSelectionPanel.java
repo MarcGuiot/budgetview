@@ -14,9 +14,9 @@ import com.budgetview.io.importer.utils.TypedInputStream;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.utils.AbstractDocumentListener;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

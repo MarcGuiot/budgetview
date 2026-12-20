@@ -1,17 +1,18 @@
 package org.globsframework.gui;
 
+import org.globsframework.model.*;
 import org.globsframework.gui.splits.SplitsRepeatTest;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.components.GlobRepeat;
 import org.globsframework.metamodel.DummyObject;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobFieldComparator;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobFieldComparator;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.UISpecTestCase;
 
 import javax.swing.*;

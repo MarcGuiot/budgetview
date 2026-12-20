@@ -2,10 +2,10 @@ package com.budgetview.desktop.importer.edition;
 
 import com.budgetview.model.ImportType;
 import com.budgetview.model.ImportedTransaction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 public class ImportedTransactionLabelStringifier extends AbstractGlobStringifier {
 

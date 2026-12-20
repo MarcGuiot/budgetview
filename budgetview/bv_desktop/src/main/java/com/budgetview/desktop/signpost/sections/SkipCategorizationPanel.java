@@ -4,9 +4,9 @@ import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.help.HyperlinkHandler;
 import com.budgetview.model.SignpostStatus;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.TypeChangeSetListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

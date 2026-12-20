@@ -1,16 +1,16 @@
 package com.budgetview.shared.model;
 
 import org.globsframework.support.ConstantGlobs;
-import org.globsframework.model.Glob;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NamingField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
 import org.globsframework.model.utils.GlobConstantContainer;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public enum DefaultSeries implements GlobConstantContainer {
   INCOME("income", 1, BudgetArea.INCOME),

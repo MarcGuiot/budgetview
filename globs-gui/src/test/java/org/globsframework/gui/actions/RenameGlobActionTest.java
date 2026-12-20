@@ -2,8 +2,8 @@ package org.globsframework.gui.actions;
 
 import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
-import static org.globsframework.model.FieldValue.value;
-import org.globsframework.model.Glob;
+import static org.globsframework.core.model.FieldValue.value;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.Button;
 import org.uispec4j.TextBox;
 import org.uispec4j.Trigger;

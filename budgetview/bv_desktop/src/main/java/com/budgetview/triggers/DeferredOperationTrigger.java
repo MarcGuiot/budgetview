@@ -1,16 +1,17 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class DeferredOperationTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

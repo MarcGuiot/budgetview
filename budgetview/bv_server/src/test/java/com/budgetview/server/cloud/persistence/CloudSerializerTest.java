@@ -1,5 +1,6 @@
 package com.budgetview.server.cloud.persistence;
 
+import org.globsframework.model.*;
 import com.budgetview.server.cloud.model.ProviderAccount;
 import com.budgetview.server.cloud.model.ProviderTransaction;
 import com.budgetview.server.cloud.services.CloudSerializationService;
@@ -8,12 +9,12 @@ import com.budgetview.shared.cloud.budgea.BudgeaCategory;
 import com.budgetview.shared.model.DefaultSeries;
 import com.budgetview.shared.model.Provider;
 import junit.framework.TestCase;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class CloudSerializerTest extends TestCase {
   public void test() throws Exception {

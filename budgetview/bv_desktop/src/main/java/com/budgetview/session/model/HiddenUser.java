@@ -2,17 +2,17 @@ package com.budgetview.session.model;
 
 import org.globsframework.support.JavaStrings;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.MaxSize;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidData;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.MaxSize;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class HiddenUser {
   public static GlobType TYPE;

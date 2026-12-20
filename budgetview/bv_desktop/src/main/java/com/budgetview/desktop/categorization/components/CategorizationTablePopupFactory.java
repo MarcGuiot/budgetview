@@ -7,8 +7,8 @@ import com.budgetview.desktop.transactions.reconciliation.annotations.ShowReconc
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

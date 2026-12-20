@@ -1,6 +1,6 @@
 package org.globsframework.sqlstreams.accessors;
 
-import org.globsframework.streams.accessors.IntegerAccessor;
+import org.globsframework.core.streams.accessors.IntegerAccessor;
 
 public class IntegerSqlAccessor extends SqlAccessor implements IntegerAccessor {
 

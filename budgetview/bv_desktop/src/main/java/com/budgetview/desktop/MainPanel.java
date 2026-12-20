@@ -54,17 +54,17 @@ import org.globsframework.gui.splits.SplitsEditor;
 import org.globsframework.gui.splits.SplitsLoader;
 import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.repository.ReplicationGlobRepository;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.repository.ReplicationGlobRepository;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;
 
-import static org.globsframework.model.utils.GlobMatchers.isFalse;
+import static org.globsframework.core.model.utils.GlobMatchers.isFalse;
 
 public class MainPanel {
   private AnalysisSelector analysisSelector;

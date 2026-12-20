@@ -1,11 +1,11 @@
 package com.budgetview.utils;
 
 import com.budgetview.model.Transaction;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.TestUtils;
 
 import java.util.*;

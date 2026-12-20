@@ -1,19 +1,20 @@
 package com.budgetview.desktop.transactions.shift;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.components.dialogs.ConfirmationDialog;
 import com.budgetview.desktop.series.SeriesEditor;
 import com.budgetview.model.*;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleSelectionAction;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.Collections;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class ShiftTransactionAction extends SingleSelectionAction implements ChangeSetListener {
   protected static final int DAY_LIMIT_FOR_PREVIOUS = 10;

@@ -1,20 +1,20 @@
 package com.budgetview.model;
 
 import org.globsframework.support.ConstantGlobs;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NamingField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public enum AccountUpdateMode implements GlobConstantContainer {
   AUTOMATIC("AUTOMATIC", 1),
@@ -64,7 +64,7 @@ public enum AccountUpdateMode implements GlobConstantContainer {
     return id;
   }
 
-  public org.globsframework.model.Key getKey() {
+  public org.globsframework.core.model.Key getKey() {
     return KeyBuilder.create(AccountUpdateMode.TYPE, id);
   }
 

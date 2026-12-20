@@ -6,7 +6,7 @@ import org.globsframework.gui.splits.repeat.Repeat;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.DummyRepeatLayout;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.uispec4j.finder.ComponentMatchers;
 import org.uispec4j.utils.AssertionFailureNotDetectedError;
 

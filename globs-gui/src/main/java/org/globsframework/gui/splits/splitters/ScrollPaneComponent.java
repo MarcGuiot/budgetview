@@ -13,8 +13,8 @@ import org.globsframework.gui.splits.color.utils.BackgroundColorUpdater;
 import org.globsframework.gui.splits.exceptions.SplitsException;
 import org.globsframework.gui.splits.layout.ComponentConstraints;
 import org.globsframework.gui.splits.layout.SingleComponentLayout;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import javax.swing.plaf.ComponentUI;

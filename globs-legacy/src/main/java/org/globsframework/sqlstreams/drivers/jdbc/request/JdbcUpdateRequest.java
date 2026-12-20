@@ -1,8 +1,8 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.Key;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlRequest;
 import org.globsframework.sqlstreams.constraints.Constraint;
@@ -12,8 +12,8 @@ import org.globsframework.sqlstreams.drivers.jdbc.impl.SqlValueFieldVisitor;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.ValueConstraintVisitor;
 import org.globsframework.sqlstreams.drivers.jdbc.impl.WhereClauseConstraintVisitor;
 import org.globsframework.sqlstreams.utils.StringPrettyWriter;
-import org.globsframework.streams.accessors.Accessor;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.streams.accessors.Accessor;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

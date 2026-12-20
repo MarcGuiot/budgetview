@@ -6,8 +6,8 @@ import com.budgetview.desktop.description.stringifiers.TransactionSeriesStringif
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 
 import java.awt.*;

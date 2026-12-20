@@ -2,7 +2,7 @@ package org.globsframework.gui.splits.styles;
 
 import org.globsframework.gui.splits.SplitProperties;
 import org.globsframework.gui.splits.impl.DefaultSplitProperties;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 import java.util.ArrayList;
 import java.util.HashMap;

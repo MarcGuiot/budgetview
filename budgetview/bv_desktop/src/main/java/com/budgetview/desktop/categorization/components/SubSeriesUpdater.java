@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
@@ -7,8 +8,8 @@ import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 
 import javax.swing.*;
 import java.util.Set;

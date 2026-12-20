@@ -3,8 +3,8 @@ package com.budgetview.desktop.printing.budget.tables;
 import com.budgetview.desktop.printing.PrintFonts;
 import com.budgetview.desktop.printing.PrintMetrics;
 import org.globsframework.gui.views.Alignment;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;
 

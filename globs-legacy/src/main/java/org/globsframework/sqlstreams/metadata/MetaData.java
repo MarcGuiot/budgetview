@@ -1,9 +1,9 @@
 package org.globsframework.sqlstreams.metadata;
 
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
-import org.globsframework.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.exceptions.InvalidData;
 
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;

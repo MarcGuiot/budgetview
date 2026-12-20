@@ -2,7 +2,7 @@ package org.globsframework.sqlstreams.accessors;
 
 import java.time.ZonedDateTime;
 import java.time.ZoneId;
-import org.globsframework.streams.accessors.DateTimeAccessor;
+import org.globsframework.core.streams.accessors.DateTimeAccessor;
 
 
 public class TimestampSqlAccessor extends SqlAccessor implements DateTimeAccessor {

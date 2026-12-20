@@ -4,7 +4,7 @@ import com.budgetview.functests.checkers.SeriesEditionDialogChecker;
 import com.budgetview.functests.utils.LoggedInFunctionalTestCase;
 import com.budgetview.functests.utils.OfxBuilder;
 import com.budgetview.model.TransactionType;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 import org.junit.Test;
 
 public class SeriesShapeTest extends LoggedInFunctionalTestCase {

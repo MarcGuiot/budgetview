@@ -1,16 +1,16 @@
 package com.budgetview.analytics.functors;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.model.WeekStats;
 import com.budgetview.analytics.utils.Weeks;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class CohortCountFunctor implements GlobFunctor {
 

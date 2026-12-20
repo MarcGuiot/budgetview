@@ -3,10 +3,10 @@ package com.budgetview.desktop.accounts.actions;
 import com.budgetview.desktop.accounts.AccountEditionDialog;
 import com.budgetview.desktop.accounts.utils.DeleteAccountHandler;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

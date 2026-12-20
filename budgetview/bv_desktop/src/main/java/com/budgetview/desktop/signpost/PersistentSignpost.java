@@ -1,9 +1,9 @@
 package com.budgetview.desktop.signpost;
 
 import com.budgetview.model.SignpostStatus;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public abstract class PersistentSignpost extends Signpost {
 

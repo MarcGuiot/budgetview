@@ -1,6 +1,6 @@
 package org.globsframework.remote;
 
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.sqlstreams.SqlCreateBuilder;
 import org.globsframework.sqlstreams.SqlSelectBuilder;
 import org.globsframework.sqlstreams.SqlRequest;

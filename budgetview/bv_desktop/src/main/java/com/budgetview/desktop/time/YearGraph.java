@@ -3,7 +3,7 @@ package com.budgetview.desktop.time;
 import com.budgetview.desktop.time.selectable.*;
 import com.budgetview.desktop.time.utils.MonthFontMetricInfo;
 import com.budgetview.desktop.time.utils.TimeViewColors;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 
 import java.awt.*;

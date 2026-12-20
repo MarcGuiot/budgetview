@@ -5,13 +5,13 @@ import com.budgetview.analytics.model.LogPeriod;
 import com.budgetview.analytics.model.User;
 import com.budgetview.analytics.utils.Days;
 import com.budgetview.analytics.utils.Weeks;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.utils.Strings;
 import org.joda.time.DateTime;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class UserStateFunctor implements GlobFunctor {
 

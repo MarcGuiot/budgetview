@@ -1,15 +1,16 @@
 package com.budgetview.desktop.components.images;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.components.JPopupButton;
 import com.budgetview.model.Picture;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.model.*;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

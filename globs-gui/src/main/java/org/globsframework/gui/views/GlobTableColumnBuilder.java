@@ -3,13 +3,13 @@ package org.globsframework.gui.views;
 import org.globsframework.gui.views.impl.GlobLabelCustomizerFactory;
 import org.globsframework.gui.views.impl.LabelTableCellRenderer;
 import org.globsframework.gui.views.utils.LabelCustomizers;
-import org.globsframework.metamodel.Field;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;

@@ -4,7 +4,7 @@ import com.budgetview.desktop.description.Formatting;
 import com.budgetview.functests.checkers.ImportDialogPreviewChecker;
 import com.budgetview.functests.checkers.OperationChecker;
 import junit.framework.TestCase;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.globsframework.utils.TestUtils;
 
 import java.io.FileWriter;

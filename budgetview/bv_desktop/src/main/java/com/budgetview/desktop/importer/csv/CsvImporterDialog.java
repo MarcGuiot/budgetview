@@ -13,24 +13,24 @@ import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.repeat.RepeatComponentFactory;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeBuilder;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.GlobTypeBuilder;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.GlobBuilder;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.GlobBuilder;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.ItemAlreadyExists;
-import org.globsframework.utils.exceptions.OperationCancelled;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.ItemAlreadyExists;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
 
 import javax.swing.*;
 import java.awt.*;
@@ -41,7 +41,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.List;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class CsvImporterDialog {
 

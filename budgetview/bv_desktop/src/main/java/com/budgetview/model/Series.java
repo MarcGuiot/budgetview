@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import org.globsframework.support.JavaStrings;
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
@@ -8,24 +9,24 @@ import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.ItemNotFound;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class Series {
   public static GlobType TYPE;
@@ -164,14 +165,14 @@ public class Series {
   public static final Integer UNCATEGORIZED_SERIES_ID = 1;
   public static final Integer ACCOUNT_SERIES_ID = -1;
 
-  public static org.globsframework.model.Key UNCATEGORIZED_SERIES;
+  public static org.globsframework.core.model.Key UNCATEGORIZED_SERIES;
 
   public static final Predicate<Glob> USER_SERIES_MATCHER;
 
   static {
     TypeLoader.init(Series.class, "series");
     UNCATEGORIZED_SERIES = KeyBuilder.create(TYPE, UNCATEGORIZED_SERIES_ID);
-    USER_SERIES_MATCHER = org.globsframework.model.utils.GlobMatchers.fieldIn(BUDGET_AREA,
+    USER_SERIES_MATCHER = org.globsframework.core.model.utils.GlobMatchers.fieldIn(BUDGET_AREA,
                                                                               BudgetArea.INCOME.getId(),
                                                                               BudgetArea.RECURRING.getId(),
                                                                               BudgetArea.VARIABLE.getId(),

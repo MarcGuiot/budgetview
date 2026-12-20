@@ -6,10 +6,10 @@ import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.Month;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
 public class ProjectPeriodSliderAdapter implements MonthSliderAdapter {
   public String getText(Glob projectStat, GlobRepository repository) {

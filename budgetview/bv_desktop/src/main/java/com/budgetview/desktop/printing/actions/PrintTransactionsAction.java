@@ -6,9 +6,9 @@ import com.budgetview.desktop.printing.PrinterService;
 import com.budgetview.desktop.printing.transactions.TransactionsReport;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 
 import javax.swing.*;
 import javax.swing.event.TableModelEvent;

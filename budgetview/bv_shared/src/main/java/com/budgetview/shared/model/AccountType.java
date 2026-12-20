@@ -1,19 +1,19 @@
 package com.budgetview.shared.model;
 
 import org.globsframework.support.ConstantGlobs;
-import org.globsframework.model.Glob;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.NamingField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.metamodel.utils.GlobTypeLoader;
-import static org.globsframework.model.FieldValue.value;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.NamingField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.metamodel.utils.GlobTypeLoader;
+import static org.globsframework.core.model.FieldValue.value;
 
 import org.globsframework.model.utils.GlobConstantContainer;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 public enum AccountType implements GlobConstantContainer {
   MAIN("MAIN", 1),
@@ -72,7 +72,7 @@ public enum AccountType implements GlobConstantContainer {
     return id;
   }
 
-  public org.globsframework.model.Key getKey() {
+  public org.globsframework.core.model.Key getKey() {
     return KeyBuilder.create(AccountType.TYPE, id);
   }
 }

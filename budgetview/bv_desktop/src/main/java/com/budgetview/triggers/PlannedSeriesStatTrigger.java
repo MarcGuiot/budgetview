@@ -1,5 +1,6 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.Account;
@@ -7,13 +8,13 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.collections.Pair;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.collections.Pair;
 
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class PlannedSeriesStatTrigger implements ChangeSetListener {
   public void globsChanged(ChangeSet changeSet, final GlobRepository repository) {

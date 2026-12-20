@@ -1,6 +1,6 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.utils.exceptions.OperationDenied;
+import org.globsframework.core.utils.exceptions.OperationDenied;
 
 import java.util.HashMap;
 import java.util.Map;

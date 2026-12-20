@@ -1,10 +1,11 @@
 package org.globsframework.gui.actions;
 
-import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.BooleanField;
 import org.globsframework.model.*;
-import org.globsframework.utils.Utils;
+import org.globsframework.gui.splits.utils.Disposable;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

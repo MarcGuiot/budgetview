@@ -5,8 +5,8 @@ import com.budgetview.desktop.components.tips.TipAnchor;
 import com.budgetview.desktop.components.tips.TipPosition;
 import com.budgetview.desktop.signpost.components.SignpostStyleUpdater;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import javax.swing.*;
 import java.util.HashMap;

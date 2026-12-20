@@ -2,7 +2,7 @@ package com.budgetview.functests.general;
 
 import com.budgetview.functests.utils.LoggedInFunctionalTestCase;
 import com.budgetview.functests.utils.OfxBuilder;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 import org.junit.Test;
 import org.uispec4j.utils.Chrono;
 

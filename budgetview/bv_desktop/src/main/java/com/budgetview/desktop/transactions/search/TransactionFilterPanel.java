@@ -5,17 +5,17 @@ import com.budgetview.desktop.components.filtering.FilterManager;
 import com.budgetview.desktop.components.filtering.components.TextFilterPanel;
 import com.budgetview.desktop.description.stringifiers.TransactionSeriesStringifier;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Map;
 import java.util.WeakHashMap;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldContainsIgnoreCaseAndAccents;
-import static org.globsframework.model.utils.GlobMatchers.or;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldContainsIgnoreCaseAndAccents;
+import static org.globsframework.core.model.utils.GlobMatchers.or;
 
 public class TransactionFilterPanel extends TextFilterPanel {
   private static DescriptionService descriptionService;

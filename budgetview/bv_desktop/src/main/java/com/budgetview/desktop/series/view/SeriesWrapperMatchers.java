@@ -3,10 +3,10 @@ package com.budgetview.desktop.series.view;
 import java.util.function.Predicate;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class SeriesWrapperMatchers {
   public static Predicate<Glob> budgetAreas() {

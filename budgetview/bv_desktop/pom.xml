@@ -138,9 +138,9 @@
       <version>2.0</version>
     </dependency>
     <dependency>
-      <groupId>com.budgetview</groupId>
-      <artifactId>globs-internal</artifactId>
-      <version>1.0</version>
+      <groupId>org.globsframework</groupId>
+      <artifactId>globs</artifactId>
+      <version>5.16.0</version>
     </dependency>
     <dependency>
       <groupId>com.budgetview</groupId>
@@ -189,7 +189,7 @@
     </dependency>
     <dependency>
       <groupId>com.budgetview</groupId>
-      <artifactId>globs-internal</artifactId>
+      <artifactId>globs-support</artifactId>
       <version>1.0</version>
       <type>test-jar</type>
       <scope>test</scope>

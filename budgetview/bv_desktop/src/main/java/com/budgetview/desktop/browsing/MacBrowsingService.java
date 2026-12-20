@@ -1,7 +1,7 @@
 package com.budgetview.desktop.browsing;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.exceptions.IOFailure;
+import org.globsframework.core.utils.exceptions.IOFailure;
 
 import java.io.IOException;
 

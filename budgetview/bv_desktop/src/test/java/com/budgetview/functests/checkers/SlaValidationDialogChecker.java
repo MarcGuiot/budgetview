@@ -1,6 +1,6 @@
 package com.budgetview.functests.checkers;
 
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 import org.uispec4j.*;
 import org.uispec4j.interception.WindowInterceptor;
 

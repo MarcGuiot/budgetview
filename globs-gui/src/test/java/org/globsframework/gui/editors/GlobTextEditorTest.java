@@ -1,8 +1,8 @@
 package org.globsframework.gui.editors;
 
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.Key;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.Key;
 import org.uispec4j.TextBox;
 
 import javax.swing.*;

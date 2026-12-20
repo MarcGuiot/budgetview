@@ -4,10 +4,10 @@ import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.OnboardingInfoEntry;
 import com.budgetview.analytics.model.OnboardingStats;
 import com.budgetview.analytics.utils.AnalyticsUtils;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 import java.util.Date;
 

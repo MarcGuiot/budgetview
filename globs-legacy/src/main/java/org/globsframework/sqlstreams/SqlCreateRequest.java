@@ -1,6 +1,6 @@
 package org.globsframework.sqlstreams;
 
-import org.globsframework.model.FieldValues;
+import org.globsframework.core.model.FieldValues;
 
 public interface SqlCreateRequest extends SqlRequest {
   FieldValues getLastGeneratedIds();

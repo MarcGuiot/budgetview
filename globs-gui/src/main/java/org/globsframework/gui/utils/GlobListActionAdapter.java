@@ -1,7 +1,7 @@
 package org.globsframework.gui.utils;
 
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.utils.GlobListFunctor;
 
 import javax.swing.*;

@@ -4,16 +4,16 @@ import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.LogEntry;
 import com.budgetview.analytics.model.LogEntryType;
 import com.budgetview.analytics.model.User;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
-import org.globsframework.model.utils.GlobFunctor;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
+import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.core.utils.Strings;
 
 import java.util.Date;
 
 import static com.budgetview.analytics.utils.Days.daysBetween;
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class UserEntriesFunctor implements GlobFunctor {
 

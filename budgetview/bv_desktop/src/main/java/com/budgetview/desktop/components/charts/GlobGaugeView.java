@@ -1,17 +1,18 @@
 package com.budgetview.desktop.components.charts;
 
+import org.globsframework.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.utils.AbstractGlobComponentHolder;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.GlobStringifiers;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.directory.Directory;
 
 import java.util.Set;
 

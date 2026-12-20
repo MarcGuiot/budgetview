@@ -1,7 +1,7 @@
 package com.budgetview.desktop.components.filtering.components;
 
 import java.util.function.Predicate;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import com.budgetview.desktop.components.filtering.FilterClearer;
 import com.budgetview.desktop.components.filtering.FilterManager;
 import com.budgetview.utils.Lang;
@@ -10,9 +10,9 @@ import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.utils.AbstractDocumentListener;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

@@ -1,6 +1,6 @@
 package com.budgetview.server.utils;
 
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 public class Args {
   public static String toEmail(String[] args, int index) {

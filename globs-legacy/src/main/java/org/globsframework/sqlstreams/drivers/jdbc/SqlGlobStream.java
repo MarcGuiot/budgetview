@@ -1,12 +1,12 @@
 package org.globsframework.sqlstreams.drivers.jdbc;
 
-import org.globsframework.metamodel.Field;
+import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.sqlstreams.accessors.SqlAccessor;
 import org.globsframework.sqlstreams.drivers.jdbc.select.SqlSelectQuery;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.streams.GlobStream;
-import org.globsframework.streams.accessors.Accessor;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.streams.GlobStream;
+import org.globsframework.core.streams.accessors.Accessor;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

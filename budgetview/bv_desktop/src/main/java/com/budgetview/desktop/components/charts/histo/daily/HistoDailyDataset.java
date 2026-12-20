@@ -6,8 +6,8 @@ import com.budgetview.shared.gui.dailychart.AbstractHistoDailyDataset;
 import com.budgetview.shared.gui.dailychart.HistoDailyElement;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 
 import java.util.Set;
 

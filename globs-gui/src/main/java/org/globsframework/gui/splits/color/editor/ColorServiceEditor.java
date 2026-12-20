@@ -5,8 +5,8 @@ import org.globsframework.gui.splits.SplitsBuilder;
 import org.globsframework.gui.splits.color.*;
 import org.globsframework.gui.splits.color.utils.ColorRectIcon;
 import org.globsframework.gui.splits.utils.OnLoadListener;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.*;

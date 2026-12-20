@@ -6,7 +6,7 @@ import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.gui.splits.exceptions.SplitsException;
 import org.globsframework.gui.splits.styles.Style;
 import org.globsframework.gui.splits.utils.PropertySetter;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.awt.*;
 

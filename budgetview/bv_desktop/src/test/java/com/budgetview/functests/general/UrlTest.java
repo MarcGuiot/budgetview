@@ -3,7 +3,7 @@ package com.budgetview.functests.general;
 import com.budgetview.utils.Lang;
 import junit.framework.TestCase;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.junit.Test;
 
 import java.io.IOException;

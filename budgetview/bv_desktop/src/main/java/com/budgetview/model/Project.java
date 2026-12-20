@@ -1,31 +1,32 @@
 package com.budgetview.model;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.util.TypeLoader;
 import com.budgetview.shared.utils.GlobSerializer;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.*;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.*;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
-import org.globsframework.model.utils.GlobFieldsComparator;
+import org.globsframework.core.model.utils.GlobFieldsComparator;
 import org.globsframework.utils.collections.Range;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
-import org.globsframework.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class Project {
   public static GlobType TYPE;
@@ -126,7 +127,7 @@ public class Project {
     }
   }
 
-  public static void deleteAll(org.globsframework.model.Key key, GlobRepository repository) {
+  public static void deleteAll(org.globsframework.core.model.Key key, GlobRepository repository) {
     repository.startChangeSet();
     try {
       Glob project = repository.find(key);

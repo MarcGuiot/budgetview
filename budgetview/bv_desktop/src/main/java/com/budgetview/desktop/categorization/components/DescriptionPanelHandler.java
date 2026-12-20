@@ -3,11 +3,11 @@ package com.budgetview.desktop.categorization.components;
 import com.budgetview.desktop.utils.SetFieldValueAction;
 import com.budgetview.model.UserPreferences;
 import com.budgetview.utils.Lang;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.ChangeSetListener;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.util.Set;

@@ -3,7 +3,7 @@ package com.budgetview.io.importer.qif;
 import com.budgetview.io.importer.AccountFileImporter;
 import com.budgetview.io.importer.utils.TypedInputStream;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import java.awt.*;
 

@@ -1,6 +1,6 @@
 package com.budgetview.desktop.components.charts.histo.button;
 
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 public class HistoButtonBlock {
   public final int minIndex;

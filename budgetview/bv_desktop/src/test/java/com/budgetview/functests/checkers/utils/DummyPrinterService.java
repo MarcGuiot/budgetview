@@ -4,7 +4,7 @@ import com.budgetview.desktop.printing.PrintableReport;
 import com.budgetview.desktop.printing.PrinterService;
 import junit.framework.Assert;
 import junit.framework.AssertionFailedError;
-import org.globsframework.utils.exceptions.OperationFailed;
+import org.globsframework.core.utils.exceptions.OperationFailed;
 import org.uispec4j.assertion.Assertion;
 import org.uispec4j.assertion.UISpecAssert;
 

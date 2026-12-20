@@ -1,7 +1,7 @@
 package com.budgetview.desktop.time.utils;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import java.awt.*;
 import java.util.HashMap;

@@ -7,15 +7,15 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.utils.TransactionComparator;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobMatchers;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Dates;
 
 import java.util.Date;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class AccountCheck {
   public static void accountTotalAlignedWithTransactions(GlobRepository repository, DataCheckReport report) {

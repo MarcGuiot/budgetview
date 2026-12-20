@@ -9,10 +9,10 @@ import com.budgetview.server.utils.Log4J;
 import com.budgetview.server.web.WebServer;
 import com.budgetview.shared.mobile.MobileConstants;
 import org.apache.log4j.Logger;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class MobileServer {
 

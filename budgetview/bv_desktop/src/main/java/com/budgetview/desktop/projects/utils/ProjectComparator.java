@@ -3,12 +3,12 @@ package com.budgetview.desktop.projects.utils;
 import com.budgetview.desktop.model.ProjectStat;
 import com.budgetview.model.Account;
 import com.budgetview.model.Project;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.utils.Utils;
 
 import java.util.Comparator;
 

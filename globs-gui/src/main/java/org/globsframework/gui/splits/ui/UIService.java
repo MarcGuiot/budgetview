@@ -4,8 +4,8 @@ import org.globsframework.gui.splits.SplitProperties;
 import org.globsframework.gui.splits.SplitsContext;
 import org.globsframework.gui.splits.exceptions.SplitsException;
 import org.globsframework.gui.splits.utils.PropertySetter;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import javax.swing.plaf.ComponentUI;
 import java.lang.reflect.Constructor;

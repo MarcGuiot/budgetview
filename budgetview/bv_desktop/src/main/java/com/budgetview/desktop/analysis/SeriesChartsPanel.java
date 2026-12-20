@@ -1,5 +1,6 @@
 package com.budgetview.desktop.analysis;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.analysis.budget.StackToggleController;
 import com.budgetview.desktop.analysis.histobuilders.HistoChartBuilder;
 import com.budgetview.desktop.analysis.histobuilders.range.HistoChartRange;
@@ -26,16 +27,16 @@ import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.*;
 
 import static com.budgetview.desktop.model.SeriesStat.*;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesChartsPanel implements GlobSelectionListener {
 

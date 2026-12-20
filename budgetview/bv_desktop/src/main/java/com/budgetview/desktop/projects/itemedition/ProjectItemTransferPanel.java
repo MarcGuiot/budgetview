@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects.itemedition;
 
+import org.globsframework.model.*;
 import java.util.function.Predicate;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.components.dialogs.ConfirmationDialog;
@@ -12,17 +13,17 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobLinkComboEditor;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.KeyChangeListener;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.KeyChangeListener;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class ProjectItemTransferPanel extends ProjectItemEditionPanel {
 

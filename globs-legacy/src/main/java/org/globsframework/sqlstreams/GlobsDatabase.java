@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
 
 public interface GlobsDatabase {
 

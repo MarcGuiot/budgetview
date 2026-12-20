@@ -8,8 +8,8 @@ import com.budgetview.session.serialization.SerializationManager;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.model.Provider;
-import org.globsframework.metamodel.GlobModel;
-import org.globsframework.metamodel.utils.GlobModelBuilder;
+import org.globsframework.core.metamodel.GlobModel;
+import org.globsframework.core.metamodel.utils.GlobModelBuilder;
 
 public class PicsouModel {
   private static GlobModel MODEL =

@@ -9,7 +9,7 @@ import com.budgetview.shared.gui.histochart.HistoDataset;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import javax.swing.*;
 import javax.swing.border.Border;

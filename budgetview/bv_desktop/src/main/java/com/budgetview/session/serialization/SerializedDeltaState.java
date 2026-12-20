@@ -1,6 +1,6 @@
 package com.budgetview.session.serialization;
 
-import org.globsframework.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.exceptions.InvalidData;
 
 public enum SerializedDeltaState {
   CREATED(0),

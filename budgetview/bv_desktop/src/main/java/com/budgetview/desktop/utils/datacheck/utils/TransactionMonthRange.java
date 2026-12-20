@@ -2,9 +2,9 @@ package com.budgetview.desktop.utils.datacheck.utils;
 
 import java.util.function.Predicate;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
 public class TransactionMonthRange implements GlobFunctor {
   int firstMonthForTransaction = Integer.MAX_VALUE;

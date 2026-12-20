@@ -8,8 +8,8 @@ import org.globsframework.gui.splits.layout.*;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.splits.utils.PropertySetter;
 import org.globsframework.gui.splits.utils.SplitsUtils;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,17 +1,17 @@
 package org.globsframework.sqlstreams.utils;
 
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.DefaultGlobRepository;
-import org.globsframework.model.repository.GlobIdGenerator;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.core.model.repository.GlobIdGenerator;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlSelectBuilder;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Constraint;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.collections.T3uples;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.collections.T3uples;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.util.ArrayList;
 import java.util.List;

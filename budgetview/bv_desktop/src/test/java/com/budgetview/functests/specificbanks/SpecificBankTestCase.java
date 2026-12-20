@@ -5,7 +5,7 @@ import com.budgetview.functests.utils.LoggedInFunctionalTestCase;
 import junit.framework.TestCase;
 import org.globsframework.utils.Files;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.io.File;
 import java.io.IOException;

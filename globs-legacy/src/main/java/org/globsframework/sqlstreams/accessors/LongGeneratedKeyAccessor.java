@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams.accessors;
 
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
-import org.globsframework.streams.accessors.LongAccessor;
+import org.globsframework.core.streams.accessors.LongAccessor;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

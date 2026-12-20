@@ -11,17 +11,17 @@ import com.budgetview.model.util.ClosedMonthRange;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.utils.Lang;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import static com.budgetview.desktop.model.SeriesStat.isSummaryForBudgetArea;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesTable {
 

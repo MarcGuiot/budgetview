@@ -1,10 +1,10 @@
 package com.budgetview.desktop.series.view;
 
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.exceptions.UnexpectedValue;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.exceptions.UnexpectedValue;
 
 import java.util.Comparator;
 

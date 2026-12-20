@@ -8,8 +8,8 @@ import org.eclipse.jetty.servlet.ServletContextHandler;
 import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.util.thread.QueuedThreadPool;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.servlet.http.HttpServlet;
 import java.io.File;

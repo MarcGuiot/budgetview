@@ -1,18 +1,18 @@
 package com.budgetview.analytics.utils;
 
 import org.globsframework.utils.Dates;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.DateField;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.DateField;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.joda.time.DateTime;
 
 import java.util.Date;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AnalyticsUtils {
 

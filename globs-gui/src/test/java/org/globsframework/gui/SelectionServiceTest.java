@@ -4,8 +4,8 @@ import junit.framework.TestCase;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.metamodel.DummyObject2;
-import org.globsframework.model.Glob;
-import org.globsframework.model.utils.GlobBuilder;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.utils.GlobBuilder;
 import org.globsframework.utils.TestUtils;
 
 import java.util.Arrays;

@@ -2,12 +2,12 @@ package com.budgetview.analytics.functors;
 
 import com.budgetview.analytics.model.WeekStats;
 import com.budgetview.analytics.utils.AnalyticsUtils;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.utils.GlobFunctor;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.utils.GlobFunctor;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class WeekRatiosFunctor implements GlobFunctor {
 

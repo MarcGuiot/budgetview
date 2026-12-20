@@ -1,15 +1,15 @@
 package com.budgetview.desktop.model;
 
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.KeyBuilder;
 import com.budgetview.model.Month;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.DefaultDouble;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.DefaultDouble;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.metamodel.fields.LinkField;
 
 public class SubSeriesStat {
   public static GlobType TYPE;
@@ -27,7 +27,7 @@ public class SubSeriesStat {
     TypeLoader.init(SubSeriesStat.class, "subSeriesStat");
   }
 
-  public static org.globsframework.model.Key createKey(Integer subSeriesId, Integer month) {
+  public static org.globsframework.core.model.Key createKey(Integer subSeriesId, Integer month) {
     return KeyBuilder.create(SUB_SERIES, subSeriesId,
                                                MONTH, month);
   }

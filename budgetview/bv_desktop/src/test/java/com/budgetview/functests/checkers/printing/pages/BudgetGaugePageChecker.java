@@ -6,7 +6,7 @@ import com.budgetview.desktop.printing.utils.BlockMultiColumnsPage;
 import com.budgetview.desktop.printing.utils.EmptyBlock;
 import com.budgetview.desktop.printing.utils.PageBlock;
 import junit.framework.Assert;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.util.List;
 

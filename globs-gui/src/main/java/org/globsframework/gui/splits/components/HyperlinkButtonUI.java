@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.components;
 
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;

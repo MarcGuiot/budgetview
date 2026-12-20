@@ -1,6 +1,6 @@
 package com.budgetview.desktop.utils.datacheck;
 
-import org.globsframework.utils.exceptions.ExceptionHandler;
+import org.globsframework.core.utils.exceptions.ExceptionHandler;
 
 public class DataCheckExceptionHandler implements ExceptionHandler {
 

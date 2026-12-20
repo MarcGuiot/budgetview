@@ -4,12 +4,12 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.util.AmountMap;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class PlannedTransactionCreationTriggerTest extends PicsouTriggerTestCase {
 

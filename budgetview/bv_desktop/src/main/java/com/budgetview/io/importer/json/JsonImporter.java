@@ -9,24 +9,24 @@ import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.model.DefaultSeries;
 import org.globsframework.json.JsonGlobFormat;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.Files;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.OperationCancelled;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
 import org.json.JSONObject;
 
 import java.awt.*;
 import java.io.IOException;
 import java.text.ParseException;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.and;
-import static org.globsframework.model.utils.GlobMatchers.fieldEqualsIgnoreCase;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.and;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEqualsIgnoreCase;
 
 public class JsonImporter implements AccountFileImporter {
 

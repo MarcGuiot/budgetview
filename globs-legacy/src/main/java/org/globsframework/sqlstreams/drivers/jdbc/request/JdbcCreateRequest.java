@@ -1,10 +1,10 @@
 package org.globsframework.sqlstreams.drivers.jdbc.request;
 
 import org.globsframework.utils.Dates;
-import org.globsframework.metamodel.Field;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.FieldValues;
+import org.globsframework.core.metamodel.fields.Field;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.FieldValues;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlCreateRequest;
 import org.globsframework.sqlstreams.drivers.jdbc.JdbcConnection;
@@ -14,9 +14,9 @@ import org.globsframework.sqlstreams.drivers.jdbc.impl.SqlValueFieldVisitor;
 import org.globsframework.sqlstreams.exceptions.GlobsSqlException;
 import org.globsframework.sqlstreams.utils.PrettyWriter;
 import org.globsframework.sqlstreams.utils.StringPrettyWriter;
-import org.globsframework.streams.accessors.Accessor;
-import org.globsframework.utils.collections.Pair;
-import org.globsframework.utils.exceptions.UnexpectedApplicationState;
+import org.globsframework.core.streams.accessors.Accessor;
+import org.globsframework.core.utils.collections.Pair;
+import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.styles;
 
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,19 +1,20 @@
 package com.budgetview.triggers.projects;
 
+import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.model.util.ClosedMonthRange;
 import com.budgetview.shared.utils.Amounts;
-import org.globsframework.model.*;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Utils;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.isFalse;
-import static org.globsframework.model.utils.GlobMatchers.linkedTo;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.isFalse;
+import static org.globsframework.core.model.utils.GlobMatchers.linkedTo;
 
 public class ProjectItemToSeriesBudgetTrigger extends AbstractChangeSetListener {
 

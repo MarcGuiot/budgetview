@@ -2,10 +2,10 @@ package com.budgetview.desktop.projects.itemedition;
 
 import com.budgetview.desktop.projects.ProjectItemPanel;
 import com.budgetview.model.ProjectItemType;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import javax.swing.*;
 

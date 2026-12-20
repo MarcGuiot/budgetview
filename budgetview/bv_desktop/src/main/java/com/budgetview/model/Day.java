@@ -2,11 +2,11 @@ package com.budgetview.model;
 
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.util.TypeLoader;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.annotations.Key;
-import org.globsframework.metamodel.annotations.Target;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.metamodel.fields.LinkField;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.annotations.Key;
+import org.globsframework.core.metamodel.annotations.Target;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.metamodel.fields.LinkField;
 
 public class Day {
   public static GlobType TYPE;
@@ -22,7 +22,7 @@ public class Day {
     TypeLoader.init(Day.class, "day");
   }
 
-  public static String getFullLabel(org.globsframework.model.Key dayKey) {
+  public static String getFullLabel(org.globsframework.core.model.Key dayKey) {
     int month = dayKey.get(Day.MONTH);
     int day = dayKey.get(Day.DAY);
     return Formatting.getFullLabel(month, day);

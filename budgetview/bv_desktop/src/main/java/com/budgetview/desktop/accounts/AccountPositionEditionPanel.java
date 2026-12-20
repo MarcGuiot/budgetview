@@ -13,12 +13,12 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.editors.GlobNumericEditor;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.metamodel.fields.DoubleField;
-import org.globsframework.model.Glob;
+import org.globsframework.core.metamodel.fields.DoubleField;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 

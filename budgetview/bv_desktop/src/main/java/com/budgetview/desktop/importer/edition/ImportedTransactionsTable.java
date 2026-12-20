@@ -8,14 +8,14 @@ import com.budgetview.model.ImportedTransaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.gui.views.utils.LabelCustomizers;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.DefaultDirectory;
 
 import javax.swing.*;
 
 import static org.globsframework.gui.views.utils.LabelCustomizers.chain;
 import static org.globsframework.gui.views.utils.LabelCustomizers.fontSize;
-import static org.globsframework.model.utils.GlobMatchers.isNotTrue;
+import static org.globsframework.core.model.utils.GlobMatchers.isNotTrue;
 
 public class ImportedTransactionsTable {
   private JTable transactionTable;

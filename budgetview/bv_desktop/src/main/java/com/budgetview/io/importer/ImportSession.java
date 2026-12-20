@@ -1,5 +1,7 @@
 package com.budgetview.io.importer;
 
+import org.globsframework.model.*;
+import org.globsframework.model.utils.*;
 import org.globsframework.utils.Dates;
 import java.util.function.Predicate;
 import com.budgetview.desktop.accounts.utils.MonthDay;
@@ -13,24 +15,24 @@ import com.budgetview.bank.BankPluginService;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.AccountType;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.StringField;
-import org.globsframework.model.*;
-import org.globsframework.model.delta.DefaultChangeSet;
-import org.globsframework.model.delta.MutableChangeSet;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.model.utils.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.StringField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.delta.DefaultChangeSet;
+import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.model.utils.*;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Ref;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidData;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.OperationCancelled;
-import org.globsframework.utils.exceptions.TruncatedFile;
+import org.globsframework.core.utils.Ref;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
+import org.globsframework.core.utils.exceptions.TruncatedFile;
 
 import java.awt.*;
 import java.io.ByteArrayOutputStream;
@@ -43,9 +45,9 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.contained;
-import static org.globsframework.model.utils.GlobMatchers.fieldEquals;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.contained;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 
 public class ImportSession {
   private GlobRepository referenceRepository;

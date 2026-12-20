@@ -2,9 +2,9 @@ package com.budgetview.session.states.impl;
 
 import com.budgetview.client.exceptions.InvalidActionForState;
 import com.budgetview.session.states.*;
-import org.globsframework.utils.exceptions.InvalidData;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.exceptions.InvalidData;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Arrays;
 

@@ -9,7 +9,7 @@ import org.apache.http.StatusLine;
 import org.apache.http.client.fluent.Form;
 import org.apache.http.client.fluent.Request;
 import org.apache.log4j.Logger;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 import org.json.JSONObject;
 
 import java.io.IOException;

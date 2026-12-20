@@ -1,7 +1,7 @@
 package org.globsframework.gui.splits.layout;
 
 import org.globsframework.gui.splits.exceptions.SplitsException;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import java.awt.*;
 

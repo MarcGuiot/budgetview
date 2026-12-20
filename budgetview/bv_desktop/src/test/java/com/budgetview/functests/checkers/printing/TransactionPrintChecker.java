@@ -7,7 +7,7 @@ import com.budgetview.desktop.printing.transactions.TransactionsReport;
 import com.budgetview.desktop.printing.utils.BlockColumnPage;
 import com.budgetview.desktop.printing.utils.PageBlock;
 import junit.framework.Assert;
-import org.globsframework.utils.TablePrinter;
+import org.globsframework.core.utils.TablePrinter;
 
 import java.awt.print.PageFormat;
 import java.awt.print.Paper;

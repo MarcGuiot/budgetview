@@ -2,7 +2,7 @@ package org.globsframework.sqlstreams.accessors;
 
 import org.globsframework.utils.Dates;
 import java.time.LocalDate;
-import org.globsframework.streams.accessors.DateAccessor;
+import org.globsframework.core.streams.accessors.DateAccessor;
 
 import java.util.Date;
 

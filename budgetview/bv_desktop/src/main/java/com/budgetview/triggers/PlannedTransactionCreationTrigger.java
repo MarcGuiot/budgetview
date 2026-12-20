@@ -1,21 +1,22 @@
 package com.budgetview.triggers;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.model.SeriesShape;
 import com.budgetview.model.*;
 import com.budgetview.model.util.AmountMap;
 import com.budgetview.shared.utils.Amounts;
 import com.budgetview.triggers.utils.SeriesAndMonths;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Utils;
+import org.globsframework.core.utils.Utils;
 
 import java.util.*;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class PlannedTransactionCreationTrigger implements ChangeSetListener {
 

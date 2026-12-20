@@ -2,9 +2,9 @@ package com.budgetview.analytics.parsing;
 
 import org.globsframework.utils.Dates;
 import com.budgetview.analytics.model.*;
-import org.globsframework.model.FieldValuesBuilder;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.model.FieldValuesBuilder;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.io.BufferedReader;
 import java.io.Reader;
@@ -14,7 +14,7 @@ import java.util.Date;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class LogParser {
 

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.categorization.CategorizationSelector;
 import com.budgetview.desktop.categorization.utils.FilteredRepeats;
 import com.budgetview.desktop.components.dialogs.MessageDialog;
@@ -12,14 +13,14 @@ import com.budgetview.model.Transaction;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.*;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.*;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class CreateSeriesActionFactory {
 

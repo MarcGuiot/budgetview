@@ -6,9 +6,9 @@ import com.budgetview.server.cloud.utils.SubscriptionCheckFailed;
 import com.budgetview.shared.cloud.CloudConstants;
 import com.budgetview.shared.cloud.budgea.BudgeaAPI;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.directory.Directory;
 import org.json.JSONWriter;
 
 import javax.servlet.ServletException;

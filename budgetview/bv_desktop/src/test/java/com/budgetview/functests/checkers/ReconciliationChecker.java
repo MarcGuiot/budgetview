@@ -2,7 +2,7 @@ package com.budgetview.functests.checkers;
 
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.uispec4j.Panel;
 import org.uispec4j.Table;
 import org.uispec4j.TableCellValueConverter;

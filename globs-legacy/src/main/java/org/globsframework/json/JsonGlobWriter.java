@@ -1,7 +1,7 @@
 package org.globsframework.json;
 
-import org.globsframework.metamodel.fields.*;
-import org.globsframework.model.FieldValues;
+import org.globsframework.core.metamodel.fields.*;
+import org.globsframework.core.model.FieldValues;
 import org.json.JSONWriter;
 
 import java.io.Writer;

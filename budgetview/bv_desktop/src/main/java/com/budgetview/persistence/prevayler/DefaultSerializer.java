@@ -1,6 +1,6 @@
 package com.budgetview.persistence.prevayler;
 
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.prevayler.foundation.serialization.Serializer;
 
 import java.io.IOException;

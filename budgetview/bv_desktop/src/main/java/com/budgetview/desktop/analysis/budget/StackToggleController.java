@@ -3,9 +3,9 @@ package com.budgetview.desktop.analysis.budget;
 import com.budgetview.desktop.analysis.utils.SeriesWrapperSelection;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

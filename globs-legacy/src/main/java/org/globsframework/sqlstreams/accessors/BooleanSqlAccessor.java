@@ -1,7 +1,7 @@
 package org.globsframework.sqlstreams.accessors;
 
 import org.globsframework.sqlstreams.drivers.jdbc.SqlGlobStream;
-import org.globsframework.streams.accessors.BooleanAccessor;
+import org.globsframework.core.streams.accessors.BooleanAccessor;
 
 public class BooleanSqlAccessor extends SqlAccessor implements BooleanAccessor {
   private boolean cachedValue;

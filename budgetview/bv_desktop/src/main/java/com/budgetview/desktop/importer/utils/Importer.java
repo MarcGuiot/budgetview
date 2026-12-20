@@ -5,10 +5,10 @@ import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.triggers.AutomaticSeriesBudgetTrigger;
 import com.budgetview.triggers.SeriesBudgetTrigger;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.repository.LocalGlobRepository;
-import org.globsframework.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
 
 public class Importer {
   public static LocalGlobRepository loadLocalRepository(GlobRepository repository) {

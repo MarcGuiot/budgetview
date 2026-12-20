@@ -1,16 +1,17 @@
 package com.budgetview.desktop.utils.dev;
 
+import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
 import com.budgetview.desktop.accounts.utils.AccountMatchers;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.Account;
 import com.budgetview.model.AccountPositionError;
-import org.globsframework.model.*;
+import org.globsframework.core.model.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class AddAccountErrorAction extends AbstractAction {
 

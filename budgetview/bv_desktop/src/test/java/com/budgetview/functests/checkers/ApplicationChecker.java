@@ -5,7 +5,7 @@ import com.budgetview.functests.checkers.utils.DummyPrinterService;
 import com.budgetview.desktop.Application;
 import com.budgetview.desktop.printing.PrinterService;
 import junit.framework.Assert;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 import org.uispec4j.Trigger;
 import org.uispec4j.Window;
 import org.uispec4j.interception.WindowInterceptor;

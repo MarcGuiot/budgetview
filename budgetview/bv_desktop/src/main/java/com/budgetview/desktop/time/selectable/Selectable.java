@@ -1,6 +1,6 @@
 package com.budgetview.desktop.time.selectable;
 
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import java.util.Collection;
 

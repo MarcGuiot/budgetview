@@ -3,9 +3,9 @@ package com.budgetview.io.importer;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.io.importer.utils.TypedInputStream;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.exceptions.InvalidFormat;
-import org.globsframework.utils.exceptions.OperationCancelled;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.exceptions.OperationCancelled;
 
 import java.awt.*;
 import java.io.IOException;

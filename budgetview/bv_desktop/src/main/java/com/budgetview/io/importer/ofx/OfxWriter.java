@@ -1,7 +1,7 @@
 package com.budgetview.io.importer.ofx;
 
 import org.globsframework.model.format.Formats;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.utils.Strings;
 
 import java.io.IOException;
 import java.io.Writer;

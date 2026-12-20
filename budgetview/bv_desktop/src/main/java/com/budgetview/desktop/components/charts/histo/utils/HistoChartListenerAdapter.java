@@ -3,7 +3,7 @@ package com.budgetview.desktop.components.charts.histo.utils;
 import com.budgetview.desktop.components.charts.histo.HistoChartListener;
 import com.budgetview.desktop.components.charts.histo.HistoRollover;
 import com.budgetview.desktop.components.charts.histo.HistoSelection;
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.awt.*;
 import java.util.Set;

@@ -4,7 +4,7 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.repeat.RepeatHandler;
 import org.globsframework.gui.splits.styles.StyleContext;
 import org.globsframework.utils.Functor;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkListener;

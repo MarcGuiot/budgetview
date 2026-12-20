@@ -4,18 +4,18 @@ import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.AccountWeather;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.*;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.Key;
-import org.globsframework.model.KeyBuilder;
-import org.globsframework.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.Key;
+import org.globsframework.core.model.KeyBuilder;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
 
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class AccountDeletionTrigger extends DefaultChangeSetListener {
   public void globsChanged(ChangeSet changeSet, GlobRepository repository) {

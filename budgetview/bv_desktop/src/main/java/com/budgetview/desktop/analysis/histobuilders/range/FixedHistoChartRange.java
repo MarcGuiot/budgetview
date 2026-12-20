@@ -1,7 +1,7 @@
 package com.budgetview.desktop.analysis.histobuilders.range;
 
 import com.budgetview.model.util.ClosedMonthRange;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
 import java.util.List;
 

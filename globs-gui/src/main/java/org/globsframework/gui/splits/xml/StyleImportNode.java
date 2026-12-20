@@ -9,8 +9,8 @@ import org.globsframework.gui.splits.ui.UIService;
 import org.globsframework.gui.splits.impl.DefaultSplitsContext;
 import org.globsframework.gui.splits.splitters.DefaultSplitterFactory;
 import org.globsframework.utils.Files;
-import org.globsframework.utils.directory.DefaultDirectory;
-import org.globsframework.utils.exceptions.ItemNotFound;
+import org.globsframework.core.directory.DefaultDirectory;
+import org.globsframework.core.utils.exceptions.ItemNotFound;
 
 import java.io.InputStreamReader;
 import java.io.File;

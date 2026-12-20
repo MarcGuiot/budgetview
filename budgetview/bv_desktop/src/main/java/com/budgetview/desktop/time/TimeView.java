@@ -2,8 +2,8 @@ package com.budgetview.desktop.time;
 
 import com.budgetview.desktop.View;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 public class TimeView extends View {
   private TimeViewPanel viewPanel;

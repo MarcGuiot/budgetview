@@ -4,14 +4,14 @@ import org.globsframework.model.GlobList;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.*;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.format.GlobPrinter;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.model.format.GlobPrinter;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-import static org.globsframework.model.utils.GlobMatchers.isNull;
+import static org.globsframework.core.model.utils.GlobMatchers.isNull;
 
 public class DumpRepositoryAction extends AbstractAction {
 

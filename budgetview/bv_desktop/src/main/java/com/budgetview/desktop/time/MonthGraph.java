@@ -7,7 +7,7 @@ import com.budgetview.desktop.time.selectable.TransformationAdapter;
 import com.budgetview.desktop.time.utils.MonthFontMetricInfo;
 import com.budgetview.desktop.time.utils.TimeViewColors;
 import com.budgetview.model.Month;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import java.awt.*;
 import java.awt.geom.Rectangle2D;

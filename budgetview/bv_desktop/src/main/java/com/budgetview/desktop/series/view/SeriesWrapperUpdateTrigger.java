@@ -1,22 +1,23 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.SubSeries;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.*;
-import org.globsframework.model.format.GlobPrinter;
-import org.globsframework.model.utils.DefaultChangeSetVisitor;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.metamodel.fields.IntegerField;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.format.GlobPrinter;
+import org.globsframework.core.model.utils.DefaultChangeSetVisitor;
 import org.globsframework.utils.Log;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-import static org.globsframework.model.FieldValue.value;
-import static org.globsframework.model.utils.GlobMatchers.*;
+import static org.globsframework.core.model.FieldValue.value;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesWrapperUpdateTrigger implements ChangeSetListener {
 

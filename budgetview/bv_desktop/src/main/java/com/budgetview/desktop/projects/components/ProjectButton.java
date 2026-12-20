@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects.components;
 
+import org.globsframework.model.*;
 import com.budgetview.desktop.components.charts.Gauge;
 import com.budgetview.desktop.components.charts.SimpleGaugeView;
 import com.budgetview.desktop.description.Formatting;
@@ -13,10 +14,10 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.gui.utils.PopupMenuFactory;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 import org.globsframework.utils.collections.Range;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.*;

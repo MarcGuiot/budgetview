@@ -1,8 +1,8 @@
 package org.globsframework.support;
 
 import org.globsframework.utils.Dates;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;

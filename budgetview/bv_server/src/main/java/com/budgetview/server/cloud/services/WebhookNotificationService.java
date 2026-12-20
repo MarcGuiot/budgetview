@@ -5,13 +5,13 @@ import com.budgetview.server.cloud.model.ProviderConnection;
 import com.budgetview.server.license.mail.Mailer;
 import com.budgetview.shared.model.Provider;
 import org.apache.log4j.Logger;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.sqlstreams.GlobsDatabase;
 import org.globsframework.sqlstreams.SqlConnection;
 import org.globsframework.sqlstreams.constraints.Where;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.GlobsException;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.GlobsException;
 
 import javax.mail.MessagingException;
 import java.security.InvalidParameterException;

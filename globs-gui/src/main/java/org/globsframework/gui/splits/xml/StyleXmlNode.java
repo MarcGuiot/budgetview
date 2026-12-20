@@ -6,8 +6,8 @@ import org.globsframework.gui.splits.SplitsContext;
 import org.globsframework.gui.splits.SplitProperties;
 import org.globsframework.gui.splits.styles.Selector;
 import org.globsframework.gui.splits.styles.StyleContext;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidFormat;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidFormat;
 import org.xml.sax.Attributes;
 
 public class StyleXmlNode extends DefaultXmlNode {

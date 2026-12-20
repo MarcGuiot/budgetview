@@ -1,10 +1,10 @@
 package com.budgetview.desktop.notifications;
 
 import org.globsframework.utils.Dates;
-import org.globsframework.metamodel.fields.BooleanField;
-import org.globsframework.metamodel.fields.DateField;
-import org.globsframework.model.Glob;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.metamodel.fields.BooleanField;
+import org.globsframework.core.metamodel.fields.DateField;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.model.GlobRepository;
 
 import java.util.Date;
 

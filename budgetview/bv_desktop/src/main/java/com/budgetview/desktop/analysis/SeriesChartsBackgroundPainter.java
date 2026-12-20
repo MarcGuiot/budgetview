@@ -3,7 +3,7 @@ package com.budgetview.desktop.analysis;
 import org.globsframework.gui.splits.painters.Paintable;
 import org.globsframework.gui.splits.painters.Painter;
 import org.globsframework.gui.views.CellPainter;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 
 import java.awt.*;
 

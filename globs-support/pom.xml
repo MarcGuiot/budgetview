@@ -5,10 +5,10 @@
   <packaging>jar</packaging>
   <version>1.0</version>
   <name>Globs - utilitaires gardés par BudgetView</name>
-  <!-- Ce que BudgetView garde de Globs, ou ajoute, au-dessus du cœur (étude de migration, lot 3) :
-       les remplaçants des API absentes du Globs public (org.globsframework.support), et les classes du
-       cœur interne sans équivalent public que BudgetView conserve. Dépend du cœur seulement, pour compiler
-       demain contre org.globsframework:globs. -->
+  <!-- Ce que BudgetView garde de Globs, ou ajoute, au-dessus du Globs public : les remplaçants des API
+       absentes (org.globsframework.support) et les classes de l'ancienne copie interne sans équivalent
+       public, sous leur nom d'origine (scripts/globs-migration/kept-classes.txt). Ses tests embarquent
+       les utilitaires de test de l'ancienne copie (DummyObject, GlobChecker…), publiés en test-jar. -->
 
   <build>
     <plugins>
@@ -19,6 +19,18 @@
         <configuration>
           <release>21</release>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.0.2</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -35,18 +47,38 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.budgetview</groupId>
-      <artifactId>globs-internal</artifactId>
-      <version>1.0</version>
+      <groupId>org.globsframework</groupId>
+      <artifactId>globs</artifactId>
+      <version>5.16.0</version>
+    </dependency>
+    <!-- Dépendances de la copie interne de Globs, reprises pour les classes gardées (xml, journalisation). -->
+    <dependency>
+      <groupId>org</groupId>
+      <artifactId>saxstack</artifactId>
+      <version>2.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-log4j12</artifactId>
+      <version>1.7.21</version>
+    </dependency>
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.17</version>
+    </dependency>
+    <dependency>
+      <groupId>xerces</groupId>
+      <artifactId>xercesImpl</artifactId>
+      <version>2.11.0</version>
     </dependency>
 
     <!-- For tests only -->
 
     <dependency>
-      <groupId>com.budgetview</groupId>
-      <artifactId>globs-internal</artifactId>
-      <version>1.0</version>
-      <type>test-jar</type>
+      <groupId>org.uispec4j</groupId>
+      <artifactId>uispec4j</artifactId>
+      <version>2.3-SNAPSHOT</version>
       <scope>test</scope>
     </dependency>
     <dependency>

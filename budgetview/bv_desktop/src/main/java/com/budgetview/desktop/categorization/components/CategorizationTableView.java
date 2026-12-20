@@ -1,5 +1,7 @@
 package com.budgetview.desktop.categorization.components;
 
+import org.globsframework.model.*;
+import org.globsframework.model.utils.*;
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.View;
@@ -40,15 +42,15 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.gui.views.LabelCustomizer;
 import org.globsframework.gui.views.utils.LabelCustomizers;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.model.utils.*;
+import org.globsframework.core.model.utils.*;
 import org.globsframework.utils.Log;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.Utils;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.Utils;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.event.TableModelListener;
@@ -61,8 +63,8 @@ import java.io.IOException;
 import java.util.*;
 
 import static org.globsframework.gui.views.utils.LabelCustomizers.*;
-import static org.globsframework.model.utils.GlobMatchers.and;
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.and;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class CategorizationTableView extends View implements TableView, Filterable, ColorChangeListener {
 

@@ -3,12 +3,12 @@ package com.budgetview.desktop.upgrade.triggers;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
-import org.globsframework.model.FieldValue;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.FieldValue;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 public class BindTransactionsToSeries implements PostProcessor.Functor {
 

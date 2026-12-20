@@ -7,8 +7,8 @@ import org.globsframework.sqlstreams.SqlRequest;
 import org.globsframework.sqlstreams.constraints.Where;
 import org.globsframework.sqlstreams.drivers.jdbc.JdbcGlobsDatabase;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.Glob;
-import org.globsframework.utils.collections.MultiMap;
+import org.globsframework.core.model.Glob;
+import org.globsframework.core.utils.collections.MultiMap;
 import com.budgetview.server.license.servlet.NewUserServlet;
 
 import java.io.BufferedReader;

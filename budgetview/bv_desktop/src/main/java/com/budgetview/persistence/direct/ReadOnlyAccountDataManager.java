@@ -5,12 +5,12 @@ import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
 import com.budgetview.session.serialization.SerializedGlob;
-import org.globsframework.utils.collections.MapOfMaps;
-import org.globsframework.utils.collections.MultiMap;
-import org.globsframework.utils.serialization.SerializedInput;
-import org.globsframework.utils.serialization.SerializedInputOutputFactory;
-import org.globsframework.utils.serialization.SerializedOutput;
-import org.globsframework.utils.serialization.YANBuffereInputStream;
+import org.globsframework.core.utils.collections.MapOfMaps;
+import org.globsframework.core.utils.collections.MultiMap;
+import org.globsframework.core.utils.serialization.SerializedInput;
+import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
+import org.globsframework.core.utils.serialization.SerializedOutput;
+import org.globsframework.core.utils.serialization.YANBuffereInputStream;
 
 import java.io.*;
 import java.util.List;

@@ -1,10 +1,10 @@
 package com.budgetview.server.config;
 
 import org.globsframework.utils.Files;
-import org.globsframework.utils.Strings;
-import org.globsframework.utils.exceptions.InvalidParameter;
-import org.globsframework.utils.exceptions.OperationDenied;
-import org.globsframework.utils.exceptions.ResourceAccessFailed;
+import org.globsframework.core.utils.Strings;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.OperationDenied;
+import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import java.io.Console;
 import java.util.Properties;

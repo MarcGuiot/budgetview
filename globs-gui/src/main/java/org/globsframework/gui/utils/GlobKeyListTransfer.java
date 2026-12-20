@@ -1,6 +1,6 @@
 package org.globsframework.gui.utils;
 
-import org.globsframework.model.Key;
+import org.globsframework.core.model.Key;
 
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.Transferable;

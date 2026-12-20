@@ -24,13 +24,13 @@ import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.gui.utils.TableUtils;
 import org.globsframework.gui.views.CellPainter;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.model.ChangeSet;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.ChangeSet;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
+import org.globsframework.core.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifiers;
-import org.globsframework.model.utils.DefaultChangeSetListener;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import javax.swing.table.TableColumn;
@@ -41,8 +41,8 @@ import java.awt.event.KeyEvent;
 import java.util.*;
 import java.util.List;
 
-import static org.globsframework.model.utils.GlobMatchers.*;
-import static org.globsframework.utils.Utils.intRange;
+import static org.globsframework.core.model.utils.GlobMatchers.*;
+import static org.globsframework.core.utils.Utils.intRange;
 
 public class SeriesEvolutionTableView extends View {
 

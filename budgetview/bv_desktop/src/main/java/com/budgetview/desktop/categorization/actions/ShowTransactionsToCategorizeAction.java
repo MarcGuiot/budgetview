@@ -4,14 +4,14 @@ import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.model.Month;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.Set;
 
-import static org.globsframework.model.utils.GlobMatchers.fieldIn;
+import static org.globsframework.core.model.utils.GlobMatchers.fieldIn;
 
 public class ShowTransactionsToCategorizeAction extends AbstractAction {
 

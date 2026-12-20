@@ -3,8 +3,8 @@ package org.globsframework.gui.splits.utils;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.gui.splits.impl.DefaultSplitsContext;
 import org.globsframework.gui.splits.SplitsContext;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.directory.DefaultDirectory;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.directory.DefaultDirectory;
 import org.uispec4j.UISpecTestCase;
 
 import javax.swing.border.*;

@@ -1,11 +1,12 @@
 package com.budgetview.desktop.transactions.creation;
 
+import org.globsframework.model.*;
 import com.budgetview.model.Transaction;
 import com.jidesoft.swing.Searchable;
-import org.globsframework.metamodel.GlobType;
-import org.globsframework.model.*;
-import org.globsframework.model.utils.GlobMatchers;
-import org.globsframework.utils.Strings;
+import org.globsframework.core.metamodel.GlobType;
+import org.globsframework.core.model.*;
+import org.globsframework.core.model.utils.GlobMatchers;
+import org.globsframework.core.utils.Strings;
 
 import javax.swing.*;
 import java.util.*;

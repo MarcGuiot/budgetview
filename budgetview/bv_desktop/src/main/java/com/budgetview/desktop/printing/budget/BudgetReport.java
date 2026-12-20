@@ -7,9 +7,9 @@ import com.budgetview.desktop.printing.budget.overview.BudgetOverviewPage;
 import com.budgetview.desktop.printing.budget.tables.SeriesTable;
 import com.budgetview.desktop.printing.budget.tables.SeriesTablePage;
 import com.budgetview.model.util.ClosedMonthRange;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.utils.directory.Directory;
-import org.globsframework.utils.exceptions.InvalidState;
+import org.globsframework.core.model.GlobRepository;
+import org.globsframework.core.directory.Directory;
+import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.awt.print.PageFormat;
 import java.awt.print.Paper;
