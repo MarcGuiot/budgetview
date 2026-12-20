@@ -1,12 +1,12 @@
 package com.budgetview.desktop.series.view;
 
+import org.globsframework.support.ConstantGlobs;
 import org.globsframework.model.KeyBuilder;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.Glob;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.ItemNotFound;
 
@@ -34,8 +34,8 @@ public enum SeriesWrapperType implements GlobConstantContainer {
     TypeLoader.init(SeriesWrapperType.class, "SeriesWrapperType");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(SeriesWrapperType.TYPE, value(SeriesWrapperType.ID, id));
+  public Glob getGlob() {
+    return ConstantGlobs.create(SeriesWrapperType.TYPE, value(SeriesWrapperType.ID, id));
   }
 
   public Integer getId() {

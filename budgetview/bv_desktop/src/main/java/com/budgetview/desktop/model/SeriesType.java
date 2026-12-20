@@ -1,5 +1,6 @@
 package com.budgetview.desktop.model;
 
+import org.globsframework.support.ConstantGlobs;
 import com.budgetview.model.Series;
 import com.budgetview.model.SeriesGroup;
 import com.budgetview.model.util.TypeLoader;
@@ -7,7 +8,6 @@ import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.Glob;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.InvalidData;
 import org.globsframework.utils.exceptions.InvalidParameter;
@@ -35,8 +35,8 @@ public enum   SeriesType implements GlobConstantContainer {
     this.targetType = targetType;
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(SeriesType.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(SeriesType.TYPE,
                             value(SeriesType.ID, id));
   }
 

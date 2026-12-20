@@ -1,11 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.model.Glob;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.InvalidParameter;
 
@@ -42,8 +42,8 @@ public enum ColorTheme implements GlobConstantContainer {
     TypeLoader.init(ColorTheme.class, "colorTheme");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(ColorTheme.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(ColorTheme.TYPE,
                             value(ColorTheme.ID, id));
   }
 

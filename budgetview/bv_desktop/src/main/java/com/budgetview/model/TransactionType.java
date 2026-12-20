@@ -1,5 +1,6 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -7,7 +8,6 @@ import org.globsframework.metamodel.annotations.NamingField;
 import org.globsframework.metamodel.fields.IntegerField;
 import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.model.Glob;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.Utils;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -58,7 +58,7 @@ public enum TransactionType implements GlobConstantContainer {
     return transactionType.id;
   }
 
-  private ReadOnlyGlob glob;
+  private Glob glob;
   private final int id;
   private String name;
 
@@ -75,9 +75,9 @@ public enum TransactionType implements GlobConstantContainer {
     return name.toLowerCase();
   }
 
-  public ReadOnlyGlob getGlob() {
+  public Glob getGlob() {
     if (glob == null) {
-      glob = new ReadOnlyGlob(TYPE,
+      glob = ConstantGlobs.create(TYPE,
                               value(ID, id),
                               value(NAME, getName()));
     }

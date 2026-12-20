@@ -1,5 +1,7 @@
 package com.budgetview.shared.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import org.globsframework.model.KeyBuilder;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
@@ -9,7 +11,6 @@ import org.globsframework.metamodel.fields.StringField;
 import org.globsframework.metamodel.utils.GlobTypeLoader;
 import org.globsframework.model.GlobList;
 import org.globsframework.model.ReadOnlyGlobRepository;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.Strings;
 import org.globsframework.utils.exceptions.ItemNotFound;
@@ -65,8 +66,8 @@ public enum BudgetArea implements GlobConstantContainer {
     GlobTypeLoader.init(BudgetArea.class, "budgetArea");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(BudgetArea.TYPE,
+  public Glob getGlob() {
+    return ConstantGlobs.create(BudgetArea.TYPE,
                             value(BudgetArea.ID, id),
                             value(BudgetArea.NAME, getName()));
   }

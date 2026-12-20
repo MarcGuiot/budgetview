@@ -1,10 +1,11 @@
 package com.budgetview.model;
 
+import org.globsframework.support.ConstantGlobs;
+import org.globsframework.model.Glob;
 import com.budgetview.model.util.TypeLoader;
 import org.globsframework.metamodel.GlobType;
 import org.globsframework.metamodel.annotations.Key;
 import org.globsframework.metamodel.fields.IntegerField;
-import org.globsframework.model.impl.ReadOnlyGlob;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.utils.exceptions.ItemNotFound;
 
@@ -34,8 +35,8 @@ public enum SeriesOrder implements GlobConstantContainer {
     TypeLoader.init(SeriesOrder.class, "seriesOrder");
   }
 
-  public ReadOnlyGlob getGlob() {
-    return new ReadOnlyGlob(SeriesOrder.TYPE, value(SeriesOrder.ID, id));
+  public Glob getGlob() {
+    return ConstantGlobs.create(SeriesOrder.TYPE, value(SeriesOrder.ID, id));
   }
 
   public boolean isAscending() {
