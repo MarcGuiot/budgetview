@@ -1,4 +1,5 @@
 package com.budgetview.desktop.series.view;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;

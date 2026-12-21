@@ -4,7 +4,7 @@ import org.globsframework.core.model.utils.*;
 import java.util.function.Predicate;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.util.*;
 

@@ -12,8 +12,8 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.GuiUtils;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.core.directory.Directory;
 

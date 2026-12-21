@@ -1,6 +1,6 @@
 package com.budgetview.desktop.transactions.columns;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.splits.ImageLocator;

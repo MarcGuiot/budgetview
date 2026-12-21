@@ -5,7 +5,7 @@ import org.globsframework.gui.GuiTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.model.DummyChangeSetListener;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import static org.globsframework.core.model.KeyBuilder.newKey;
 import org.uispec4j.UISpec4J;

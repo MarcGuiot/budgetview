@@ -6,7 +6,7 @@ import com.budgetview.desktop.undo.UndoRedoService;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.cloud.CloudSubscriptionStatus;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.Log;

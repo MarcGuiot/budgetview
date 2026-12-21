@@ -1,11 +1,12 @@
 package com.budgetview.desktop.utils.dev;
 
+import org.globsframework.ui.model.format.GlobRepositoryPrinter;
 import org.globsframework.model.GlobList;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.*;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.format.GlobPrinter;
 
 import javax.swing.*;
@@ -32,7 +33,7 @@ public class DumpRepositoryAction extends AbstractAction {
 
     GlobPrinter.print(GlobList.of(repository.getAll(Transaction.TYPE, isNull(Transaction.IMPORT))));
 
-    GlobPrinter.init(repository)
+    GlobRepositoryPrinter.init(repository)
       .showOnly(types)
 //      .setTextFilters("Voyage", "142")
       .showFields(Account.TYPE, Account.ID, Account.NAME, Account.NUMBER, Account.ACCOUNT_TYPE, Account.LAST_IMPORT_POSITION, Account.POSITION_DATE)

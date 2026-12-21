@@ -7,7 +7,7 @@ import com.budgetview.desktop.startup.components.OpenRequestManager;
 import com.budgetview.model.SignpostStatus;
 import com.budgetview.model.User;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

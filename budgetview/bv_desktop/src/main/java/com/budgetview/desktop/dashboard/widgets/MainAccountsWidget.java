@@ -8,7 +8,7 @@ import com.budgetview.desktop.model.Card;
 import com.budgetview.desktop.model.DashboardStat;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 public class MainAccountsWidget extends DashboardWidget {

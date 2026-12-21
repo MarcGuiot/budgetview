@@ -12,8 +12,8 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.DefaultGlobRepository;
 import org.globsframework.core.directory.DefaultDirectory;
 import org.globsframework.core.directory.Directory;
 

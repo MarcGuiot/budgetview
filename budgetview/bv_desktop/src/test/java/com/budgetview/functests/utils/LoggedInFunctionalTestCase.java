@@ -13,7 +13,7 @@ import com.budgetview.functests.checkers.printing.PrinterChecker;
 import com.budgetview.model.SignpostStatus;
 import com.budgetview.model.initial.DefaultSeriesFactory;
 import com.budgetview.shared.license.LicenseConstants;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Dates;
 import org.uispec4j.UISpecAdapter;
 import org.uispec4j.Window;

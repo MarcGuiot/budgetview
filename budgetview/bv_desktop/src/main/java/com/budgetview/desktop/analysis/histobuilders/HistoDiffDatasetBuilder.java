@@ -7,7 +7,7 @@ import com.budgetview.desktop.components.charts.histo.diff.HistoDiffDataset;
 import com.budgetview.desktop.components.charts.histo.diff.HistoDiffLegendPanel;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 import javax.swing.*;

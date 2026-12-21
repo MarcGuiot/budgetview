@@ -1,10 +1,10 @@
 package com.budgetview.client;
 
+import org.globsframework.support.SerializedByteArrayOutput;
 import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.session.serialization.SerializedGlob;
 import junit.framework.TestCase;
 import org.globsframework.core.utils.collections.MapOfMaps;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 
 public class SerializableGlobSerializerTest extends TestCase {
 

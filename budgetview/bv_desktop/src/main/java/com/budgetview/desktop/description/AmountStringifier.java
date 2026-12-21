@@ -4,7 +4,7 @@ import com.budgetview.desktop.description.stringifiers.ForcedPlusGlobListStringi
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.format.GlobListStringifiers;
 import org.globsframework.model.format.GlobStringifier;

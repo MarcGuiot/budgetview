@@ -4,7 +4,7 @@ import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.ui.model.ReadOnlyGlobRepository;
 import org.globsframework.support.GlobExistence;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.CopyOnWriteMultiMap;

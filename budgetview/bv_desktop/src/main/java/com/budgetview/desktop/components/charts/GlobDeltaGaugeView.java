@@ -1,4 +1,5 @@
 package com.budgetview.desktop.components.charts;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.description.Formatting;

@@ -3,7 +3,7 @@ package com.budgetview.desktop.categorization.reconciliation;
 import com.budgetview.model.Transaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

@@ -1,4 +1,5 @@
 package com.budgetview.desktop.upgrade;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.io.importer.analyzer.TransactionAnalyzer;

@@ -1,4 +1,4 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobModel;
@@ -6,8 +6,8 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.FieldValuesWithPreviousBuilder;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.delta.DefaultChangeSet;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.delta.DefaultChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.globsframework.core.utils.exceptions.ItemNotFound;
 import org.saxstack.parser.*;

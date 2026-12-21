@@ -1,4 +1,5 @@
 package com.budgetview.desktop.projects;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;

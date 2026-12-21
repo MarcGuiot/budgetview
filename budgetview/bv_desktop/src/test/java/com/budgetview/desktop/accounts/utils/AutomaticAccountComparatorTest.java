@@ -1,4 +1,5 @@
 package com.budgetview.desktop.accounts.utils;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.AutomaticAccountComparator;
@@ -6,7 +7,7 @@ import com.budgetview.model.AccountCardType;
 import junit.framework.TestCase;
 import com.budgetview.desktop.time.TimeService;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.ui.model.repository.DefaultGlobRepository;
 import org.globsframework.utils.Dates;
 import org.globsframework.utils.TestUtils;
 

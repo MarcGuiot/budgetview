@@ -3,7 +3,7 @@ package com.budgetview.desktop.utils.dev;
 import com.budgetview.desktop.time.TimeService;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

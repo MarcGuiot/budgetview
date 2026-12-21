@@ -9,9 +9,9 @@ import org.globsframework.gui.splits.color.ColorChangeListener;
 import org.globsframework.gui.splits.color.ColorLocator;
 import org.globsframework.gui.splits.color.ColorService;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

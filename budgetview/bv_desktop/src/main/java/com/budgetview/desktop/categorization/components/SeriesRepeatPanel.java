@@ -1,4 +1,5 @@
 package com.budgetview.desktop.categorization.components;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.categorization.utils.CategorizationFilter;
@@ -10,7 +11,7 @@ import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.directory.Directory;

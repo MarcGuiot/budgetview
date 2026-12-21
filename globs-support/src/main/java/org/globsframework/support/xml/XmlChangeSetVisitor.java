@@ -1,8 +1,8 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.core.metamodel.fields.Field;
-import org.globsframework.core.model.ChangeSetVisitor;
+import org.globsframework.ui.model.ChangeSetVisitor;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.FieldValuesWithPrevious;
 import org.globsframework.core.model.Key;

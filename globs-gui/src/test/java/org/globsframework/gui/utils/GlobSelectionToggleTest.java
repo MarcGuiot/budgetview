@@ -4,7 +4,7 @@ import org.globsframework.gui.DummySelectionListener;
 import org.globsframework.gui.components.GlobSelectionToggle;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.ui.model.repository.DefaultGlobRepository;
 
 import javax.swing.*;
 import java.util.Arrays;

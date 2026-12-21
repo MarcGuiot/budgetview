@@ -12,7 +12,7 @@ import org.globsframework.gui.splits.font.FontLocator;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.directory.Directory;

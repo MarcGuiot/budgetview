@@ -5,7 +5,7 @@ import com.budgetview.model.BankFormat;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.utils.Strings;

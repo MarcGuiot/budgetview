@@ -3,7 +3,7 @@ package com.budgetview.desktop.transactions.columns;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 

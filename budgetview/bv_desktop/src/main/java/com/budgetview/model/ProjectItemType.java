@@ -9,7 +9,7 @@ import java.util.function.Predicate;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.utils.exceptions.InvalidData;

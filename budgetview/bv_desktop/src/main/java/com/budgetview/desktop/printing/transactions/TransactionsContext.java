@@ -7,7 +7,7 @@ import com.budgetview.model.Transaction;
 import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.TransactionComparator;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 
 import java.awt.*;

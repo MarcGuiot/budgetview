@@ -2,7 +2,7 @@ package org.globsframework.model.format.utils;
 
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.metamodel.fields.StringField;
 
 import java.util.Set;

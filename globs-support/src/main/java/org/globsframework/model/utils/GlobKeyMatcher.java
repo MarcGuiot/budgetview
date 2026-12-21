@@ -3,7 +3,7 @@ package org.globsframework.model.utils;
 import org.globsframework.core.model.utils.*;
 import java.util.function.Predicate;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 public class GlobKeyMatcher implements Predicate<Glob> {

@@ -6,9 +6,9 @@ import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.ReplicationGlobRepository;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.ReplicationGlobRepository;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

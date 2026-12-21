@@ -1,4 +1,5 @@
 package com.budgetview.desktop.dashboard;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldLinks;
 import org.globsframework.core.metamodel.fields.IntegerField;

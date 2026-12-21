@@ -12,7 +12,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.ui.model.ReadOnlyGlobRepository;
 import org.globsframework.model.utils.GlobConstantContainer;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.utils.exceptions.ItemNotFound;

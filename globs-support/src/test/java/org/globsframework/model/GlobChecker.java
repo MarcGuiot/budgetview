@@ -1,10 +1,11 @@
 package org.globsframework.model;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.core.model.*;
 import org.globsframework.metamodel.DummyModel;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.xml.XmlComparisonMode;
+import org.globsframework.support.xml.XmlComparisonMode;
 
 public class GlobChecker {
   private GlobModel model;

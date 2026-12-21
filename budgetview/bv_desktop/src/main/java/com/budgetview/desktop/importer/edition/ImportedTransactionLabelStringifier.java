@@ -3,7 +3,7 @@ package com.budgetview.desktop.importer.edition;
 import com.budgetview.model.ImportType;
 import com.budgetview.model.ImportedTransaction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 import org.globsframework.core.utils.exceptions.InvalidState;
 

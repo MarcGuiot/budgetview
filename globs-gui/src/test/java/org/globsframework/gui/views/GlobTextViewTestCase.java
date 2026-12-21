@@ -1,4 +1,5 @@
 package org.globsframework.gui.views;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.gui.utils.GuiComponentTestCase;
@@ -7,7 +8,7 @@ import org.globsframework.metamodel.DummyObject2;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobListStringifier;
-import org.globsframework.core.model.utils.ChangeSetMatchers;
+import org.globsframework.ui.model.utils.ChangeSetMatchers;
 import org.globsframework.model.utils.GlobListMatcher;
 import org.globsframework.model.utils.GlobListMatchers;
 import org.globsframework.core.model.utils.GlobMatchers;

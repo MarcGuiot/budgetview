@@ -1,4 +1,5 @@
 package com.budgetview.desktop.accounts;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.bank.BankChooserDialog;
@@ -22,7 +23,7 @@ import org.globsframework.gui.splits.SplitsNode;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.DefaultDirectory;
 import org.globsframework.core.directory.Directory;

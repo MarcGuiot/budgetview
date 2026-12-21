@@ -1,5 +1,6 @@
 package com.budgetview.client.http;
 
+import org.globsframework.support.SerializedByteArrayOutput;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.client.DataAccess;
 import com.budgetview.client.DataTransport;
@@ -19,17 +20,16 @@ import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSet;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 import org.globsframework.core.model.utils.GlobBuilder;
 import org.globsframework.core.utils.collections.MapOfMaps;
 import org.globsframework.core.utils.collections.MultiMap;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidState;
 import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 

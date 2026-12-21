@@ -8,7 +8,7 @@ import com.budgetview.desktop.printing.utils.PageBlock;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.DefaultDirectory;
 import org.globsframework.core.directory.Directory;
 

@@ -6,7 +6,7 @@ import com.budgetview.desktop.printing.utils.BlockColumnPage;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.utils.exceptions.InvalidState;
 
 import java.awt.print.PageFormat;

@@ -3,7 +3,7 @@ package com.budgetview.desktop.importer.steps;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.importer.ImportController;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

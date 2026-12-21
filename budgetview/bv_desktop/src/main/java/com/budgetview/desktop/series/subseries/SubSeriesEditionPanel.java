@@ -13,7 +13,7 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.AbstractDocumentListener;
 import org.globsframework.gui.views.GlobListView;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;

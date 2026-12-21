@@ -10,7 +10,7 @@ import com.budgetview.shared.utils.AmountFormat;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.color.Colors;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 

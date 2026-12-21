@@ -8,8 +8,8 @@ import net.java.balloontip.TableCellBalloonTip;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.core.metamodel.fields.BooleanField;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

@@ -3,7 +3,7 @@ package org.globsframework.model.repository;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 /**

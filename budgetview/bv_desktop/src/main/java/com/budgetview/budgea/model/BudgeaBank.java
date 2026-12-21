@@ -12,7 +12,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import static org.globsframework.core.model.utils.GlobMatchers.and;
 import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;

@@ -1,12 +1,12 @@
 package com.budgetview.client.local;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import com.budgetview.client.DataTransport;
 import com.budgetview.client.exceptions.BadConnection;
 import com.budgetview.session.SessionService;
 import org.globsframework.core.directory.Directory;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class LocalSessionDataTransport implements DataTransport {

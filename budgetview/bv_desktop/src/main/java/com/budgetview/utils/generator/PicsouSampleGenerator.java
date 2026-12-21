@@ -1,11 +1,12 @@
 package com.budgetview.utils.generator;
 
+import org.globsframework.ui.model.format.GlobRepositoryPrinter;
 import org.globsframework.support.GlobConstants;
 import com.budgetview.io.exporter.ofx.OfxExporter;
 import com.budgetview.model.*;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.utils.Dates;
 
@@ -118,7 +119,7 @@ public class PicsouSampleGenerator {
   public void write(String fileName) throws IOException {
     File file = new File(fileName);
 
-    GlobPrinter.print(repository, Account.TYPE);
+    GlobRepositoryPrinter.print(repository, Account.TYPE);
 
     System.out.println("Output: " + file.getAbsolutePath());
 

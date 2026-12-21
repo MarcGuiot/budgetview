@@ -1,9 +1,9 @@
 package org.globsframework.gui.splits.utils;
 
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 
 public class GlobListener {
   public static Disposable install(final Key key, final GlobRepository repository, final Functor functor) {

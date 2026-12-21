@@ -8,9 +8,9 @@
   <properties>
     <!-- Globs public (Maven Central), cible de la migration : voir scripts/globs-migration.
          Le BOM org.globsframework:globs-bom s'arrête à 5.1.0 sur Central, d'où une version explicite.
-         5.17-SNAPSHOT = 5.16.0 + correctif delete/create dans un même changeset (installé en local depuis
-         le dépôt globs, en attendant une publication). Les modules n'héritent pas de ce pom : version répétée. -->
-    <globs.public.version>5.17-SNAPSHOT</globs.public.version>
+         5.17.0 : le dépôt en mémoire (GlobRepository, ChangeSet, index) est sorti du cœur dans globs-ui, les index
+         sont déclarés par l'annotation DbIndex de globs-sql. Les modules n'héritent pas de ce pom : version répétée. -->
+    <globs.public.version>5.17.0</globs.public.version>
   </properties>
 
   <modules>

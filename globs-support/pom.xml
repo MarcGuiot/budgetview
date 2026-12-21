@@ -49,7 +49,13 @@
     <dependency>
       <groupId>org.globsframework</groupId>
       <artifactId>globs</artifactId>
-      <version>5.17-SNAPSHOT</version>
+      <version>5.17.0</version>
+    </dependency>
+    <!-- Dépôt de Globs (GlobRepository, ChangeSet, index en mémoire), sorti du cœur dans globs-ui -->
+    <dependency>
+      <groupId>org.globsframework</groupId>
+      <artifactId>globs-ui</artifactId>
+      <version>5.17.0</version>
     </dependency>
     <!-- Dépendances de la copie interne de Globs, reprises pour les classes gardées (xml, journalisation). -->
     <dependency>

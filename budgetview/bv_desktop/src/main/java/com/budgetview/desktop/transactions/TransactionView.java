@@ -1,4 +1,5 @@
 package com.budgetview.desktop.transactions;
+import org.globsframework.ui.model.utils.GlobRepositoryUtils;
 
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
@@ -38,14 +39,14 @@ import org.globsframework.gui.views.utils.LabelCustomizers;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifiers;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.model.utils.GlobUtils;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.comparators.InvertedComparator;
 import org.globsframework.core.directory.Directory;
 
@@ -189,7 +190,7 @@ public class TransactionView extends View implements Filterable {
   }
 
   public void setAccountFilter(Set<Key> accountKey) {
-    selectionService.select(GlobUtils.getAll(accountKey, repository), Account.TYPE);
+    selectionService.select(GlobRepositoryUtils.getAll(accountKey, repository), Account.TYPE);
   }
 
   public void setTransactionsFilter(GlobList transactions) {

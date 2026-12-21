@@ -4,7 +4,7 @@ import org.globsframework.gui.views.LabelCustomizer;
 import static org.globsframework.gui.views.utils.LabelCustomizers.*;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.utils.Ref;
 

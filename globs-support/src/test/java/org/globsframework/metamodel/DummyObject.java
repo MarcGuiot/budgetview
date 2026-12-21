@@ -7,8 +7,9 @@ import org.globsframework.core.metamodel.annotations.NamingField;
 import org.globsframework.core.metamodel.annotations.KeyField;
 import org.globsframework.core.metamodel.*; import org.globsframework.core.metamodel.links.Link; import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.index.NotUniqueIndex;
-import org.globsframework.core.metamodel.index.UniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.NotUniqueIndex;
+import org.globsframework.sql.index.UniqueIndex;
 
 public class DummyObject {
 
@@ -45,11 +46,12 @@ public class DummyObject {
     PASSWORD = builder.declareBytesField("password");
     LINK = builder.declareIntegerField("link");
     LINK2 = builder.declareIntegerField("link2");
-    DATE_INDEX = builder.addNotUniqueIndex("DATE_INDEX", DATE);
+    builder.addAnnotation(DbIndex.notUnique("DATE_INDEX", DATE));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         LINK_LINK = Links.first(LINK_LINK, linkModel.getDirectLinkBuilder(null, "link", false).add(LINK, DummyObject.ID).publish());
         LINK2_LINK = Links.first(LINK2_LINK, linkModel.getDirectLinkBuilder(null, "link2", false).add(LINK2, DummyObject2.ID).publish());
     });
     TYPE = builder.build();
+    DATE_INDEX = (NotUniqueIndex) DbIndex.findIndex(TYPE, "DATE_INDEX");
   }
 }

@@ -1,4 +1,5 @@
 package com.budgetview.desktop.series;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
@@ -20,7 +21,7 @@ import org.globsframework.gui.splits.layout.CardHandler;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.utils.collections.Range;
@@ -32,7 +33,7 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.SortedSet;
 
-import static org.globsframework.core.model.utils.GlobFunctors.update;
+import static org.globsframework.ui.model.utils.GlobFunctors.update;
 import static org.globsframework.core.model.utils.GlobMatchers.*;
 
 public class SeriesAmountEditionPanel {

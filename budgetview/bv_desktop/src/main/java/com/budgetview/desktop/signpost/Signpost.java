@@ -9,8 +9,8 @@ import net.java.balloontip.BalloonTip;
 import net.java.balloontip.styles.BalloonTipStyle;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.Disposable;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidState;
 

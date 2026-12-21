@@ -3,8 +3,8 @@ package com.budgetview.desktop.analysis.histobuilders.range;
 import org.globsframework.model.GlobList;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 
 import java.util.List;
 import java.util.SortedSet;

@@ -3,9 +3,9 @@ package com.budgetview.desktop.signpost.components;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.model.SignpostStatus;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetListener;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.util.Set;
 

@@ -4,7 +4,7 @@ import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.model.Month;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

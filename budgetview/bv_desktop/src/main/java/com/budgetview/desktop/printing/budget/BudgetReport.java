@@ -7,7 +7,7 @@ import com.budgetview.desktop.printing.budget.overview.BudgetOverviewPage;
 import com.budgetview.desktop.printing.budget.tables.SeriesTable;
 import com.budgetview.desktop.printing.budget.tables.SeriesTablePage;
 import com.budgetview.model.util.ClosedMonthRange;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidState;
 

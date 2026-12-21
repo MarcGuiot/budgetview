@@ -1,7 +1,7 @@
 package com.budgetview.desktop.components;
 
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 public interface MonthSliderAdapter {
 

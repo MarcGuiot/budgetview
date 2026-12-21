@@ -12,10 +12,10 @@ import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.UnexpectedValue;
 

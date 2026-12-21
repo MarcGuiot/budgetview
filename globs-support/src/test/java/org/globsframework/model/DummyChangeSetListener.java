@@ -1,4 +1,5 @@
 package org.globsframework.model;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.core.model.*;
 import junit.framework.Assert;

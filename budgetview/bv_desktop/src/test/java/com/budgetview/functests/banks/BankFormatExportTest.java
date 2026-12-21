@@ -1,7 +1,7 @@
 package com.budgetview.functests.banks;
 
 import com.budgetview.functests.specificbanks.SpecificBankTestCase;
-import org.globsframework.xml.XmlTestUtils;
+import org.globsframework.support.xml.XmlTestUtils;
 import org.junit.Test;
 import org.uispec4j.Clipboard;
 

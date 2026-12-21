@@ -1,7 +1,7 @@
 package com.budgetview.desktop.preferences;
 
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

@@ -1,4 +1,5 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.LinkMatchers;
 import org.globsframework.model.*;
@@ -9,9 +10,9 @@ import com.budgetview.model.SeriesBudget;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 
 import static com.budgetview.desktop.model.SeriesStat.linkedToSeries;
 import static org.globsframework.core.model.FieldValue.value;

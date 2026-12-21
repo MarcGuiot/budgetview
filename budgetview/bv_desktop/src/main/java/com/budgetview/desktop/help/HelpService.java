@@ -4,7 +4,7 @@ import com.budgetview.desktop.browsing.BrowsingService;
 import com.budgetview.model.Bank;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import java.util.HashMap;

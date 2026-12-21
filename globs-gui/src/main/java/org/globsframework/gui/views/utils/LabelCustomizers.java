@@ -3,7 +3,7 @@ package org.globsframework.gui.views.utils;
 import org.globsframework.support.GlobExistence;
 import org.globsframework.gui.views.LabelCustomizer;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 
 import javax.swing.*;

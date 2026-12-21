@@ -3,9 +3,10 @@ package org.globsframework.support;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.FieldValue;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -27,6 +28,16 @@ public class GlobRepositories {
     finally {
       repository.completeChangeSet();
     }
+  }
+
+  /**
+   * Ancien repository.reset(globs, types...) : après avoir vidé un type, l'ancienne copie interne y remettait ses
+   * constantes (GlobConstantContainer). Le reset public ne le fait pas : on les ajoute aux Globs chargés.
+   */
+  public static void reset(GlobRepository repository, Collection<Glob> newGlobs, GlobType... types) {
+    List<Glob> globs = new ArrayList<>(newGlobs);
+    globs.addAll(GlobConstants.get(types));
+    repository.reset(globs, types);
   }
 
   private GlobRepositories() {

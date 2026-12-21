@@ -1,6 +1,6 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Log;
 import org.globsframework.core.directory.Directory;
 

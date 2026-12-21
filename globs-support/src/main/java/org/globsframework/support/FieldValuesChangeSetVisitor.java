@@ -1,9 +1,11 @@
 package org.globsframework.support;
 
 import org.globsframework.core.metamodel.fields.Field;
-import org.globsframework.core.model.ChangeSetVisitor;
+import org.globsframework.ui.model.ChangeSetVisitor;
 import org.globsframework.core.model.FieldValues;
+import org.globsframework.core.model.FieldValuesBuilder;
 import org.globsframework.core.model.FieldValuesWithPrevious;
+import org.globsframework.core.model.MutableFieldValues;
 import org.globsframework.core.model.FieldsValueScanner;
 import org.globsframework.core.model.FieldsValueWithPreviousScanner;
 import org.globsframework.core.model.Key;
@@ -97,6 +99,13 @@ public interface FieldValuesChangeSetVisitor extends ChangeSetVisitor {
 
     public boolean isSet(Field field) {
       return contains(field);
+    }
+
+    /** Valeurs précédentes des seuls champs modifiés (hors clé), comme l'ancien DeltaFieldValuesFromArray. */
+    public MutableFieldValues getPreviousValues() {
+      FieldValuesBuilder builder = FieldValuesBuilder.init();
+      safeApplyWithPrevious((field, value, previous) -> builder.setValue(field, previous));
+      return builder.get();
     }
   }
 }

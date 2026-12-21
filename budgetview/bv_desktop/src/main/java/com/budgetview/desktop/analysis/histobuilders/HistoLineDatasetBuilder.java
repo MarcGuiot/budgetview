@@ -4,7 +4,7 @@ import com.budgetview.desktop.components.charts.histo.HistoChart;
 import com.budgetview.desktop.components.charts.histo.line.HistoBarPainter;
 import com.budgetview.desktop.components.charts.histo.line.HistoLineColors;
 import com.budgetview.desktop.components.charts.histo.line.HistoLineDataset;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 import javax.swing.*;

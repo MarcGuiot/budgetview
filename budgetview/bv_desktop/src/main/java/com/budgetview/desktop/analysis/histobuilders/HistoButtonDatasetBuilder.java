@@ -2,7 +2,7 @@ package com.budgetview.desktop.analysis.histobuilders;
 
 import com.budgetview.desktop.components.charts.histo.HistoChart;
 import com.budgetview.desktop.components.charts.histo.button.HistoButtonDataset;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 import javax.swing.*;

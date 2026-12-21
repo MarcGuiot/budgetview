@@ -1,4 +1,5 @@
 package com.budgetview.desktop.importer.steps;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.AccountEditionPanel;
@@ -20,9 +21,9 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.gui.splits.layout.CardHandler;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.Log;
 import org.globsframework.core.utils.Strings;

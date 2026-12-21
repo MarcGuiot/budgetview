@@ -1,4 +1,5 @@
 package com.budgetview.desktop.projects.itemedition;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import java.util.function.Predicate;
@@ -14,7 +15,7 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.editors.GlobLinkComboEditor;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.directory.Directory;

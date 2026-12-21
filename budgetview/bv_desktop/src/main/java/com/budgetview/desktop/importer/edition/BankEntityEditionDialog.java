@@ -7,9 +7,9 @@ import com.budgetview.model.BankEntity;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

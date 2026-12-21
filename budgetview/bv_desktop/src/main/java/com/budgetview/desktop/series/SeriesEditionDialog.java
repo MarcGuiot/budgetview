@@ -1,5 +1,8 @@
 package com.budgetview.desktop.series;
+import org.globsframework.ui.model.*;
+import org.globsframework.ui.model.utils.*;
 
+import org.globsframework.support.GlobRepositories;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
@@ -37,8 +40,8 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.views.GlobLabelView;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.model.utils.*;
 import org.globsframework.core.utils.Ref;
 import org.globsframework.core.utils.Strings;
@@ -659,7 +662,7 @@ public class SeriesEditionDialog {
         repository.findByIndex(Transaction.SERIES_INDEX, Transaction.SERIES, series.get(Series.ID));
       globsToLoad.addAll(GlobList.of(index.getGlobs()).filterSelf(isFalse(Transaction.PLANNED), repository));
     }
-    localRepository.reset(globsToLoad, SeriesBudget.TYPE, Series.TYPE, Transaction.TYPE);
+    GlobRepositories.reset(localRepository, globsToLoad, SeriesBudget.TYPE, Series.TYPE, Transaction.TYPE);
   }
 
   private void doShow(Set<Integer> monthIds, Glob series, boolean creation, final Boolean selectName) {

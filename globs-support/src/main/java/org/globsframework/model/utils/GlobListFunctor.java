@@ -2,7 +2,7 @@ package org.globsframework.model.utils;
 
 import org.globsframework.core.model.utils.*;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 public interface GlobListFunctor {
 

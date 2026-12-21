@@ -1,4 +1,5 @@
 package com.budgetview.bank;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
@@ -8,7 +9,7 @@ import com.budgetview.model.Bank;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 import org.globsframework.core.utils.Strings;
 
 import java.util.Date;

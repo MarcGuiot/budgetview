@@ -26,7 +26,7 @@ import com.budgetview.shared.encryption.PasswordBasedEncryptor;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Log;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;

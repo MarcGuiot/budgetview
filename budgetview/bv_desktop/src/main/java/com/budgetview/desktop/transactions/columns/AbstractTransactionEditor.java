@@ -2,7 +2,7 @@ package com.budgetview.desktop.transactions.columns;
 
 import com.budgetview.desktop.components.table.AbstractRolloverEditor;
 import org.globsframework.gui.views.GlobTableView;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.core.directory.Directory;
 

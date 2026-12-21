@@ -5,9 +5,9 @@ import com.budgetview.model.Picture;
 import com.budgetview.model.Project;
 import com.budgetview.model.ProjectItem;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetListener;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.util.HashSet;
 import java.util.Set;

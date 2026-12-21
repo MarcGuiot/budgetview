@@ -1,7 +1,7 @@
 package org.globsframework.support;
 
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.ui.model.ReadOnlyGlobRepository;
 
 /**
  * Remplace Glob.exists(), absent du Globs public : un Glob supprimé n'y est pas marqué. Un Glob « existe »

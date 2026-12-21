@@ -7,7 +7,7 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

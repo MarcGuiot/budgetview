@@ -1,4 +1,5 @@
 package com.budgetview.triggers.cloud;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.GlobRepositories;
 import org.globsframework.model.*;

@@ -1,6 +1,6 @@
 package com.budgetview.desktop.importer.edition;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.description.Formatting;
 import com.budgetview.model.ImportedTransaction;

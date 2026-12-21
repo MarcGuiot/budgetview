@@ -1,4 +1,4 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobModel;

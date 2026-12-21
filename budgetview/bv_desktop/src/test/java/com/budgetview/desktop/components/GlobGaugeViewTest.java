@@ -15,8 +15,8 @@ import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import org.globsframework.core.model.utils.GlobBuilder;
 
 import static org.globsframework.core.model.FieldValue.value;

@@ -11,9 +11,9 @@ import net.java.balloontip.TableCellBalloonTip;
 import org.globsframework.gui.GlobSelection;
 import org.globsframework.gui.GlobSelectionListener;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetListener;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.directory.Directory;
 

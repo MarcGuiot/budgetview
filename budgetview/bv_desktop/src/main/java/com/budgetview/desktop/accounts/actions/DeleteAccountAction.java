@@ -4,8 +4,8 @@ import com.budgetview.desktop.accounts.AccountEditionDialog;
 import com.budgetview.desktop.accounts.utils.DeleteAccountHandler;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

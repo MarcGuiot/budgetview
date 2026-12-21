@@ -9,8 +9,8 @@ import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
 import org.globsframework.core.utils.Ref;
 import org.globsframework.core.directory.Directory;
 

@@ -1,4 +1,6 @@
 package org.globsframework.gui.views;
+import org.globsframework.ui.model.*;
+import org.globsframework.ui.model.utils.*;
 
 import org.globsframework.model.utils.*;
 import org.globsframework.model.*;

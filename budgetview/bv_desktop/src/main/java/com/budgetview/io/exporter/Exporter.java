@@ -1,6 +1,6 @@
 package com.budgetview.io.exporter;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
 
 import java.io.IOException;

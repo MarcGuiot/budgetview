@@ -1,7 +1,7 @@
 package org.globsframework.utils;
 
 import org.globsframework.core.utils.*;
-import org.globsframework.core.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSet;
 import org.globsframework.model.format.ChangeSetPrinter;
 
 import java.io.OutputStream;

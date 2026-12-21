@@ -1,4 +1,5 @@
 package com.budgetview.desktop.accounts;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
@@ -16,9 +17,9 @@ import org.globsframework.gui.splits.layout.TabHandler;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.directory.Directory;
 

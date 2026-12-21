@@ -5,10 +5,10 @@ import com.budgetview.desktop.backup.SetPasswordDialog;
 import com.budgetview.model.User;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetListener;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

@@ -4,7 +4,7 @@ import com.budgetview.desktop.components.charts.histo.HistoChart;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 

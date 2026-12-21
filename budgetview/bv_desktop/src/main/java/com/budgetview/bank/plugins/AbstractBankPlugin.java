@@ -1,9 +1,10 @@
 package com.budgetview.bank.plugins;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.bank.BankPlugin;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 
 public abstract class AbstractBankPlugin implements BankPlugin {
 

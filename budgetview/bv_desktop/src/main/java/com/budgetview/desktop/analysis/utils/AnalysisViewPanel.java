@@ -2,7 +2,7 @@ package com.budgetview.desktop.analysis.utils;
 
 import com.budgetview.desktop.analysis.SeriesChartsColors;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import java.util.SortedSet;

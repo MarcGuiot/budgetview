@@ -1,4 +1,5 @@
 package com.budgetview.client.http;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.client.DataAccess;
@@ -21,9 +22,9 @@ import com.budgetview.session.states.Persistence;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.*;
 import static org.globsframework.core.model.FieldValue.value;
-import org.globsframework.core.model.delta.DefaultChangeSet;
-import org.globsframework.core.model.repository.DefaultGlobRepository;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.delta.DefaultChangeSet;
+import org.globsframework.ui.model.repository.DefaultGlobRepository;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobBuilder;
 import org.globsframework.utils.Functor;
 import org.globsframework.utils.TestUtils;

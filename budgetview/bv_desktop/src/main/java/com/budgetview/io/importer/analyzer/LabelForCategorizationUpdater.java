@@ -2,7 +2,7 @@ package com.budgetview.io.importer.analyzer;
 
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 public class LabelForCategorizationUpdater implements TransactionTypeFinalizer {
   public boolean processTransaction(Glob transaction, GlobRepository globRepository) {

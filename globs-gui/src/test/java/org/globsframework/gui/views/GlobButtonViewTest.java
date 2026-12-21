@@ -1,6 +1,6 @@
 package org.globsframework.gui.views;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.utils.DummyGlobListFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.model.format.GlobListStringifier;

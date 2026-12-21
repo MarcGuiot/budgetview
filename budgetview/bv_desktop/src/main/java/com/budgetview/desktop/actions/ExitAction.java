@@ -3,7 +3,7 @@ package com.budgetview.desktop.actions;
 import com.budgetview.desktop.WindowManager;
 import com.budgetview.desktop.utils.AppExit;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

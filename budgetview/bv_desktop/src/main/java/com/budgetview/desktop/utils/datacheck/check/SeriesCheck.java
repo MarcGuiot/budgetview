@@ -7,10 +7,10 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SeriesBudget;
 import com.budgetview.triggers.MonthsToSeriesBudgetTrigger;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.ui.model.ReadOnlyGlobRepository;
 import org.globsframework.core.utils.Utils;
 
 import java.util.ArrayList;

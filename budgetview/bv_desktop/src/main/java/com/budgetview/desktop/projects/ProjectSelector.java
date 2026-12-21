@@ -7,7 +7,7 @@ import com.budgetview.desktop.components.charts.histo.utils.AutoRangeUpdater;
 import com.budgetview.desktop.projects.components.ProjectAccountChartsPanel;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

@@ -1,6 +1,7 @@
 package com.budgetview.desktop.utils;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.format.GlobRepositoryPrinter;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.format.GlobPrinter;
 
 import javax.swing.*;
@@ -22,7 +23,7 @@ public class DumpDataAction extends AbstractAction {
 
     try {
       File file = File.createTempFile("dump", ".txt");
-      GlobPrinter.init(repository).run(new FileWriter(file));
+      GlobRepositoryPrinter.init(repository).run(new FileWriter(file));
       System.out.println("Dump in : " + file.getAbsolutePath());
     }
     catch (IOException e1) {

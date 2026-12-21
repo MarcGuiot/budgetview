@@ -1,4 +1,5 @@
 package com.budgetview.desktop.upgrade.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldLinks;
 import org.globsframework.core.metamodel.fields.IntegerField;
@@ -30,7 +31,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.core.model.utils.GlobBuilder;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
 import org.globsframework.core.directory.Directory;

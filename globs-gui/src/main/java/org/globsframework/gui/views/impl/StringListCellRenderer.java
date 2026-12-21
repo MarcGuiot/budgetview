@@ -2,7 +2,7 @@ package org.globsframework.gui.views.impl;
 
 import org.globsframework.support.GlobExistence;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.utils.Strings;
 

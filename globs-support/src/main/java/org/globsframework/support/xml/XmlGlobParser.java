@@ -1,4 +1,5 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.utils.exceptions.*;
 import org.globsframework.model.*;

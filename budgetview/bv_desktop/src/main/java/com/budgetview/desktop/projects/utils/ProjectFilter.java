@@ -5,7 +5,7 @@ import org.globsframework.model.GlobList;
 import java.util.function.Predicate;
 import com.budgetview.model.ProjectItem;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.util.SortedSet;
 

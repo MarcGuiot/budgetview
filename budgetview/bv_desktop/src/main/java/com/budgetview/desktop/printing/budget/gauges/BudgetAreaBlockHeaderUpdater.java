@@ -5,7 +5,7 @@ import com.budgetview.desktop.components.TextDisplay;
 import com.budgetview.desktop.components.charts.Gauge;
 import com.budgetview.desktop.components.charts.GaugeUpdater;
 import com.budgetview.shared.model.BudgetArea;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 public class BudgetAreaBlockHeaderUpdater extends BudgetAreaSummaryComputer {

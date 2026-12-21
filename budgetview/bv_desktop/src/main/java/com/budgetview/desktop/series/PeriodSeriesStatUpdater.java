@@ -1,4 +1,5 @@
 package com.budgetview.desktop.series;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import java.util.function.Predicate;
@@ -16,7 +17,7 @@ import org.globsframework.gui.utils.GlobSelectionBuilder;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.directory.Directory;

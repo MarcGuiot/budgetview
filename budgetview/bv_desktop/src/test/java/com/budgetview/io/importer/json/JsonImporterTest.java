@@ -6,8 +6,8 @@ import com.budgetview.model.PicsouModel;
 import com.budgetview.model.RealAccount;
 import junit.framework.TestCase;
 import org.globsframework.model.GlobChecker;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import org.hsqldb.lib.ReaderInputStream;
 
 import java.io.BufferedInputStream;

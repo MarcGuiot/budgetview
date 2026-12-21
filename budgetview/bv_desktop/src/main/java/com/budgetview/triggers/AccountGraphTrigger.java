@@ -1,9 +1,10 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.model.Account;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 
 import static org.globsframework.core.model.FieldValue.value;

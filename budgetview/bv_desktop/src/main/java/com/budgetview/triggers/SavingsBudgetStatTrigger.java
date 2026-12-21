@@ -1,4 +1,5 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;
@@ -10,7 +11,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.GlobBuilder;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.collections.MapOfMaps;
 import org.globsframework.core.utils.collections.MultiMap;
@@ -78,7 +79,7 @@ public class SavingsBudgetStatTrigger implements ChangeSetListener {
   }
 
   private void update(Glob glob, GlobBuilder balance, DoubleField field) {
-    Double summaryAmount = balance.get().get(field);
+    Double summaryAmount = balance.get(field); // GlobBuilder.get() public vide le builder
     Double amount = glob.get(field);
     if (summaryAmount == null && amount == null) {
       return;

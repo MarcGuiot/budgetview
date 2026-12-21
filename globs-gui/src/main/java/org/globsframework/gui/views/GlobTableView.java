@@ -1,4 +1,5 @@
 package org.globsframework.gui.views;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import java.util.function.Predicate;

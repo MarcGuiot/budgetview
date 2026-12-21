@@ -2,10 +2,10 @@ package com.budgetview.triggers;
 
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
-import org.globsframework.core.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSet;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobUtils;
 
 import java.util.Set;

@@ -11,8 +11,8 @@ import org.globsframework.gui.actions.ToggleBooleanAction;
 import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.gui.utils.DisposablePopupMenuFactory;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

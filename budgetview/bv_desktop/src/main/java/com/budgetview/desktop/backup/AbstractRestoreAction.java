@@ -9,7 +9,7 @@ import com.budgetview.model.Month;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.utils.Log;

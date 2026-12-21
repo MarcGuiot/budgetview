@@ -1,5 +1,8 @@
 package com.budgetview.model;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -19,13 +22,12 @@ import com.budgetview.model.util.ClosedMonthRange;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.index.NotUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.NotUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.utils.exceptions.UnexpectedApplicationState;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.SortedSet;
@@ -97,7 +99,7 @@ public class ProjectItem {
     URL = builder.declareStringField("url");
     DESCRIPTION = builder.declareStringField("description");
     SEQUENCE_NUMBER = builder.declareIntegerField("sequenceNumber");
-    SERIES_INDEX = builder.addNotUniqueIndex("SERIES_INDEX", SERIES);
+    builder.addAnnotation(DbIndex.notUnique("SERIES_INDEX", SERIES));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         PROJECT_LINK = Links.first(PROJECT_LINK, linkModel.getDirectLinkBuilder(null, "project", true).add(PROJECT, Project.ID).publish());
         ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
@@ -107,6 +109,7 @@ public class ProjectItem {
         PICTURE_LINK = Links.first(PICTURE_LINK, linkModel.getDirectLinkBuilder(null, "picture", false).add(PICTURE, Picture.ID).publish());
     });
     TYPE = builder.build();
+    SERIES_INDEX = (NotUniqueIndex) DbIndex.findIndex(TYPE, "SERIES_INDEX");
   }
 
   public static Double getTotalPlannedAmount(FieldValues projectItem, GlobRepository repository) {

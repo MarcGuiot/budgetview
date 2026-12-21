@@ -1,8 +1,8 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetVisitor;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetVisitor;
 import org.globsframework.core.model.Key;
 
 import java.io.IOException;

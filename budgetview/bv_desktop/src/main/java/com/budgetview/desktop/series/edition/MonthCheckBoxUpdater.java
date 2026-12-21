@@ -1,4 +1,5 @@
 package com.budgetview.desktop.series.edition;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.model.Month;
