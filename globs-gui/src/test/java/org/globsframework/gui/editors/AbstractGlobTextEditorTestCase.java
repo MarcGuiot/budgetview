@@ -9,8 +9,8 @@ import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import static org.globsframework.core.model.FieldValue.value;
 
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.model.utils.GlobBuilder;
 import org.uispec4j.Key;
 import org.uispec4j.TextBox;

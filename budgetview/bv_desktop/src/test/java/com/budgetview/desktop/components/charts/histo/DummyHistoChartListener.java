@@ -4,7 +4,7 @@ import com.budgetview.desktop.components.charts.histo.HistoChartListener;
 import com.budgetview.desktop.components.charts.histo.HistoRollover;
 import com.budgetview.desktop.components.charts.histo.HistoSelection;
 import org.globsframework.core.model.Key;
-import org.globsframework.xml.XmlTestLogger;
+import org.globsframework.support.xml.XmlTestLogger;
 
 import java.awt.*;
 import java.io.IOException;

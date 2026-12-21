@@ -1,5 +1,6 @@
 package com.budgetview.desktop.transactions.edition;
 
+import org.globsframework.support.GlobRepositories;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.components.tips.ErrorTip;
 import com.budgetview.desktop.transactions.edition.utils.DateAndAmountPanel;
@@ -15,10 +16,10 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.views.GlobHtmlView;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifiers;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.DefaultDirectory;
 import org.globsframework.core.directory.Directory;
@@ -107,7 +108,7 @@ public class EditTransactionDialog {
 
   public void show(GlobList transactions) {
     localRepository.rollback();
-    localRepository.reset(transactions, Transaction.TYPE);
+    GlobRepositories.reset(localRepository, transactions, Transaction.TYPE);
     selectionService.select(localRepository.getAll(Transaction.TYPE), Transaction.TYPE);
     SwingUtilities.invokeLater(new Runnable() {
       public void run() {

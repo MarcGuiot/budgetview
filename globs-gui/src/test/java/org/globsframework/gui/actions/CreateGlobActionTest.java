@@ -8,7 +8,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.GlobTypeBuilder;
 import org.globsframework.model.DummyChangeSetListener;
 import static org.globsframework.core.model.FieldValue.value;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import org.uispec4j.Button;
 import org.uispec4j.TextBox;
 import org.uispec4j.Trigger;

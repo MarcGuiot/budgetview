@@ -7,7 +7,7 @@ import com.budgetview.client.http.EncryptToTransportDataAccess;
 import com.budgetview.client.local.LocalSessionDataTransport;
 import com.budgetview.desktop.startup.AppPaths;
 import com.budgetview.session.SessionDirectory;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Log;
 import org.globsframework.core.directory.Directory;
 

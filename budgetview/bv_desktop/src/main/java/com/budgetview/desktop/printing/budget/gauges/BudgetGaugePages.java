@@ -13,7 +13,7 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.ReverseGlobFieldComparator;
 import org.globsframework.core.utils.collections.MultiMap;
 import org.globsframework.core.directory.Directory;

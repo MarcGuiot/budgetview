@@ -6,7 +6,7 @@ import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import java.text.SimpleDateFormat;
 import java.util.regex.Pattern;

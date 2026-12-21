@@ -5,7 +5,7 @@ import com.budgetview.desktop.accounts.actions.CreateAccountAction;
 import com.budgetview.desktop.title.TitleView;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 public class AccountView extends View {

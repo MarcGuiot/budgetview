@@ -1,7 +1,10 @@
 package com.budgetview.desktop.transactions.split;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.ui.model.utils.GlobRepositoryUtils;
+import org.globsframework.support.GlobRepositories;
 import org.globsframework.model.*;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.categorization.components.CompactSeriesStringifier;
 import com.budgetview.desktop.components.dialogs.PicsouDialog;
@@ -35,9 +38,9 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifiers;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.model.utils.GlobUtils;
@@ -135,7 +138,7 @@ public class SplitTransactionDialog {
     GlobList transactions = new GlobList();
     transactions.add(source);
     transactions.addAll(parentRepository.findLinkedTo(source, Transaction.SPLIT_SOURCE_LINK));
-    localRepository.reset(transactions, Transaction.TYPE);
+    GlobRepositories.reset(localRepository, transactions, Transaction.TYPE);
 
     sourceTransaction = localRepository.get(source.getKey());
 
@@ -400,7 +403,7 @@ public class SplitTransactionDialog {
             public void visitDeletion(Key key, FieldValues values) throws Exception {
               Double amount = values.get(Transaction.AMOUNT);
               if (amount != null) {
-                GlobUtils.add(sourceTransaction, Transaction.AMOUNT, amount, repository);
+                GlobRepositoryUtils.add(sourceTransaction, Transaction.AMOUNT, amount, repository);
               }
             }
           });

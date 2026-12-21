@@ -1,9 +1,9 @@
 package com.budgetview.desktop.utils.dev;
 
 import com.budgetview.model.User;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

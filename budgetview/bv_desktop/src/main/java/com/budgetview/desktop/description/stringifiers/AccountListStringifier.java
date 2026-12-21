@@ -5,7 +5,7 @@ import com.budgetview.shared.model.AccountType;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 
 import java.util.Set;

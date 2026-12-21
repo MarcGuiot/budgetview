@@ -1,4 +1,5 @@
 package com.budgetview.desktop.series.edition.carryover;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.components.dialogs.ConfirmationDialog;

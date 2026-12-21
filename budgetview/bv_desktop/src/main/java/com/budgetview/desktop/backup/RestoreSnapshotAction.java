@@ -8,7 +8,7 @@ import com.budgetview.desktop.components.dialogs.PicsouDialog;
 import com.budgetview.desktop.description.PicsouDescriptionService;
 import com.budgetview.session.serialization.SerializedGlob;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Dates;
 import org.globsframework.core.utils.collections.MapOfMaps;
 import org.globsframework.core.directory.Directory;

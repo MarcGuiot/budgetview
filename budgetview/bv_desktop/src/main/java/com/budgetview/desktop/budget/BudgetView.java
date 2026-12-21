@@ -10,7 +10,7 @@ import com.budgetview.desktop.series.UncategorizedSummaryView;
 import com.budgetview.model.LayoutConfig;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 public class BudgetView extends View {

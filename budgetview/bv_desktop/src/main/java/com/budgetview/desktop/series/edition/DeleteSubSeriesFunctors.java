@@ -5,8 +5,8 @@ import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
 import com.budgetview.utils.Lang;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.GlobFunctor;
 
 import static org.globsframework.core.model.FieldValue.value;
 

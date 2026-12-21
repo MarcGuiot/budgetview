@@ -1,4 +1,5 @@
 package com.budgetview.desktop.categorization.components;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.categorization.actions.EditSeriesAction;
@@ -17,7 +18,7 @@ import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobFieldsComparator;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.directory.Directory;

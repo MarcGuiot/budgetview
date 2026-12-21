@@ -1,7 +1,7 @@
 package org.globsframework.model.format.utils;
 
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.model.utils.GlobListMatcher;
 import org.globsframework.model.utils.GlobListMatchers;

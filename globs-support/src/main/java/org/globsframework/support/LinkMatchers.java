@@ -6,7 +6,7 @@ import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.links.DirectSingleLink;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.utils.GlobMatchers;
 

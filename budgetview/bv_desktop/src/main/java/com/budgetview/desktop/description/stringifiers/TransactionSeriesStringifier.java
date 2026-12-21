@@ -4,7 +4,7 @@ import com.budgetview.model.Series;
 import com.budgetview.model.SubSeries;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;

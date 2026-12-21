@@ -6,10 +6,10 @@ import com.budgetview.model.NumericDateType;
 import com.budgetview.model.TextDateType;
 import com.budgetview.model.UserPreferences;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.ChangeSet;
-import org.globsframework.core.model.ChangeSetListener;
+import org.globsframework.ui.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSetListener;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.core.directory.Directory;
 

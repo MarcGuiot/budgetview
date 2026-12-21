@@ -3,7 +3,7 @@ package com.budgetview.desktop.notifications.standard;
 import com.budgetview.desktop.notifications.GlobNotification;
 import com.budgetview.model.StandardMessage;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 

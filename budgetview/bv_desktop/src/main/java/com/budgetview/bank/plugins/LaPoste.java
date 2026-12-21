@@ -1,4 +1,5 @@
 package com.budgetview.bank.plugins;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.bank.BankPluginService;
@@ -7,7 +8,7 @@ import com.budgetview.model.AccountCardType;
 import com.budgetview.model.BankEntity;
 import com.budgetview.model.ImportedTransaction;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 import org.globsframework.core.directory.Directory;
 
 public class LaPoste extends AbstractBankPlugin {

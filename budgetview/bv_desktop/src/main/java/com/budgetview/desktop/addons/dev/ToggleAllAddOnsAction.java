@@ -3,7 +3,7 @@ package com.budgetview.desktop.addons.dev;
 import com.budgetview.model.AddOns;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.BooleanField;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

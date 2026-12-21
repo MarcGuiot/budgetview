@@ -5,8 +5,8 @@ import com.budgetview.desktop.description.stringifiers.MonthListStringifier;
 import com.budgetview.desktop.description.stringifiers.MonthRangeFormatter;
 import com.budgetview.model.Month;
 import junit.framework.TestCase;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import static org.globsframework.core.model.FieldValue.value;
 
 public class MonthListStringifierTest extends TestCase {

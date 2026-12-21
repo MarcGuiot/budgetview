@@ -1,4 +1,5 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.time.TimeService;
@@ -6,7 +7,7 @@ import com.budgetview.model.CurrentMonth;
 import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 
 import static org.globsframework.core.model.utils.GlobMatchers.*;
 

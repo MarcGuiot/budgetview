@@ -1,4 +1,6 @@
 package org.globsframework.model;
+import org.globsframework.ui.model.*;
+import org.globsframework.ui.model.utils.*;
 
 import org.globsframework.support.GlobKeys;
 import org.globsframework.model.utils.*;

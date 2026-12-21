@@ -1,4 +1,6 @@
 package com.budgetview.desktop.categorization.components;
+import org.globsframework.ui.model.*;
+import org.globsframework.ui.model.utils.*;
 
 import org.globsframework.model.*;
 import org.globsframework.model.utils.*;

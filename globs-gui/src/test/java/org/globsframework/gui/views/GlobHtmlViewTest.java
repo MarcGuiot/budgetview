@@ -3,7 +3,7 @@ package org.globsframework.gui.views;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 import org.uispec4j.TextBox;
 

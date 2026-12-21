@@ -7,10 +7,11 @@ import org.globsframework.core.metamodel.fields.DateField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.metamodel.fields.StringField;
-import org.globsframework.core.metamodel.index.MultiFieldNotUniqueIndex;
-import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
-import org.globsframework.core.metamodel.index.NotUniqueIndex;
-import org.globsframework.core.metamodel.index.UniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldNotUniqueIndex;
+import org.globsframework.sql.index.MultiFieldUniqueIndex;
+import org.globsframework.sql.index.NotUniqueIndex;
+import org.globsframework.sql.index.UniqueIndex;
 
 public class DummyObjectIndex {
 
@@ -42,11 +43,15 @@ public class DummyObjectIndex {
     DATE = builder.declareDateField("date");
     NAME = builder.declareStringField("name", NamingField.UNIQUE_GLOB);
     UNIQUE_NAME = builder.declareStringField("uniqueName");
-    VALUES_INDEX = builder.addMultiFieldNotUniqueIndex("VALUES_INDEX", VALUE_1, VALUE_2);
-    VALUES_AND_NAME_INDEX = builder.addMultiFieldUniqueIndex("VALUES_AND_NAME_INDEX", VALUE_1, VALUE_2, NAME);
-    UNIQUE_NAME_INDEX = builder.addUniqueIndex("UNIQUE_NAME_INDEX", UNIQUE_NAME);
-    DATE_INDEX = builder.addNotUniqueIndex("DATE_INDEX", DATE);
+    builder.addAnnotation(DbIndex.notUnique("VALUES_INDEX", VALUE_1, VALUE_2));
+    builder.addAnnotation(DbIndex.unique("VALUES_AND_NAME_INDEX", VALUE_1, VALUE_2, NAME));
+    builder.addAnnotation(DbIndex.unique("UNIQUE_NAME_INDEX", UNIQUE_NAME));
+    builder.addAnnotation(DbIndex.notUnique("DATE_INDEX", DATE));
     TYPE = builder.build();
+    VALUES_INDEX = (MultiFieldNotUniqueIndex) DbIndex.findIndex(TYPE, "VALUES_INDEX");
+    VALUES_AND_NAME_INDEX = (MultiFieldUniqueIndex) DbIndex.findIndex(TYPE, "VALUES_AND_NAME_INDEX");
+    UNIQUE_NAME_INDEX = (UniqueIndex) DbIndex.findIndex(TYPE, "UNIQUE_NAME_INDEX");
+    DATE_INDEX = (NotUniqueIndex) DbIndex.findIndex(TYPE, "DATE_INDEX");
 
   }
 }

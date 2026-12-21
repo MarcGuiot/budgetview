@@ -1,4 +1,5 @@
 package com.budgetview.io.importer.qif;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.io.importer.utils.ImportedTransactionIdGenerator;
@@ -9,7 +10,7 @@ import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.RealAccount;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.GlobIdGenerator;
+import org.globsframework.ui.model.repository.GlobIdGenerator;
 import org.globsframework.core.utils.Strings;
 
 import java.io.BufferedReader;

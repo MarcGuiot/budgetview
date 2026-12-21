@@ -4,7 +4,7 @@ import org.globsframework.support.GlobKeys;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.directory.Directory;
-import org.globsframework.xml.XmlTestLogger;
+import org.globsframework.support.xml.XmlTestLogger;
 
 import java.io.IOException;
 import java.util.*;

@@ -1,4 +1,5 @@
 package org.globsframework.gui;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.gui.splits.SplitsRepeatTest;

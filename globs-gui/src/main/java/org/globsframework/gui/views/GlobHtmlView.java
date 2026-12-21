@@ -3,7 +3,7 @@ package org.globsframework.gui.views;
 import org.globsframework.gui.splits.utils.HtmlUtils;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobListStringifier;
 import org.globsframework.core.directory.Directory;

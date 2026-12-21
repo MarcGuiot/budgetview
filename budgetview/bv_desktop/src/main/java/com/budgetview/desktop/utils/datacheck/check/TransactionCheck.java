@@ -8,7 +8,7 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Set;

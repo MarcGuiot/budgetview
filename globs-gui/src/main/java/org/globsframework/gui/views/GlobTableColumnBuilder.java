@@ -5,7 +5,7 @@ import org.globsframework.gui.views.impl.LabelTableCellRenderer;
 import org.globsframework.gui.views.utils.LabelCustomizers;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.directory.Directory;

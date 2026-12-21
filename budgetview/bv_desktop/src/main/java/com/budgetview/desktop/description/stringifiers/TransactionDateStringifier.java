@@ -5,7 +5,7 @@ import com.budgetview.model.Month;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;
 
 import java.util.Comparator;

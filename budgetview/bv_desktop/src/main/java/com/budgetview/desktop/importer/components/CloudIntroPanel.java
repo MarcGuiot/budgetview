@@ -13,7 +13,7 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.gui.utils.BooleanFieldListener;
 import org.globsframework.gui.utils.BooleanListener;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

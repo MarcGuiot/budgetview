@@ -3,7 +3,7 @@ package com.budgetview.desktop.projects.utils;
 import com.budgetview.desktop.components.images.GlobImageLabelView;
 import org.globsframework.gui.utils.AbstractGlobBooleanUpdater;
 import org.globsframework.core.metamodel.fields.BooleanField;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 public class ImageStatusUpdater extends AbstractGlobBooleanUpdater {

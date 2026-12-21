@@ -1,4 +1,5 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
@@ -9,7 +10,7 @@ import com.budgetview.shared.utils.Amounts;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 
 import java.util.HashMap;
 import java.util.Map;

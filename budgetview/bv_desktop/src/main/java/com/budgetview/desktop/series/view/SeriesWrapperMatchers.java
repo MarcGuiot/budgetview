@@ -4,7 +4,7 @@ import java.util.function.Predicate;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.shared.utils.Amounts;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import static org.globsframework.core.model.utils.GlobMatchers.fieldEquals;
 

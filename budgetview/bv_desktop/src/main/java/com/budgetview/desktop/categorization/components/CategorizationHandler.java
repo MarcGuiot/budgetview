@@ -1,5 +1,7 @@
 package com.budgetview.desktop.categorization.components;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.ui.model.utils.GlobRepositoryUtils;
 import org.globsframework.model.*;
 import java.util.function.Predicate;
 import org.globsframework.support.GlobExistence;
@@ -276,7 +278,7 @@ public class CategorizationHandler implements GlobSelectionListener, ChangeSetLi
   }
 
   private SortedSet<Integer> getSelectedTransactionAreas() {
-    GlobList series = GlobList.of(GlobUtils.getUniqueTargets(selectedTransactions, Transaction.SERIES_LINK, repository));
+    GlobList series = GlobList.of(GlobRepositoryUtils.getUniqueTargets(selectedTransactions, Transaction.SERIES_LINK, repository));
     return series.getSortedSet(Series.BUDGET_AREA);
   }
 

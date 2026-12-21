@@ -2,7 +2,7 @@ package com.budgetview.desktop.backup;
 
 import com.budgetview.desktop.components.dialogs.MessageFileDialog;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

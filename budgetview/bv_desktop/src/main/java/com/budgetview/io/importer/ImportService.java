@@ -5,7 +5,7 @@ import com.budgetview.io.importer.json.JsonImporter;
 import com.budgetview.io.importer.ofx.OfxImporter;
 import com.budgetview.io.importer.qif.QifImporter;
 import com.budgetview.io.importer.utils.TypedInputStream;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidFormat;
 import org.globsframework.core.utils.exceptions.ItemNotFound;

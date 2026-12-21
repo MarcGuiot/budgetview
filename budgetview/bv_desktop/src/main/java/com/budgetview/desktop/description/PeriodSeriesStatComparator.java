@@ -2,7 +2,7 @@ package com.budgetview.desktop.description;
 
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobTreeComparator;
 import org.globsframework.core.utils.Utils;
 

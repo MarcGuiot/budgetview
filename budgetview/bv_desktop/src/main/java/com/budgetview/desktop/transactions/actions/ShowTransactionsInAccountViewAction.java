@@ -5,7 +5,7 @@ import org.globsframework.core.model.Glob;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.utils.Lang;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import java.util.Set;

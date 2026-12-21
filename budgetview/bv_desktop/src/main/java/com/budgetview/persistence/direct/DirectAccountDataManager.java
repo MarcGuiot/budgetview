@@ -1,5 +1,6 @@
 package com.budgetview.persistence.direct;
 
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.JavaStrings;
 import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.client.serialization.SerializableDeltaGlobSerializer;
@@ -18,7 +19,6 @@ import org.globsframework.core.utils.exceptions.IOFailure;
 import org.globsframework.core.utils.exceptions.InvalidData;
 import org.globsframework.core.utils.exceptions.InvalidState;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 import org.globsframework.core.utils.serialization.YANBuffereInputStream;
 import org.prevayler.implementation.PrevaylerDirectory;

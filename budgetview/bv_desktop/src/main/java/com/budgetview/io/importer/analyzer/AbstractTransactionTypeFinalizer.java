@@ -6,7 +6,7 @@ import com.budgetview.model.TransactionType;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.FieldValue;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.utils.Log;
 import org.globsframework.core.utils.Utils;

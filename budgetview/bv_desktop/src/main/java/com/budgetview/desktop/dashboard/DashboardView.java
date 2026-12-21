@@ -7,7 +7,7 @@ import com.budgetview.desktop.components.filtering.Filterable;
 import com.budgetview.desktop.components.filtering.components.FilterMessagePanel;
 import com.budgetview.desktop.dashboard.widgets.*;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 public class DashboardView extends View {

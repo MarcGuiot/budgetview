@@ -1,11 +1,12 @@
 package com.budgetview.desktop.components.expansion;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import java.util.function.Predicate;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.directory.Directory;
 

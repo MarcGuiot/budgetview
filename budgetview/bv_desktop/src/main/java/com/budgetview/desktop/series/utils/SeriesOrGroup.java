@@ -9,7 +9,7 @@ import com.budgetview.model.SeriesGroup;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.utils.exceptions.InvalidParameter;

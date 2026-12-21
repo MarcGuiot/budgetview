@@ -1,5 +1,8 @@
 package com.budgetview.model;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -13,12 +16,11 @@ import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.core.utils.exceptions.InvalidState;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import static org.globsframework.core.model.FieldValue.value;
@@ -43,11 +45,12 @@ public class ProjectItemAmount {
     PROJECT_ITEM = builder.declareIntegerField("projectItem");
     MONTH = builder.declareIntegerField("month");
     PLANNED_AMOUNT = builder.declareDoubleField("plannedAmount", DefaultDouble.create(0.00), DoublePrecision.create(4));
-    PROJECT_ITEM_INDEX = builder.addMultiFieldUniqueIndex("PROJECT_ITEM_INDEX", PROJECT_ITEM, MONTH);
+    builder.addAnnotation(DbIndex.unique("PROJECT_ITEM_INDEX", PROJECT_ITEM, MONTH));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         PROJECT_ITEM_LINK = Links.first(PROJECT_ITEM_LINK, linkModel.getDirectLinkBuilder(null, "projectItem", false).add(PROJECT_ITEM, ProjectItem.ID).publish());
     });
     TYPE = builder.build();
+    PROJECT_ITEM_INDEX = (MultiFieldUniqueIndex) DbIndex.findIndex(TYPE, "PROJECT_ITEM_INDEX");
   }
 
   public static Glob findOrCreate(Integer projectItemId, Integer monthId, GlobRepository repository) {

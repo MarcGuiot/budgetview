@@ -1,5 +1,6 @@
 package com.budgetview.desktop.series.edition;
 
+import org.globsframework.support.GlobRepositories;
 import com.budgetview.desktop.series.SeriesEditionDialog;
 import com.budgetview.desktop.series.utils.SeriesDeletionHandler;
 import com.budgetview.desktop.transactions.utils.TransactionMatchers;
@@ -8,10 +9,10 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;
@@ -54,7 +55,7 @@ public class DeleteSeriesAction extends AbstractAction {
     if (series.get(Series.MIRROR_SERIES) != null) {
       seriesIds.add(series.get(Series.MIRROR_SERIES));
     }
-    localRepository.reset(parentRepository.getAll(Transaction.TYPE,
+    GlobRepositories.reset(localRepository, parentRepository.getAll(Transaction.TYPE,
                                                   and(TransactionMatchers.transactionsForSeries(seriesIds),
                                                       isNotTrue(Transaction.PLANNED))),
                           Transaction.TYPE);

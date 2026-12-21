@@ -1,5 +1,7 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -10,13 +12,12 @@ import com.budgetview.desktop.accounts.utils.MonthDay;
 import com.budgetview.shared.utils.GlobSerializer;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class DeferredCardDate {
@@ -41,13 +42,14 @@ public class DeferredCardDate {
     ACCOUNT = builder.declareIntegerField("account");
     MONTH = builder.declareIntegerField("month");
     DAY = builder.declareIntegerField("day");
-    ACCOUNT_AND_DATE = builder.addMultiFieldUniqueIndex("ACCOUNT_AND_DATE", ACCOUNT, MONTH);
+    builder.addAnnotation(DbIndex.unique("ACCOUNT_AND_DATE", ACCOUNT, MONTH));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         ACCOUNT_LINK = Links.first(ACCOUNT_LINK, linkModel.getDirectLinkBuilder(null, "account", false).add(ACCOUNT, Account.ID).publish());
         MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", false).add(MONTH, Month.ID).publish());
         DAY_LINK = Links.first(DAY_LINK, linkModel.getDirectLinkBuilder(null, "day", false).add(DAY, MonthDay.ID).publish());
     });
     TYPE = builder.build();
+    ACCOUNT_AND_DATE = (MultiFieldUniqueIndex) DbIndex.findIndex(TYPE, "ACCOUNT_AND_DATE");
   }
 
   public static class Serializer implements GlobSerializer {

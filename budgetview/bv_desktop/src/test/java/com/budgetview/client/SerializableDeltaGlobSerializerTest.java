@@ -1,11 +1,11 @@
 package com.budgetview.client;
 
+import org.globsframework.support.SerializedByteArrayOutput;
 import com.budgetview.client.serialization.SerializableDeltaGlobSerializer;
 import junit.framework.TestCase;
 import com.budgetview.session.serialization.SerializedDelta;
 import com.budgetview.session.serialization.SerializedDeltaState;
 import org.globsframework.core.utils.collections.MultiMap;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 
 import java.util.List;
 

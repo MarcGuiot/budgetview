@@ -5,12 +5,12 @@ import com.budgetview.desktop.model.AccountStat;
 import com.budgetview.desktop.model.AccountWeather;
 import com.budgetview.desktop.model.SeriesStat;
 import com.budgetview.model.*;
-import org.globsframework.core.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSet;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 
 import java.util.HashSet;
 import java.util.Set;

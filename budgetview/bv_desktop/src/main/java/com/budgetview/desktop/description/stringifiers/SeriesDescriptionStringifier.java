@@ -3,7 +3,7 @@ package com.budgetview.desktop.description.stringifiers;
 import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.GlobStringifiers;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;

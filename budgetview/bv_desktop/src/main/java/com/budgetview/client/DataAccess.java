@@ -7,10 +7,10 @@ import com.budgetview.client.exceptions.UserNotRegistered;
 import com.budgetview.session.serialization.SerializedGlob;
 import com.budgetview.shared.encryption.PasswordBasedEncryptor;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.model.ChangeSet;
+import org.globsframework.ui.model.ChangeSet;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.delta.MutableChangeSet;
 import org.globsframework.core.utils.collections.MapOfMaps;
 
 import java.util.List;

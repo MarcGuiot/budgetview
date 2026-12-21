@@ -6,7 +6,7 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.metamodel.utils.GlobTypeUtils;
 import static org.globsframework.core.model.FieldValue.value;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidParameter;

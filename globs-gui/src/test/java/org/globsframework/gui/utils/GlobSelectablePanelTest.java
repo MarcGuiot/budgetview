@@ -8,7 +8,7 @@ import org.globsframework.metamodel.DummyObject2;
 import org.globsframework.core.model.Glob;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.repository.DefaultGlobRepository;
+import org.globsframework.ui.model.repository.DefaultGlobRepository;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.uispec4j.Mouse;
 import org.uispec4j.Panel;

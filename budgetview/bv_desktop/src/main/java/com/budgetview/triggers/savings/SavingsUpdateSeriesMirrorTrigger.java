@@ -1,4 +1,5 @@
 package com.budgetview.triggers.savings;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
@@ -7,7 +8,7 @@ import com.budgetview.model.SeriesBudget;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.utils.Utils;
 
 public class SavingsUpdateSeriesMirrorTrigger extends DefaultChangeSetListener {

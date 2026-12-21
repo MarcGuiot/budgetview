@@ -37,6 +37,20 @@ public class GlobConstants {
     return new GlobList(globs);
   }
 
+  /** Les constantes de ces types (pour les types sans constantes : rien). */
+  public static GlobList get(GlobType... types) {
+    GlobList globs = new GlobList();
+    for (GlobType type : types) {
+      GlobConstantContainer[] values = CONSTANTS.get(type);
+      if (values != null) {
+        for (GlobConstantContainer value : values) {
+          globs.add(value.getGlob());
+        }
+      }
+    }
+    return globs;
+  }
+
   /** Les Globs de ces constantes (ancien GlobRepositoryBuilder.add(GlobConstantContainer...)). */
   public static GlobList globs(GlobConstantContainer... values) {
     GlobList globs = new GlobList();

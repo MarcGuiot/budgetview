@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects;
 
+import org.globsframework.support.GlobRepositories;
 import com.budgetview.desktop.browsing.BrowsingService;
 import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.components.MonthSlider;
@@ -31,13 +32,13 @@ import org.globsframework.gui.views.GlobButtonView;
 import org.globsframework.gui.views.GlobHtmlView;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.model.utils.GlobListFunctor;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 import org.globsframework.utils.Functor;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;
@@ -271,7 +272,7 @@ public abstract class ProjectItemPanel implements Disposable {
   private void registerAutoAccountUpdater() {
     final TypeChangeSetListener listener = new TypeChangeSetListener(Account.TYPE) {
       public void update(GlobRepository repository) {
-        localRepository.reset(parentRepository.getAll(Account.TYPE), Account.TYPE);
+        GlobRepositories.reset(localRepository, parentRepository.getAll(Account.TYPE), Account.TYPE);
       }
     };
     parentRepository.addChangeListener(listener);

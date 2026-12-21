@@ -1,5 +1,8 @@
 package com.budgetview.model;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -29,9 +32,7 @@ import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
 import org.globsframework.core.utils.collections.Pair;
 import org.globsframework.core.utils.exceptions.ItemNotFound;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Date;

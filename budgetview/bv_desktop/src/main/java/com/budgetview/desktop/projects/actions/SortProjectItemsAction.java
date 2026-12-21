@@ -4,7 +4,7 @@ import com.budgetview.model.Project;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleSelectionAction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.directory.Directory;
 

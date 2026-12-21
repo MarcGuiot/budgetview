@@ -4,7 +4,7 @@ import org.globsframework.model.GlobList;
 import com.budgetview.budgea.model.BudgeaBankFieldValue;
 import com.budgetview.budgea.model.BudgeaConnectionValue;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

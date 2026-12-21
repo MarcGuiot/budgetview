@@ -6,7 +6,7 @@ import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.utils.GlobListFieldStringifier;
 import org.globsframework.core.utils.Strings;
 

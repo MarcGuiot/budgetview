@@ -2,7 +2,7 @@ package com.budgetview.desktop.description.stringifiers;
 
 import com.budgetview.model.Month;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobListStringifier;
 
 import java.util.Arrays;

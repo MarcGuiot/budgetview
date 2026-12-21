@@ -29,11 +29,11 @@ import org.globsframework.gui.views.GlobButtonView;
 import org.globsframework.gui.views.GlobLabelView;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.model.utils.GlobMatchers;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

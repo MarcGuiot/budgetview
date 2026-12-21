@@ -24,7 +24,7 @@ import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
-import org.globsframework.core.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
 import org.globsframework.core.model.utils.GlobFieldComparator;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.Strings;

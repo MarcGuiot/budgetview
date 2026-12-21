@@ -6,7 +6,7 @@ import com.budgetview.desktop.analysis.histobuilders.range.ScrollableHistoChartR
 import com.budgetview.desktop.analysis.utils.AnalysisViewPanel;
 import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

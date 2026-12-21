@@ -7,15 +7,15 @@ import com.budgetview.model.TransactionType;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.format.GlobPrinter;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Files;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidFormat;
 import org.globsframework.core.utils.exceptions.ResourceAccessFailed;
-import org.globsframework.xml.XmlGlobParser;
+import org.globsframework.support.xml.XmlGlobParser;
 import org.saxstack.parser.ExceptionHolder;
 
 import java.io.InputStream;

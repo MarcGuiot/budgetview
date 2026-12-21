@@ -4,7 +4,7 @@ import java.util.function.Predicate;
 import org.globsframework.core.model.Glob;
 import com.budgetview.model.Account;
 import com.budgetview.shared.model.AccountType;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import static org.globsframework.core.model.utils.GlobMatchers.*;

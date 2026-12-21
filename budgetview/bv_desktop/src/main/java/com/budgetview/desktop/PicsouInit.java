@@ -1,5 +1,8 @@
 package com.budgetview.desktop;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.ui.model.utils.GlobRepositoryMatchers;
+import org.globsframework.support.GlobRepositories;
 import org.globsframework.support.GlobConstants;
 import org.globsframework.model.*;
 import com.budgetview.client.DataAccess;
@@ -29,10 +32,10 @@ import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.delta.DefaultChangeSet;
-import org.globsframework.core.model.delta.MutableChangeSet;
-import org.globsframework.core.model.repository.DefaultGlobIdGenerator;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.delta.DefaultChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.repository.DefaultGlobIdGenerator;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.utils.Log;
 import org.globsframework.core.directory.Directory;
@@ -171,9 +174,9 @@ public class PicsouInit {
 
   public void partialReset() {
     GlobList additionalGlobToInsert = additionalGlobToAdd(PicsouInit.this.repository);
-    repository.reset(GlobList.EMPTY, DesktopModel.getUserSpecificTypes());
+    GlobRepositories.reset(repository, GlobList.EMPTY, DesktopModel.getUserSpecificTypes());
     Set<GlobType> types = additionalGlobToInsert.getTypes();
-    repository.reset(additionalGlobToInsert, types.toArray(new GlobType[types.size()]));
+    GlobRepositories.reset(repository, additionalGlobToInsert, types.toArray(new GlobType[types.size()]));
   }
 
   class PreLoadData {
@@ -202,7 +205,7 @@ public class PicsouInit {
     public void load() {
       GlobList additionalGlobToInsert = additionalGlobToAdd(PicsouInit.this.repository);
 
-      repository.reset(GlobList.EMPTY, typesToReplace);
+      GlobRepositories.reset(repository, GlobList.EMPTY, typesToReplace);
       repository.addTriggerAtFirst(upgradeTrigger);
 
       try {
@@ -216,14 +219,14 @@ public class PicsouInit {
           createPersistentDataForNewUser(repository, directory);
           repository.completeChangeSet();
           Set<GlobType> types = additionalGlobToInsert.getTypes();
-          repository.reset(additionalGlobToInsert, types.toArray(new GlobType[types.size()]));
+          GlobRepositories.reset(repository, additionalGlobToInsert, types.toArray(new GlobType[types.size()]));
         }
         else {
           repository.completeChangeSet();
           setFirstReset(true);
           userData.addAll(additionalGlobToInsert);
           try {
-            repository.reset(userData, typesToReplace);
+            GlobRepositories.reset(repository, userData, typesToReplace);
           }
           catch (Exception e) {
             e.printStackTrace();
@@ -239,7 +242,7 @@ public class PicsouInit {
               }
             });
             userData.addAll(additionalGlobToInsert);
-            repository.reset(userData, typesToReplace);
+            GlobRepositories.reset(repository, userData, typesToReplace);
             DataCheckingService dataChecker = new DataCheckingService(repository, directory);
             dataChecker.check(e);
 
@@ -248,8 +251,8 @@ public class PicsouInit {
                 idGenerator.update(field, lastAllocatedId);
               }
             });
-            PicsouInit.this.repository.reset(GlobList.EMPTY, typesToReplace);
-            PicsouInit.this.repository.reset(userData, typesToReplace);
+            GlobRepositories.reset(PicsouInit.this.repository, GlobList.EMPTY, typesToReplace);
+            GlobRepositories.reset(PicsouInit.this.repository, userData, typesToReplace);
           }
         }
 
@@ -290,7 +293,7 @@ public class PicsouInit {
       additionalGlobToInsert.add(glob);
     }
     for (Glob glob : globRepository.getAll(BankEntity.TYPE,
-                                           GlobMatchers.linkTargetFieldEquals(BankEntity.BANK_LINK, Bank.USER_CREATED, Boolean.FALSE, globRepository))) {
+                                           GlobRepositoryMatchers.linkTargetFieldEquals(BankEntity.BANK_LINK, Bank.USER_CREATED, Boolean.FALSE, globRepository))) {
       additionalGlobToInsert.add(glob);
     }
     return additionalGlobToInsert;

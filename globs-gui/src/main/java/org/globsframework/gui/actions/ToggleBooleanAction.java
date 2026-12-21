@@ -1,4 +1,5 @@
 package org.globsframework.gui.actions;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.gui.splits.utils.Disposable;

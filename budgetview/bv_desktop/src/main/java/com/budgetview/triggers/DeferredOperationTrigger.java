@@ -1,12 +1,13 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
 import com.budgetview.model.*;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Set;

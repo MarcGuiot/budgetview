@@ -1,9 +1,7 @@
 package org.globsframework.support;
 
 import junit.framework.TestCase;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class JavaStringsTest extends TestCase {

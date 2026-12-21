@@ -4,7 +4,7 @@ import com.budgetview.desktop.card.NavigationService;
 import com.budgetview.desktop.model.Card;
 import com.budgetview.desktop.model.PeriodSeriesStat;
 import com.budgetview.model.SignpostStatus;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

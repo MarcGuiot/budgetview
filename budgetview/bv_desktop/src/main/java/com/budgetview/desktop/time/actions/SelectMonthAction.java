@@ -3,7 +3,7 @@ package com.budgetview.desktop.time.actions;
 import com.budgetview.desktop.components.dialogs.MonthChooserDialog;
 import com.budgetview.model.CurrentMonth;
 import com.budgetview.utils.Lang;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.utils.Ref;
 import org.globsframework.core.directory.Directory;
 

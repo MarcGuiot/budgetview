@@ -11,7 +11,7 @@ import com.budgetview.model.Month;
 import com.budgetview.model.util.ClosedMonthRange;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.OperationFailed;
 

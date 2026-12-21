@@ -8,7 +8,7 @@ import org.globsframework.gui.actions.RenameGlobAction;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 

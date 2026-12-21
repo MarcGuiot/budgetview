@@ -8,7 +8,7 @@ import org.globsframework.metamodel.DummyObject2;
 import static org.globsframework.core.model.FieldValue.value;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import static org.globsframework.core.model.KeyBuilder.newKey;
 import org.globsframework.core.model.utils.GlobFieldComparator;

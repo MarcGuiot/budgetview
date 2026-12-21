@@ -4,7 +4,7 @@ import com.budgetview.desktop.categorization.actions.CategorizeTransactionsActio
 import com.budgetview.desktop.transactions.shift.ShiftTransactionAction;
 import com.budgetview.desktop.transactions.split.SplitTransactionAction;
 import org.globsframework.gui.utils.PopupMenuFactory;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

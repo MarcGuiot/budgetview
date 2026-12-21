@@ -10,7 +10,7 @@ import org.globsframework.gui.splits.icons.EmptyIcon;
 import org.globsframework.gui.splits.painters.PaintablePanel;
 import org.globsframework.gui.views.GlobTableView;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.model.format.DescriptionService;

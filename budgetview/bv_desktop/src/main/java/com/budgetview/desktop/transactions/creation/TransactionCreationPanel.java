@@ -1,4 +1,5 @@
 package com.budgetview.desktop.transactions.creation;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.View;
@@ -24,7 +25,7 @@ import org.globsframework.gui.GlobsPanelBuilder;
 import org.globsframework.gui.SelectionService;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.repository.ReplicationGlobRepository;
+import org.globsframework.ui.model.repository.ReplicationGlobRepository;
 import org.globsframework.model.utils.GlobListFunctor;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;

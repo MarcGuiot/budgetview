@@ -3,8 +3,8 @@ package com.budgetview.triggers;
 import com.budgetview.model.AddOns;
 import com.budgetview.model.User;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.TypeChangeSetListener;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.TypeChangeSetListener;
 
 public class AddOnTrigger extends TypeChangeSetListener {
   public AddOnTrigger() {

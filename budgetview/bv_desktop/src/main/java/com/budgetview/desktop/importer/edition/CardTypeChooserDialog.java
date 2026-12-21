@@ -1,4 +1,5 @@
 package com.budgetview.desktop.importer.edition;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.accounts.utils.MonthDay;
@@ -18,9 +19,9 @@ import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.model.format.GlobStringifier;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
-import org.globsframework.core.model.utils.DefaultChangeSetListener;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.utils.DefaultChangeSetListener;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

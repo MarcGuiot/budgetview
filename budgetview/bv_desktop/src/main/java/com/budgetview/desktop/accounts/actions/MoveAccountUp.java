@@ -5,7 +5,7 @@ import com.budgetview.model.Account;
 import com.budgetview.utils.Lang;
 import org.globsframework.gui.actions.SingleGlobAction;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 
 public class MoveAccountUp extends SingleGlobAction {

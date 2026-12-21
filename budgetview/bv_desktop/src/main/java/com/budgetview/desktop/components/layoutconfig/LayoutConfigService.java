@@ -1,4 +1,5 @@
 package com.budgetview.desktop.components.layoutconfig;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.utils.FrameSize;

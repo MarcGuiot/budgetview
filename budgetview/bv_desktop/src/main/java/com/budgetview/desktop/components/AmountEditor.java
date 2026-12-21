@@ -6,7 +6,7 @@ import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.GuiUtils;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.DoubleField;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.directory.Directory;
 

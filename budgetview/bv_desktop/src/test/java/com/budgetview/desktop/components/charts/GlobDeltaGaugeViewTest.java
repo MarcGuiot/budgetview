@@ -8,8 +8,8 @@ import org.globsframework.gui.GuiTestCase;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.GlobRepositoryBuilder;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 
 import static org.globsframework.core.model.FieldValue.value;
 

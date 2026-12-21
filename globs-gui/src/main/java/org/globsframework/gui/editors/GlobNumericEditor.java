@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import org.globsframework.utils.Dates;
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.DescriptionService;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;

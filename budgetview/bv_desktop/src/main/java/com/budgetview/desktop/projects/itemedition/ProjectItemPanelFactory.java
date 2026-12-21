@@ -3,7 +3,7 @@ package com.budgetview.desktop.projects.itemedition;
 import com.budgetview.desktop.projects.ProjectItemPanel;
 import com.budgetview.model.ProjectItemType;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 

@@ -2,7 +2,7 @@ package com.budgetview.desktop.signpost.sections;
 
 import com.budgetview.desktop.actions.ImportFileAction;
 import com.budgetview.model.Transaction;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

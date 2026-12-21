@@ -1,5 +1,7 @@
 package com.budgetview.model;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.FieldLinks;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.annotations.Required;
@@ -16,10 +18,8 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 public class ProjectTransfer {

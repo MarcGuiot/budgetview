@@ -2,7 +2,7 @@ package com.budgetview.shared.utils;
 
 import org.globsframework.core.model.FieldSetter;
 import org.globsframework.core.model.FieldValues;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 public interface GlobSerializer {
 

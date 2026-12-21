@@ -1,4 +1,4 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import junit.framework.Assert;
 import org.apache.xerces.parsers.SAXParser;

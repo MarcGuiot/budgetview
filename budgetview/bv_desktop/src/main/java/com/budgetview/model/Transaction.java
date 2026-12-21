@@ -1,5 +1,8 @@
 package com.budgetview.model;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -20,14 +23,13 @@ import com.budgetview.shared.utils.GlobSerializer;
 import com.budgetview.utils.TransactionComparator;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.*;
-import org.globsframework.core.metamodel.index.MultiFieldNotUniqueIndex;
-import org.globsframework.core.metamodel.index.NotUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldNotUniqueIndex;
+import org.globsframework.sql.index.NotUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.model.format.GlobDump;
 import org.globsframework.core.utils.Utils;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import java.util.Arrays;
@@ -184,9 +186,9 @@ public class Transaction {
     PROVIDER_CONNECTION_ID = builder.declareIntegerField("providerConnectionId");
     PROVIDER_ACCOUNT_ID = builder.declareIntegerField("providerAccountId");
     PROVIDER_TRANSACTION_ID = builder.declareIntegerField("providerTransactionId");
-    LABEL_FOR_CATEGORISATION_INDEX = builder.addNotUniqueIndex("LABEL_FOR_CATEGORISATION_INDEX", LABEL_FOR_CATEGORISATION);
-    SERIES_INDEX = builder.addMultiFieldNotUniqueIndex("SERIES_INDEX", SERIES, POSITION_MONTH);
-    POSITION_MONTH_INDEX = builder.addNotUniqueIndex("POSITION_MONTH_INDEX", POSITION_MONTH);
+    builder.addAnnotation(DbIndex.notUnique("LABEL_FOR_CATEGORISATION_INDEX", LABEL_FOR_CATEGORISATION));
+    builder.addAnnotation(DbIndex.notUnique("SERIES_INDEX", SERIES, POSITION_MONTH));
+    builder.addAnnotation(DbIndex.notUnique("POSITION_MONTH_INDEX", POSITION_MONTH));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         POSITION_MONTH_LINK = Links.first(POSITION_MONTH_LINK, linkModel.getDirectLinkBuilder(null, "positionMonth", true).add(POSITION_MONTH, Month.ID).publish());
         MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish());
@@ -203,6 +205,9 @@ public class Transaction {
         PROVIDER_LINK = Links.first(PROVIDER_LINK, linkModel.getDirectLinkBuilder(null, "provider", false).add(PROVIDER, Provider.ID).publish());
     });
     TYPE = builder.build();
+    LABEL_FOR_CATEGORISATION_INDEX = (NotUniqueIndex) DbIndex.findIndex(TYPE, "LABEL_FOR_CATEGORISATION_INDEX");
+    SERIES_INDEX = (MultiFieldNotUniqueIndex) DbIndex.findIndex(TYPE, "SERIES_INDEX");
+    POSITION_MONTH_INDEX = (NotUniqueIndex) DbIndex.findIndex(TYPE, "POSITION_MONTH_INDEX");
   }
 
   public static Glob[] getAllSortedByPositionDate(GlobRepository repository, final Predicate<Glob> filter,

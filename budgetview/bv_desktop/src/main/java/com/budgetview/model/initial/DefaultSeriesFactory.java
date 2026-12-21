@@ -9,7 +9,7 @@ import com.budgetview.shared.model.BudgetArea;
 import com.budgetview.shared.model.DefaultSeries;
 import org.globsframework.core.model.FieldValuesBuilder;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.directory.Directory;

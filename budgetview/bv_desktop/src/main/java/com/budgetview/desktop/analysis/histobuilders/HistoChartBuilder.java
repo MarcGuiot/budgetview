@@ -28,7 +28,7 @@ import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.model.KeyBuilder;
 import org.globsframework.core.model.utils.GlobMatchers;

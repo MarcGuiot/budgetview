@@ -1,5 +1,8 @@
 package com.budgetview.model;
+import org.globsframework.ui.model.*;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import org.globsframework.support.Links;
 import org.globsframework.core.metamodel.links.DirectLink;
 import org.globsframework.core.metamodel.MutableGlobLinkModel;
@@ -15,13 +18,12 @@ import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.BooleanField;
 import org.globsframework.core.metamodel.fields.DoubleField;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.exceptions.InvalidState;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
 import org.globsframework.core.utils.serialization.SerializedInput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 
 import static org.globsframework.core.model.FieldValue.value;
@@ -56,12 +58,13 @@ public class SeriesBudget {
     ACTUAL_AMOUNT = builder.declareDoubleField("actualAmount", DoublePrecision.create(4));
     DAY = builder.declareIntegerField("day", Required.UNIQUE_GLOB, DefaultInteger.create(1));
     ACTIVE = builder.declareBooleanField("active", Required.UNIQUE_GLOB);
-    SERIES_INDEX = builder.addMultiFieldUniqueIndex("SERIES_INDEX", SERIES, MONTH);
+    builder.addAnnotation(DbIndex.unique("SERIES_INDEX", SERIES, MONTH));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         SERIES_LINK = Links.first(SERIES_LINK, linkModel.getDirectLinkBuilder(null, "series", true).add(SERIES, Series.ID).publish());
         MONTH_LINK = Links.first(MONTH_LINK, linkModel.getDirectLinkBuilder(null, "month", true).add(MONTH, Month.ID).publish());
     });
     TYPE = builder.build();
+    SERIES_INDEX = (MultiFieldUniqueIndex) DbIndex.findIndex(TYPE, "SERIES_INDEX");
   }
 
   public static GlobList getAll(Glob series, GlobRepository repository) {

@@ -1,11 +1,12 @@
 package org.globsframework.model;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.core.model.*;
 import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
-import org.globsframework.xml.*;
-import static org.globsframework.xml.XmlTestUtils.assertEquivalent;
+import org.globsframework.support.xml.*;
+import static org.globsframework.support.xml.XmlTestUtils.assertEquivalent;
 
 import java.io.StringReader;
 import java.io.StringWriter;

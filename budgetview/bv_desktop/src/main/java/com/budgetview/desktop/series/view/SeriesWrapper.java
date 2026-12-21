@@ -17,10 +17,11 @@ import com.budgetview.model.SubSeries;
 import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.IntegerField;
-import org.globsframework.core.metamodel.index.MultiFieldUniqueIndex;
+import org.globsframework.sql.annotations.DbIndex;
+import org.globsframework.sql.index.MultiFieldUniqueIndex;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.format.GlobPrinter;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 import org.globsframework.core.utils.exceptions.InvalidState;
@@ -63,12 +64,13 @@ public class SeriesWrapper {
     ITEM_TYPE = builder.declareIntegerField("itemType");
     ITEM_ID = builder.declareIntegerField("itemId");
     PARENT = builder.declareIntegerField("parent");
-    INDEX = builder.addMultiFieldUniqueIndex("INDEX", ITEM_TYPE, ITEM_ID, PARENT);
+    builder.addAnnotation(DbIndex.unique("INDEX", ITEM_TYPE, ITEM_ID, PARENT));
     builder.register(MutableGlobLinkModel.LinkRegister.class, linkModel -> {
         ITEM_TYPE_LINK = Links.first(ITEM_TYPE_LINK, linkModel.getDirectLinkBuilder(null, "itemType", false).add(ITEM_TYPE, SeriesWrapperType.ID).publish());
         PARENT_LINK = Links.first(PARENT_LINK, linkModel.getDirectLinkBuilder(null, "parent", false).add(PARENT, SeriesWrapper.ID).publish());
     });
     TYPE = builder.build();
+    INDEX = (MultiFieldUniqueIndex) DbIndex.findIndex(TYPE, "INDEX");
   }
 
   public static Glob find(GlobRepository repository, SeriesWrapperType type, Integer itemId) {

@@ -1,6 +1,6 @@
 package com.budgetview.desktop.categorization.components;
 
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.support.GlobExistence;
 import com.budgetview.desktop.transactions.columns.TransactionRendererColors;
 import com.budgetview.model.Transaction;

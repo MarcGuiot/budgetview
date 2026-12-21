@@ -2,7 +2,7 @@ package com.budgetview.desktop.categorization.components;
 
 import com.budgetview.desktop.components.charts.Gauge;
 import org.globsframework.gui.GlobsPanelBuilder;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Updatable;
 import org.globsframework.core.directory.Directory;
 

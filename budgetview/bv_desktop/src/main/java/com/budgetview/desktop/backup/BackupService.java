@@ -1,5 +1,6 @@
 package com.budgetview.desktop.backup;
 
+import org.globsframework.support.GlobRepositories;
 import com.budgetview.client.DataAccess;
 import com.budgetview.client.http.EncryptToTransportDataAccess;
 import com.budgetview.desktop.Application;
@@ -18,10 +19,10 @@ import org.globsframework.core.metamodel.GlobModel;
 import org.globsframework.core.metamodel.fields.IntegerField;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.delta.DefaultChangeSet;
-import org.globsframework.core.model.delta.MutableChangeSet;
-import org.globsframework.core.model.repository.DefaultGlobIdGenerator;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.delta.DefaultChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.repository.DefaultGlobIdGenerator;
 import org.globsframework.utils.Files;
 import org.globsframework.utils.Log;
 import org.globsframework.core.utils.collections.MapOfMaps;
@@ -133,7 +134,7 @@ public class BackupService {
 
     try {
       repository.startChangeSet();
-      repository.reset(GlobList.EMPTY, DesktopModel.getUserSpecificTypes());
+      GlobRepositories.reset(repository, GlobList.EMPTY, DesktopModel.getUserSpecificTypes());
     }
     catch (Exception e) {
       Log.write("[Backup/Restore] Error while clearing data (ignored)", e);
@@ -145,7 +146,7 @@ public class BackupService {
     try {
       repository.startChangeSet();
       repository.addTriggerAtFirst(upgradeTrigger);
-      repository.reset(userData, DesktopModel.getUserSpecificTypes());
+      GlobRepositories.reset(repository, userData, DesktopModel.getUserSpecificTypes());
       AddOnTrigger.alignWithUser(repository);
     }
     finally {

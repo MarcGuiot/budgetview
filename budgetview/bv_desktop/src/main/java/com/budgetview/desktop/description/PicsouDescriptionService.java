@@ -11,7 +11,7 @@ import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.links.Link;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.Formats;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.model.format.utils.AbstractGlobStringifier;

@@ -1,4 +1,4 @@
-package org.globsframework.xml;
+package org.globsframework.support.xml;
 
 import org.saxstack.writer.RootXmlTag;
 import org.saxstack.writer.XmlTag;

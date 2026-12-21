@@ -7,7 +7,7 @@ import com.budgetview.model.AccountCardType;
 import com.budgetview.model.Month;
 import com.budgetview.shared.model.AccountType;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 import org.globsframework.core.utils.Utils;
 

@@ -1,5 +1,6 @@
 package com.budgetview.desktop.projects.components;
 
+import org.globsframework.support.GlobRepositories;
 import com.budgetview.desktop.components.PopupGlobFunctor;
 import com.budgetview.desktop.components.tips.ErrorTip;
 import com.budgetview.desktop.components.tips.TipPosition;
@@ -14,10 +15,10 @@ import org.globsframework.gui.utils.GlobBooleanNodeStyleUpdater;
 import org.globsframework.gui.utils.PopupMenuFactory;
 import org.globsframework.gui.views.GlobButtonView;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.core.directory.Directory;
 
@@ -79,7 +80,7 @@ public class ProjectEditor {
   }
 
   public void edit() {
-    localRepository.reset(new GlobList(parentRepository.get(currentProjectKey)), Project.TYPE);
+    GlobRepositories.reset(localRepository, new GlobList(parentRepository.get(currentProjectKey)), Project.TYPE);
     projectNameButton.forceSelection(currentProjectKey);
     nameField.forceSelection(currentProjectKey);
     showEdit();

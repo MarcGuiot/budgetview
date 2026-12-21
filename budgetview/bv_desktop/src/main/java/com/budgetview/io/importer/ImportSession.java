@@ -1,5 +1,8 @@
 package com.budgetview.io.importer;
+import org.globsframework.ui.model.*;
+import org.globsframework.ui.model.utils.*;
 
+import org.globsframework.support.GlobRepositories;
 import org.globsframework.support.DefaultFieldValuesChangeSetVisitor;
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
@@ -20,10 +23,10 @@ import com.budgetview.shared.model.BudgetArea;
 import org.globsframework.core.metamodel.GlobType;
 import org.globsframework.core.metamodel.fields.StringField;
 import org.globsframework.core.model.*;
-import org.globsframework.core.model.delta.DefaultChangeSet;
-import org.globsframework.core.model.delta.MutableChangeSet;
-import org.globsframework.core.model.repository.LocalGlobRepository;
-import org.globsframework.core.model.repository.LocalGlobRepositoryBuilder;
+import org.globsframework.ui.model.delta.DefaultChangeSet;
+import org.globsframework.ui.model.delta.MutableChangeSet;
+import org.globsframework.ui.model.repository.LocalGlobRepository;
+import org.globsframework.ui.model.repository.LocalGlobRepositoryBuilder;
 import org.globsframework.core.model.utils.*;
 import org.globsframework.utils.Files;
 import org.globsframework.core.utils.Ref;
@@ -108,12 +111,12 @@ public class ImportSession {
     importChangeSet = new DefaultChangeSet();
     importChangeSetAggregator = new ChangeSetAggregator(localRepository, importChangeSet);
     load = true;
-    localRepository.reset(GlobList.EMPTY, Transaction.TYPE, ImportedTransaction.TYPE, MonthDay.TYPE, CurrentMonth.TYPE,
+    GlobRepositories.reset(localRepository, GlobList.EMPTY, Transaction.TYPE, ImportedTransaction.TYPE, MonthDay.TYPE, CurrentMonth.TYPE,
                           DeferredCardDate.TYPE, AccountCardType.TYPE, AccountType.TYPE, BudgetArea.TYPE, CsvMapping.TYPE);
     GlobType[] types = {Bank.TYPE, BankEntity.TYPE, Account.TYPE, MonthDay.TYPE, DeferredCardDate.TYPE,
       AccountCardType.TYPE, CurrentMonth.TYPE, Month.TYPE,
       RealAccount.TYPE, Series.TYPE, SubSeries.TYPE, TransactionImport.TYPE, CsvMapping.TYPE};
-    localRepository.reset(referenceRepository.getAll(types), types);
+    GlobRepositories.reset(localRepository, referenceRepository.getAll(types), types);
 
     LocalGlobRepository importRepository;
     importRepository = LocalGlobRepositoryBuilder

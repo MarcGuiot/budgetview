@@ -1,4 +1,5 @@
 package com.budgetview.desktop.transactions;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.desktop.components.filtering.FilterClearer;

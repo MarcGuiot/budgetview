@@ -2,7 +2,7 @@ package com.budgetview.desktop.signpost.actions;
 
 import com.budgetview.model.SignpostStatus;
 import org.globsframework.core.metamodel.fields.BooleanField;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

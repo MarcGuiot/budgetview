@@ -1,4 +1,5 @@
 package com.budgetview.triggers.projects;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import com.budgetview.model.Account;

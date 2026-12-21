@@ -1,5 +1,7 @@
 package com.budgetview.persistence.direct;
 
+import org.globsframework.support.SerializedByteArrayOutput;
+import org.globsframework.support.SerializedInputOutputFactory;
 import com.budgetview.client.serialization.GlobCollectionSerializer;
 import com.budgetview.session.serialization.SerializedGlob;
 import junit.framework.TestCase;
@@ -10,8 +12,6 @@ import org.globsframework.utils.Files;
 import org.globsframework.core.utils.collections.MapOfMaps;
 import org.globsframework.core.utils.collections.MultiMap;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.core.utils.serialization.SerializedByteArrayOutput;
-import org.globsframework.core.utils.serialization.SerializedInputOutputFactory;
 import org.globsframework.core.utils.serialization.SerializedOutput;
 import org.prevayler.implementation.PrevaylerDirectory;
 

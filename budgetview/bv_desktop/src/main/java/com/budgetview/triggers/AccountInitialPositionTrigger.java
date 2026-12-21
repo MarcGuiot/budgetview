@@ -1,4 +1,5 @@
 package com.budgetview.triggers;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.support.FieldValuesChangeSetVisitor;
 import org.globsframework.model.*;
@@ -7,7 +8,7 @@ import com.budgetview.desktop.transactions.utils.TransactionMatchers;
 import com.budgetview.model.*;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.BreakException;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Date;

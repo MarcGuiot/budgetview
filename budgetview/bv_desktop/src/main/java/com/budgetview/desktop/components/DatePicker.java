@@ -1,4 +1,5 @@
 package com.budgetview.desktop.components;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.utils.Dates;

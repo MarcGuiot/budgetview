@@ -7,8 +7,8 @@ import com.budgetview.model.Series;
 import com.budgetview.model.Transaction;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.ReadOnlyGlobRepository;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.ReadOnlyGlobRepository;
 import org.globsframework.core.model.utils.GlobMatchers;
 
 import java.util.Set;

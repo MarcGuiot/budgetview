@@ -10,7 +10,7 @@ import org.globsframework.gui.actions.ToggleBooleanAction;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.gui.splits.utils.DisposableGroup;
 import org.globsframework.gui.utils.PopupMenuFactory;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.model.Key;
 import org.globsframework.core.directory.Directory;
 

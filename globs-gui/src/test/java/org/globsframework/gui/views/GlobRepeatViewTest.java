@@ -1,4 +1,5 @@
 package org.globsframework.gui.views;
+import org.globsframework.ui.model.*;
 
 import org.globsframework.model.*;
 import org.globsframework.gui.ComponentHolder;
@@ -6,7 +7,7 @@ import org.globsframework.gui.utils.GuiComponentTestCase;
 import org.globsframework.metamodel.DummyObject;
 import org.globsframework.core.model.*;
 import org.globsframework.core.model.utils.GlobFieldComparator;
-import org.globsframework.core.model.utils.KeyChangeListener;
+import org.globsframework.ui.model.utils.KeyChangeListener;
 import org.globsframework.core.utils.Strings;
 import org.globsframework.utils.TestUtils;
 import org.globsframework.core.directory.Directory;

@@ -11,7 +11,7 @@ import org.globsframework.gui.splits.PanelBuilder;
 import org.globsframework.gui.splits.utils.Disposable;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.utils.Functor;
 import org.globsframework.core.utils.collections.Pair;
 import org.globsframework.core.directory.Directory;

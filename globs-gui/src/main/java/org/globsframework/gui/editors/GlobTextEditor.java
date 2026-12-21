@@ -1,7 +1,7 @@
 package org.globsframework.gui.editors;
 
 import org.globsframework.core.metamodel.fields.StringField;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.core.directory.Directory;
 
 import javax.swing.*;

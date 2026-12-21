@@ -8,8 +8,8 @@ import com.budgetview.desktop.time.utils.TimeViewColors;
 import com.budgetview.model.Month;
 import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.core.model.GlobRepository;
-import org.globsframework.core.model.utils.GlobFunctor;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.utils.GlobFunctor;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 import java.awt.*;

@@ -2,7 +2,7 @@ package org.globsframework.model.format.utils;
 
 import org.globsframework.core.metamodel.fields.Field;
 import org.globsframework.core.model.Glob;
-import org.globsframework.core.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepository;
 import org.globsframework.model.format.GlobStringifier;
 import org.globsframework.core.model.utils.GlobFieldComparator;
 
