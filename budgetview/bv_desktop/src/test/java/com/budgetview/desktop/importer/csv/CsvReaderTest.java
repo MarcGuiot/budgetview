@@ -7,7 +7,7 @@ import junit.framework.TestCase;
 import org.globsframework.utils.TestUtils;
 
 /**
- * Lecteur CSV : choix du séparateur, découpage des lignes, type de chaque colonne (docs/tests-unitaires.md, lot D).
+ * Lecteur CSV : choix du séparateur, découpage des lignes, type de chaque colonne.
  * Le type d'une colonne (date, nombre, texte), déduit de ses deux premières valeurs par le dialogue d'import,
  * filtre les choix proposés dans sa liste déroulante (CsvType.getMappers) : une date lue comme du texte ne peut
  * pas être déclarée « Date banque ».
