@@ -55,7 +55,7 @@ public class AmountsTest extends TestCase {
     checkExtract(13.0, "1e3"); // les lettres sont retirées, l'exposant n'est pas lu
   }
 
-  // Signe en fin et notation comptable acceptés comme négatifs (décision du 2026-11-21, docs/tests-unitaires.md, lot C).
+  // Signe en fin et notation comptable acceptés comme négatifs (décision du 2026-11-21).
   public void testExtractAmountWithSignAfterOrParentheses() throws Exception {
     checkExtract(0.0, "-");          // CsvReader.getTextType classe "-" comme nombre : cellule vide
     checkExtract(-12.5, "12,50-");

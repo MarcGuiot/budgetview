@@ -22,7 +22,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Lecture d'un fichier QIF jusqu'aux ImportedTransaction (docs/tests-unitaires.md, lot B).
+ * Lecture d'un fichier QIF jusqu'aux ImportedTransaction.
  * Chaque lecture tourne dans un thread démon avec un délai : un fichier mal formé ne doit jamais bloquer la suite.
  */
 public class QifParserTest extends TestCase {

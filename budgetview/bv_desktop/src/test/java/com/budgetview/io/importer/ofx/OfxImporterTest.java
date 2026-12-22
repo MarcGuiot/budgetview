@@ -20,7 +20,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Lecture d'un relevé OFX jusqu'aux ImportedTransaction et RealAccount (docs/tests-unitaires.md, lot F1).
+ * Lecture d'un relevé OFX jusqu'aux ImportedTransaction et RealAccount.
  * Les fichiers sont écrits comme ceux des banques françaises : OFX 1.02 en SGML, feuilles sans balise fermante.
  */
 public class OfxImporterTest extends TestCase {

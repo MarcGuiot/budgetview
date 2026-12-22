@@ -16,7 +16,7 @@ import java.util.List;
 import static org.globsframework.core.model.FieldValue.value;
 
 /**
- * Détection des opérations déjà importées (docs/tests-unitaires.md, lot F1).
+ * Détection des opérations déjà importées.
  * Le dépôt de référence tient les opérations déjà importées du compte, le dépôt cible celles du nouveau fichier ;
  * le filtre supprime du dépôt cible celles qu'il juge en double. ImportSession ignore la liste qu'il rend :
  * seul compte ce qui reste dans le dépôt cible.
