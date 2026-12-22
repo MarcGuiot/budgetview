@@ -72,7 +72,7 @@
       <artifactId>globs-gui</artifactId>
       <version>1.0</version>
     </dependency>
-    <!-- TestUtils (assertions sur des tableaux), pour les tests de bv_shared ouverts au lot C des tests unitaires -->
+    <!-- TestUtils (assertions sur des tableaux), pour les tests de bv_shared -->
     <dependency>
       <groupId>org.globsframework</groupId>
       <artifactId>globs</artifactId>

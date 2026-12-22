@@ -34,6 +34,7 @@ public class CsvReaderTest extends TestCase {
     checkSeparator(CsvSeparator.TAB, "Date\tLibellé\tMontant");
     checkSeparator(CsvSeparator.COLON, "Date:Libellé:Montant");
     checkSeparator(CsvSeparator.SEMICOLON, "Date:Bank;Label;Amount;Envelope,with:others"); // CsvImportTest.testSeparatorSelection
+    checkSeparator(CsvSeparator.SEMICOLON, "Date;Écran 22\" large;Montant;Note"); // guillemet isolé : ignoré, tous les séparateurs comptent
     checkSeparator(CsvSeparator.SEMICOLON, "Extrait de compte jusqu'au: 04.04.2012 ;;;"); // préambule de CsvImportTest.testOther1
   }
 

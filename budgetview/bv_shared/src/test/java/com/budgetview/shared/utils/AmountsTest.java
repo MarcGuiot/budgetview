@@ -68,7 +68,11 @@ public class AmountsTest extends TestCase {
     checkExtract(-12.5, "( 12,50 € )");
     checkExtract(-12.5, "(-12,50)"); // un seul signe moins, quelle que soit la façon de l'écrire
     checkExtract(-12.5, "-(12,50)");
-    checkExtract(12.5, "(12,50");    // parenthèse seule : ignorée
+    checkExtract(12.5, "(12,50");
+    checkExtract(12.5, "12,50 (EUR)");    // parenthèses autour de texte : pas la notation comptable
+    checkExtract(12.5, "(EUR) 12,50");
+    checkExtract(1234.56, "1 234,56 (débit)");
+    checkExtract(-1234.56, "( 1 234,56 )");    // parenthèse seule : ignorée
     checkExtractFails("12-34");
     checkExtractFails("1-2-");
   }
