@@ -3,15 +3,17 @@ package com.budgetview.io.importer;
 import com.budgetview.model.Transaction;
 import com.budgetview.model.TransactionType;
 import com.budgetview.utils.PicsouTestCase;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
+import org.globsframework.support.GlobConstants;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
 import org.globsframework.utils.TestUtils;
 
 import java.util.Arrays;
+import java.util.List;
 
-import static org.globsframework.model.FieldValue.value;
+import static org.globsframework.core.model.FieldValue.value;
 
 /**
  * Détection des opérations déjà importées (docs/tests-unitaires.md, lot F1).
@@ -29,7 +31,7 @@ public class TransactionFilterTest extends PicsouTestCase {
 
   protected void setUp() throws Exception {
     super.setUp();
-    target = GlobRepositoryBuilder.init().add(TransactionType.values()).get();
+    target = GlobRepositoryBuilder.init().add(GlobConstants.globs(TransactionType.values())).get();
     imported = new GlobList();
   }
 
@@ -205,7 +207,7 @@ public class TransactionFilterTest extends PicsouTestCase {
 
   private void checkKept(Glob... expected) {
     new TransactionFilter().loadTransactions(repository, target, imported, ACCOUNT);
-    GlobList kept = target.getAll(Transaction.TYPE);
+    List<Glob> kept = target.getAll(Transaction.TYPE);
     TestUtils.assertSetEquals(kept, Arrays.asList(expected));
   }
 }

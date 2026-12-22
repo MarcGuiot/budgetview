@@ -6,16 +6,18 @@ import com.budgetview.model.AccountCardType;
 import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.RealAccount;
 import junit.framework.TestCase;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
-import org.globsframework.utils.exceptions.TruncatedFile;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
+import org.globsframework.core.utils.exceptions.TruncatedFile;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.List;
 
 /**
  * Lecture d'un relevé OFX jusqu'aux ImportedTransaction et RealAccount (docs/tests-unitaires.md, lot F1).
@@ -51,7 +53,7 @@ public class OfxImporterTest extends TestCase {
     assertEquals("00012345678", account.get(RealAccount.NUMBER));
     assertEquals(AccountCardType.NOT_A_CARD.getId(), account.get(RealAccount.CARD_TYPE));
     assertEquals("1234.56", account.get(RealAccount.POSITION)); // gardé en texte, lu par Amounts.extractAmount ensuite
-    assertEquals("20240131", new SimpleDateFormat("yyyyMMdd").format(account.get(RealAccount.POSITION_DATE)));
+    assertEquals("20240131", DateTimeFormatter.BASIC_ISO_DATE.format(account.get(RealAccount.POSITION_DATE)));
     assertEquals(second.get(ImportedTransaction.ID), account.get(RealAccount.TRANSACTION_ID));
     for (Glob transaction : transactions) {
       assertEquals(account.get(RealAccount.ID), transaction.get(ImportedTransaction.ACCOUNT));
@@ -62,7 +64,7 @@ public class OfxImporterTest extends TestCase {
     GlobList transactions = load(ofx(bank("1", trn("DEBIT", "20240110120000[+1:CET]", "-1", "F1", "A", null),
                                           "10", "20240131235959.000[+1:CET]")));
     assertEquals("20240110", transactions.get(0).get(ImportedTransaction.BANK_DATE));
-    assertEquals("20240131", new SimpleDateFormat("yyyyMMdd").format(singleAccount().get(RealAccount.POSITION_DATE)));
+    assertEquals("20240131", DateTimeFormatter.BASIC_ISO_DATE.format(singleAccount().get(RealAccount.POSITION_DATE)));
   }
 
   // Limite : la norme OFX écrit une date sur 8, 14 ou 18 chiffres (plus le fuseau). Une date de solde sans les secondes
@@ -113,7 +115,7 @@ public class OfxImporterTest extends TestCase {
   public void testSeveralAccountsInOneFile() throws Exception {
     GlobList transactions = load(ofx(bank("111", trn("DEBIT", "20240110", "-1", "F1", "A", null), "10", "20240131") +
                                      bank("222", trn("DEBIT", "20240111", "-2", "F2", "B", null), "20", "20240131")));
-    GlobList accounts = repository.getAll(RealAccount.TYPE).sort(RealAccount.NUMBER);
+    List<Glob> accounts = repository.getAll(RealAccount.TYPE).stream().sorted(Comparator.comparing(g -> g.get(RealAccount.NUMBER))).toList();
     assertEquals(2, accounts.size());
     assertEquals(accounts.get(0).get(RealAccount.ID), transactions.get(0).get(ImportedTransaction.ACCOUNT));
     assertEquals(accounts.get(1).get(RealAccount.ID), transactions.get(1).get(ImportedTransaction.ACCOUNT));
@@ -195,7 +197,7 @@ public class OfxImporterTest extends TestCase {
   }
 
   private Glob singleAccount() {
-    GlobList accounts = repository.getAll(RealAccount.TYPE);
+    List<Glob> accounts = repository.getAll(RealAccount.TYPE);
     assertEquals(1, accounts.size());
     return accounts.getFirst();
   }
