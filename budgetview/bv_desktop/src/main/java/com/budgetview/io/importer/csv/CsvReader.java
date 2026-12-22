@@ -24,10 +24,12 @@ public class CsvReader {
       counters.add(new CsvSeparatorCounter(separator));
     }
 
+    // Un guillemet isolé (22" dans un libellé non cité) ne délimite rien : on compte alors tous les séparateurs.
+    boolean quotesBalanced = firstLine.chars().filter(c -> c == '\"').count() % 2 == 0;
     boolean inQuotes = false;
     for (int i = 0; i < firstLine.length(); i++) {
       char c = firstLine.charAt(i);
-      if (c == '\"') {
+      if (c == '\"' && quotesBalanced) {
         inQuotes = !inQuotes; // un guillemet doublé bascule deux fois
         continue;
       }

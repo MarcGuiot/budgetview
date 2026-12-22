@@ -57,12 +57,12 @@ public class Amounts {
   /**
    * Lit un montant écrit par une banque ou un logiciel : séparateurs de milliers et décimal quelconques, devise
    * et espaces ignorés. Négatif quand un "-" précède ou suit le nombre ("-12,50", "12,50-") ou qu'il est entre
-   * parenthèses, notation comptable ("(12,50)"). Sans chiffre ("", "-"), vaut 0.
+   * parenthèses, notation comptable ("(12,50)") ; des parenthèses autour de texte ("12,50 (EUR)") ne comptent pas. Sans chiffre ("", "-"), vaut 0.
    * Un "-" au milieu des chiffres ("12-34") lève une NumberFormatException.
    */
   public static double extractAmount(String amount) {
     String text = amount.replaceAll("[^0-9-+,.()]", "");
-    boolean negative = text.contains("(") && text.contains(")");
+    boolean negative = isInParentheses(text);
     text = text.replaceAll("[()]", "");
 
     Matcher matcher = SIGNED_NUMBER.matcher(text);
@@ -78,6 +78,25 @@ public class Amounts {
     }
     double value = Double.parseDouble(digits) / getCoef(number);
     return negative ? -value : value;
+  }
+
+  /** Vrai si une parenthèse ouvrante précède le premier chiffre et une fermante suit le dernier : "(12,50)", pas "12,50 (EUR)". */
+  private static boolean isInParentheses(String text) {
+    int first = -1;
+    int last = -1;
+    for (int i = 0; i < text.length(); i++) {
+      char c = text.charAt(i);
+      if (c >= '0' && c <= '9') {
+        if (first < 0) {
+          first = i;
+        }
+        last = i;
+      }
+    }
+    if (first < 0) {
+      return false;
+    }
+    return text.lastIndexOf('(', first) >= 0 && text.indexOf(')', last) >= 0;
   }
 
   private static double getCoef(String amount) {
