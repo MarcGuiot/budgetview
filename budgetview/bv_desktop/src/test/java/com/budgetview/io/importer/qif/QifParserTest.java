@@ -6,14 +6,15 @@ import com.budgetview.model.ImportedSeries;
 import com.budgetview.model.ImportedTransaction;
 import com.budgetview.model.RealAccount;
 import junit.framework.TestCase;
-import org.globsframework.model.Glob;
+import org.globsframework.core.model.Glob;
 import org.globsframework.model.GlobList;
-import org.globsframework.model.GlobRepository;
-import org.globsframework.model.GlobRepositoryBuilder;
-import org.globsframework.model.Key;
+import org.globsframework.ui.model.GlobRepository;
+import org.globsframework.ui.model.GlobRepositoryBuilder;
+import org.globsframework.core.model.KeyBuilder;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -410,7 +411,7 @@ public class QifParserTest extends TestCase {
   }
 
   private Glob singleAccount() {
-    GlobList accounts = repository.getAll(RealAccount.TYPE);
+    List<Glob> accounts = repository.getAll(RealAccount.TYPE);
     assertEquals(1, accounts.size());
     return accounts.get(0);
   }
@@ -421,6 +422,6 @@ public class QifParserTest extends TestCase {
 
   private String seriesName(Glob transaction) {
     Integer seriesId = transaction.get(ImportedTransaction.SERIES);
-    return seriesId == null ? null : repository.get(Key.create(ImportedSeries.TYPE, seriesId)).get(ImportedSeries.NAME);
+    return seriesId == null ? null : repository.get(KeyBuilder.create(ImportedSeries.TYPE, seriesId)).get(ImportedSeries.NAME);
   }
 }

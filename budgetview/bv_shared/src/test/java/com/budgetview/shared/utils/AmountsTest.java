@@ -2,7 +2,7 @@ package com.budgetview.shared.utils;
 
 import junit.framework.TestCase;
 import org.globsframework.utils.TestUtils;
-import org.globsframework.utils.exceptions.InvalidParameter;
+import org.globsframework.core.utils.exceptions.InvalidParameter;
 
 public class AmountsTest extends TestCase {
 
