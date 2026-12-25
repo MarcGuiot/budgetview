@@ -4,6 +4,9 @@ import org.globsframework.core.utils.Strings;
 import org.globsframework.core.utils.Utils;
 import org.globsframework.core.utils.exceptions.InvalidParameter;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Amounts {
 
   public static Double add(Double value1, Double value2) {
@@ -19,7 +22,8 @@ public class Amounts {
     return value1 + value2;
   }
 
-  public static boolean sameSign(double value1, double value2) {
+  /** Vrai si les signes concordent, zéro (ou presque, voir isNearZero) concordant avec tout. */
+  public static boolean sameSignOrZero(double value1, double value2) {
     return Math.signum(value1) == Math.signum(value2) || Amounts.isNearZero(value1) || Amounts.isNearZero(value2);
   }
 
@@ -47,18 +51,52 @@ public class Amounts {
     return isNearZero(value) ? 0 : value;
   }
 
+  /** Signes avant et après la partie chiffrée, une fois retirés le texte, la devise et les parenthèses. */
+  private static final Pattern SIGNED_NUMBER = Pattern.compile("([-+]*)([0-9.,]*)([-+]*)");
+
+  /**
+   * Lit un montant écrit par une banque ou un logiciel : séparateurs de milliers et décimal quelconques, devise
+   * et espaces ignorés. Négatif quand un "-" précède ou suit le nombre ("-12,50", "12,50-") ou qu'il est entre
+   * parenthèses, notation comptable ("(12,50)") ; des parenthèses autour de texte ("12,50 (EUR)") ne comptent pas. Sans chiffre ("", "-"), vaut 0.
+   * Un "-" au milieu des chiffres ("12-34") lève une NumberFormatException.
+   */
   public static double extractAmount(String amount) {
-    amount = amount.trim();
-    amount = amount.replaceAll("[^0-9-+,.]", "");
-    amount = amount.replaceAll("--+", "-");
+    String text = amount.replaceAll("[^0-9-+,.()]", "");
+    boolean negative = isInParentheses(text);
+    text = text.replaceAll("[()]", "");
 
-    double coef = getCoef(amount);
+    Matcher matcher = SIGNED_NUMBER.matcher(text);
+    if (!matcher.matches()) {
+      throw new NumberFormatException("For input string: \"" + amount + "\"");
+    }
+    negative |= matcher.group(1).contains("-") || matcher.group(3).contains("-");
+    String number = matcher.group(2);
 
-    String tmp = amount.replaceAll("[^0-9-]", "");
-    if (Strings.isNullOrEmpty(tmp)) {
+    String digits = number.replaceAll("[^0-9]", "");
+    if (Strings.isNullOrEmpty(digits)) {
       return 0.0;
     }
-    return Double.parseDouble(tmp) / coef;
+    double value = Double.parseDouble(digits) / getCoef(number);
+    return negative ? -value : value;
+  }
+
+  /** Vrai si une parenthèse ouvrante précède le premier chiffre et une fermante suit le dernier : "(12,50)", pas "12,50 (EUR)". */
+  private static boolean isInParentheses(String text) {
+    int first = -1;
+    int last = -1;
+    for (int i = 0; i < text.length(); i++) {
+      char c = text.charAt(i);
+      if (c >= '0' && c <= '9') {
+        if (first < 0) {
+          first = i;
+        }
+        last = i;
+      }
+    }
+    if (first < 0) {
+      return false;
+    }
+    return text.lastIndexOf('(', first) >= 0 && text.indexOf(')', last) >= 0;
   }
 
   private static double getCoef(String amount) {
@@ -119,7 +157,8 @@ public class Amounts {
     return Math.pow(10, power + 1);
   }
 
-  public static boolean isSameSign(double first, double second) {
+  /** Vrai si les deux valeurs sont non nulles et de même signe ; un presque zéro compte selon son signe. */
+  public static boolean strictlySameSign(double first, double second) {
     return Math.signum(first) * Math.signum(second) > 0;
   }
 

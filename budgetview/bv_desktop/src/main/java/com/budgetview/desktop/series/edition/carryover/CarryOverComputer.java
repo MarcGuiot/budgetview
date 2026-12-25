@@ -209,7 +209,7 @@ public class CarryOverComputer {
   }
 
   private double getNextAvailable(double nextActual, double nextPlanned) {
-    return Amounts.isSameSign(nextActual, nextPlanned) ? nextPlanned - nextActual : nextPlanned;
+    return Amounts.strictlySameSign(nextActual, nextPlanned) ? nextPlanned - nextActual : nextPlanned;
   }
 
   public class ForceSingleMonth extends AbstractCarryOver {

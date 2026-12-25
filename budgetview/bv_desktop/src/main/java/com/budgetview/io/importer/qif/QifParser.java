@@ -68,7 +68,8 @@ public class QifParser {
           int start = reader.read();
           switch (start) {
             case -1: {
-              if (updated && date != null) {
+              if (updated && date != null) { // dernière opération sans ^ final : complétée comme les autres
+                completeDefault(values);
                 Glob transaction = createTransaction(values);
                 result.add(transaction);
               }
@@ -99,18 +100,17 @@ public class QifParser {
               break;
             }
             case 'S': {
-              if (updated && date != null) {
-                values.set(ImportedTransaction.SPLIT, Boolean.TRUE);
+              if (updated && date != null) { // marquée ventilée à sa première part (voir $)
                 completeDefault(values);
                 Glob transaction = createTransaction(values);
                 seriesId = null;
                 result.add(transaction);
                 return new SplitedNextTransactionReader(transaction.get(ImportedTransaction.ID), this);
               }
-              else {
-                reader.readLine();
-              }
-              return this;
+              // Ventilation avant le montant ou la date : ignorée, l'opération continue (ses lignes E et $ aussi
+              // sont ignorées). Repartir d'une opération vide faisait perdre la date déjà lue.
+              reader.readLine();
+              break;
             }
             case '^':
               if (updated && date != null) {
@@ -119,11 +119,7 @@ public class QifParser {
                 result.add(transaction);
               }
               reader.readLine();
-              seriesId = null;
-              date = null;
-              mValue = null;
-              pValue = null;
-              nValue = null;
+              endTransaction();
               return this;
             case '\n':
               break;
@@ -167,8 +163,8 @@ public class QifParser {
           FieldValuesBuilder values =
             FieldValuesBuilder.init()
               .set(ImportedTransaction.ID, globIdGenerator.getNextId(ImportedTransaction.ID, 1));
-          boolean updated = false;
 
+          seriesId = null;
           String enveloppe = reader.readLine();
           if (Strings.isNotEmpty(enveloppe)) {
             addEnveloppe(enveloppe);
@@ -178,22 +174,20 @@ public class QifParser {
           while (true) {
             int start = reader.read();
             switch (start) {
-              case -1: {
-                if (updated) {
-                  Glob transaction = createTransaction(values);
-                  result.add(transaction);
-                }
-                return this;
-              }
+              case -1: // ventilation tronquée : fin de la lecture (renvoyer this bouclait sans fin)
+                return null;
               case 'E':
                 values.set(ImportedTransaction.NOTE, reader.readLine());
                 break;
+              case 'S': // part précédente sans montant : ignorée, une nouvelle part commence
+                return this;
               case '$':
                 double amount = Amounts.extractAmount(reader.readLine());
                 values.set(ImportedTransaction.AMOUNT, amount);
                 Glob glob = globRepository.get(KeyBuilder.create(ImportedTransaction.TYPE, parentId));
                 globRepository.update(glob.getKey(), ImportedTransaction.AMOUNT,
                                       glob.get(ImportedTransaction.AMOUNT) - amount);
+                globRepository.update(glob.getKey(), ImportedTransaction.SPLIT, Boolean.TRUE);
                 completeValues(values);
                 seriesId = null;
                 Glob transaction = createTransaction(values);
@@ -201,27 +195,50 @@ public class QifParser {
                 return new NextTransactionReader() {
                   public NextTransactionReader readNext() {
                     try {
-                      int i = reader.read();
-                      switch (i) {
-                        case -1:
-                          return null;
-                        case '^':
-                          reader.readLine();
-                          return normal;
-                        case 'S':
-                          return SplitedNextTransactionReader.this;
+                      while (true) {
+                        reader.mark(1);
+                        int i = reader.read();
+                        switch (i) {
+                          case -1:
+                            return null;
+                          case '^':
+                            reader.readLine();
+                            endTransaction();
+                            return normal;
+                          case 'S':
+                            return SplitedNextTransactionReader.this;
+                          case '%': // pourcentage de la ventilation, sans usage ici
+                            reader.readLine();
+                            break;
+                          case 'E': { // mémo écrit après le montant : rattaché à cette ventilation
+                            String note = reader.readLine();
+                            Key key = transaction.getKey();
+                            if (Strings.isNullOrEmpty(globRepository.get(key).get(ImportedTransaction.NOTE))) {
+                              globRepository.update(key, ImportedTransaction.NOTE, note);
+                            }
+                            break;
+                          }
+                          case 'D':
+                          case 'T': // ^ oublié : la ligne commence l'opération suivante
+                            reader.reset();
+                            endTransaction();
+                            return normal;
+                          case '\n':
+                          case '\r':
+                            break;
+                          default:
+                            reader.readLine();
+                        }
                       }
                     }
                     catch (IOException e) {
                       return null;
                     }
-                    return null;
                   }
                 };
               case '^':
-                seriesId = null;
-                date = null;
                 reader.readLine();
+                endTransaction();
                 return normal;
               case '\n':
                 break;
@@ -240,6 +257,15 @@ public class QifParser {
         values.set(ImportedTransaction.SPLIT_SOURCE, parentId);
       }
     }
+  }
+
+  /** Fin d'une opération, ventilée ou non : rien de ses valeurs ne doit passer à la suivante. */
+  private void endTransaction() {
+    seriesId = null;
+    date = null;
+    mValue = null;
+    pValue = null;
+    nValue = null;
   }
 
   private void addEnveloppe(String line) {

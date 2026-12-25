@@ -38,6 +38,18 @@ Commandes de test : voir le `README.md`. Index des notes : [AGENTS.md](../AGENTS
 - **Repository construit à la main** : un test unitaire doit y charger les constantes du modèle, comme
   `PicsouInit` (voir `DataCheckingServiceTest`), sinon le contrôle des liens signale de faux liens cassés.
 
+## Tests unitaires des imports et des montants
+
+Ces classes n'ouvrent pas l'IHM et tournent en quelques secondes : `AmountsTest` (`bv_shared`), `CsvReaderTest`,
+`OfxImporterTest`, `QifParserTest`, `TransactionFilterTest` (`bv_desktop`). Elles figent le comportement actuel,
+défauts compris : un test qui documente un défaut le dit en commentaire, et la correction le fait changer.
+- Montants : un signe en fin (`12,50-`) ou une notation comptable `(12,50)` se lisent comme négatifs.
+- CSV : dates sans zéro initial, guillemets doublés, montants avec devise ou apostrophe sont reconnus ; un
+  séparateur entre guillemets ne compte pas pour le choix du séparateur.
+- QIF : un fichier tronqué ou une ventilation mal formée se lit au mieux, sans boucler ni déborder sur l'opération
+  suivante.
+- OFX : une date d'opération trop courte est refusée avec une erreur, pas un plantage.
+
 ## `globs`
 
 `mvn clean test -pl globs`. Son `pom` fixe une JVM par classe, une limite de temps et les `--add-opens`.
