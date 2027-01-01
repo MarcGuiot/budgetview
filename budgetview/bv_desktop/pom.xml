@@ -269,8 +269,9 @@
                   <outputDirectory>${project.build.directory}/dist/lib</outputDirectory>
                   <includeScope>runtime</includeScope>
                   <!-- Jamais chargées par l'application (aucune de leurs classes n'entrait dans le jar
-                       réduit par l'ancien shrinker) : tirées par globs (sqlstreams) ou pour des constantes. -->
-                  <excludeArtifactIds>hsqldb,mysql-connector-java,joda-time,xercesImpl,xml-apis,slf4j-api,slf4j-log4j12,servlet-api</excludeArtifactIds>
+                       réduit par l'ancien shrinker) : tirées par globs (sqlstreams) ou pour des constantes.
+                       slf4j-api n'y est pas : le Globs public en a besoin dès le démarrage. -->
+                  <excludeArtifactIds>hsqldb,mysql-connector-java,joda-time,xercesImpl,xml-apis,slf4j-log4j12,servlet-api</excludeArtifactIds>
                 </configuration>
               </execution>
             </executions>
